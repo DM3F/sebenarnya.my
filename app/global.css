@@ -883,64 +883,76 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .viewership,
 .partners { --brief-side: var(--space-page-x); padding-inline: var(--brief-side); max-width: none; }
 
-.viewership-inner {
-  display: grid;
-  grid-template-columns: minmax(200px, 1fr) minmax(0, 780px);
-  gap: var(--gap-block);
-}
-
+.viewership { display: flex; flex-direction: column; gap: var(--gap-block); }
 .viewership p,
 .viewership dl,
 .viewership dd { margin: 0; }
 
-.viewership-side { display: flex; flex-direction: column; align-items: flex-start; gap: var(--gap-block); }
-.viewership-intro { display: flex; flex-direction: column; gap: var(--gap-group); max-width: 468px; }
-
-.viewership-kicker {
-  font-family: var(--font-sans);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-foreground);
-}
-
-.viewership-why { display: flex; flex-direction: column; gap: var(--gap-text); }
-.viewership-why__title {
+/* Row 1: question | statement, two equal columns */
+.viewership-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-block); align-items: start; }
+.viewership-title {
+  max-width: 313px; /* ds-allow: measure from the design, breaks the question into two lines */
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: var(--text-title);
-  line-height: var(--text-title--line-height);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--text-heading);
+  line-height: var(--text-heading--line-height);
+  font-weight: var(--text-heading--font-weight);
   color: var(--color-foreground);
   text-wrap: balance;
 }
-
+/* The statement opens with an indent; ink first, then the muted half */
 .viewership-lead {
-  font-family: var(--font-sans);
-  font-weight: var(--font-weight-regular);
+  max-width: 640px; /* ds-allow: reading measure */
+  font-size: var(--text-title);
+  line-height: var(--text-body--line-height);
+  font-weight: var(--font-weight-medium);
   color: var(--color-foreground);
+  text-indent: var(--spacing-32);
   text-wrap: pretty;
 }
+.viewership-lead span { color: var(--color-muted-foreground); }
 
+/* Row 2: About link | hairline | since line. It belongs with the cards below, so the drop above it
+   (96 on desktop) is more than twice the gap below it (40): two clear groups, statement and facts. */
+.viewership-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--gap-group) var(--gap-cards);
+  margin-block-start: calc(var(--spacing-96) - var(--gap-block));
+}
+.viewership-since {
+  padding-inline-start: var(--gap-cards);
+  border-inline-start: var(--border-width) solid var(--color-border);
+  font-size: var(--text-title);
+  line-height: var(--text-heading--line-height);
+  color: var(--color-foreground);
+}
+
+/* Row 3: three numbered cards, index on top, number + caption at the foot */
 .viewership-stats {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap-cards);
   min-width: 0;
 }
-
-/* Number + caption centred on the card's optical centre: the bottom pad is 24 larger than the top,
-   so the group sits ≈12px (≈5%) above the geometric middle, where the eye reads "centred" */
 .viewership-stat {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 260px;
-  padding: var(--pad-card) var(--pad-card) calc(var(--pad-card) + var(--spacing-24));
-  text-align: center;
+  justify-content: space-between;
+  gap: var(--gap-block);
+  min-height: 240px; /* ds-allow: card height from the design */
+  padding: var(--pad-card);
   border-radius: var(--radius-card);
   background: var(--color-muted) center / cover no-repeat;
 }
-/* Photo card: white text over a light 20% layer with a scrim behind the text (design.md §4: 4.5:1 on photos). */
+.viewership-stat__index {
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+  color: var(--color-muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.viewership-stat__body { display: flex; flex-direction: column; gap: var(--spacing-8); }
+/* Photo card: white text over an even 40% ink layer (as in the design), plus a soft halo on the glyphs */
 .viewership-stat--image { position: relative; isolation: isolate; color: var(--color-primary-foreground); }
 .viewership-stat--image::before {
   content: '';
@@ -948,14 +960,13 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  /* One even overlay over the whole photo (no bands). Measured on the real pixels: see docs/website-changelog.md. */
-  background: color-mix(in srgb, var(--color-foreground) 35%, transparent);
+  background: color-mix(in srgb, var(--color-foreground) 40%, transparent);
 }
+.viewership-stats .viewership-stat--image .viewership-stat__index,
 .viewership-stats .viewership-stat--image dt,
 .viewership-stats .viewership-stat--image dd { color: inherit; } /* must outrank .viewership-stats dt / dd below */
-/* Light overlay keeps the photo bright; a soft halo hugs only the glyphs so white text still reads (measured, see docs/website-changelog.md) */
 .viewership-stat--image dt,
-.viewership-stat--image dd { text-shadow: 0 0 var(--spacing-16) color-mix(in srgb, var(--color-foreground) 80%, transparent), 0 0 var(--spacing-6) color-mix(in srgb, var(--color-foreground) 70%, transparent), 0 0 var(--spacing-2) color-mix(in srgb, var(--color-foreground) 50%, transparent); }
+.viewership-stat--image dd { text-shadow: 0 0 var(--spacing-16) color-mix(in srgb, var(--color-foreground) 60%, transparent), 0 0 var(--spacing-2) color-mix(in srgb, var(--color-foreground) 40%, transparent); }
 
 /* 72px display number (no token at that size) */
 .viewership-stats dt {
@@ -975,7 +986,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   font-size: var(--text-body);
   line-height: var(--text-body--line-height);
   color: var(--color-muted-foreground); /* caption under a number: smoke, as on Tentang Kami */
-  text-wrap: balance; /* the four captions break into two even lines */
+  text-wrap: balance; /* two even lines; dates are held together with no-break spaces in the data */
 }
 
 /* CountUp: width locked by JS (--count-w) and tabular figures only while counting, so nothing
@@ -1081,12 +1092,18 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   max-height: 40px; /* ds-allow: logo artwork height from the design */
 }
 
-@media (max-width: 1100px) {
-  .viewership-inner { grid-template-columns: 1fr; }
+@media (max-width: 900px) {
+  .viewership-head,
+  .viewership-stats { grid-template-columns: minmax(0, 1fr); }
+  .viewership-title { max-width: none; }
+  .viewership-actions { margin-block-start: var(--gap-block); } /* 48 above vs 24 below: still two groups */
+  .viewership-stat { min-height: 180px; } /* ds-allow: shorter stat card when stacked */
 }
 @media (max-width: 600px) {
-  .viewership-stats { grid-template-columns: 1fr; gap: var(--gap-cards); }
-  .viewership-stat { min-height: 220px;}
+  /* The since line wraps under the button here, so the hairline has nothing to divide */
+  .viewership-since { padding-inline-start: 0; border-inline-start: 0; }
+}
+@media (max-width: 600px) {
   .partners-inner { flex-direction: column; align-items: stretch; gap: var(--gap-group); }
   .partners-intro { width: auto; padding-right: 0; border-right: 0; }
   .partners-logo { width: 180px; height: 72px; } /* ds-allow: smaller logo card on phones */
@@ -2767,12 +2784,6 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   line-height: var(--text-heading--line-height);
   font-weight: var(--text-heading--font-weight);
 }
-/* Big intro paragraphs: same size as a heading, but they are text, not headings */
-.viewership-kicker {
-  font-size: var(--text-intro);
-  line-height: var(--text-intro--line-height);
-  font-weight: var(--text-intro--font-weight);
-}
 .fc-title,
 .fc-back-title,
 .articles-card__title,
@@ -2785,7 +2796,6 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   line-height: var(--text-title--line-height);
   font-weight: var(--font-weight-medium);
 }
-.viewership-lead,
 .about-hero-text p,
 .about-news-intro,
 .kenali__lead,

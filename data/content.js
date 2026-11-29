@@ -220,12 +220,24 @@ export const heroSlides = [
 // Viewership stats (components/Viewership.js), in display order (2 × 2 cards)
 // `sep` = thousands separator (1,016); `suffix` = sign after the number (20+);
 // `image` = card with a photo background and light text
-export const viewershipStats = [
-  { value: 4135, sep: true, text: 'Artikel diterbitkan sejak Mac 2017 sehingga 15 Nov 2026.' },
-  { value: 20, suffix: '+', text: 'Kementerian dan agensi yang mengesahkan semakan kami.' },
-  { value: 253493, sep: true, text: 'Mesej diproses oleh AIFA Chatbot setakat 15 Nov 2026.' },
-  { value: 456, unit: 'juta+', image: '/images/about/viewership-bg.jpg', text: 'Lawatan sejak pelancaran pada Mac 2017.' },
-];
+// Utama › "Mengapa Sebenarnya.my" (components/Viewership.js, Figma 45-9801). The agency count (20+)
+// lives in the partner logos above, so this section keeps three stats.
+export const viewership = {
+  title: 'Mengapa Sebenarnya.my Pilihan Rakyat Malaysia?',
+  // Copy and figures from the client (29 Nov 2026). Ink first, then the muted half.
+  lead: {
+    strong: 'Menjadi platform semakan fakta yang dipercayai dan menjadi',
+    muted: 'rujukan utama masyarakat Malaysia dalam mendapatkan maklumat yang sahih dan tepat.',
+  },
+  since: ['Pusat semakan fakta', 'MCMC sejak 2017'],
+  cta: 'Ketahui tentang kami',
+  // The photo (a hand on a phone) sits on the AIFA card, third, as in the design.
+  stats: [
+    { value: 456, suffix: '+', unit: 'juta', text: 'Lawatan sebulan sejak pelancaran pada Mac\u00a02017.' },
+    { value: 4135, sep: true, text: 'Artikel diterbitkan sejak Mac\u00a02017 sehingga 15\u00a0Nov\u00a02026.' },
+    { value: 253493, sep: true, image: '/images/about/viewership-bg.jpg', text: 'Mesej diproses oleh AIFA Chatbot setakat 15\u00a0Nov\u00a02026.' },
+  ],
+};
 
 /* About us page (app/about-us) */
 const aboutImg = (name) => withBase(`/images/about/${name}`);
@@ -272,9 +284,10 @@ export const aboutIntro = {
   },
   factsTitle: 'Beberapa fakta tentang kami dalam angka',
   facts: [
-    { value: '275 juta+', label: 'Lawatan ke portal' },
-    { value: '1,016', label: 'Artikel semakan' },
-    { value: '200 ribu', label: 'Mesej diproses Aifa' },
+    // Same figures as Utama (client data, 29 Nov 2026)
+    { value: '456+ juta', label: 'Lawatan ke portal' },
+    { value: '4,135', label: 'Artikel semakan' },
+    { value: '253,493', label: 'Mesej diproses AIFA' },
     { value: '20+', label: 'Agensi rakan' },
   ],
 };

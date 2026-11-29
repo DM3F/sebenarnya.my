@@ -1,39 +1,44 @@
 'use client';
 
 import { Button } from '@/components/ui';
-import { viewershipStats as stats } from '@/data/content';
+import { viewership } from '@/data/content';
 import { withBase } from '@/lib/basePath';
 import CountUp from '@/components/CountUp';
 
+// Utama › "Mengapa Sebenarnya.my" (Figma 45-9801).
+// Row 1: question on the leading side, the statement on the trailing side (ink, then muted).
+// Row 2: the About link, a hairline and the "since" line.
+// Row 3: three stat cards, numbered /01–/03; the last one sits on a photo. Numbers count up.
 export default function Viewership() {
-  return (
-    <section className="viewership container" aria-labelledby="viewership-lead">
-      <div className="viewership-inner">
-        <div className="viewership-side">
-          <div className="viewership-intro">
-            <p className="viewership-kicker">
-              Pusat semakan fakta
-              <br />
-              MCMC sejak 2017
-            </p>
-            <div className="viewership-why">
-              <h2 className="viewership-why__title" id="viewership-lead">Mengapa Sebenarnya.my Pilihan Rakyat Malaysia?</h2>
-              <p className="viewership-lead">
-                Menjadi platform semakan fakta yang dipercayai dan menjadi rujukan utama masyarakat Malaysia dalam
-                mendapatkan maklumat yang sahih dan tepat.
-              </p>
-            </div>
-          </div>
-          <Button href={withBase('/about-us/')}>Ketahui tentang kami</Button>
-        </div>
+  const { title, lead, since, cta, stats } = viewership;
 
-        <dl className="viewership-stats">
-          {stats.map((s, i) => (
-            <div
-              key={s.text}
-              className={s.image ? 'viewership-stat viewership-stat--image' : 'viewership-stat'}
-              style={s.image ? { backgroundImage: `url(${withBase(s.image)})` } : undefined}
-            >
+  return (
+    <section className="viewership container" aria-labelledby="viewership-title">
+      <div className="viewership-head">
+        <h2 className="viewership-title" id="viewership-title">{title}</h2>
+        <p className="viewership-lead">
+          {lead.strong} <span>{lead.muted}</span>
+        </p>
+      </div>
+
+      <div className="viewership-actions">
+        <Button href={withBase('/about-us/')}>{cta}</Button>
+        <p className="viewership-since">
+          {since[0]}
+          <br />
+          {since[1]}
+        </p>
+      </div>
+
+      <dl className="viewership-stats">
+        {stats.map((s, i) => (
+          <div
+            key={s.text}
+            className={s.image ? 'viewership-stat viewership-stat--image' : 'viewership-stat'}
+            style={s.image ? { backgroundImage: `url(${withBase(s.image)})` } : undefined}
+          >
+            <span className="viewership-stat__index" aria-hidden="true">/{String(i + 1).padStart(2, '0')}</span>
+            <div className="viewership-stat__body">
               <dt>
                 <CountUp value={s.value} sep={s.sep} />
                 {s.suffix}
@@ -41,9 +46,9 @@ export default function Viewership() {
               </dt>
               <dd>{s.text}</dd>
             </div>
-          ))}
-        </dl>
-      </div>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

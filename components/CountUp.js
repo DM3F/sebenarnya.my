@@ -11,6 +11,7 @@ const format = (n, sep) => (sep ? Math.round(n).toLocaleString('en-US') : String
  * - Tabular figures only while counting; settles on proportional figures, which read tighter
  *   at display size (tabular "1" leaves a wide gap in Manrope).
  * - Server HTML and reduced motion show the final number straight away.
+ * - Screen readers read the final number from a hidden copy; the moving digits are hidden from them.
  */
 export default function CountUp({ value, sep = false, className = '' }) {
   const ref = useRef(null);
@@ -56,8 +57,11 @@ export default function CountUp({ value, sep = false, className = '' }) {
   }, [value, sep]);
 
   return (
-    <span ref={ref} className={`count ${className}`.trim()}>
-      {format(value, sep)}
-    </span>
+    <>
+      <span ref={ref} className={`count ${className}`.trim()} aria-hidden="true">
+        {format(value, sep)}
+      </span>
+      <span className="sr-only">{format(value, sep)}</span>
+    </>
   );
 }
