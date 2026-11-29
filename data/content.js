@@ -266,8 +266,10 @@ export const kenali = {
     text: 'Kenyataan rasmi agensi kerajaan di satu tempat, bersama kempen “Tidak Pasti, Jangan Kongsi”.',
     value: 4135,
     unit: 'artikel semakan',
-    months: 117, // March 2017 to November 2026, one dot each
-    legend: 'Setiap titik ialah sebulan sejak pelancaran: Mac 2017 hingga Nov 2026.',
+    // Calendar of months on air, one block per year: launch month and the latest month (1 = Jan)
+    since: { year: 2017, month: 3 },
+    until: { year: 2026, month: 11 },
+    summary: '117 bulan berturut-turut, dari Mac 2017 hingga November 2026.', // read by screen readers
   },
   award: {
     image: aboutImg('news-wsis-champion.jpg'),

@@ -9,6 +9,20 @@ import { kenali } from '@/data/content';
 //   2. WSIS 2026 photo        | ink award card
 // Copy follows the portal's real milestones: WSIS Prizes 2026 Champion, the one-stop verification
 // hub since March 2017, AIFA on WhatsApp and the portal, Telegram and social media channels.
+// One entry per year from launch to now, twelve months each: 'on' (live), 'now' (latest) or 'off'
+function years(since, until) {
+  const out = [];
+  for (let year = since.year; year <= until.year; year++) {
+    const months = Array.from({ length: 12 }, (_, i) => {
+      const m = i + 1;
+      if ((year === since.year && m < since.month) || (year === until.year && m > until.month)) return 'off';
+      return year === until.year && m === until.month ? 'now' : 'on';
+    });
+    out.push({ year, months });
+  }
+  return out;
+}
+
 export default function KenaliSebenarnya() {
   const { channels, hub, award } = kenali;
 
@@ -50,12 +64,19 @@ export default function KenaliSebenarnya() {
             </p>
           </div>
           <figure className="kenali__months">
-            <ol className="kenali__dots" aria-hidden="true">
-              {Array.from({ length: hub.months }, (_, i) => (
-                <li key={i} style={{ '--o': (0.12 + (0.78 * i) / (hub.months - 1)).toFixed(2) }} />
+            <figcaption className="sr-only">{hub.summary}</figcaption>
+            <ol className="kenali__years" aria-hidden="true">
+              {years(hub.since, hub.until).map(({ year, months }, y, all) => (
+                <li key={year} className="kenali__year" style={{ '--o': (0.3 + (0.7 * y) / (all.length - 1)).toFixed(2) }}>
+                  <span className="kenali__year-dots">
+                    {months.map((state, m) => (
+                      <i key={m} data-state={state} />
+                    ))}
+                  </span>
+                  <span className="kenali__year-label">{year}</span>
+                </li>
               ))}
             </ol>
-            <figcaption className="kenali__dots-caption">{hub.legend}</figcaption>
           </figure>
         </article>
       </div>

@@ -2745,26 +2745,39 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 }
 .kenali__hub-unit { font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: var(--color-text-secondary); }
 
-/* One dot per month since launch, older months lighter; the latest carries a soft ring */
-.kenali__months { display: flex; flex-direction: column; gap: var(--gap-group); margin: 0; }
-.kenali__dots {
-  --dot: calc(var(--spacing-12) + var(--spacing-2)); /* 14px, as in the design */
-  display: grid;
-  grid-template-columns: repeat(auto-fill, var(--dot));
-  gap: var(--spacing-8);
+/* A calendar of months on air: one block per year (3 × 4 dots, Jan → Dec) with the year under it.
+   Ink, not red (red means "Palsu" here); older years lighter. Months before launch and after
+   the latest are empty rings, the latest month carries a soft halo. Reads without a caption. */
+.kenali__months { margin: 0; }
+.kenali__years {
+  --dot: var(--spacing-12);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--gap-group) var(--spacing-12);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.kenali__dots li {
+.kenali__year { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-8); }
+.kenali__year-dots { display: grid; grid-template-columns: repeat(3, var(--dot)); gap: var(--spacing-6); }
+.kenali__year-dots i {
   width: var(--dot);
   height: var(--dot);
   border-radius: var(--radius-full);
-  background: var(--color-foreground); /* ink, not red: red means "Palsu" on this site */
-  opacity: var(--o, 1);
+  background: color-mix(in srgb, var(--color-foreground) calc(var(--o) * 100%), transparent);
 }
-.kenali__dots li:last-child { box-shadow: 0 0 0 var(--spacing-4) var(--color-muted-strong); }
-.kenali__dots-caption { font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: var(--color-muted-foreground); }
+.kenali__year-dots i[data-state='off'] { background: none; box-shadow: inset 0 0 0 var(--border-width) var(--color-border-strong); }
+.kenali__year-dots i[data-state='now'] { background: var(--color-foreground); box-shadow: 0 0 0 var(--spacing-4) var(--color-muted-strong); }
+.kenali__year-label {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+  color: var(--color-muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 600px) {
+  .kenali__years { justify-content: flex-start; gap: var(--gap-group); }
+}
 
 /* WSIS photo: full bleed, slow zoom on hover (design.md §4) */
 .kenali__card--photo { min-height: 490px; padding: 0; background: var(--color-muted-strong); } /* ds-allow: card height from the design */
