@@ -2143,99 +2143,134 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   .process__rail::after { top: calc(var(--gap-block) + var(--spacing-12)); translate: -50% 0; }
 }
 
-/* Peranan Sebenarnya.my (components/AboutUs.js › Roles) ---------------------------------
-   Tilt-stack: the track is n stages tall; the stage sticks under the header for the whole track
-   while scroll lays the cards onto each other (transforms are written by Roles). */
-.about-roles { padding: 0 var(--side); }
-.roles-track {
-  --roles-stage-h: calc(100svh - var(--header-height, var(--spacing-72)));
-  position: relative;
-  height: calc(var(--roles-n) * var(--roles-stage-h));
-}
-.roles-stage {
-  position: sticky;
-  top: var(--header-height, var(--spacing-72));
-  display: flex;
-  flex-direction: column;
+/* Peranan Sebenarnya.my (components/AboutUs.js › Roles, Figma 51-14357) -----------------------
+   Eyebrow in a narrow leading column; title, call to action and the list share the wide column.
+   The list is an accordion: one row open. Motion follows the reference (infrasel.framer.website ›
+   Services): the photo slot widens and the row grows together (450ms ease-out), the /0n number
+   fades back in only after the photo has gone, and the round button flips and turns ink. */
+.about-roles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: var(--gap-block);
-  height: var(--roles-stage-h);
-  padding-block: var(--gap-block);
-  box-sizing: border-box;
-  overflow: hidden;
+  padding: 0 var(--side);
 }
-.roles-head { position: relative; z-index: 5; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--gap-block); }
-.roles-head__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--gap-group); }
-.roles-head .about-title { margin: 0; }
-.roles-count {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: var(--gap-inline);
-  margin: 0;
-  font-size: var(--text-body-sm);
-  line-height: var(--text-body-sm--line-height);
+.roles-head { display: contents; }
+.roles-head__eyebrow { align-self: center; justify-self: start; }
+.roles-head__main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gap-group); }
+.roles-head__main .about-title { flex: 0 1 auto; width: auto; margin: 0; }
+.roles-list { grid-column: 2; margin: 0; padding: 0; list-style: none; }
+
+.role {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--spacing-96) minmax(0, 1fr) var(--spacing-40);
+  grid-template-rows: auto 1fr; /* the photo's extra height goes under the text, not between title and text */
+  column-gap: var(--gap-cards);
+  align-items: start;
+  padding-block: var(--spacing-20);
+  border-bottom: var(--border-width) solid var(--color-border);
+  transition: grid-template-columns var(--duration-slow) var(--ease-out);
+}
+.role[data-open] { grid-template-columns: var(--role-media-w, 313px) minmax(0, 1fr) var(--spacing-40); } /* ds-allow: photo width from the design */
+
+/* Number and photo share the first column; the photo grows over the number */
+.role__media { grid-column: 1; grid-row: 1 / span 2; }
+.role__num {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center; /* on the title's line */
+  font-size: var(--text-body);
+  line-height: var(--text-heading--line-height);
   color: var(--color-muted-foreground);
   font-variant-numeric: tabular-nums;
+  transition: opacity var(--duration-slow) var(--ease-out) var(--duration-base); /* back in after the photo has folded */
 }
-.roles-count b { font-size: var(--text-heading); line-height: var(--text-heading--line-height); font-weight: var(--font-weight-regular); color: var(--color-foreground); }
-.roles-count__rail { width: var(--spacing-96); height: var(--border-width); overflow: hidden; background: var(--color-border); }
-.roles-count__rail i { display: block; height: 100%; background: var(--color-foreground); transform: scaleX(0); transform-origin: left center; }
-
-.roles-deck { position: relative; flex: 1; min-height: 0; margin: var(--gap-block) 0 0; padding: 0; list-style: none; } /* room above for the cards behind, which peek up as they tip back */
-.roles-card {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: var(--radius-card-lg);
-  background: var(--color-surface-media);
-  color: var(--color-foreground-inverse);
-  transform-origin: 50% 0;
-  will-change: transform;
-  backface-visibility: hidden;
-}
-.roles-card > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-/* Scrim so the copy reads on any photo: dark on the leading side and the bottom */
-.roles-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
+.role[data-open] .role__num { opacity: 0; transition-duration: var(--duration-fast); transition-delay: 0s; }
+.role__media {
+  position: relative;
   z-index: 1;
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--color-surface-media) 82%, transparent) 0%, color-mix(in srgb, var(--color-surface-media) 50%, transparent) 40%, transparent 72%),
-    linear-gradient(0deg, color-mix(in srgb, var(--color-surface-media) 60%, transparent), transparent 50%);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-field);
+  background: var(--color-muted);
+  transition: height var(--duration-slow) var(--ease-out);
 }
-.roles-card__shade { position: absolute; inset: 0; z-index: 3; background: var(--color-surface-media); opacity: 0; pointer-events: none; }
-.roles-card__body {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: var(--pad-card-lg);
-}
-.roles-card__num {
-  font-size: var(--text-stat);
-  line-height: var(--text-stat--line-height);
-  font-weight: var(--font-weight-display);
-  font-variant-numeric: tabular-nums;
-  color: var(--color-text-secondary-inverse);
-}
-.roles-card__copy { display: flex; flex-direction: column; gap: var(--gap-text); max-width: 32em; }
-.roles-card__title {
-  /* H3 under the section's H2: heading role */
+.role[data-open] .role__media { height: var(--role-media-h, 200px); } /* ds-allow: photo height from the design */
+.role__media img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+
+.role__title {
+  grid-column: 2;
+  grid-row: 1;
   margin: 0;
   font-size: var(--text-heading);
   line-height: var(--text-heading--line-height);
   font-weight: var(--text-heading--font-weight);
-  color: var(--color-foreground-inverse);
+  color: var(--color-foreground);
   text-wrap: balance;
 }
-.roles-card__text { margin: 0; color: var(--color-text-secondary-inverse); text-wrap: pretty; }
+/* The title is the control; its hit area stretches over the whole row */
+.role__trigger {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.role__trigger::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+.role[data-open] .role__trigger { cursor: default; }
+.role__trigger:focus-visible { outline: none; }
+.role:has(.role__trigger:focus-visible) { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-field); }
 
+/* Text folds with a 0fr → 1fr row, so its height animates without measuring */
+.role__body {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--duration-slow) var(--ease-out), opacity var(--duration-base) var(--ease-out);
+}
+.role[data-open] .role__body { grid-template-rows: 1fr; opacity: 1; transition-delay: 0s, var(--duration-fast); }
+.role__body > div { min-height: 0; overflow: hidden; }
+.role__body p {
+  max-width: 36em;
+  margin: 0;
+  padding-block-start: var(--gap-text);
+  color: var(--color-muted-foreground);
+  text-wrap: pretty;
+}
+
+/* Round button: taupe with an ink plus when closed, ink with a white plus when open; it flips */
+.role__icon {
+  grid-column: 3;
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  width: var(--spacing-40);
+  height: var(--spacing-40);
+  border-radius: var(--radius-full);
+  background: var(--color-muted);
+  color: var(--color-foreground);
+  transition: transform var(--duration-slow) var(--ease-out), background-color var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out);
+}
+.role[data-open] .role__icon { background: var(--color-primary); color: var(--color-primary-foreground); transform: rotate(180deg); }
+@media (hover: hover) and (pointer: fine) {
+  .role:not([data-open]):hover .role__icon { background: var(--color-muted-strong); }
+}
+
+@media (max-width: 900px) {
+  .about-roles { grid-template-columns: minmax(0, 1fr); }
+  .roles-list { grid-column: 1; }
+}
 @media (max-width: 600px) {
-  .roles-head { flex-direction: column; align-items: flex-start; }
-  .roles-card::before { background: linear-gradient(0deg, color-mix(in srgb, var(--color-surface-media) 90%, transparent) 0%, color-mix(in srgb, var(--color-surface-media) 60%, transparent) 55%, color-mix(in srgb, var(--color-surface-media) 10%, transparent) 100%); }
+  .role { grid-template-columns: var(--spacing-40) minmax(0, 1fr) var(--spacing-40); column-gap: var(--gap-group); }
+  .about-roles { --role-media-w: var(--spacing-96); --role-media-h: var(--spacing-120); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .role, .role__num, .role__media, .role__body, .role__icon { transition: none; }
 }
 
 /* Berita dan Galeri: one two-row marquee of news and gallery photos; each card opens a photo modal */

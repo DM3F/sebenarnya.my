@@ -341,6 +341,8 @@ export const aboutProcess = {
 export const aboutRoles = {
   badge: 'Peranan',
   title: 'Peranan Sebenarnya.my',
+  // The design's call to action beside the title: the fourth role (public involvement) in practice
+  cta: { label: 'Salur Kepada Kami', href: '/submit-claim/' },
   cards: [
     {
       title: 'Semakan dan Pengesahan Fakta',
