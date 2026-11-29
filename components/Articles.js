@@ -1,14 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { Button, Chip, IconButton, Input, SearchField, Select, Verdict } from '@/components/ui';
+import { Button, Chip, IconButton, Input, SearchField, Select } from '@/components/ui';
 import { articles, articleStatus } from '@/data/content';
 import { matchesQuery } from '@/lib/searchArticles';
-import ShareButton from '@/components/ShareButton';
-import { withBase } from '@/lib/basePath';
-import { agencyInitials, articleHref, formatDate, readingMinutes } from '@/lib/articles';
+import ArticleCard from '@/components/ArticleCard';
 
 const DATE_OPTIONS = [
   { id: 'all', label: 'Semua tarikh' },
@@ -215,7 +212,7 @@ export default function Articles() {
           <ul className="articles-grid">
             {list.map((a) => (
               <li key={a.slug}>
-                <GridCard article={a} />
+                <ArticleCard article={a} />
               </li>
             ))}
           </ul>
@@ -234,44 +231,3 @@ export default function Articles() {
   );
 }
 
-/* ── Pieces ─────────────────────────────────────────────────────────────── */
-
-// Verdict pill over a photo: dot + uppercase word, colour from the verdict tokens
-
-function AgencyAvatar({ agency }) {
-  return (
-    <span className="agency-avatar" title={agency.name}>
-      {agency.image ? (
-        <img src={agency.image} alt={agency.name} loading="lazy" />
-      ) : (
-        <span className="agency-avatar__initials" role="img" aria-label={agency.name}>
-          {agencyInitials(agency.name)}
-        </span>
-      )}
-    </span>
-  );
-}
-
-// The title link stretches over the whole card, so the card is one click target
-function GridCard({ article }) {
-  return (
-    <article className="articles-card">
-      <div className="articles-card__media">
-        <img src={article.image} alt={article.alt} loading="lazy" />
-        <AgencyAvatar agency={article.agency} />
-      </div>
-      <ShareButton compact title={article.title} href={withBase(`${articleHref(article)}/`)} className="articles-card__share" />
-      <div className="articles-card__body">
-        <p className="articles-card__meta">
-          <Verdict type={article.status} variant="tint" label={articleStatus[article.status]?.label} />
-          <time dateTime={article.date}>{formatDate(article.date)}</time>
-          <span aria-hidden="true">·</span>
-          <span>{readingMinutes(article)} minit bacaan</span>
-        </p>
-        <h3 className="articles-card__title">
-          <Link href={articleHref(article)} className="card-link">{article.title}</Link>
-        </h3>
-      </div>
-    </article>
-  );
-}

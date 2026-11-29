@@ -342,6 +342,14 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .latest-checks__title { text-wrap: balance; }
 .latest-checks__lead { margin: 0; color: var(--color-text-secondary); text-wrap: pretty; }
 
+/* Utama: the eight newest checks in the Artikel page's hairline grid (components/LatestGrid.js,
+   Figma 49-13805). Head on the leading edge like the other home sections. */
+.latest-grid .latest-checks__head { align-items: flex-start; margin-inline: 0; text-align: start; }
+.latest-grid__frame { overflow: hidden; } /* the grid's negative margins hide its outer hairlines */
+.latest-grid .articles-grid { --cell-pad-x: var(--gap-group); grid-template-columns: repeat(4, minmax(0, 1fr)); } /* 4 × 2 as in the design; 8 cards always fill the rows */
+@media (max-width: 1280px) { .latest-grid .articles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .latest-grid .articles-grid { grid-template-columns: minmax(0, 1fr); } }
+
 /* Two gliding rows, opposite directions (Figma: 40px between rows at desktop) */
 .latest-checks__carousel {
   display: flex;
@@ -1280,6 +1288,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   font-variant-numeric: tabular-nums;
 }
 .articles-card__meta .ui-verdict { margin-right: var(--space-inline-tight); }
+.articles-card__when { display: inline-flex; gap: var(--space-inline-tight); white-space: nowrap; }
 .articles-card__title {
   margin: 0;
   font-family: var(--font-sans);
