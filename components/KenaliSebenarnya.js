@@ -51,7 +51,7 @@ export default function KenaliSebenarnya() {
           <figure className="kenali__months">
             <ol className="kenali__dots" aria-hidden="true">
               {Array.from({ length: hub.months }, (_, i) => (
-                <li key={i} style={{ '--o': (0.3 + (0.7 * i) / (hub.months - 1)).toFixed(2) }} />
+                <li key={i} style={{ '--o': (0.12 + (0.78 * i) / (hub.months - 1)).toFixed(2) }} />
               ))}
             </ol>
             <figcaption className="kenali__dots-caption">{hub.legend}</figcaption>

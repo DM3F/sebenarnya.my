@@ -681,6 +681,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .site-footer__col a,
 .site-footer__legal a {
   display: inline-block;
+  min-width: var(--spacing-24); /* short labels such as "X" still give a 24px target (WCAG 2.5.8) */
   font-family: var(--font-sans);
   font-size: var(--text-body);
   line-height: var(--text-body--line-height);
@@ -900,11 +901,11 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .viewership-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-block); align-items: start; }
 .viewership-heading { display: flex; flex-direction: column; align-items: flex-start; gap: var(--gap-group); }
 .viewership-title {
-  max-width: 313px; /* ds-allow: measure from the design, breaks the question into two lines */
+  max-width: 14em; /* the question breaks into two lines */
   margin: 0;
-  font-size: var(--text-heading);
-  line-height: var(--text-heading--line-height);
-  font-weight: var(--text-heading--font-weight);
+  font-size: var(--text-heading-lg); /* section title role (36), like every other section */
+  line-height: var(--text-heading-lg--line-height);
+  font-weight: var(--text-heading-lg--font-weight);
   color: var(--color-foreground);
   text-wrap: balance;
 }
@@ -950,8 +951,8 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   justify-content: space-between;
   gap: var(--gap-block);
   min-height: 240px; /* ds-allow: card height from the design */
-  padding: var(--pad-card);
-  border-radius: var(--radius-card);
+  padding: var(--pad-card-lg); /* same card tier as Kenali above it */
+  border-radius: var(--radius-card-lg);
   background: var(--color-muted) center / cover no-repeat;
 }
 .viewership-stat__index {
@@ -1221,7 +1222,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .agency-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .agency-avatar__initials {
   font-family: var(--font-sans);
-  font-size: 9px; /* ds-allow: 3-letter monogram inside a 32px avatar; has aria-label */
+  font-size: var(--text-caption); /* 12px floor; up to 4 letters fit the 32px disc */
   line-height: 1;
   font-weight: var(--font-weight-medium);
   color: var(--color-foreground);
@@ -1954,15 +1955,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 /* About intro: label + lead, three cards, facts in numbers --------------- */
 .about-intro { display: flex; flex-direction: column; gap: var(--gap-block); padding: 0 var(--side); }
 .about-intro__head { display: flex; justify-content: space-between; align-items: start; gap: var(--gap-block); }
-.about-intro__label {
-  /* holds the eyebrow badge (Badge variant="eyebrow"); h2 for the outline */
-  display: flex;
-  flex: none;
-  width: auto; /* h2 defaults to full width elsewhere */
-  margin: 0;
-  font-size: inherit;
-  color: var(--color-foreground);
-}
+.about-intro__title { flex: none; width: auto; margin: 0; } /* section title role (36), like every other section */
 /* Lead (Figma 51-14568): 20/30 medium. Name in ink, the first sentence graphite, the second muted (smoke 5.3:1) */
 .about-intro__lead {
   flex: 0 1 1114px; /* ds-allow: lead measure from the design */
@@ -2680,7 +2673,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   color: var(--color-foreground);
 }
 .kenali__card-head { display: flex; flex-direction: column; gap: var(--spacing-4); }
-.kenali__card-title { margin: 0; font-weight: var(--font-weight-medium); text-wrap: balance; }
+.kenali__card-title { margin: 0; font-size: var(--text-heading); line-height: var(--text-heading--line-height); font-weight: var(--text-heading--font-weight); text-wrap: balance; } /* same role as the hub and award titles beside it */
 .kenali__card-text { margin: 0; font-size: var(--text-body); line-height: var(--text-body--line-height); color: var(--color-text-secondary); max-width: 40ch; text-wrap: pretty; }
 
 /* Social + channels: logos, then three label | value rows on hairlines */
@@ -2735,10 +2728,10 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   width: var(--dot);
   height: var(--dot);
   border-radius: var(--radius-full);
-  background: var(--color-brand);
+  background: var(--color-foreground); /* ink, not red: red means "Palsu" on this site */
   opacity: var(--o, 1);
 }
-.kenali__dots li:last-child { box-shadow: 0 0 0 var(--spacing-4) color-mix(in srgb, var(--color-brand) 20%, transparent); }
+.kenali__dots li:last-child { box-shadow: 0 0 0 var(--spacing-4) var(--color-muted-strong); }
 .kenali__dots-caption { font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: var(--color-muted-foreground); }
 
 /* WSIS photo: full bleed, slow zoom on hover (design.md §4) */
@@ -2812,8 +2805,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .claim-heading h2,
 .claim-done h3,
 .about-intro__facts-title,
-.folder__title,
-.kenali__card-title {
+.folder__title {
   font-size: var(--text-title);
   line-height: var(--text-title--line-height);
   font-weight: var(--font-weight-medium);
