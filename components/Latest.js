@@ -7,7 +7,7 @@ import { articles, articleStatus } from '@/data/content';
 import { agencyInitials, articleHref } from '@/lib/articles';
 import { IconButton } from '@/components/ui';
 
-const COUNT = 12; // newest fact-checks, split over the two rows; every one has its own photo
+const COUNT = 12; // newest fact-checks in one row; every one has its own photo
 const MIN_RING = 8; // a short row is repeated up to this many cards so the ring fills wide screens
 const SPEED = 36; // px per second while gliding
 const EASE_RATE = 5; // how quickly the glide speeds up / slows down (1/s)
@@ -51,28 +51,25 @@ function fillRing(list, row) {
   return Array.from({ length: rounds }, (_, r) => list.map((p) => ({ ...p, id: `${p.href}#${row}-${r}` }))).flat();
 }
 
-// Two rows: alternate cards so each row mixes old and new; one row only when there is one card.
-// `lead` is the first row's own cards (before fillRing repeats them): one progress dot each.
-function splitRows(list) {
-  if (list.length < 2) return { rows: [fillRing(list, 0)], lead: list };
-  const halves = [0, 1].map((row) => list.filter((_, i) => i % 2 === row));
-  return { rows: halves.map((h, row) => fillRing(h, row)), lead: halves[0] };
+// One row of every card (newest first); `lead` is the row's own cards before fillRing repeats
+// them: one progress dot each.
+function oneRow(list) {
+  return { rows: [fillRing(list, 0)], lead: list };
 }
 
 /**
- * "Semakan fakta terkini" on the home page. Under an article (`status` + `exclude`)
- * it shows only fact-checks with the same verdict, headed by `articleStatus[status].related`.
- * Two endless, slowly gliding rows of FlipCards moving in opposite directions; the
- * second row starts half a card over so the rows stagger.
+ * Fact-check carousel under an article (`status` + `exclude`): only fact-checks with the same
+ * verdict, headed by `articleStatus[status].related`.
+ * One endless, slowly gliding row of FlipCards (under an article; Utama uses LatestGrid).
  * - A row eases to a stop under the mouse or while keyboard focus is inside it.
- * - Both rows hold still while a card is flipped, and when paused with the pause button
- *   (WCAG 2.2.2). Under prefers-reduced-motion they start paused; the button can still play.
- * - Progress dots follow the first row: the long dot is the card at its left edge and fills
- *   as it glides off. A dot glides both rows to that card.
+ * - The row holds still while a card is flipped, and when paused with the pause button
+ *   (WCAG 2.2.2). Under prefers-reduced-motion it starts paused; the button can still play.
+ * - Progress dots follow the row: the long dot is the card at its left edge and fills
+ *   as it glides off. A dot glides the row to that card.
  * - Touch and pen can drag a row.
  */
 export default function Latest({ status, exclude }) {
-  const [{ rows, lead }] = useState(() => splitRows(pickLatest(status, exclude)));
+  const [{ rows, lead }] = useState(() => oneRow(pickLatest(status, exclude)));
   const head = (status && articleStatus[status]?.related) || DEFAULT_HEAD;
 
   // One card open at a time; hover waits a beat so sweeping across a row doesn't flip every card
@@ -92,7 +89,7 @@ export default function Latest({ status, exclude }) {
   };
   useEffect(() => () => clearTimeout(hoverTimer.current), []);
 
-  // Play / pause for both rows; reduced motion starts paused
+  // Play / pause for the row; reduced motion starts paused
   const [playing, setPlaying] = useState(true);
   const playingRef = useRef(true);
   useEffect(() => {
