@@ -266,8 +266,7 @@ export const kenali = {
     text: 'Kenyataan rasmi agensi kerajaan di satu tempat, bersama kempen “Tidak Pasti, Jangan Kongsi”.',
     value: 4135,
     unit: 'artikel semakan',
-    months: 117, // March 2017 to November 2026, one dot each
-    legend: 'Setiap titik ialah sebulan sejak pelancaran: Mac 2017 hingga Nov 2026.',
+    chartTitle: 'Peratus artikel mengikut keputusan', // shares are computed from `articles` (KenaliSebenarnya.js)
   },
   award: {
     image: aboutImg('news-wsis-champion.jpg'),

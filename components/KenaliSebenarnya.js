@@ -2,15 +2,29 @@ import { Trophy } from 'lucide-react';
 import { Badge } from '@/components/ui';
 import CountUp from '@/components/CountUp';
 import SocialPeek from '@/components/SocialPeek';
-import { kenali } from '@/data/content';
+import { articles, articleStatus, kenali } from '@/data/content';
 
 // "Kenali Sebenarnya.my" (Figma 49-12681), two rows of cards:
-//   1. Social + channels card | verification hub card (articles count + one dot per month since launch)
+//   1. Social + channels card | verification hub card (articles count + share of each verdict)
 //   2. WSIS 2026 photo        | ink award card
 // Copy follows the portal's real milestones: WSIS Prizes 2026 Champion, the one-stop verification
 // hub since March 2017, AIFA on WhatsApp and the portal, Telegram and social media channels.
+// Share of fact-checks per verdict, from the site's own articles (rounded, largest remainder, so
+// the four always add up to 100). Order as the client listed them.
+const VERDICTS = ['penjelasan', 'palsu', 'makluman', 'waspada'];
+
+function verdictShares() {
+  const total = articles.length || 1;
+  const raw = VERDICTS.map((status) => ({ status, exact: (100 * articles.filter((a) => a.status === status).length) / total }));
+  const rows = raw.map((r) => ({ ...r, pct: Math.floor(r.exact) }));
+  let left = 100 - rows.reduce((n, r) => n + r.pct, 0);
+  [...rows].sort((a, b) => (b.exact % 1) - (a.exact % 1)).forEach((r) => { if (left-- > 0) r.pct += 1; });
+  return rows;
+}
+
 export default function KenaliSebenarnya() {
   const { channels, hub, award } = kenali;
+  const shares = verdictShares();
 
   return (
     <section className="kenali" aria-labelledby="kenali-title">
@@ -49,13 +63,22 @@ export default function KenaliSebenarnya() {
               <span className="kenali__hub-unit">{hub.unit}</span>
             </p>
           </div>
-          <figure className="kenali__months">
-            <ol className="kenali__dots" aria-hidden="true">
-              {Array.from({ length: hub.months }, (_, i) => (
-                <li key={i} style={{ '--o': (0.12 + (0.78 * i) / (hub.months - 1)).toFixed(2) }} />
+          <figure className="kenali__chart">
+            <figcaption className="kenali__chart-title">{hub.chartTitle}</figcaption>
+            {/* Legend: swatch + verdict + share, in the same order the dots fill */}
+            <ul className="kenali__legend">
+              {shares.map((v) => (
+                <li key={v.status} data-v={v.status}>
+                  <span className="kenali__swatch" aria-hidden="true" />
+                  <span className="kenali__legend-label">{articleStatus[v.status]?.label}</span>
+                  <span className="kenali__legend-value">{v.pct}%</span>
+                </li>
               ))}
+            </ul>
+            {/* 100 dots, one per percent, filled verdict by verdict (decorative: the legend carries the numbers) */}
+            <ol className="kenali__dots" aria-hidden="true">
+              {shares.flatMap((v) => Array.from({ length: v.pct }, (_, i) => <li key={`${v.status}-${i}`} data-v={v.status} />))}
             </ol>
-            <figcaption className="kenali__dots-caption">{hub.legend}</figcaption>
           </figure>
         </article>
       </div>
