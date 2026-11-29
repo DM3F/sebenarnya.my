@@ -1,89 +1,80 @@
-import { Globe, MessageSquareText, Smartphone, Trophy } from 'lucide-react';
-import { Badge, Icon } from '@/components/ui';
+import { Trophy } from 'lucide-react';
+import { Badge } from '@/components/ui';
 import CountUp from '@/components/CountUp';
-import { withBase } from '@/lib/basePath';
 import SocialPeek from '@/components/SocialPeek';
+import { kenali } from '@/data/content';
 
-// "Kenali Sebenarnya.my": a 3-column bento about the service.
-// Desktop areas: channels | photo (3 rows) | visitors
-//                poster   | photo          | award: WSIS Prizes 2026 (2 rows)
-//                social   | photo          | award
-
+// "Kenali Sebenarnya.my" (Figma 49-12681), two rows of cards:
+//   1. Social + channels card | verification hub card (articles count + one dot per month since launch)
+//   2. WSIS 2026 photo        | ink award card
+// Copy follows the portal's real milestones: WSIS Prizes 2026 Champion, the one-stop verification
+// hub since March 2017, AIFA on WhatsApp and the portal, Telegram and social media channels.
 export default function KenaliSebenarnya() {
+  const { channels, hub, award } = kenali;
+
   return (
     <section className="kenali" aria-labelledby="kenali-title">
       <div className="kenali__head">
-        <h2 className="kenali__title" id="kenali-title">Kenali Sebenarnya.my</h2>
-        <p className="kenali__lead">Saluran semakan, jawapan yang jelas dan pengiktirafan dunia, dalam satu pandangan.</p>
+        <h2 className="kenali__title" id="kenali-title">{kenali.title}</h2>
+        <p className="kenali__lead">{kenali.lead}</p>
       </div>
 
-      <div className="kenali__grid">
-        <article className="kenali__card kenali__card--channels">
-          <h3 className="kenali__card-title">Semak di mana-mana</h3>
-          <p className="kenali__card-text">WhatsApp AIFA, portal Sebenarnya.my dan media sosial rasmi kami.</p>
-          <ul className="kenali__icons" aria-label="Saluran semakan">
-            <li><Icon icon={MessageSquareText} size="lg" /><span className="sr-only">WhatsApp AIFA</span></li>
-            <li><Icon icon={Globe} size="lg" /><span className="sr-only">Portal Sebenarnya.my</span></li>
-            <li><Icon icon={Smartphone} size="lg" /><span className="sr-only">Media sosial</span></li>
-          </ul>
-        </article>
-
-        <figure className="kenali__card kenali__card--photo">
-          <img
-            src={withBase('/images/posts/sebenarnya-fc-phone-sharing.jpg')}
-            alt="Dua orang menyemak mesej di telefon di kedai kopi"
-            loading="lazy"
-          />
-          <figcaption className="kenali__pill">Tanya sebelum kongsi.</figcaption>
-        </figure>
-
-        <article className="kenali__card kenali__card--visitors">
-          <h3 className="kenali__card-title kenali__visitors-title">
-            Lebih <CountUp value={130} /> pengunjung setiap hari
-          </h3>
-          <div className="kenali__visitors-foot">
-            <ul className="kenali__avatars" aria-hidden="true">
-              {[1, 2, 3, 4].map((n) => (
-                <li key={n}>
-                  <img src={withBase(`/images/avatars/visitor-${n}.webp`)} alt="" width="40" height="40" loading="lazy" />
-                </li>
-              ))}
-            </ul>
-            <p className="kenali__visitors-text">menyemak fakta bersama kami</p>
+      <div className="kenali__row kenali__row--top">
+        <article className="kenali__card kenali__card--social">
+          <div className="kenali__card-head">
+            <h3 className="kenali__card-title">{channels.title}</h3>
+            <p className="kenali__card-text">{channels.text}</p>
           </div>
+          <SocialPeek className="kenali__social" />
+          <dl className="kenali__channels">
+            {channels.items.map((c) => (
+              <div key={c.label}>
+                <dt>{c.label}</dt>
+                <dd>{c.value}</dd>
+              </div>
+            ))}
+          </dl>
         </article>
 
-        <figure className="kenali__card kenali__card--poster">
-          <img
-            src={withBase('/images/bento/wsis-champion-sijil.jpg')}
-            alt="Wakil MCMC menerima sijil Champion WSIS Prizes 2026 bagi Portal Sebenarnya.my di Forum WSIS, Geneva"
-            loading="lazy"
-          />
+        <article className="kenali__card kenali__card--hub">
+          <div className="kenali__hub-head">
+            <div className="kenali__hub-copy">
+              <p className="kenali__hub-eyebrow">{hub.eyebrow}</p>
+              <h3 className="kenali__hub-title">{hub.title}</h3>
+              <p className="kenali__card-text">{hub.text}</p>
+            </div>
+            <p className="kenali__hub-stat">
+              <span className="kenali__hub-number"><CountUp value={hub.value} sep /></span>
+              <span className="kenali__hub-unit">{hub.unit}</span>
+            </p>
+          </div>
+          <figure className="kenali__months">
+            <ol className="kenali__dots" aria-hidden="true">
+              {Array.from({ length: hub.months }, (_, i) => (
+                <li key={i} style={{ '--o': (0.3 + (0.7 * i) / (hub.months - 1)).toFixed(2) }} />
+              ))}
+            </ol>
+            <figcaption className="kenali__dots-caption">{hub.legend}</figcaption>
+          </figure>
+        </article>
+      </div>
+
+      <div className="kenali__row kenali__row--bottom">
+        <figure className="kenali__card kenali__card--photo">
+          <img src={award.image} alt={award.alt} loading="lazy" />
         </figure>
 
         <article className="kenali__card kenali__card--award">
           <Badge variant="eyebrow" icon={Trophy} className="kenali__award-eyebrow">
-            WSIS Prizes 2026 · Geneva
+            {award.eyebrow}
           </Badge>
           <div className="kenali__award-body">
-            <h3 className="kenali__award-title">Sebenarnya.my Diiktiraf di WSIS Prizes 2026</h3>
+            <h3 className="kenali__award-title">{award.title}</h3>
             <p className="kenali__award-text">
-              Sebenarnya.my, portal semakan fakta rasmi Malaysia yang dibangunkan oleh MCMC, telah menerima pengiktirafan
-              antarabangsa sebagai <strong>Champion Project di WSIS Prizes 2026</strong> yang berlangsung di Geneva,
-              Switzerland.
+              {award.text[0]} <strong>{award.strong}</strong> {award.text[1]}
             </p>
-            <p className="kenali__award-text">
-              Pengiktirafan ini mencerminkan komitmen berterusan MCMC dalam memperkukuh kepercayaan digital melalui
-              penyampaian maklumat sahih, semakan fakta yang berwibawa serta kerjasama strategik dengan agensi kerajaan
-              bagi membendung penyebaran maklumat palsu.
-            </p>
+            <p className="kenali__award-text">{award.more}</p>
           </div>
-        </article>
-
-        <article className="kenali__card kenali__card--social">
-          <h3 className="kenali__card-title">Ikuti kami di media sosial</h3>
-          <p className="kenali__card-text">Klik logo untuk melihat perkongsian terkini kami.</p>
-          <SocialPeek className="kenali__social" />
         </article>
       </div>
     </section>
