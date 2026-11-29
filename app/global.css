@@ -53,14 +53,13 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
    content's width: wide tracks (carousels, logo ticker) scroll inside instead of widening the page */
 .main > * { box-sizing: border-box; width: 100%; min-width: 0; }
 
-/* Roomy pages (every public page): each section carries its own white space, 120 above and below
-   on wide screens and 60 on phones, instead of the shared row gap. Heroes keep their own frame.
-   On Utama the hero, carousel and agency logos are one group, so they sit half a pad apart. */
-.main--roomy { --section-pad: var(--spacing-120); row-gap: 0; padding-bottom: 0; }
+/* Section rhythm (design.md §5): sections sit --space-section apart, 64 → 120 fluid. Each section
+   carries half of it above and below, so two neighbours add up to one full step (not two).
+   Heroes keep their own frame. On Utama the hero, carousel and agency logos are one group. */
+.main--roomy { --section-pad: calc(var(--space-section) / 2); row-gap: 0; padding-bottom: 0; }
 .main.main--roomy > :where(:not(.about-hero, .hero)) { padding-block: var(--section-pad); }
-.main.main--roomy > .hero-carousel { padding-block: calc(var(--section-pad) / 2) 0; }
-.main.main--roomy > .partners { padding-top: calc(var(--section-pad) / 2); padding-bottom: 0; } /* its hairline closes the hero group; the next section brings the one pad below it */
-@media (max-width: 600px) { .main--roomy { --section-pad: calc(var(--spacing-120) / 2); } }
+.main.main--roomy > .hero-carousel { padding-block: 0; } /* sits right under the hero: one group */
+.main.main--roomy > .partners { padding-top: var(--section-pad); }
 
 .container {
   max-width: var(--max-width);
@@ -118,9 +117,16 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 /* Logo link (components/Logo.js), used in header and footer */
 .logo-link {
   display: inline-block;
+  flex: none; /* never squeezed by the nav */
   line-height: 0;
 }
 
+.logo-link img { width: auto; height: var(--spacing-24); } /* wordmark: 24 high on desktop, 20 on phones */
+@media (max-width: 600px) {
+  /* 20 high, but it may shrink on the narrowest phones rather than touch the language button */
+  .logo-link { flex: 0 1 auto; min-width: 0; }
+  .logo-link img { width: 100%; max-width: calc(var(--spacing-20) * 947 / 114); height: auto; }
+}
 .logo-link:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
 
 .logo {
@@ -261,7 +267,6 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   .header .header-claim { display: none; }
   .header-inner { gap: var(--spacing-12); }
   .brand { flex: 0 1 auto; min-width: 0; }
-  .brand img { width: 100%; max-width: 140px; height: auto; }
   .header-actions { gap: var(--spacing-4); }
   .menu-panel .menu-claim { display: block; }
 }
