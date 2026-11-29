@@ -248,6 +248,7 @@ const aboutImg = (name) => withBase(`/images/about/${name}`);
 // hub since March 2017 ("Tidak Pasti, Jangan Kongsi"), AIFA on WhatsApp and the portal, Telegram and
 // social media channels.
 export const kenali = {
+  eyebrow: 'Tentang kami',
   title: 'Kenali Sebenarnya.my',
   lead: 'Saluran semakan, jawapan yang jelas dan pengiktirafan dunia, dalam satu pandangan.',
   channels: {

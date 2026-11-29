@@ -15,6 +15,7 @@ export default function KenaliSebenarnya() {
   return (
     <section className="kenali" aria-labelledby="kenali-title">
       <div className="kenali__head">
+        <Badge variant="eyebrow" className="kenali__eyebrow">{kenali.eyebrow}</Badge>
         <h2 className="kenali__title" id="kenali-title">{kenali.title}</h2>
         <p className="kenali__lead">{kenali.lead}</p>
       </div>
