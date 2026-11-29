@@ -2244,9 +2244,9 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   grid-column: 2;
   grid-row: 1;
   margin: 0;
-  font-size: var(--text-heading);
-  line-height: var(--text-heading--line-height);
-  font-weight: var(--text-heading--font-weight);
+  font-size: var(--text-title); /* 20 on desktop (card-title role); phones use the heading role below, also ≈20 */
+  line-height: var(--text-title--line-height);
+  font-weight: var(--font-weight-medium);
   color: var(--color-foreground);
   text-wrap: balance;
 }
@@ -2311,8 +2311,21 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   .roles-list { grid-column: 1; }
 }
 @media (max-width: 600px) {
-  .role { grid-template-columns: var(--spacing-40) minmax(0, 1fr) var(--spacing-40); column-gap: var(--gap-group); }
-  .about-roles { --role-media-w: var(--spacing-96); --role-media-h: var(--spacing-120); }
+  /* Phones: number | title | button; an open row folds the number away so title and text take the
+     full width, and the photo opens underneath at full width (16:9) */
+  .role { grid-template-columns: var(--spacing-40) minmax(0, 1fr) var(--spacing-40); grid-template-rows: auto auto auto; column-gap: 0; }
+  .role[data-open] { grid-template-columns: 0 minmax(0, 1fr) var(--spacing-40); }
+  .role__num { overflow: hidden; white-space: nowrap; }
+  .role__title { padding-inline-end: var(--spacing-12); font-size: var(--text-heading); line-height: var(--text-heading--line-height); } /* ≈20 here */
+  .role__body { grid-column: 2 / -1; }
+  .role__media {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    width: 100%;
+    margin-block-start: 0;
+    transition: height var(--duration-slow) var(--ease-out), margin-block-start var(--duration-slow) var(--ease-out);
+  }
+  .role[data-open] .role__media { height: calc((100vw - 2 * var(--side)) * 9 / 16); margin-block-start: var(--gap-group); } /* 16:9 of the row */
 }
 @media (prefers-reduced-motion: reduce) {
   .role, .role__num, .role__media, .role__body, .role__icon { transition: none; }
