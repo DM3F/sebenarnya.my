@@ -220,12 +220,23 @@ export const heroSlides = [
 // Viewership stats (components/Viewership.js), in display order (2 × 2 cards)
 // `sep` = thousands separator (1,016); `suffix` = sign after the number (20+);
 // `image` = card with a photo background and light text
-export const viewershipStats = [
-  { value: 4135, sep: true, text: 'Artikel diterbitkan sejak Mac 2017 sehingga 15 Nov 2026.' },
-  { value: 20, suffix: '+', text: 'Kementerian dan agensi yang mengesahkan semakan kami.' },
-  { value: 253493, sep: true, text: 'Mesej diproses oleh AIFA Chatbot setakat 15 Nov 2026.' },
-  { value: 456, unit: 'juta+', image: '/images/about/viewership-bg.jpg', text: 'Lawatan sejak pelancaran pada Mac 2017.' },
-];
+// Utama › "Mengapa Sebenarnya.my" (components/Viewership.js, Figma 45-9801). The agency count (20+)
+// lives in the partner logos above, so this section keeps three stats.
+export const viewership = {
+  title: 'Mengapa Sebenarnya.my Pilihan Rakyat Malaysia?',
+  lead: {
+    strong: 'Sebenarnya.my ialah platform semakan fakta yang dipercayai dan menjadi',
+    muted: 'rujukan utama masyarakat Malaysia dalam mendapatkan maklumat yang sahih dan tepat.',
+  },
+  // Launched by MCMC in March 2017 (the Figma frame says 2013; every other page says 2017)
+  since: ['Pusat semakan fakta', 'MCMC sejak 2017'],
+  cta: 'Ketahui tentang kami',
+  stats: [
+    { value: 4135, sep: true, text: 'Artikel diterbitkan sejak Mac 2017 sehingga 15 Nov 2026.' },
+    { value: 253493, sep: true, text: 'Mesej diproses oleh AIFA Chatbot setakat 15 Nov 2026.' },
+    { value: 456, unit: 'juta+', image: '/images/about/viewership-bg.jpg', text: 'Lawatan sejak pelancaran pada Mac 2017.' },
+  ],
+};
 
 /* About us page (app/about-us) */
 const aboutImg = (name) => withBase(`/images/about/${name}`);
