@@ -20,6 +20,7 @@ const LINES = '.hero-title > span';
 // The first-screen chunks of each page, in reading order. Only the ones present on a page run.
 const CHUNKS = [
   // Utama
+  '.hero-subtitle',
   '.hero-search-group',
   // Tentang Kami
   '.about-hero-card',
