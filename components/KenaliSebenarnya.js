@@ -12,8 +12,6 @@ import { articles, articleStatus, kenali } from '@/data/content';
 // Share of fact-checks per verdict, from the site's own articles (rounded, largest remainder, so
 // the four always add up to 100). Order as the client listed them.
 const VERDICTS = ['penjelasan', 'palsu', 'makluman', 'waspada'];
-const AXIS = [0, 20, 40, 60];
-const AXIS_MAX = AXIS[AXIS.length - 1];
 
 function verdictShares() {
   const total = articles.length || 1;
@@ -67,26 +65,19 @@ export default function KenaliSebenarnya() {
           </div>
           <figure className="kenali__chart">
             <figcaption className="kenali__chart-title">{hub.chartTitle}</figcaption>
-            <div className="kenali__plot">
-              <ol className="kenali__axis" aria-hidden="true">
-                {AXIS.map((t) => (
-                  <li key={t} style={{ '--at': t / AXIS_MAX }}>{t}%</li>
-                ))}
-              </ol>
-              <ol className="kenali__bars" style={{ '--v-max': Math.max(...shares.map((v) => v.pct)) / AXIS_MAX }}>
-                {shares.map((v) => (
-                  <li key={v.status} className={`kenali__bar kenali__bar--${v.status}`} style={{ '--v': v.pct / AXIS_MAX }}>
-                    <span className="kenali__bar-col">
-                      <span className="kenali__bar-value">{v.pct}%</span>
-                      <span className="kenali__bar-track" aria-hidden="true">
-                        <span className="kenali__bar-fill" />
-                      </span>
-                    </span>
-                    <Verdict type={v.status} variant="tint" label={articleStatus[v.status]?.label} className="kenali__bar-label" />
-                  </li>
-                ))}
-              </ol>
-            </div>
+            {/* Legend: chip + share, in the same order the dots fill */}
+            <ul className="kenali__legend">
+              {shares.map((v) => (
+                <li key={v.status}>
+                  <Verdict type={v.status} variant="tint" label={articleStatus[v.status]?.label} />
+                  <span className="kenali__legend-value">{v.pct}%</span>
+                </li>
+              ))}
+            </ul>
+            {/* 100 dots, one per percent, filled verdict by verdict (decorative: the legend carries the numbers) */}
+            <ol className="kenali__dots" aria-hidden="true">
+              {shares.flatMap((v) => Array.from({ length: v.pct }, (_, i) => <li key={`${v.status}-${i}`} data-v={v.status} />))}
+            </ol>
           </figure>
         </article>
       </div>

@@ -1985,7 +1985,15 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 /* About intro: label + lead, three cards, facts in numbers --------------- */
 .about-intro { display: flex; flex-direction: column; gap: var(--gap-block); padding: 0 var(--side); }
 .about-intro__head { display: flex; justify-content: space-between; align-items: start; gap: var(--gap-block); }
-.about-intro__title { flex: none; width: auto; margin: 0; } /* section title role (36), like every other section */
+.about-intro__label {
+  /* holds the eyebrow badge (Badge variant="eyebrow"); h2 for the outline */
+  display: flex;
+  flex: none;
+  width: auto; /* h2 defaults to full width elsewhere */
+  margin: 0;
+  font-size: inherit;
+  color: var(--color-foreground);
+}
 /* Lead (Figma 51-14568): 20/30 medium. Name in ink, the first sentence graphite, the second muted (smoke 5.3:1) */
 .about-intro__lead {
   flex: 0 1 1114px; /* ds-allow: lead measure from the design */
@@ -2745,9 +2753,8 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 }
 .kenali__hub-unit { font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: var(--color-text-secondary); }
 
-/* Share of articles per verdict (style after a quiet area chart): % gridlines on the leading side,
-   one bar per verdict with a 2px top line in the verdict colour and a fill fading down from it, the
-   value labelled on top and the verdict chip under it, so colour is never the only cue. */
+/* Share of articles per verdict as dots: 100 dots, one per percent, filled verdict by verdict in
+   the legend's order. The legend (chip + %) carries the numbers, so colour is never the only cue. */
 .kenali__chart { display: flex; flex-direction: column; gap: var(--gap-group); margin: 0; }
 .kenali__chart-title {
   font-size: var(--text-eyebrow);
@@ -2756,76 +2763,27 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   text-transform: uppercase;
   color: var(--color-muted-foreground);
 }
-.kenali__plot {
-  --plot-h: calc(var(--spacing-120) + 2 * var(--spacing-40)); /* 200 */
-  --axis-w: var(--spacing-40);
-  position: relative;
-  padding-inline-start: var(--axis-w);
-}
-.kenali__axis { position: absolute; inset: 0 0 auto; height: var(--plot-h); margin: 0; padding: 0; list-style: none; pointer-events: none; }
-.kenali__axis li {
-  position: absolute;
-  inset-inline: 0;
-  bottom: calc(var(--at) * 100%);
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-8);
-  font-size: var(--text-caption);
-  line-height: 1;
-  color: var(--color-muted-foreground);
-  font-variant-numeric: tabular-nums;
-  translate: 0 50%; /* the label's middle sits on its gridline */
-}
-.kenali__axis li::after { content: ''; flex: 1; border-top: var(--border-width) solid var(--color-border); }
-.kenali__axis li:first-child::after { border-top-color: var(--color-border-strong); } /* baseline */
-
-.kenali__bars {
-  position: relative;
+.kenali__legend { display: flex; flex-wrap: wrap; gap: var(--spacing-8) var(--gap-group); margin: 0; padding: 0; list-style: none; }
+.kenali__legend li { display: flex; align-items: center; gap: var(--spacing-8); }
+.kenali__legend-value { font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); font-weight: var(--font-weight-medium); color: var(--color-foreground); font-variant-numeric: tabular-nums; }
+.kenali__dots {
+  --dot: calc(var(--spacing-12) + var(--spacing-2)); /* 14px */
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--gap-cards);
+  grid-template-columns: repeat(25, var(--dot)); /* 25 × 4 = 100: a whole rectangle, no stray dot */
+  justify-content: space-between; /* the rectangle spans the card width */
+  gap: var(--spacing-8);
   margin: 0;
-  padding: 0 0 0 var(--gap-group);
+  padding: 0;
   list-style: none;
 }
-.kenali__bar { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-12); min-width: 0; }
-/* The plot area is exactly --plot-h tall, so a bar's height always matches the gridlines */
-.kenali__bar-col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: var(--spacing-8); width: 100%; height: var(--plot-h); }
-.kenali__bar-value { font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); font-weight: var(--font-weight-medium); color: var(--color-foreground); font-variant-numeric: tabular-nums; }
-.kenali__bar-track { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: calc(var(--v) * var(--plot-h)); }
-.kenali__bar-fill {
-  --c: var(--color-foreground);
-  flex: none;
-  width: 100%;
-  max-width: var(--spacing-96);
-  height: 100%;
-  border-top: calc(2 * var(--border-width)) solid var(--c);
-  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-  background: linear-gradient(to bottom, color-mix(in oklab, var(--c) 32%, transparent), transparent);
-}
-.kenali__bar--palsu .kenali__bar-fill { --c: var(--color-verdict-palsu-dot); }
-.kenali__bar--penjelasan .kenali__bar-fill { --c: var(--color-verdict-penjelasan-dot); }
-.kenali__bar--makluman .kenali__bar-fill { --c: var(--color-verdict-makluman-dot); }
-.kenali__bar--waspada .kenali__bar-fill { --c: var(--color-verdict-waspada-dot); }
-@media (forced-colors: active) { .kenali__bar-fill { background: CanvasText; } }
-/* Phones: four columns are too narrow for the chips, so the bars turn horizontal: chip | bar | % */
-@media (max-width: 600px) {
-  .kenali__plot { padding-inline-start: 0; }
-  .kenali__axis { display: none; }
-  .kenali__bars { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-12); padding: 0; }
-  .kenali__bar { display: grid; grid-template-columns: calc(var(--spacing-120) - var(--spacing-8)) minmax(0, 1fr); align-items: center; gap: var(--spacing-12); }
-  .kenali__bar-label { order: -1; justify-self: start; margin: 0; }
-  .kenali__bar-col { flex-direction: row-reverse; justify-content: flex-end; height: auto; }
-  .kenali__bar-track { flex: 1; justify-content: flex-start; height: var(--spacing-12); }
-  .kenali__bar-fill {
-    width: calc(var(--v) / var(--v-max, 0.84) * 100%); /* longest bar fills the row */
-    max-width: none;
-    border-top: 0;
-    border-inline-end: calc(2 * var(--border-width)) solid var(--c);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    background: linear-gradient(to right, transparent, color-mix(in oklab, var(--c) 32%, transparent));
-  }
-}
+@media (max-width: 1100px) { .kenali__dots { grid-template-columns: repeat(20, var(--dot)); } } /* 20 × 5 */
+@media (max-width: 600px) { .kenali__dots { grid-template-columns: repeat(10, var(--dot)); } }  /* 10 × 10 */
+.kenali__dots li { width: var(--dot); height: var(--dot); border-radius: var(--radius-full); background: var(--color-foreground); }
+.kenali__dots [data-v='penjelasan'] { background: var(--color-verdict-penjelasan-dot); }
+.kenali__dots [data-v='palsu'] { background: var(--color-verdict-palsu-dot); }
+.kenali__dots [data-v='makluman'] { background: var(--color-verdict-makluman-dot); }
+.kenali__dots [data-v='waspada'] { background: var(--color-verdict-waspada-dot); }
+@media (forced-colors: active) { .kenali__dots li { background: CanvasText; } }
 
 /* WSIS photo: full bleed, slow zoom on hover (design.md §4) */
 .kenali__card--photo { min-height: 490px; padding: 0; background: var(--color-muted-strong); } /* ds-allow: card height from the design */

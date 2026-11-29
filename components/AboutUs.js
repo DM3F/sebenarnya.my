@@ -95,8 +95,8 @@ function Intro() {
   return (
     <section className="about-intro" aria-labelledby="about-intro-title">
       <div className="about-intro__head">
-        <h2 className="about-title about-intro__title" id="about-intro-title">
-          {intro.label}
+        <h2 className="about-intro__label" id="about-intro-title">
+          <Badge variant="eyebrow">{intro.label}</Badge>
         </h2>
         <p className="about-intro__lead">
           <strong>{intro.lead.strong}</strong> {intro.lead.text} <span>{intro.lead.muted}</span>
