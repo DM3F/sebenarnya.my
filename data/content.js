@@ -248,8 +248,6 @@ export const aboutHero = {
   follow: 'Ikuti kami',
   social: ['instagram', 'threads', 'x', 'facebook'],
   title: 'Portal semakan fakta rasmi Malaysia, sejak 2017.',
-  lead:
-    'Dilancarkan oleh MCMC pada 14 Mac 2017, Sebenarnya.my menyemak berita tular, dakwaan dan khabar angin dengan merujuk sumber serta kenyataan rasmi agensi kerajaan. Matlamat kami mudah: membantu rakyat Malaysia semak dahulu, sebelum berkongsi.',
   image: aboutImg('hero-2026.jpg'), // Wonder › About Hero Section (22 Nov 2026), 1600w
   // Info cards on the right of the hero. `media` is a poster for now: swap it for the Instagram video embed.
   aifa: {

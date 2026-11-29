@@ -36,7 +36,7 @@ export default function AboutUs() {
   );
 }
 
-// Hero: photo card, social links on top, title + lead at the bottom
+// Hero: photo card, social links on top, the title alone at the bottom (two lines on desktop)
 function Hero() {
   const links = hero.social.map((id) => socialLinks.find((l) => l.id === id)).filter(Boolean);
 
@@ -84,7 +84,6 @@ function Hero() {
 
         <div className="about-hero-text">
           <h1 id="about-hero-title">{hero.title}</h1>
-          <p>{hero.lead}</p>
         </div>
       </div>
     </section>
