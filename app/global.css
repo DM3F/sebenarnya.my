@@ -292,14 +292,14 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--gap-group);
+  gap: var(--spacing-12); /* H1 + subtitle read as one block; the search sits a full --gap-block below */
 }
 /* Subtitle under the H1: intro role (20 → 24), regular weight in graphite, so it ranks below the
    display H1 without competing; two lines on wide screens, balanced wrapping below */
 .hero-subtitle {
   margin: 0;
   font-size: var(--text-intro);
-  line-height: var(--text-body--line-height);
+  line-height: var(--text-intro--line-height); /* two short lines: heading leading, not paragraph leading */
   font-weight: var(--font-weight-regular);
   color: var(--color-text-secondary);
   text-wrap: balance;
