@@ -1472,31 +1472,44 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   line-height: var(--text-body--line-height);
 }
 
+/* "Tanya AIFA": a white pill floating on a soft shadow, an ink orb with the message icon inset on
+   the leading side, then the label. The orb sits concentric: 6px inside the pill on every side. */
 .aifa-toggle {
+  --orb-inset: var(--spacing-6);
   display: inline-flex;
   align-items: center;
-  gap: var(--gap-inline);
+  gap: var(--spacing-12);
   height: var(--size-control-xl); /* xl control, like the primary search: 48 → 56 */
-  padding: 0 var(--space-control-x) 0 calc(var(--space-control-x) - var(--spacing-2)); /* icon side 2px less (optical) */
-  border: none;
+  padding: var(--orb-inset) var(--space-control-x) var(--orb-inset) var(--orb-inset);
+  border: var(--border-width) solid transparent; /* keeps an edge in forced-colours mode, where shadows vanish */
   border-radius: var(--radius-control);
-  color: var(--color-foreground-inverse);
-  background: var(--color-brand-strong);
-  box-shadow: var(--shadow-float); /* neutral elevation: it floats, but no red glow */
+  color: var(--color-foreground);
+  background: var(--color-card);
+  box-shadow: var(--shadow-float);
   font-size: var(--text-label);
   font-weight: var(--font-weight-medium);
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-out), scale var(--duration-fast) var(--ease-out);
 }
+.aifa-toggle-orb {
+  display: grid;
+  flex: none;
+  place-items: center;
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+  color: var(--color-primary-foreground);
+  background: var(--color-primary); /* solid ink, like the site's primary buttons */
+}
 
-/* Hover darkens a touch (no jump); press scales like every other button */
+/* Hover warms the pill a touch (no jump); press scales like every other button */
 @media (hover: hover) and (pointer: fine) {
-  .aifa-toggle:hover { background: color-mix(in srgb, var(--color-brand-strong) 88%, var(--color-foreground)); }
+  .aifa-toggle:hover { background: var(--color-muted); }
 }
 .aifa-toggle:active { scale: var(--press-scale); }
 @media (prefers-reduced-motion: reduce) { .aifa-toggle:active { scale: none; } }
 .aifa-toggle:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
-.aifa.open .aifa-toggle { width: var(--size-control-xl); padding: 0; justify-content: center; }
+.aifa.open .aifa-toggle { width: var(--size-control-xl); padding: var(--orb-inset); justify-content: center; } /* open: the orb alone, holding × */
 
 .aifa-panel {
   display: flex;
@@ -2459,6 +2472,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 }
 .logo-terms > * { max-width: var(--measure-text); }
 .logo-terms p { margin: 0; text-wrap: pretty; }
+.logo-terms__title { margin: 0; font-size: var(--text-title); line-height: var(--text-title--line-height); font-weight: var(--font-weight-medium); color: var(--color-foreground); } /* card title role: 20 on desktop */
 .logo-terms__list { display: grid; gap: var(--gap-text); margin: 0; padding-inline-start: var(--spacing-20); }
 
 @media (max-width: 1100px) {

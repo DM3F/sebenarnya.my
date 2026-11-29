@@ -222,14 +222,11 @@ export default function Chatbot() {
         aria-controls="aifa-panel"
         onClick={() => setOpen(!open)}
       >
-        {open ? (
-          <Icon icon={X} size="xl" />
-        ) : (
-          <>
-            <Icon icon={MessageSquareText} size="xl" />
-            <span className="aifa-toggle-label">Tanya AIFA</span>
-          </>
-        )}
+        {/* White pill: AIFA's blue orb with the message icon, then the label. Open: the orb alone, with ×. */}
+        <span className="aifa-toggle-orb">
+          <Icon icon={open ? X : MessageSquareText} size="lg" />
+        </span>
+        {!open && <span className="aifa-toggle-label">Tanya AIFA</span>}
       </button>
     </div>
   );
