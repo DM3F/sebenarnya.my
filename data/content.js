@@ -224,17 +224,18 @@ export const heroSlides = [
 // lives in the partner logos above, so this section keeps three stats.
 export const viewership = {
   title: 'Mengapa Sebenarnya.my Pilihan Rakyat Malaysia?',
+  // Copy and figures from the client (29 Nov 2026). Ink first, then the muted half.
   lead: {
-    strong: 'Sebenarnya.my ialah platform semakan fakta yang dipercayai dan menjadi',
+    strong: 'Menjadi platform semakan fakta yang dipercayai dan menjadi',
     muted: 'rujukan utama masyarakat Malaysia dalam mendapatkan maklumat yang sahih dan tepat.',
   },
-  // Launched by MCMC in March 2017 (the Figma frame says 2013; every other page says 2017)
   since: ['Pusat semakan fakta', 'MCMC sejak 2017'],
   cta: 'Ketahui tentang kami',
+  // The photo (a hand on a phone) sits on the AIFA card, third, as in the design.
   stats: [
-    { value: 4135, sep: true, text: 'Artikel diterbitkan sejak Mac 2017 sehingga 15 Nov 2026.' },
-    { value: 253493, sep: true, text: 'Mesej diproses oleh AIFA Chatbot setakat 15 Nov 2026.' },
-    { value: 456, unit: 'juta+', image: '/images/about/viewership-bg.jpg', text: 'Lawatan sejak pelancaran pada Mac 2017.' },
+    { value: 456, suffix: '+', unit: 'juta', text: 'Lawatan sebulan sejak pelancaran pada Mac\u00a02017.' },
+    { value: 4135, sep: true, text: 'Artikel diterbitkan sejak Mac\u00a02017 sehingga 15\u00a0Nov\u00a02026.' },
+    { value: 253493, sep: true, image: '/images/about/viewership-bg.jpg', text: 'Mesej diproses oleh AIFA Chatbot setakat 15\u00a0Nov\u00a02026.' },
   ],
 };
 
@@ -283,9 +284,10 @@ export const aboutIntro = {
   },
   factsTitle: 'Beberapa fakta tentang kami dalam angka',
   facts: [
-    { value: '275 juta+', label: 'Lawatan ke portal' },
-    { value: '1,016', label: 'Artikel semakan' },
-    { value: '200 ribu', label: 'Mesej diproses Aifa' },
+    // Same figures as Utama (client data, 29 Nov 2026)
+    { value: '456+ juta', label: 'Lawatan ke portal' },
+    { value: '4,135', label: 'Artikel semakan' },
+    { value: '253,493', label: 'Mesej diproses AIFA' },
     { value: '20+', label: 'Agensi rakan' },
   ],
 };
