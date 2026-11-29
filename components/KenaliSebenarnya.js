@@ -1,5 +1,5 @@
 import { Trophy } from 'lucide-react';
-import { Badge, Verdict } from '@/components/ui';
+import { Badge } from '@/components/ui';
 import CountUp from '@/components/CountUp';
 import SocialPeek from '@/components/SocialPeek';
 import { articles, articleStatus, kenali } from '@/data/content';
@@ -65,11 +65,12 @@ export default function KenaliSebenarnya() {
           </div>
           <figure className="kenali__chart">
             <figcaption className="kenali__chart-title">{hub.chartTitle}</figcaption>
-            {/* Legend: chip + share, in the same order the dots fill */}
+            {/* Legend: swatch + verdict + share, in the same order the dots fill */}
             <ul className="kenali__legend">
               {shares.map((v) => (
-                <li key={v.status}>
-                  <Verdict type={v.status} variant="tint" label={articleStatus[v.status]?.label} />
+                <li key={v.status} data-v={v.status}>
+                  <span className="kenali__swatch" aria-hidden="true" />
+                  <span className="kenali__legend-label">{articleStatus[v.status]?.label}</span>
                   <span className="kenali__legend-value">{v.pct}%</span>
                 </li>
               ))}

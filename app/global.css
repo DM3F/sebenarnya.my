@@ -2754,8 +2754,23 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .kenali__hub-unit { font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: var(--color-text-secondary); }
 
 /* Share of articles per verdict as dots: 100 dots, one per percent, filled verdict by verdict in
-   the legend's order. The legend (chip + %) carries the numbers, so colour is never the only cue. */
-.kenali__chart { display: flex; flex-direction: column; gap: var(--gap-group); margin: 0; }
+   the legend's order. Neutral, not the verdict hues (calm section, design.md: colour stays with
+   photos and verdict labels): four well-spaced steps of the site's ink → grey ramp. The legend
+   (swatch + name + %) carries the numbers, so shade is never the only cue. */
+.kenali__chart {
+  --dot-penjelasan: var(--color-foreground);     /* ink */
+  --dot-palsu: var(--color-text-secondary);      /* graphite */
+  --dot-makluman: var(--color-border-strong);    /* mid grey */
+  --dot-waspada: var(--color-border);            /* light grey */
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+  margin: 0;
+}
+.kenali__chart [data-v='penjelasan'] { --dot: var(--dot-penjelasan); }
+.kenali__chart [data-v='palsu'] { --dot: var(--dot-palsu); }
+.kenali__chart [data-v='makluman'] { --dot: var(--dot-makluman); }
+.kenali__chart [data-v='waspada'] { --dot: var(--dot-waspada); }
 .kenali__chart-title {
   font-size: var(--text-eyebrow);
   line-height: var(--text-eyebrow--line-height);
@@ -2763,27 +2778,25 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   text-transform: uppercase;
   color: var(--color-muted-foreground);
 }
-.kenali__legend { display: flex; flex-wrap: wrap; gap: var(--spacing-8) var(--gap-group); margin: 0; padding: 0; list-style: none; }
-.kenali__legend li { display: flex; align-items: center; gap: var(--spacing-8); }
-.kenali__legend-value { font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); font-weight: var(--font-weight-medium); color: var(--color-foreground); font-variant-numeric: tabular-nums; }
+.kenali__legend { display: flex; flex-wrap: wrap; gap: var(--spacing-8) var(--gap-block); margin: 0; padding: 0; list-style: none; }
+.kenali__legend li { display: flex; align-items: center; gap: var(--spacing-8); font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); }
+.kenali__swatch { width: var(--spacing-12); height: var(--spacing-12); border-radius: var(--radius-full); background: var(--dot); }
+.kenali__legend-label { color: var(--color-text-secondary); }
+.kenali__legend-value { font-weight: var(--font-weight-medium); color: var(--color-foreground); font-variant-numeric: tabular-nums; }
 .kenali__dots {
-  --dot: calc(var(--spacing-12) + var(--spacing-2)); /* 14px */
+  --size: calc(var(--spacing-12) + var(--spacing-2)); /* 14px */
   display: grid;
-  grid-template-columns: repeat(25, var(--dot)); /* 25 × 4 = 100: a whole rectangle, no stray dot */
+  grid-template-columns: repeat(25, var(--size)); /* 25 × 4 = 100: a whole rectangle, no stray dot */
   justify-content: space-between; /* the rectangle spans the card width */
   gap: var(--spacing-8);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-@media (max-width: 1100px) { .kenali__dots { grid-template-columns: repeat(20, var(--dot)); } } /* 20 × 5 */
-@media (max-width: 600px) { .kenali__dots { grid-template-columns: repeat(10, var(--dot)); } }  /* 10 × 10 */
-.kenali__dots li { width: var(--dot); height: var(--dot); border-radius: var(--radius-full); background: var(--color-foreground); }
-.kenali__dots [data-v='penjelasan'] { background: var(--color-verdict-penjelasan-dot); }
-.kenali__dots [data-v='palsu'] { background: var(--color-verdict-palsu-dot); }
-.kenali__dots [data-v='makluman'] { background: var(--color-verdict-makluman-dot); }
-.kenali__dots [data-v='waspada'] { background: var(--color-verdict-waspada-dot); }
-@media (forced-colors: active) { .kenali__dots li { background: CanvasText; } }
+@media (max-width: 1100px) { .kenali__dots { grid-template-columns: repeat(20, var(--size)); } } /* 20 × 5 */
+@media (max-width: 600px) { .kenali__dots { grid-template-columns: repeat(10, var(--size)); } }  /* 10 × 10 */
+.kenali__dots li { width: var(--size); height: var(--size); border-radius: var(--radius-full); background: var(--dot); }
+@media (forced-colors: active) { .kenali__dots li, .kenali__swatch { background: CanvasText; } }
 
 /* WSIS photo: full bleed, slow zoom on hover (design.md §4) */
 .kenali__card--photo { min-height: 490px; padding: 0; background: var(--color-muted-strong); } /* ds-allow: card height from the design */
