@@ -65,7 +65,11 @@ export default function KenaliSebenarnya() {
           </div>
           <figure className="kenali__chart">
             <figcaption className="kenali__chart-title">{hub.chartTitle}</figcaption>
-            {/* Legend: swatch + verdict + share, in the same order the dots fill */}
+            {/* 100 dots, one per percent, filled verdict by verdict (decorative: the legend carries the numbers) */}
+            <ol className="kenali__dots" aria-hidden="true">
+              {shares.flatMap((v) => Array.from({ length: v.pct }, (_, i) => <li key={`${v.status}-${i}`} data-v={v.status} />))}
+            </ol>
+            {/* Legend: swatch + verdict + share, under the dots, in the order they fill */}
             <ul className="kenali__legend">
               {shares.map((v) => (
                 <li key={v.status} data-v={v.status}>
@@ -75,10 +79,6 @@ export default function KenaliSebenarnya() {
                 </li>
               ))}
             </ul>
-            {/* 100 dots, one per percent, filled verdict by verdict (decorative: the legend carries the numbers) */}
-            <ol className="kenali__dots" aria-hidden="true">
-              {shares.flatMap((v) => Array.from({ length: v.pct }, (_, i) => <li key={`${v.status}-${i}`} data-v={v.status} />))}
-            </ol>
           </figure>
         </article>
       </div>

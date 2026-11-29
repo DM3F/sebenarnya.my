@@ -2755,7 +2755,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .kenali__hub-unit { font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: var(--color-text-secondary); }
 
 /* Share of articles per verdict as dots: 100 dots, one per percent, filled verdict by verdict in
-   the legend's order. Neutral, not the verdict hues (calm section, design.md: colour stays with
+   the order of the legend under them. Neutral, not the verdict hues (calm section, design.md: colour stays with
    photos and verdict labels): four well-spaced steps of the site's ink → grey ramp. The legend
    (swatch + name + %) carries the numbers, so shade is never the only cue. */
 .kenali__chart {
