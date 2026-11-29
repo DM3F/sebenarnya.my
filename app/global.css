@@ -59,7 +59,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .main--roomy { --section-pad: var(--spacing-120); row-gap: 0; padding-bottom: 0; }
 .main.main--roomy > :where(:not(.about-hero, .hero)) { padding-block: var(--section-pad); }
 .main.main--roomy > .hero-carousel { padding-block: calc(var(--section-pad) / 2) 0; }
-.main.main--roomy > .partners { padding-top: calc(var(--section-pad) / 2); }
+.main.main--roomy > .partners { padding-top: calc(var(--section-pad) / 2); padding-bottom: 0; } /* its hairline closes the hero group; the next section brings the one pad below it */
 @media (max-width: 600px) { .main--roomy { --section-pad: calc(var(--spacing-120) / 2); } }
 
 .container {
