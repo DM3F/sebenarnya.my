@@ -29,11 +29,10 @@ export default function LogoKit({ headingLevel = 2 }) {
           </article>
         ))}
 
-        {/* Terms: third card on desktop, full width under the two cards below 1100px.
-            The title stays for screen readers and the outline; the card shows the terms only (Figma). */}
+        {/* Terms: third card on desktop, full width under the two cards below 1100px; titled on screen */}
         {logoPage.terms && (
           <div className="logo-terms">
-            <Name className="sr-only">{logoPage.terms.title}</Name>
+            <Name className="logo-terms__title">{logoPage.terms.title}</Name>
             <p>{logoPage.terms.intro}</p>
             <ol className="logo-terms__list">
               {logoPage.terms.items.map((t) => (

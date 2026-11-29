@@ -1472,9 +1472,8 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   line-height: var(--text-body--line-height);
 }
 
-/* "Tanya AIFA": a white pill floating on a soft shadow, AIFA's blue orb (the same spark blue as
-   the chat avatar, never red: red means "Palsu") with the message icon inset on the leading side,
-   then the label. The orb sits concentric: 6px inside the pill on every side. */
+/* "Tanya AIFA": a white pill floating on a soft shadow, an ink orb with the message icon inset on
+   the leading side, then the label. The orb sits concentric: 6px inside the pill on every side. */
 .aifa-toggle {
   --orb-inset: var(--spacing-6);
   display: inline-flex;
@@ -1499,12 +1498,8 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   height: 100%;
   aspect-ratio: 1;
   border-radius: var(--radius-full);
-  color: var(--color-foreground-inverse);
-  /* Lit from the lower right, deeper at the rim: all three stops are the spark token mixed with white or ink */
-  background: radial-gradient(circle at 68% 62%,
-    color-mix(in oklab, var(--color-brand-spark) 72%, var(--color-foreground-inverse)) 0%,
-    var(--color-brand-spark) 45%,
-    color-mix(in oklab, var(--color-brand-spark) 58%, var(--color-foreground)) 100%);
+  color: var(--color-primary-foreground);
+  background: var(--color-primary); /* solid ink, like the site's primary buttons */
 }
 
 /* Hover warms the pill a touch (no jump); press scales like every other button */
@@ -2477,6 +2472,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 }
 .logo-terms > * { max-width: var(--measure-text); }
 .logo-terms p { margin: 0; text-wrap: pretty; }
+.logo-terms__title { margin: 0; font-size: var(--text-title); line-height: var(--text-title--line-height); font-weight: var(--font-weight-medium); color: var(--color-foreground); } /* card title role: 20 on desktop */
 .logo-terms__list { display: grid; gap: var(--gap-text); margin: 0; padding-inline-start: var(--spacing-20); }
 
 @media (max-width: 1100px) {

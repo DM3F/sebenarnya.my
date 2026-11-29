@@ -484,7 +484,7 @@ export const logoPage = {
   formatTitle: 'Format',
   // DEMO copy — replace with MCMC's official terms before launch (docs/plan.md).
   terms: {
-    title: 'Terma penggunaan logo',
+    title: 'Terma dan Syarat',
     intro:
       'Logo dan ikon Sebenarnya.my dimiliki oleh Suruhanjaya Komunikasi dan Multimedia Malaysia (MCMC). Dengan memuat turun fail ini, anda bersetuju dengan terma berikut.',
     items: [
