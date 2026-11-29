@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Plus, X } from 'lucide-react';
-import { Badge, Button, Icon, IconButton } from '@/components/ui';
+import { Badge, Icon, IconButton } from '@/components/ui';
 import LogoKit from '@/components/LogoKit';
 import CountUp from '@/components/CountUp';
 import { withBase } from '@/lib/basePath';
@@ -224,13 +224,8 @@ function Roles() {
 
   return (
     <section className="about-roles" aria-labelledby="about-roles-title">
-      <div className="roles-head">
-        <Badge variant="eyebrow" className="roles-head__eyebrow">{roles.badge}</Badge>
-        <div className="roles-head__main">
-          <h2 className="about-title" id="about-roles-title">{roles.title}</h2>
-          <Button href={withBase(roles.cta.href)}>{roles.cta.label}</Button>
-        </div>
-      </div>
+      <Badge variant="eyebrow" className="roles-eyebrow">{roles.badge}</Badge>
+      <h2 className="about-title roles-title" id="about-roles-title">{roles.title}</h2>
 
       <ol className="roles-list">
         {roles.cards.map((c, i) => {
