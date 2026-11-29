@@ -30,12 +30,16 @@ export default function Hero() {
     <section className="hero">
       <div className="hero-inner">
         <div className="hero-content container">
+          {/* Greeting as the H1 (display role), the promise under it as a subtitle (intro role, graphite):
+              two steps of the scale, one statement */}
           <div className="hero-heading">
             <h1 className="hero-title">
-              {/* Two lines at one size on wide screens; below 900px each line may wrap */}
-              <span className="hero-title__line">Semakan Berasaskan Fakta,</span>{' '}
-              <span className="hero-title__line">Pengesahan Bersumberkan Maklumat Rasmi.</span>
+              <span className="hero-title__line">Hai, Kami Sebenarnya.my</span>
             </h1>
+            <p className="hero-subtitle">
+              <span>Semakan Berasaskan Fakta,</span>{' '}
+              <span>Pengesahan Bersumberkan Maklumat Rasmi.</span>
+            </p>
           </div>
 
           <div className="hero-search-group">

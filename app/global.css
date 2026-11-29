@@ -294,6 +294,18 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   align-items: center;
   gap: var(--gap-group);
 }
+/* Subtitle under the H1: intro role (20 → 24), regular weight in graphite, so it ranks below the
+   display H1 without competing; two lines on wide screens, balanced wrapping below */
+.hero-subtitle {
+  margin: 0;
+  font-size: var(--text-intro);
+  line-height: var(--text-body--line-height);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+  text-wrap: balance;
+}
+.hero-subtitle > span { display: block; }
+@media (max-width: 600px) { .hero-subtitle > span { display: inline; } }
 
 /* Each <span> is one line on wide screens */
 .hero-title { margin: 0; }
@@ -2945,17 +2957,4 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   .articles-chips.has-overflow .articles-chips__arrow { display: none; }
 }
 
-/* Hero H1: two lines at one size. The wider, "Pengesahan Bersumberkan Maklumat Rasmi.", is ≈21em,
-   so below the display size the title scales with the viewport to fit the content width.
-   Under 900px that would shrink it below the H2, so there both lines wrap instead. */
-.hero-title > span { white-space: nowrap; }
-.hero .hero-title { width: fit-content; max-width: 100%; font-size: min(var(--text-display), calc((100vw - 2 * var(--side)) / 21.5)); }
-@media (max-width: 900px) {
-  .hero-title > .hero-title__line { white-space: normal; text-wrap: balance; }
-  .hero .hero-title { font-size: min(var(--text-display), calc((100vw - 2 * var(--side)) / 12.8)); }
-}
-
-/* Phones: the longest word ("Bersumberkan") is ≈6.5em, so the size is capped at content width / 7.8 */
-@media (max-width: 600px) {
-  .hero .hero-title { font-size: min(var(--text-display), calc((100vw - 2 * var(--side)) / 7.8)); }
-}
+/* Hero H1 ("Hai, Kami Sebenarnya.my") is short: the display role as is, balanced if it wraps on phones */
