@@ -223,6 +223,7 @@ export const heroSlides = [
 // Utama › "Mengapa Sebenarnya.my" (components/Viewership.js, Figma 45-9801). The agency count (20+)
 // lives in the partner logos above, so this section keeps three stats.
 export const viewership = {
+  eyebrow: 'Mengapa Memilih Kami', // EN: Why choose us
   title: 'Mengapa Sebenarnya.my Pilihan Rakyat Malaysia?',
   // Copy and figures from the client (29 Nov 2026). Ink first, then the muted half.
   lead: {
@@ -241,6 +242,45 @@ export const viewership = {
 
 /* About us page (app/about-us) */
 const aboutImg = (name) => withBase(`/images/about/${name}`);
+
+// Utama › "Kenali Sebenarnya.my" (components/KenaliSebenarnya.js, Figma 49-12681). Real milestones only:
+// WSIS Prizes 2026 Champion (July 2026, Media category, Action Line C9), the one-stop verification
+// hub since March 2017 ("Tidak Pasti, Jangan Kongsi"), AIFA on WhatsApp and the portal, Telegram and
+// social media channels.
+export const kenali = {
+  title: 'Kenali Sebenarnya.my',
+  lead: 'Saluran semakan, jawapan yang jelas dan pengiktirafan dunia, dalam satu pandangan.',
+  channels: {
+    title: 'Ikuti kami di media sosial',
+    text: 'Klik logo untuk melihat perkongsian terkini kami.',
+    items: [
+      { label: 'WhatsApp AIFA', value: '03-8688 7997' },
+      { label: 'Telegram', value: 'Saluran makluman rasmi' },
+      { label: 'Bahasa AIFA', value: 'BM · EN · 中文 · தமிழ்' },
+    ],
+  },
+  hub: {
+    eyebrow: 'Sejak Mac 2017',
+    title: 'Pusat sehenti pengesahan maklumat rasmi',
+    text: 'Kenyataan rasmi agensi kerajaan di satu tempat, bersama kempen “Tidak Pasti, Jangan Kongsi”.',
+    value: 4135,
+    unit: 'artikel semakan',
+    months: 117, // March 2017 to November 2026, one dot each
+    legend: 'Setiap titik ialah sebulan sejak pelancaran: Mac 2017 hingga Nov 2026.',
+  },
+  award: {
+    image: aboutImg('news-wsis-champion.jpg'),
+    alt: 'Wakil Malaysia memegang sijil WSIS Prizes 2026 di pentas Forum WSIS, Geneva',
+    eyebrow: 'WSIS Prizes 2026 · Geneva',
+    title: 'Sebenarnya.my Diiktiraf di WSIS Prizes 2026',
+    text: [
+      'Sebenarnya.my, portal semakan fakta rasmi Malaysia yang dibangunkan oleh MCMC, dinamakan',
+      'bagi kategori Media (Action Line C9) di Geneva, Switzerland pada Julai 2026.',
+    ],
+    strong: 'Champion Project di WSIS Prizes 2026',
+    more: 'Pengiktirafan ini mencerminkan komitmen berterusan MCMC dalam memperkukuh kepercayaan digital melalui penyampaian maklumat sahih, semakan fakta yang berwibawa serta kerjasama strategik dengan agensi kerajaan bagi membendung penyebaran maklumat palsu.',
+  },
+};
 
 // Hero: photo card with "Ikuti kami" + social icons on top, title and lead at the bottom.
 // `social` = ids from `socialLinks`, in display order.
