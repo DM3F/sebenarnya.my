@@ -70,9 +70,7 @@ export default function Footer() {
                 {l.href ? (
                   <a href={l.href}>{l.label}</a>
                 ) : (
-                  <span className="site-footer__legal-pending">
-                    {l.label} <span className="site-footer__soon">(akan datang)</span>
-                  </span>
+                  <span className="site-footer__legal-pending">{l.label}</span>
                 )}
               </li>
             ))}
