@@ -2745,38 +2745,86 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 }
 .kenali__hub-unit { font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: var(--color-text-secondary); }
 
-/* A calendar of months on air: one block per year (3 × 4 dots, Jan → Dec) with the year under it.
-   Ink, not red (red means "Palsu" here); older years lighter. Months before launch and after
-   the latest are empty rings, the latest month carries a soft halo. Reads without a caption. */
-.kenali__months { margin: 0; }
-.kenali__years {
-  --dot: var(--spacing-12);
+/* Share of articles per verdict (style after a quiet area chart): % gridlines on the leading side,
+   one bar per verdict with a 2px top line in the verdict colour and a fill fading down from it, the
+   value labelled on top and the verdict chip under it, so colour is never the only cue. */
+.kenali__chart { display: flex; flex-direction: column; gap: var(--gap-group); margin: 0; }
+.kenali__chart-title {
+  font-size: var(--text-eyebrow);
+  line-height: var(--text-eyebrow--line-height);
+  letter-spacing: var(--text-eyebrow--letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+.kenali__plot {
+  --plot-h: calc(var(--spacing-120) + 2 * var(--spacing-40)); /* 200 */
+  --axis-w: var(--spacing-40);
+  position: relative;
+  padding-inline-start: var(--axis-w);
+}
+.kenali__axis { position: absolute; inset: 0 0 auto; height: var(--plot-h); margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.kenali__axis li {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(var(--at) * 100%);
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--gap-group) var(--spacing-12);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.kenali__year { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-8); }
-.kenali__year-dots { display: grid; grid-template-columns: repeat(3, var(--dot)); gap: var(--spacing-6); }
-.kenali__year-dots i {
-  width: var(--dot);
-  height: var(--dot);
-  border-radius: var(--radius-full);
-  background: color-mix(in srgb, var(--color-foreground) calc(var(--o) * 100%), transparent);
-}
-.kenali__year-dots i[data-state='off'] { background: none; box-shadow: inset 0 0 0 var(--border-width) var(--color-border-strong); }
-.kenali__year-dots i[data-state='now'] { background: var(--color-foreground); box-shadow: 0 0 0 var(--spacing-4) var(--color-muted-strong); }
-.kenali__year-label {
+  align-items: center;
+  gap: var(--spacing-8);
   font-size: var(--text-caption);
-  line-height: var(--text-caption--line-height);
+  line-height: 1;
   color: var(--color-muted-foreground);
   font-variant-numeric: tabular-nums;
+  translate: 0 50%; /* the label's middle sits on its gridline */
 }
+.kenali__axis li::after { content: ''; flex: 1; border-top: var(--border-width) solid var(--color-border); }
+.kenali__axis li:first-child::after { border-top-color: var(--color-border-strong); } /* baseline */
+
+.kenali__bars {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap-cards);
+  margin: 0;
+  padding: 0 0 0 var(--gap-group);
+  list-style: none;
+}
+.kenali__bar { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-12); min-width: 0; }
+/* The plot area is exactly --plot-h tall, so a bar's height always matches the gridlines */
+.kenali__bar-col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: var(--spacing-8); width: 100%; height: var(--plot-h); }
+.kenali__bar-value { font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); font-weight: var(--font-weight-medium); color: var(--color-foreground); font-variant-numeric: tabular-nums; }
+.kenali__bar-track { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: calc(var(--v) * var(--plot-h)); }
+.kenali__bar-fill {
+  --c: var(--color-foreground);
+  flex: none;
+  width: 100%;
+  max-width: var(--spacing-96);
+  height: 100%;
+  border-top: calc(2 * var(--border-width)) solid var(--c);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--c) 32%, transparent), transparent);
+}
+.kenali__bar--palsu .kenali__bar-fill { --c: var(--color-verdict-palsu-dot); }
+.kenali__bar--penjelasan .kenali__bar-fill { --c: var(--color-verdict-penjelasan-dot); }
+.kenali__bar--makluman .kenali__bar-fill { --c: var(--color-verdict-makluman-dot); }
+.kenali__bar--waspada .kenali__bar-fill { --c: var(--color-verdict-waspada-dot); }
+@media (forced-colors: active) { .kenali__bar-fill { background: CanvasText; } }
+/* Phones: four columns are too narrow for the chips, so the bars turn horizontal: chip | bar | % */
 @media (max-width: 600px) {
-  .kenali__years { justify-content: flex-start; gap: var(--gap-group); }
+  .kenali__plot { padding-inline-start: 0; }
+  .kenali__axis { display: none; }
+  .kenali__bars { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-12); padding: 0; }
+  .kenali__bar { display: grid; grid-template-columns: calc(var(--spacing-120) - var(--spacing-8)) minmax(0, 1fr); align-items: center; gap: var(--spacing-12); }
+  .kenali__bar-label { order: -1; justify-self: start; margin: 0; }
+  .kenali__bar-col { flex-direction: row-reverse; justify-content: flex-end; height: auto; }
+  .kenali__bar-track { flex: 1; justify-content: flex-start; height: var(--spacing-12); }
+  .kenali__bar-fill {
+    width: calc(var(--v) / var(--v-max, 0.84) * 100%); /* longest bar fills the row */
+    max-width: none;
+    border-top: 0;
+    border-inline-end: calc(2 * var(--border-width)) solid var(--c);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background: linear-gradient(to right, transparent, color-mix(in oklab, var(--c) 32%, transparent));
+  }
 }
 
 /* WSIS photo: full bleed, slow zoom on hover (design.md §4) */

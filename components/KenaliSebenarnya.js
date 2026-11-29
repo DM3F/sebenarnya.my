@@ -1,30 +1,32 @@
 import { Trophy } from 'lucide-react';
-import { Badge } from '@/components/ui';
+import { Badge, Verdict } from '@/components/ui';
 import CountUp from '@/components/CountUp';
 import SocialPeek from '@/components/SocialPeek';
-import { kenali } from '@/data/content';
+import { articles, articleStatus, kenali } from '@/data/content';
 
 // "Kenali Sebenarnya.my" (Figma 49-12681), two rows of cards:
-//   1. Social + channels card | verification hub card (articles count + one dot per month since launch)
+//   1. Social + channels card | verification hub card (articles count + share of each verdict)
 //   2. WSIS 2026 photo        | ink award card
 // Copy follows the portal's real milestones: WSIS Prizes 2026 Champion, the one-stop verification
 // hub since March 2017, AIFA on WhatsApp and the portal, Telegram and social media channels.
-// One entry per year from launch to now, twelve months each: 'on' (live), 'now' (latest) or 'off'
-function years(since, until) {
-  const out = [];
-  for (let year = since.year; year <= until.year; year++) {
-    const months = Array.from({ length: 12 }, (_, i) => {
-      const m = i + 1;
-      if ((year === since.year && m < since.month) || (year === until.year && m > until.month)) return 'off';
-      return year === until.year && m === until.month ? 'now' : 'on';
-    });
-    out.push({ year, months });
-  }
-  return out;
+// Share of fact-checks per verdict, from the site's own articles (rounded, largest remainder, so
+// the four always add up to 100). Order as the client listed them.
+const VERDICTS = ['penjelasan', 'palsu', 'makluman', 'waspada'];
+const AXIS = [0, 20, 40, 60];
+const AXIS_MAX = AXIS[AXIS.length - 1];
+
+function verdictShares() {
+  const total = articles.length || 1;
+  const raw = VERDICTS.map((status) => ({ status, exact: (100 * articles.filter((a) => a.status === status).length) / total }));
+  const rows = raw.map((r) => ({ ...r, pct: Math.floor(r.exact) }));
+  let left = 100 - rows.reduce((n, r) => n + r.pct, 0);
+  [...rows].sort((a, b) => (b.exact % 1) - (a.exact % 1)).forEach((r) => { if (left-- > 0) r.pct += 1; });
+  return rows;
 }
 
 export default function KenaliSebenarnya() {
   const { channels, hub, award } = kenali;
+  const shares = verdictShares();
 
   return (
     <section className="kenali" aria-labelledby="kenali-title">
@@ -63,20 +65,28 @@ export default function KenaliSebenarnya() {
               <span className="kenali__hub-unit">{hub.unit}</span>
             </p>
           </div>
-          <figure className="kenali__months">
-            <figcaption className="sr-only">{hub.summary}</figcaption>
-            <ol className="kenali__years" aria-hidden="true">
-              {years(hub.since, hub.until).map(({ year, months }, y, all) => (
-                <li key={year} className="kenali__year" style={{ '--o': (0.3 + (0.7 * y) / (all.length - 1)).toFixed(2) }}>
-                  <span className="kenali__year-dots">
-                    {months.map((state, m) => (
-                      <i key={m} data-state={state} />
-                    ))}
-                  </span>
-                  <span className="kenali__year-label">{year}</span>
-                </li>
-              ))}
-            </ol>
+          <figure className="kenali__chart">
+            <figcaption className="kenali__chart-title">{hub.chartTitle}</figcaption>
+            <div className="kenali__plot">
+              <ol className="kenali__axis" aria-hidden="true">
+                {AXIS.map((t) => (
+                  <li key={t} style={{ '--at': t / AXIS_MAX }}>{t}%</li>
+                ))}
+              </ol>
+              <ol className="kenali__bars" style={{ '--v-max': Math.max(...shares.map((v) => v.pct)) / AXIS_MAX }}>
+                {shares.map((v) => (
+                  <li key={v.status} className={`kenali__bar kenali__bar--${v.status}`} style={{ '--v': v.pct / AXIS_MAX }}>
+                    <span className="kenali__bar-col">
+                      <span className="kenali__bar-value">{v.pct}%</span>
+                      <span className="kenali__bar-track" aria-hidden="true">
+                        <span className="kenali__bar-fill" />
+                      </span>
+                    </span>
+                    <Verdict type={v.status} variant="tint" label={articleStatus[v.status]?.label} className="kenali__bar-label" />
+                  </li>
+                ))}
+              </ol>
+            </div>
           </figure>
         </article>
       </div>
