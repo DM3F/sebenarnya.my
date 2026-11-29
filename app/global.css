@@ -943,8 +943,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .viewership-actions {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: var(--gap-group) var(--gap-cards);
+  gap: var(--gap-cards);
   margin-block-start: calc(var(--spacing-96) - var(--gap-block));
 }
 .viewership-since {
@@ -1127,8 +1126,10 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   .viewership-stat { min-height: 180px; } /* ds-allow: shorter stat card when stacked */
 }
 @media (max-width: 600px) {
-  /* The since line wraps under the button here, so the hairline has nothing to divide */
-  .viewership-since { padding-inline-start: 0; border-inline-start: 0; }
+  /* Button | hairline | since line stay on one row: the since line drops to the small body size */
+  .viewership-actions { flex-wrap: wrap; gap: var(--spacing-12) var(--spacing-8); } /* fits from 360; the narrowest phones (≈320) drop it under the button */
+  .viewership-actions .ui-btn { flex: none; }
+  .viewership-since { padding-inline-start: var(--spacing-12); font-size: var(--text-caption); line-height: var(--text-caption--line-height); white-space: nowrap; }
 }
 @media (max-width: 600px) {
   .partners-inner { flex-direction: column; align-items: stretch; gap: var(--gap-group); }
