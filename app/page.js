@@ -1,7 +1,7 @@
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import Carousel from '@/components/Carousel';
-import Latest from '@/components/Latest';
+import LatestGrid from '@/components/LatestGrid';
 import Footer from '@/components/Footer';
 import Viewership from '@/components/Viewership';
 import KenaliSebenarnya from '@/components/KenaliSebenarnya';
@@ -25,7 +25,7 @@ export default function HomePage() {
         <Collaborators />
 
         {/* Latest fact-checks */}
-        <Latest />
+        <LatestGrid />
 
         {/* Kenali Sebenarnya.my: channels, verdicts, WSIS award, social previews */}
         <KenaliSebenarnya />
