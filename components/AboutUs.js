@@ -21,15 +21,15 @@ function StatValue({ text }) {
 }
 
 
-// Tentang Kami: Hero, About, Empat fungsi,
+// Tentang Kami: Hero, Visi dan Misi, Peranan, Bagaimana kami menyemak fakta,
 // Berita dan Galeri, Logo
 export default function AboutUs() {
   return (
     <>
       <Hero />
       <Intro />
-      <Process />
       <Roles />
+      <Process />
       <NewsGallery />
       <LogoKit headingLevel={2} />
     </>
