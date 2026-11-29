@@ -2144,20 +2144,19 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 }
 
 /* Peranan Sebenarnya.my (components/AboutUs.js › Roles, Figma 51-14357) -----------------------
-   Eyebrow in a narrow leading column; title, call to action and the list share the wide column.
+   Eyebrow across the top; below it the title in the narrow leading column and the list in the
+   wide one, both starting on the same line.
    The list is an accordion: one row open. Motion follows the reference (infrasel.framer.website ›
    Services): the photo slot widens and the row grows together (450ms ease-out), the /0n number
    fades back in only after the photo has gone, and the round button flips and turns ink. */
 .about-roles {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); /* title column wide enough for one line on desktop */
   gap: var(--gap-block);
   padding: 0 var(--side);
 }
-.roles-head { display: contents; }
-.roles-head__eyebrow { align-self: center; justify-self: start; }
-.roles-head__main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gap-group); }
-.roles-head__main .about-title { flex: 0 1 auto; width: auto; margin: 0; }
+.roles-eyebrow { grid-column: 1 / -1; justify-self: start; }
+.about-roles .roles-title { grid-column: 1; align-self: start; width: auto; margin: 0; text-wrap: balance; }
 .roles-list { grid-column: 2; margin: 0; padding: 0; list-style: none; }
 
 .role {
@@ -2261,6 +2260,10 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   .role:not([data-open]):hover .role__icon { background: var(--color-muted-strong); }
 }
 
+@media (max-width: 1100px) {
+  /* Narrower list: a smaller photo leaves the text a readable measure */
+  .about-roles { --role-media-w: calc(var(--spacing-96) * 2); --role-media-h: calc(var(--spacing-72) * 2); }
+}
 @media (max-width: 900px) {
   .about-roles { grid-template-columns: minmax(0, 1fr); }
   .roles-list { grid-column: 1; }
