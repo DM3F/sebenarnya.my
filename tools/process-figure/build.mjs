@@ -14,7 +14,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, '../../components/process-figure/figure.js');
 
 const WIDTH = 640;
-const HEIGHT = 520;
+const HEIGHT = 420;
 
 // ── World ───────────────────────────────────────────────────────────────────────────────────
 const PLATE = { x: -172, y: -142, w: 336, d: 276, r: 12 };
@@ -345,6 +345,75 @@ function plateNo(n, [x, y], along = 'x') {
     + k.faceTextSvg(k.topMatrix([x, y + (along === 'x' ? 1.8 : 0)], 0.8, P, along === 'x' ? 'x' : 'y'), String(n).padStart(2, '0'), { size: 5, tone: 'hi', anchor: 'middle' }), n);
 }
 
+
+// ── Extra detail: the parts that hold the parts ───────────────────────────────────────────
+function details() {
+  const seal = (x, y, z, r = 2.2) => L(k.ring(x, y, r, z, P, 16), { tone: 'lo' }) + D([at([x, y, z])], { size: 0.45, tone: 'mid' });
+
+  // Belt drive: a motor housing at the start of the back belt, pulley with knurl, power cable
+  const motor = { x: -160, y: -84, w: 26, d: 22, r: 2.5 };
+  add(depth(-147, -73) - 2, [
+    `<path class="iso-halo" d="${k.haloOf(motor, 0, 16, P)}"/>`,
+    SOL(k.slabOf(motor, 0, 16, P, 3, 0.6), { tone: 'mid', inner: L(k.sideSeam(motor, 5, P, 3), { tone: 'faint' }) }),
+    L([0, 1, 2, 3].map((n) => k.planOutline({ x: motor.x + 4 + n * 5, y: motor.y + 4, w: 2.4, d: 14, r: 1.1 }, 16, P, 3)).join(''), { tone: 'lo' }),
+    D(k.corners(motor, 2.6).map(([x, y]) => at([x, y, 16])), { size: 0.4 }),
+  ].join(''));
+  add(depth(-147, -73) - 1.9, SOL(k.cylinder(-134, -66, 6, 4, 6, P, 28), { tone: 'mid' }) + L(k.knurl(-134, -66, 6, 4, 10, 30, P), { tone: 'lo' }) + seal(-134, -66, 10, 2));
+  add(depth(-150, -100), k.wireSvg(at([-150, -84, 6]), at([PLATE.x + 30, PLATE.y + 40, 0]), { via: [at([-152, -104, 1]), at([PLATE.x + 30, -104, 0.6])], tone: 'lo' }));
+  // emergency stop: a round mushroom button on a small pedestal by the motor
+  add(depth(-158, -112), SOL(k.slabOf({ x: -164, y: -118, w: 12, d: 12, r: 2 }, 0, 6, P, 3, 0.4), { tone: 'mid' }) + SOL(k.cylinder(-158, -112, 4.2, 6, 3, P, 24), { tone: 'hi', crease: 'lo' }) + L(k.ring(-158, -112, 2.4, 9, P, 16), { tone: 'mid' }));
+
+  // Corner guards where the belts turn, with two screws each
+  for (const [x, y] of [[98, -80], [98, 52]]) {
+    const g = { x, y, w: 28, d: 28, r: 4 };
+    add(depth(x + 14, y + 14) - 0.5, SOL(k.slabOf(g, 0, 2, P, 4, 0.4), { tone: 'lo', crease: 'none' }) + D([at([x + 5, y + 5, 2]), at([x + 23, y + 23, 2])], { size: 0.45, tone: 'mid' }));
+  }
+  // Rail feet along the belts (small blocks under the outer rails)
+  const feet = [];
+  for (let x = -116; x <= 112; x += 38) feet.push([x, -84], [x, 82]);
+  for (let y = -40; y <= 40; y += 38) feet.push([129, y]);
+  for (const [x, y] of feet) add(depth(x, y) - 0.4, SOL(k.slabOf({ x: x - 3, y: y - 3, w: 6, d: 6, r: 1 }, 0, 1.6, P, 2), { tone: 'lo', crease: 'none' }) + D([at([x, y, 1.6])], { size: 0.35, tone: 'mid' }));
+
+  // S1: a guide fence beside the tray and an "incoming" counter with three digits
+  const [x1, y1] = S[1];
+  add(depth(x1 - 34, y1 - 46), SOL(k.slabOf({ x: x1 - 36, y: y1 - 62, w: 4, d: 32, r: 1 }, 0, 12, P, 2, 0.3), { tone: 'mid' }) + D([at([x1 - 34, y1 - 58, 12]), at([x1 - 34, y1 - 34, 12])], { size: 0.4 }));
+  const ctr = { x: x1 + 24, y: y1 - 74, w: 20, d: 12, r: 1.5 };
+  add(depth(x1 + 34, y1 - 68), SOL(k.slabOf(ctr, 0, 8, P, 3, 0.4), { tone: 'mid' }) + [0, 1, 2].map((n) => L(k.planOutline({ x: ctr.x + 3 + n * 5, y: ctr.y + 3, w: 4, d: 6, r: 0.6 }, 8, P, 2), { tone: 'lo' })).join('') + D([at([ctr.x + 5, ctr.y + 6, 8])], { size: 0.5, tone: 'hi' }), 1);
+
+  // S2: cable chain along the beam, status LEDs on the carriage side, a knob on the compute box
+  const [x2, y2] = S[2];
+  add(depth(x2, y2 + 20) + 1.1, L(k.onTop([[x2 + 6, y2 - 22], [x2 + 9, y2 - 16], [x2 + 6, y2 - 10], [x2 + 9, y2 - 4], [x2 + 6, y2 + 2]], 56, P), { tone: 'lo' }) + D([at([x2 + 6, y2 - 22, 56]), at([x2 + 6, y2 + 2, 56])], { size: 0.5 }), 2);
+  add(depth(x2 - 18, y2 - 50), SOL(k.cylinder(x2 - 14, y2 - 52, 3.2, 22, 3, P, 20), { tone: 'mid' }) + L(k.knurl(x2 - 14, y2 - 52, 3.2, 22, 25, 18, P), { tone: 'lo' }), 2);
+
+  // S3: cabinet feet, keyholes on each drawer, tube clamps on the pneumatic line
+  const [x3, y3] = S[3];
+  const front = y3 - 66 + 34;
+  add(depth(x3, front) + 0.3, D([4 + 12, 25 + 12, 46 + 12].map((z) => at([x3 + 14, front + 2.4, z])), { size: 0.6, tone: 'hi' }), 3);
+  for (const [x, y] of [[x3 - 18, y3 - 62], [x3 + 18, y3 - 62], [x3 - 18, y3 - 36], [x3 + 18, y3 - 36]]) add(depth(x, y) - 0.6, SOL(k.cylinder(x, y, 2.2, -0.01, 0.8, P, 12), { tone: 'lo' }), 3);
+  add(depth(76, -126), seal(...[S[2][0] + 40, S[2][1] - 56], 30, 2.4), 3);
+
+  // S4: a return spring around the stamp rod and a clamp collar on the column
+  const [x4, y4] = S[4];
+  const turns = [];
+  for (let z = 42; z <= 58; z += 2.6) turns.push(k.sideArc(x4, y4, 3.4, z, P, 16));
+  add(depth(x4, y4) + 1.05, L(turns.join(''), { tone: 'mid' }), 4, ' class="pf-press-spring"');
+  add(depth(x4 - 30, y4 - 28) + 0.1, SOL(k.cylinder(x4 - 30, y4 - 28, 5.6, 46, 5, P, 28), { tone: 'mid' }) + SOL(k.cylinder(x4 - 30 + 6.6, y4 - 28, 1.6, 47, 3, P, 12), { tone: 'mid' }), 4);
+
+  // S5: keyboard in front of the monitor (key grid), a webcam on top
+  const [x5] = S[5];
+  const kb = { x: x5 - 26, y: 36, w: 52, d: 12, r: 1.5 };
+  add(depth(x5, 42), SOL(k.slabOf(kb, 0, 2.4, P, 3, 0.4), { tone: 'mid' }) + L(k.dotGrid(kb.x + 4, kb.y + 3, 12, 3, 4, 2.4, P), { tone: 'lo' }), 5);
+  add(depth(x5, 26) + 0.2, SOL(k.slabOf({ x: x5 - 4, y: 26.5, w: 8, d: 3, r: 1 }, 68, 2.4, P, 2), { tone: 'mid' }) + D([at([x5, 29.5, 69.2])], { size: 0.5, tone: 'hi' }), 5);
+
+  // S6: guy wires from the mast to anchors on the bench, a control box at its foot
+  const m = [S[6][0] - 30, S[6][1] - 34];
+  for (const [ax, ay] of [[m[0] - 26, m[1] - 18], [m[0] + 24, m[1] - 22], [m[0] - 14, m[1] + 26]]) {
+    add(depth(ax, ay) - 0.3, SOL(k.cylinder(ax, ay, 2.6, 0, 2, P, 16), { tone: 'mid' }) + k.wireSvg(at([ax, ay, 2]), at([m[0], m[1], 66]), { tone: 'faint', size: 0.9 }), 6);
+  }
+  const box6 = { x: m[0] + 14, y: m[1] + 6, w: 16, d: 12, r: 1.5 };
+  add(depth(m[0] + 22, m[1] + 12), SOL(k.slabOf(box6, 0, 10, P, 3, 0.4), { tone: 'mid' }) + D([at([box6.x + 4, box6.y + 4, 10]), at([box6.x + 8, box6.y + 4, 10]), at([box6.x + 12, box6.y + 4, 10])], { size: 0.55, tone: 'hi' }) + k.wireSvg(at([box6.x, box6.y + 6, 4]), at([m[0], m[1], 10]), { tone: 'lo' }), 6);
+}
+
 // ── Assemble ───────────────────────────────────────────────────────────────────────────────
 add(-1e6, bench());
 BELTS.forEach((b) => add(-1e5 + depth(b.x + b.w / 2, b.y + b.d / 2), belt(b)));
@@ -354,6 +423,7 @@ station3();
 station4();
 station5();
 station6();
+details();
 
 // Card slots: drawn just after everything behind its station, before what stands in front or above
 const order = [1, 2, 3, 4, 5, 6];
