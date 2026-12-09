@@ -181,7 +181,6 @@ function Process() {
   };
 
   const pad = (i) => String(i).padStart(2, '0');
-  const current = process.steps[step - 1];
 
   return (
     <section className="about-process" aria-labelledby="about-process-title">
@@ -196,9 +195,6 @@ function Process() {
           <figure className="process-figure">
             <style dangerouslySetInnerHTML={{ __html: PROCESS_STEP_CSS }} />
             <div className="process-figure__art pf" data-step={step} dangerouslySetInnerHTML={{ __html: PROCESS_SVG }} />
-            <figcaption className="process-readout" aria-live="polite">
-              {pad(step)} / {pad(n)} · {current.title}
-            </figcaption>
           </figure>
 
           <div className="process-side">
