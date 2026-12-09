@@ -2176,7 +2176,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .process-step::before {
   content: '';
   position: absolute;
-  inset: var(--spacing-8) auto var(--spacing-8) calc(-1 * var(--gap-block));
+  inset: 0 auto 0 calc(-1 * var(--gap-block)); /* the full stage: flush with the rail at the first and last */
   width: calc(2 * var(--border-width));
   background: var(--color-brand);
   opacity: 0;
@@ -2242,8 +2242,8 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   }
   .process-figure__art { max-height: 42svh; }
   .process-figure { padding: var(--spacing-12); }
-  .process-steps { padding-left: var(--gap-group); min-height: calc(var(--spacing-120) + var(--spacing-40)); }
-  .process-step { display: none; }
+  .process-steps { padding-left: var(--gap-group); }
+  .process-step { display: none; min-height: calc(var(--spacing-120) + var(--spacing-40)); } /* one height for every stage, so the bar fills the rail and the dots never jump */
   .process-step[aria-current="step"] { display: block; }
   .process-step::before { left: calc(-1 * var(--gap-group)); }
   .process-step__text { grid-template-rows: 1fr; }
