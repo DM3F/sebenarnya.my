@@ -2070,14 +2070,19 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .process-pin {
   position: sticky;
   top: var(--header-height, var(--spacing-72));
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  align-items: start; /* anchored under the head (one --gap-block), not floating mid-screen */
-  align-content: start;
+  display: flex;
+  flex-direction: column;
   gap: var(--gap-block);
-  padding-top: var(--gap-block);
   height: calc(100svh - var(--header-height, var(--spacing-72)));
-  max-height: calc(var(--spacing-120) * 7); /* 840: tall screens keep the pair together */
+  padding-top: var(--gap-block);
+}
+.process-panel {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--gap-block);
+  min-height: 0;
 }
 
 /* The machine's card: taupe, the drawing in the kit's light theme mapped onto our tokens */
@@ -2088,7 +2093,8 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   border-radius: var(--radius-card-lg);
   background: var(--color-muted);
 }
-.process-figure__art { aspect-ratio: 640 / 420; max-height: calc(100svh - var(--header-height, var(--spacing-72)) - 2 * var(--gap-block)); margin-inline: auto; }
+.process-figure { max-height: 100%; }
+.process-figure__art { aspect-ratio: 640 / 420; max-height: calc(100svh - var(--header-height, var(--spacing-72)) - 2 * var(--spacing-120) - 3 * var(--gap-block)); margin-inline: auto; } /* leaves room for the pinned head */
 .process-figure__art .iso-svg { display: block; width: 100%; height: 100%; overflow: visible; }
 
 .pf {
@@ -2215,16 +2221,27 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   text-wrap: pretty;
 }
 .process-dots { display: none; }
+/* Short screens: number and title on one line, so all six stages fit under the pinned head */
+@media (max-height: 820px) {
+  .process-step { padding-block: var(--spacing-4); }
+  .process-step__button { flex-direction: row; align-items: baseline; gap: var(--spacing-12); }
+}
 
 @media (max-width: 900px) {
   .process-scroll { height: calc(100svh + var(--steps) * 40svh); }
-  .process-pin {
+  .process-pin { position: static; display: block; height: 100%; padding-top: 0; } /* phones: the head scrolls away, the panel pins */
+  .about-process__head { margin-bottom: var(--gap-block); }
+  .process-panel {
+    position: sticky;
+    top: var(--header-height, var(--spacing-72));
     grid-template-columns: minmax(0, 1fr);
+    align-content: start;
     gap: var(--gap-group);
+    height: calc(100svh - var(--header-height, var(--spacing-72)));
     padding-top: var(--gap-group);
   }
-  .process-figure { padding: var(--spacing-12); }
   .process-figure__art { max-height: 42svh; }
+  .process-figure { padding: var(--spacing-12); }
   .process-steps { padding-left: var(--gap-group); min-height: calc(var(--spacing-120) + var(--spacing-40)); }
   .process-step { display: none; }
   .process-step[aria-current="step"] { display: block; }
