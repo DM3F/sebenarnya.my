@@ -184,14 +184,16 @@ function Process() {
 
   return (
     <section className="about-process" aria-labelledby="about-process-title">
-      <div className="about-process__head">
-        <Badge variant="eyebrow">{process.badge}</Badge>
-        <h2 className="about-title" id="about-process-title">{process.title}</h2>
-        <p className="about-process__lead">{process.lead}</p>
-      </div>
-
       <div className="process-scroll" ref={trackRef} style={{ '--steps': n }}>
+        {/* Desktop pins the head with the panel so the title stays in view; phones pin the panel only */}
         <div className="process-pin">
+          <div className="about-process__head">
+            <Badge variant="eyebrow">{process.badge}</Badge>
+            <h2 className="about-title" id="about-process-title">{process.title}</h2>
+            <p className="about-process__lead">{process.lead}</p>
+          </div>
+
+          <div className="process-panel">
           <figure className="process-figure">
             <style dangerouslySetInnerHTML={{ __html: PROCESS_STEP_CSS }} />
             <div className="process-figure__art pf" data-step={step} dangerouslySetInnerHTML={{ __html: PROCESS_SVG }} />
@@ -218,6 +220,7 @@ function Process() {
                 </li>
               ))}
             </ol>
+          </div>
           </div>
         </div>
       </div>
