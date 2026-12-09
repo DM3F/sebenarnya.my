@@ -130,7 +130,7 @@ function cardAt([cx, cy], i) {
   // from station 4 on, the card carries the agency's check mark
   if (i >= 4) {
     const c = [plan.x + 20, plan.y + 15.4];
-    out.push(L(k.onTop([[c[0] - 3, c[1] - 0.6], [c[0] - 1, c[1] + 1.2], [c[0] + 3, c[1] - 2]], z + 0.05, P), { tone: 'lit', className: 'pf-check' }));
+    out.push(L(k.onTop([[c[0] - 3, c[1] - 0.6], [c[0] - 1, c[1] + 1.2], [c[0] + 3, c[1] - 2]], z + 0.05, P), { tone: 'lit', className: 'pf-check', free: true }));
   }
   return out.join('');
 }
@@ -194,7 +194,7 @@ function station2() {
     SOL(k.slabOf(car, postH - 9, 9, P, 3, 0.5), { tone: 'hi' }),
     SOL(k.cylinder(cx, cy, 4.2, postH - 15, 6, P, 28), { tone: 'hi', crease: 'lo' }),
     L(k.ring(cx, cy, 2.4, postH - 15, P, 20), { tone: 'mid' }),
-    `<g class="pf-beam">${L(k.segment([cx, cy, postH - 15], [cx, cy, CARD_Z + CARD.h + 0.2], P), { tone: 'lit' })}${L(k.lineOnTop([cx - 12, cy], [cx + 12, cy], CARD_Z + CARD.h + 0.3, P), { tone: 'lit' })}</g>`,
+    `<g class="pf-beam">${D([at([cx, cy, postH - 15])], { size: 0.7, tone: 'hi' })}${L(k.segment([cx, cy, postH - 15], [cx, cy, CARD_Z + CARD.h + 0.2], P), { tone: 'lit' })}${L(k.lineOnTop([cx - 12, cy], [cx + 12, cy], CARD_Z + CARD.h + 0.3, P), { tone: 'lit' })}</g>`,
   ].join(''), 2, ` class="pf-sweep" style="--sx:${sweep[0]}px;--sy:${sweep[1]}px"`);
   plateNo(2, [cx - 30, cy + 20]);
 }
@@ -228,7 +228,7 @@ function station3() {
   add(depth(cx, front) + 0.2, drawer(4, ''), 3);
   // pneumatic tube from the scanner beam to the cabinet inlet (a wire with terminal dots)
   const [sx, sy] = S[2];
-  add(depth(60, -120), k.wireSvg(at([sx + 22, sy - 55, 18]), at([inlet[0], inlet[1], H + 4]), { via: [at([sx + 40, sy - 56, 30]), at([inlet[0] - 22, inlet[1], H + 22]), at([inlet[0] - 6, inlet[1], H + 22])], tone: 'mid', size: 1.4 }), 3);
+  add(depth(cx, cy - 50) + 0.2, k.wireSvg(at([sx + 22, sy - 55, 18]), at([inlet[0], inlet[1], H + 4]), { via: [at([sx + 40, sy - 56, 30]), at([inlet[0] - 22, inlet[1], H + 22]), at([inlet[0] - 6, inlet[1], H + 22])], tone: 'mid', size: 1.4 }), 3);
   plateNo(3, [cx - 34, cy + 18]);
 }
 
@@ -394,9 +394,10 @@ function details() {
 
   // S4: a return spring around the stamp rod and a clamp collar on the column
   const [x4, y4] = S[4];
+  // return spring: a coil sleeve around the rod, its turns drawn on the sleeve so each ends on its outline
   const turns = [];
-  for (let z = 42; z <= 58; z += 2.6) turns.push(k.sideArc(x4, y4, 3.4, z, P, 16));
-  add(depth(x4, y4) + 1.05, L(turns.join(''), { tone: 'mid' }), 4, ' class="pf-press-spring"');
+  for (let z = 44.6; z <= 57; z += 2.6) turns.push(k.sideArc(x4, y4, 3.4, z, P, 16));
+  add(depth(x4, y4) + 1.05, SOL(k.cylinder(x4, y4, 3.4, 42, 18, P, 20), { tone: 'mid', crease: 'none', inner: L(turns.join(''), { tone: 'lo' }) }), 4);
   add(depth(x4 - 30, y4 - 28) + 0.1, SOL(k.cylinder(x4 - 30, y4 - 28, 5.6, 46, 5, P, 28), { tone: 'mid' }) + SOL(k.cylinder(x4 - 30 + 6.6, y4 - 28, 1.6, 47, 3, P, 12), { tone: 'mid' }), 4);
 
   // S5: keyboard in front of the monitor (key grid), a webcam on top

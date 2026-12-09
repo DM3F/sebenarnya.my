@@ -2088,14 +2088,6 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 }
 .process-figure__art { aspect-ratio: 640 / 420; max-height: calc(100svh - var(--header-height, var(--spacing-72)) - 2 * var(--gap-block)); margin-inline: auto; }
 .process-figure__art .iso-svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.process-readout {
-  position: absolute;
-  inset: auto var(--pad-card) var(--pad-card) auto;
-  font-size: var(--text-caption);
-  line-height: var(--text-caption--line-height);
-  color: var(--color-muted-foreground);
-  font-variant-numeric: tabular-nums;
-}
 
 .pf {
   --anatomy-paper: var(--color-card);
@@ -2144,8 +2136,8 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .pf .iso-face-text { fill: var(--anatomy-mid); font-family: var(--font-sans); font-weight: var(--font-weight-medium); }
 .pf .iso-face-text[data-tone="hi"] { fill: var(--anatomy-hi); }
 .pf-glass { fill: var(--color-card); }
-.pf-phone { fill: var(--anatomy-shade-3); transition: fill var(--duration-slow) var(--ease-out); }
-.pf[data-step="6"] .pf-phone { fill: var(--anatomy-faint); }
+.pf-phone { fill: var(--anatomy-faint); opacity: .35; transition: opacity var(--duration-slow) var(--ease-out); }
+.pf[data-step="6"] .pf-phone { opacity: 1; } /* lit screens are the static cue; the pulse only adds rhythm */
 
 /* Stations: the active one at full strength, the others recede; the card shows at its station */
 .pf [data-st] { opacity: .32; transition: opacity var(--duration-slow) var(--ease-out); }
@@ -2167,7 +2159,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 @keyframes pf-press { 0%, 30%, 100% { transform: none; } 50%, 60% { transform: translate(var(--px), var(--py)); } }
 @keyframes pf-type { 0% { opacity: 0; } 12%, 80% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes pf-ring { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes pf-phone { 0%, 100% { fill: var(--anatomy-shade-3); } 40% { fill: var(--anatomy-faint); } }
+@keyframes pf-phone { 0%, 100% { opacity: .5; } 40% { opacity: 1; } }
 
 /* The stages: a quiet rail, the active stage in ink with a red bar, its text open */
 .process-steps { position: relative; margin: 0; padding: 0 0 0 var(--gap-block); list-style: none; }
@@ -2231,7 +2223,6 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
     padding-top: var(--gap-group);
   }
   .process-figure { padding: var(--spacing-12); }
-  .process-readout { position: static; display: block; margin-top: var(--spacing-4); text-align: end; } /* under the drawing, never over the bench */
   .process-figure__art { max-height: 42svh; }
   .process-steps { padding-left: var(--gap-group); min-height: calc(var(--spacing-120) + var(--spacing-40)); }
   .process-step { display: none; }
@@ -2244,7 +2235,9 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   .process-dots button[aria-current="step"] { width: calc(4 * var(--size-dot)); background: var(--color-foreground); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pf [data-st], .pf .pf-card, .process-step__text, .process-step__button, .process-step::before { transition: none; }
+  /* No travel: the card cross-fades in place between stations; text and bars change at once */
+  .pf .pf-card { transform: none !important; transition: opacity var(--duration-base) var(--ease-out); }
+  .process-step__text, .process-step__button, .process-step::before { transition: none; }
 }
 
 /* Peranan Sebenarnya.my (components/AboutUs.js › Roles, Figma 51-14357) -----------------------
