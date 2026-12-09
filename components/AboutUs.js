@@ -6,6 +6,7 @@ import { Badge, Icon, IconButton } from '@/components/ui';
 import LogoKit from '@/components/LogoKit';
 import CountUp from '@/components/CountUp';
 import { withBase } from '@/lib/basePath';
+import { PROCESS_STEP_CSS, PROCESS_SVG } from '@/components/process-figure/figure';
 import { aboutHero as hero, aboutIntro as intro, aboutNews, aboutProcess as process, aboutRoles as roles, socialLinks } from '@/data/content';
 
 // "275 juta+" → <CountUp 275/> juta+ ; "1,016" keeps its thousands separator
@@ -134,82 +135,98 @@ function Intro() {
   );
 }
 
-// Bagaimana kami menyemak fakta: a framed head (badge, title, lead), then a vertical timeline.
-// Wide screens: the rail runs down the middle and stages alternate sides (text | photo, then
-// photo | text). Narrow: one column with the rail on the leading edge. An ordered list, so the
-// order is announced; the rail is decoration.
-// Scroll progress: the rail fills in ink from the top down to a pointer that sits level with the
-// middle of the viewport, and each stage's dot turns ink once the pointer passes it.
+// Bagaimana kami menyemak fakta: the head, then a pinned panel. On the left an isometric machine
+// (tools/process-figure/build.mjs): a report rides a conveyor through six stations, one per stage.
+// On the right the six stages; the active one is in ink with a red bar and its text open. The
+// scroll track is six steps long: scrolling through it moves the active stage, the card rides to
+// that station and its mechanism loops. A stage (or a dot on phones) scrolls straight to it.
+// Everything reads without JS: the first stage is active and all texts are in the DOM.
 function Process() {
-  const wrapRef = useScrollProgress();
+  const trackRef = useRef(null);
+  const [step, setStep] = useState(1);
+  const n = process.steps.length;
 
-  return (
-    <section className="about-process" aria-labelledby="about-process-title">
-      <div className="about-process__frame">
-        <div className="about-process__head">
-          <Badge variant="eyebrow">{process.badge}</Badge>
-          <h2 className="about-title" id="about-process-title">{process.title}</h2>
-          <p className="about-process__lead">{process.lead}</p>
-        </div>
-
-        <div className="process-wrap" ref={wrapRef}>
-          <span className="process__track" aria-hidden="true" />
-          <span className="process__fill" aria-hidden="true" />
-          <span className="process__pointer" aria-hidden="true" />
-        <ol className="process">
-          {process.steps.map((step, i) => (
-            <li className="process__step" key={step.title}>
-              <div className="process__info">
-                <p className="process__num" aria-hidden="true">({String(i + 1).padStart(2, '0')})</p>
-                <h3 className="process__title">{step.title}</h3>
-                <p className="process__text">{step.text}</p>
-              </div>
-              <span className="process__rail" aria-hidden="true" />
-              <img className="process__img" src={step.image} alt={step.alt} loading="lazy" />
-            </li>
-          ))}
-        </ol>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// Progress of the viewport's middle through the timeline (0 → 1), written as --p on the wrapper
-// (fill scale, pointer offset); each stage gets data-reached once its dot is above that line.
-// One rAF per scroll frame, transform only. Without JS the rail is simply unfilled.
-function useScrollProgress() {
-  const ref = useRef(null);
   useEffect(() => {
-    const wrap = ref.current;
-    if (!wrap) return;
-    const steps = [...wrap.querySelectorAll('.process__step')];
+    const track = trackRef.current;
+    if (!track) return;
     let frame = 0;
     const update = () => {
       frame = 0;
-      const box = wrap.getBoundingClientRect();
-      const line = window.innerHeight / 2;
-      const p = Math.min(1, Math.max(0, (line - box.top) / box.height));
-      wrap.style.setProperty('--p', p.toFixed(4));
-      wrap.style.setProperty('--p-px', `${(p * box.height).toFixed(1)}px`);
-      steps.forEach((s) => {
-        const dot = s.querySelector('.process__rail');
-        const r = dot.getBoundingClientRect();
-        const marker = window.matchMedia('(max-width: 900px)').matches ? r.top + 42 : r.top + r.height / 2;
-        s.toggleAttribute('data-reached', marker <= line);
-      });
+      const box = track.getBoundingClientRect();
+      const travel = Math.max(1, box.height - window.innerHeight);
+      const p = Math.min(0.9999, Math.max(0, -box.top / travel));
+      setStep(Math.floor(p * n) + 1);
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    // loops run only while the panel is on screen
+    const seen = new IntersectionObserver(([e]) => track.toggleAttribute('data-inview', e.isIntersecting));
+    seen.observe(track);
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => {
       cancelAnimationFrame(frame);
+      seen.disconnect();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, []);
-  return ref;
+  }, [n]);
+
+  const go = (i) => {
+    const track = trackRef.current;
+    const top = window.scrollY + track.getBoundingClientRect().top;
+    const travel = track.offsetHeight - window.innerHeight;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: top + (travel * (i - 0.5)) / n, behavior: reduce ? 'auto' : 'smooth' });
+  };
+
+  const pad = (i) => String(i).padStart(2, '0');
+  const current = process.steps[step - 1];
+
+  return (
+    <section className="about-process" aria-labelledby="about-process-title">
+      <div className="about-process__head">
+        <Badge variant="eyebrow">{process.badge}</Badge>
+        <h2 className="about-title" id="about-process-title">{process.title}</h2>
+        <p className="about-process__lead">{process.lead}</p>
+      </div>
+
+      <div className="process-scroll" ref={trackRef} style={{ '--steps': n }}>
+        <div className="process-pin">
+          <figure className="process-figure">
+            <style dangerouslySetInnerHTML={{ __html: PROCESS_STEP_CSS }} />
+            <div className="process-figure__art pf" data-step={step} dangerouslySetInnerHTML={{ __html: PROCESS_SVG }} />
+            <figcaption className="process-readout" aria-live="polite">
+              {pad(step)} / {pad(n)} · {current.title}
+            </figcaption>
+          </figure>
+
+          <div className="process-side">
+            <ol className="process-steps">
+              {process.steps.map((s, i) => (
+                <li key={s.title} className="process-step" aria-current={step === i + 1 ? 'step' : undefined}>
+                  <button type="button" className="process-step__button" onClick={() => go(i + 1)}>
+                    <span className="process-step__num" aria-hidden="true">/{pad(i + 1)}</span>
+                    <span className="process-step__title">{s.title}</span>
+                  </button>
+                  <div className="process-step__text">
+                    <p>{s.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <ol className="process-dots" aria-label="Peringkat semakan">
+              {process.steps.map((s, i) => (
+                <li key={s.title}>
+                  <button type="button" aria-label={`Peringkat ${i + 1}: ${s.title}`} aria-current={step === i + 1 ? 'step' : undefined} onClick={() => go(i + 1)} />
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 // Peranan Sebenarnya.my (Figma 51-14357): an accordion list, one role open at a time.
