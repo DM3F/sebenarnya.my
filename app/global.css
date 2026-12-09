@@ -2066,14 +2066,16 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .about-process__head .about-title { margin: 0; }
 .about-process__lead { max-width: 42em; margin: 0; color: var(--color-text-secondary); text-wrap: pretty; }
 
-.process-scroll { --steps: 6; position: relative; height: calc(100svh + var(--steps) * 45svh); margin-top: var(--gap-block); }
+.process-scroll { --steps: 6; position: relative; height: calc(100svh + var(--steps) * 45svh); }
 .process-pin {
   position: sticky;
   top: var(--header-height, var(--spacing-72));
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  align-items: center;
+  align-items: start; /* anchored under the head (one --gap-block), not floating mid-screen */
+  align-content: start;
   gap: var(--gap-block);
+  padding-top: var(--gap-block);
   height: calc(100svh - var(--header-height, var(--spacing-72)));
   max-height: calc(var(--spacing-120) * 7); /* 840: tall screens keep the pair together */
 }
@@ -2218,7 +2220,6 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   .process-scroll { height: calc(100svh + var(--steps) * 40svh); }
   .process-pin {
     grid-template-columns: minmax(0, 1fr);
-    align-content: start;
     gap: var(--gap-group);
     padding-top: var(--gap-group);
   }
