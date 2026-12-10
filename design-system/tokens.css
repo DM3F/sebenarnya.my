@@ -321,7 +321,7 @@
   --space-inline-tight: var(--spacing-6);
   --space-stack: var(--spacing-8);              /* label↔field, field↔hint */
   --space-page-x: var(--spacing-96);            /* page gutter (design.md §5: 96 desktop) */
-  --space-section: clamp(var(--spacing-64), 40.8px + 6.188vw, var(--spacing-120)); /* between page sections · 64 at 375 → 120 at 1280 (≈3× --gap-block) */
+  --space-section: clamp(var(--spacing-48), 38.06px + 2.652vw, var(--spacing-72)); /* between page sections · 48 at 375 → 72 at 1280 (≈2× --gap-block) */
   --space-page-top: var(--spacing-40);          /* header → first block on pages without a hero */
   --space-nav-gap: var(--spacing-8);            /* between header nav items / header actions */
   --space-segment: var(--spacing-2);            /* inside segmented controls */

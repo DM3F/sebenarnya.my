@@ -1,8 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
-import { Trophy } from 'lucide-react';
+import { ChevronDown, Trophy } from 'lucide-react';
 import { Badge, Icon } from '@/components/ui';
 import { usePeek } from '@/components/usePeek';
 import { aboutProcess, award, socialLinks, stories } from '@/data/content';
@@ -12,11 +11,12 @@ const INTERVAL = 6000; // ms on a photo slide while auto-playing (the bar's fill
 const MEDIA_INTERVAL = 15000; // ms on a slide that plays a video or a post
 
 // Utama › the band between the two article blocks (Figma 113-1180):
-//   ink WSIS award card | slides (award photo, then each platform's latest post, playing) | the six stages.
+//   ink WSIS award card | slides (award photo, then each platform's latest post, playing) | the six
+//   stages as an accordion.
 // Slides are a scroll-snap track, so swipe and trackpad work natively; the bars under them jump
 // to a slide. They advance on their own until someone hovers, focuses or picks a slide, and not
 // at all under reduced motion or off screen. A post slide opens the same sneak-peek pop-up the
-// social logos used to; each stage links to that stage on Tentang Kami.
+// social logos used to.
 export default function LatestBand() {
   const { open, dialog } = usePeek();
   const trackRef = useRef(null);
@@ -26,6 +26,7 @@ export default function LatestBand() {
   const [stopped, setStopped] = useState(false); // someone picked a slide: stop for good
   const [inView, setInView] = useState(false);
   const [reduce, setReduce] = useState(false);
+  const [openStep, setOpenStep] = useState(0); // process accordion: first stage open
   const videoRefs = useRef([]);
 
   const slides = [
@@ -158,15 +159,34 @@ export default function LatestBand() {
       <article className="latest-band__process">
         <Badge variant="eyebrow">{aboutProcess.badge}</Badge>
         <h3 className="latest-band__title">{aboutProcess.title}</h3>
+        {/* Accordion: one stage open at a time, the first open by default. The panel opens by
+            animating its grid row 0fr → 1fr (no measuring), the text fades in, the chevron turns. */}
         <ol className="latest-band__steps">
-          {aboutProcess.steps.map((s, i) => (
-            <li key={s.title}>
-              <Link href={`/about-us#proses-${i + 1}`}>
-                <span className="latest-band__num" aria-hidden="true">/{pad(i + 1)}</span>
-                {s.title}
-              </Link>
-            </li>
-          ))}
+          {aboutProcess.steps.map((s, i) => {
+            const isOpen = openStep === i;
+            return (
+              <li key={s.title} data-open={isOpen || undefined}>
+                <h4 className="latest-band__step-head">
+                  <button
+                    type="button"
+                    id={`band-step-${i}`}
+                    aria-expanded={isOpen}
+                    aria-controls={`band-step-panel-${i}`}
+                    onClick={() => setOpenStep(isOpen ? -1 : i)}
+                  >
+                    <span className="latest-band__num" aria-hidden="true">/{pad(i + 1)}</span>
+                    <span className="latest-band__step-title">{s.title}</span>
+                    <Icon icon={ChevronDown} className="latest-band__chevron" />
+                  </button>
+                </h4>
+                <div className="latest-band__panel" id={`band-step-panel-${i}`} role="region" aria-labelledby={`band-step-${i}`} inert={!isOpen || undefined}>
+                  <div className="latest-band__panel-inner">
+                    <p>{s.text}</p>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
         </ol>
       </article>
 
