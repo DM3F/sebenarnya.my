@@ -21,10 +21,8 @@ export default function LatestGrid() {
 
   return (
     <section className="latest-checks latest-grid" aria-labelledby="latest-checks-title">
-      <div className="latest-checks__head">
-        <h2 id="latest-checks-title" className="latest-checks__title">Semakan fakta terkini</h2>
-        <p className="latest-checks__lead">Setiap jawapan disahkan terus oleh kementerian dan agensi berkaitan.</p>
-      </div>
+      {/* No visible head: the grid follows the carousel straight on; the name stays for screen readers */}
+      <h2 id="latest-checks-title" className="sr-only">Semakan fakta terkini</h2>
       <div className="latest-grid__body">
         {block(latest.slice(0, BLOCK))}
         <LatestBand />

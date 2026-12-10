@@ -373,9 +373,8 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .latest-checks__lead { margin: 0; color: var(--color-text-secondary); text-wrap: pretty; }
 
 /* Utama (components/LatestGrid.js, Figma 113-1180): six checks in the Artikel page's grid, the band,
-   six more. Head on the leading edge like the other home sections. Grids and band share one width
+   six more, straight under the carousel (no visible head). Grids and band share one width
    so every edge lines up; hairlines set the band off from the cards above and below. */
-.latest-grid .latest-checks__head { align-items: flex-start; margin-inline: 0; text-align: start; }
 .latest-grid__body { display: flex; flex-direction: column; gap: var(--gap-block); max-width: calc(3 * 462px + 2 * var(--gap-cards)); } /* ds-allow: three 462px cards, the Artikel grid's width */
 
 .latest-band {
