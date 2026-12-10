@@ -281,7 +281,7 @@
   --badge-bg: transparent;
   --badge-fg: var(--color-eyebrow);
   --badge-border: color-mix(in srgb, var(--badge-fg) 35%, transparent);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--text-eyebrow--font-weight);
 }
 .ui-badge--media {
   --badge-bg: var(--color-surface-overlay);

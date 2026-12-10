@@ -14,11 +14,10 @@ export default function Viewership() {
 
   return (
     <section className="viewership container" aria-labelledby="viewership-title">
+      {/* Eyebrow across the top; the question and the statement start on the same line */}
       <div className="viewership-head">
-        <div className="viewership-heading">
-          <Badge variant="eyebrow">{eyebrow}</Badge>
-          <h2 className="viewership-title" id="viewership-title">{title}</h2>
-        </div>
+        <Badge variant="eyebrow" className="viewership-eyebrow">{eyebrow}</Badge>
+        <h2 className="viewership-title" id="viewership-title">{title}</h2>
         <p className="viewership-lead">
           {lead.strong} <span>{lead.muted}</span>
         </p>

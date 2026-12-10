@@ -65,9 +65,9 @@ queries**: components write `font-size: var(--text-heading)` and get the right
 size on every screen. Body, label and small roles are fixed on purpose.
 
 **Font weight — headings vs text:**
-`600` every heading (display H1, section H2, heading, title), stat numbers and the
-verdict word · `500` intro, labels (buttons, nav, chips, eyebrows) and small text ·
-`400` body, lead and article. Headings stand apart from body by weight as well as size. Never set a weight on a heading
+`600` the page H1 (display), stat numbers and the verdict word · `500` every other
+heading (section H2, heading, title: `--font-weight-heading`), intro, labels (buttons,
+nav, chips) and small text · `400` body, lead, article and eyebrows. Headings stand apart from body by weight as well as size. Never set a weight on a heading
 by hand; use the role's `--font-weight`.
 
 **Line-height:** only two — `1.2` for every heading, title, intro and stat;
@@ -259,7 +259,7 @@ Import from `@sebenarnya/design-system` in other products, `@/components/ui` in 
 | Icon-only action | `IconButton` | `label` is required (becomes `aria-label`). Default variant outline. |
 | Suggestion / filter | `Chip`, `ChipRow` | `size`: sm · md (default) · lg. `pressed` makes it a toggle (`aria-pressed`). `dot="palsu"` adds a verdict dot. |
 | Static label | `Badge` | variant muted · outline · media · eyebrow; size sm (20) · md (24, default) · lg (32). Not clickable. |
-| Section eyebrow (label above a section heading) | `Badge variant="eyebrow"` | 13px medium, maroon text (`--color-eyebrow`), no fill, soft 1px edge (35% of the text colour); the one eyebrow style on every page. On a dark card set `--badge-fg` to an inverse tier. Never above or beside a verdict. |
+| Section eyebrow (label above a section heading) | `Badge variant="eyebrow"` | 13px regular, maroon text (`--color-eyebrow`), no fill, soft 1px edge (35% of the text colour); the one eyebrow style on every page. On a dark card set `--badge-fg` to an inverse tier. Never above or beside a verdict. |
 | Verdict | `Verdict` | Always dot + word (+ agency). variant pill (lg badge 32) · overlay (on photos, 24) · tint (24) · plain (inherits colour). tone default · single. |
 | Tabs / segmented / language | `Tabs` | `mode="tabs"` (tablist, arrow keys): labels on a hairline; the red indicator shows under a tab on hover and stays under the selected one. `mode="toggle"` (aria-pressed): segmented, selected lifts to white. |
 | Search | `SearchField` | size lg (default, xl 48 → 56 + "Semak"): soft `--color-border` edge + `--shadow-search`, submit 4px inside. md (44 → 48) · sm (40 → 44): field edge, no shadow. `buttonLabel={null}` for live filtering. |

@@ -103,8 +103,9 @@
 
   /* ── Font weight — every headline (Display & Heading) is medium ───────── */
   --font-weight-regular: 400;  /* body, lead */
-  --font-weight-medium: 500;   /* labels: buttons, nav, chips, eyebrows; small text */
-  --font-weight-semibold: 600; /* EVERY heading (H1→card title), statistics, verdict words */
+  --font-weight-medium: 500;   /* headings below the H1; labels: buttons, nav, chips; small text */
+  --font-weight-semibold: 600; /* the page H1, statistics, verdict words */
+  --font-weight-heading: var(--font-weight-medium); /* every heading below the H1: section H2, panel H3, card titles */
   --font-weight-display: var(--font-weight-semibold); /* stat numbers */
 
   /* ── Font size ─────────────────────────────────────────────────────────
@@ -214,15 +215,15 @@
 
   --text-heading-lg: clamp(var(--text-28), 24.69px + 0.884vw, var(--text-36)); /* section H2 · 28→36 */
   --text-heading-lg--line-height: var(--leading-heading);
-  --text-heading-lg--font-weight: var(--font-weight-semibold);
+  --text-heading-lg--font-weight: var(--font-weight-heading);
 
   --text-heading: clamp(var(--text-20), 18.34px + 0.442vw, var(--text-24));   /* panel/feature H3 · 20→24 */
   --text-heading--line-height: var(--leading-heading);
-  --text-heading--font-weight: var(--font-weight-semibold);
+  --text-heading--font-weight: var(--font-weight-heading);
 
   --text-title: clamp(var(--text-18), 17.17px + 0.221vw, var(--text-20));     /* card titles · 18→20 */
   --text-title--line-height: var(--leading-heading);
-  --text-title--font-weight: var(--font-weight-semibold);
+  --text-title--font-weight: var(--font-weight-heading);
 
   --text-intro: clamp(var(--text-20), 18.34px + 0.442vw, var(--text-24));     /* one big statement per page (Figma Body/24 Large) · 20→24 */
   --text-intro--line-height: var(--leading-heading);
@@ -244,7 +245,7 @@
 
   --text-eyebrow: var(--text-13);               /* eyebrows, small column headings */
   --text-eyebrow--line-height: var(--leading-body);
-  --text-eyebrow--font-weight: var(--font-weight-medium);
+  --text-eyebrow--font-weight: var(--font-weight-regular); /* quiet label: the maroon carries it */
   --text-eyebrow--letter-spacing: var(--tracking-label);
 
   --text-badge: var(--text-13);
