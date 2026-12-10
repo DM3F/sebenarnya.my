@@ -5,7 +5,7 @@ import { ChevronDown } from 'lucide-react';
 import Icon from './Icon';
 
 /**
- * DropdownMenu — nav-style disclosure: a pill trigger with a chevron that opens
+ * DropdownMenu — nav-style disclosure: a nav-link trigger with a chevron that opens
  * a list of links. `items` [{ label, href, current? }]; `current` marks the
  * trigger as the active section. Closes on Escape, outside click and blur.
  * Renders plain <a> links (no framework dependency).

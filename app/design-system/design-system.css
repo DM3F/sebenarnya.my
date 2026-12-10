@@ -76,7 +76,7 @@
   color: var(--color-foreground);
   overflow-wrap: anywhere;
 }
-/* Manrope joins "--" into a dash; token names must read exactly as typed */
+/* Some fonts join "--" into a dash; token names must read exactly as typed */
 .dsg-code,
 .dsg-table__value { font-variant-ligatures: none; font-feature-settings: 'calt' 0, 'liga' 0; }
 .dsg-live {

@@ -16,9 +16,9 @@
 
 :root {
   /* ── Fonts (loaded in app/layout.js via next/font) ───────────────────── */
-  /* the only family: content, headings, UI. The website sets --font-manrope (next/font); other
-     products load Manrope under its own name, so the var() needs a fallback or the whole list is invalid */
-  --font-sans: var(--font-manrope, 'Manrope'), system-ui, sans-serif;
+  /* the only family: content, headings, UI. The website sets --font-inter (next/font); other
+     products load Inter under its own name, so the var() needs a fallback or the whole list is invalid */
+  --font-sans: var(--font-inter, 'Inter'), system-ui, sans-serif;
 
   /* ══ 1. PRIMITIVE ═══════════════════════════════════════════════════════ */
 
@@ -27,7 +27,7 @@
   --color-grey-99: #fdfcfc;   /* eggshell */
   --color-grey-95: #f5f3f1;   /* warm taupe */
   --color-grey-91: #ebe8e4;   /* stone */
-  --color-grey-82: #d7d2cc;   /* pill edge */
+  --color-grey-82: #d7d2cc;   /* control edge */
   --color-grey-50: #878179;   /* field edge (3:1) */
   --color-grey-43: #6f6a63;   /* smoke */
   --color-grey-41: #6b6a68;
@@ -35,6 +35,7 @@
   --color-black: #000000;     /* ink */
   --color-red: #e8302a;       /* Kebenaran red */
   --color-red-dark: #c8211c;
+  --color-red-deep: #8a1813;  /* the accent: darker than the Palsu red so the two never compete (9.2:1 on eggshell) */
   --color-blue: #3a46f5;      /* spark: Makluman verdict dot, AIFA avatar only — never focus or links */
   --color-azure: #2f5fd0;
   --color-green: #1fa463;
@@ -50,7 +51,7 @@
   --color-muted-strong: var(--color-grey-91);      /* inset, dividers, disabled fill */
   --color-text-secondary: var(--color-grey-25);    /* strong body text */
   --color-muted-foreground: var(--color-grey-43);  /* muted text, eyebrows, icons, placeholders */
-  --color-border: var(--color-grey-82);            /* pill & card edges */
+  --color-border: var(--color-grey-82);            /* control & card edges */
   --color-border-strong: var(--color-grey-50);     /* field border, outline button */
   --color-primary: var(--color-black);             /* primary action fill */
   --color-primary-hover: var(--color-grey-25);
@@ -70,6 +71,12 @@
   --color-chart-track: var(--color-muted-strong);  /* meter track */
   --color-brand: var(--color-red);                 /* logo, sphere — never actions */
   --color-brand-strong: var(--color-red-dark);
+  /* The red accent (design.md § 2): marks and labels, never a button or a field. One deep red,
+     clearly darker than the Palsu verdict red (ΔE 25 from its text), so an accent never reads as a verdict. */
+  --color-accent-red: var(--color-red-deep);
+  --color-indicator: var(--color-accent-red);      /* 2px line under a nav link or tab: hover and current page */
+  --color-eyebrow: var(--color-accent-red);        /* section eyebrow text and its edge (9.2:1) */
+  --color-assistant: var(--color-accent-red);      /* the Tanya AIFA orb (white icon on it: 9.5:1) */
   --color-brand-spark: var(--color-blue);          /* decorative spark */
   --color-hairline: rgba(0, 0, 0, .05);
   --color-hairline-strong: rgba(0, 0, 0, .08); /* edge that lifts a small logo off a photo */
@@ -80,7 +87,7 @@
   --color-accent: var(--color-muted);              /* hover surface for quiet controls */
   --color-disabled: var(--color-muted-strong);
   --color-disabled-foreground: var(--color-muted-foreground);
-  --color-surface-overlay: color-mix(in srgb, var(--color-card) 90%, transparent); /* pills over photos */
+  --color-surface-overlay: color-mix(in srgb, var(--color-card) 90%, transparent); /* labels over photos */
   --color-surface-media: var(--color-black);       /* behind photos and video, dark feature stages */
   --color-scrim: color-mix(in srgb, var(--color-foreground) 60%, transparent); /* backdrop behind every modal */
 
@@ -95,10 +102,10 @@
   --color-verdict-waspada-dot: var(--color-amber);
 
   /* ── Font weight — every headline (Display & Heading) is medium ───────── */
-  --font-weight-regular: 400;  /* body; display via --font-weight-display */
-  --font-weight-medium: 500;   /* EVERY heading (H1→card title), labels, small text */
-  --font-weight-display: var(--font-weight-regular); /* stat numbers only */
-  --font-weight-semibold: 600; /* verdict */
+  --font-weight-regular: 400;  /* body, lead */
+  --font-weight-medium: 500;   /* labels: buttons, nav, chips, eyebrows; small text */
+  --font-weight-semibold: 600; /* EVERY heading (H1→card title), statistics, verdict words */
+  --font-weight-display: var(--font-weight-semibold); /* stat numbers */
 
   /* ── Font size ─────────────────────────────────────────────────────────
      Only the steps the type roles use. Components never read these;
@@ -119,7 +126,7 @@
   --leading-heading: 1.2;   /* every heading, title, intro and stat */
   --leading-body: 1.5;      /* every paragraph, label and small text */
 
-  /* ── Letter spacing — Manrope is spaced well as drawn: 0 everywhere.
+  /* ── Letter spacing — Inter is spaced well as drawn: 0 everywhere.
      Only UPPERCASE small labels (eyebrow, verdict) get tracking, because
      capitals set at default spacing look cramped at 13px. ───────────────── */
   --tracking-label: .04em;   /* UPPERCASE labels only */
@@ -147,12 +154,15 @@
   --spacing-120: 120px;
 
   /* ── Radius ────────────────────────────────────────────────────────────── */
+  /* Firm corners on the shadcn/ui scale (design.md § 4): 6 for what you press and read as a label,
+     12 / 16 for what holds content. Read through the shape roles below. */
   --radius-sm: 4px;
-  --radius-input: 8px;
-  --radius-md: 12px;    /* thumbnails, media, dropdown */
-  --radius-card: 20px;  /* cards, stages, panels */
-  --radius-lg: 24px;    /* feature card, hero stage */
-  --radius-full: 9999px; /* every button, tab, chip, search */
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-card: var(--radius-12);  /* cards, stages, panels, tables */
+  --radius-full: 9999px; /* true circles only, and the Tanya AIFA pill */
 
   /* ── Shadow — elevation comes from tone, not shadow ───────────────────── */
   --shadow-float: 0 0 0 .5px rgba(0, 0, 0, .2), 0 8px 24px rgba(0, 0, 0, .12); /* floating only */
@@ -168,6 +178,7 @@
   --color-folder-glow: color-mix(in srgb, var(--color-foreground-inverse) 10%, transparent);
   --color-folder-label: rgb(0 0 0 / .55);
   --color-tile: var(--color-card);             /* every file-type tile: white, the icon carries the colour */
+  --shadow-search: 0 1px 2px rgb(0 0 0 / .04), 0 6px 20px rgb(0 0 0 / .07); /* the primary search: a soft lift so it stands out on the canvas */
   --shadow-tile: 0 0 0 .5px rgb(0 0 0 / .08), 0 12px 32px rgb(0 0 0 / .14); /* soft lift for a white tile */
 
   /* ── Motion (docs/design.md §6: purposeful, ease-out, 150–600ms) ────────── */
@@ -198,19 +209,19 @@
      Body, label and small roles stay fixed: reading text should not shrink. */
   --text-display: clamp(var(--text-32), 25.37px + 1.768vw, var(--text-48));  /* page H1 only · 32→48 */
   --text-display--line-height: var(--leading-heading);
-  --text-display--font-weight: var(--font-weight-medium);
+  --text-display--font-weight: var(--font-weight-semibold);
 
   --text-heading-lg: clamp(var(--text-28), 24.69px + 0.884vw, var(--text-36)); /* section H2 · 28→36 */
   --text-heading-lg--line-height: var(--leading-heading);
-  --text-heading-lg--font-weight: var(--font-weight-medium);
+  --text-heading-lg--font-weight: var(--font-weight-semibold);
 
   --text-heading: clamp(var(--text-20), 18.34px + 0.442vw, var(--text-24));   /* panel/feature H3 · 20→24 */
   --text-heading--line-height: var(--leading-heading);
-  --text-heading--font-weight: var(--font-weight-medium);
+  --text-heading--font-weight: var(--font-weight-semibold);
 
   --text-title: clamp(var(--text-18), 17.17px + 0.221vw, var(--text-20));     /* card titles · 18→20 */
   --text-title--line-height: var(--leading-heading);
-  --text-title--font-weight: var(--font-weight-medium);
+  --text-title--font-weight: var(--font-weight-semibold);
 
   --text-intro: clamp(var(--text-20), 18.34px + 0.442vw, var(--text-24));     /* one big statement per page (Figma Body/24 Large) · 20→24 */
   --text-intro--line-height: var(--leading-heading);
@@ -264,10 +275,10 @@
   --size-control-lg: clamp(var(--spacing-44), 42.34px + 0.442vw, var(--spacing-48)); /* lg · 44 → 48 · carousel controls, a page's main action */
   --size-control-xl: clamp(var(--spacing-48), 44.69px + 0.884vw, var(--spacing-56)); /* xl · 48 → 56 · the primary search only */
   --size-hit-area: var(--spacing-44);           /* minimum touch target */
-  /* Badge scale (non-interactive pills: Badge, Verdict) — fixed, they are text, not targets */
+  /* Badge scale (non-interactive labels: Badge, Verdict) — fixed, they are text, not targets */
   --size-badge-sm: var(--spacing-20);           /* sm · 12px caption text */
   --size-badge: var(--spacing-24);              /* md (default) · 13px badge text */
-  --size-badge-lg: var(--spacing-32);           /* lg · 14px text, Verdict pill */
+  --size-badge-lg: var(--spacing-32);           /* lg · 14px text, Verdict label */
   /* Icons: five sizes, named in <Icon size="…"> too. Pick by job, not by eye. */
   --size-icon-sm: 14px;      /* sm: inside badges and 12–13px meta */
   --size-icon: 16px;         /* md (default): next to a label, inside buttons */
@@ -323,30 +334,32 @@
   --gap-block: clamp(var(--spacing-24), 17.37px + 1.768vw, var(--spacing-40)); /* section heading → its content · 24 → 40 */
 
   /* ── Card size: padding and radius always travel together ─────────────
-     sm  card narrower than ~280px (flip card, news card)   16 · radius 20
-     md  DEFAULT, any card in a grid                         24 · radius 20
-     lg  feature card, modal, panel, ≥ half the row         32→24 · radius 24
+     sm  card narrower than ~280px (flip card, news card)   16 · radius 12
+     md  DEFAULT, any card in a grid                         24 · radius 12
+     lg  feature card, modal, panel, ≥ half the row         32→24 · radius 16
      A full-screen modal on a phone uses sm (= the 16px page gutter). */
   --pad-card-sm: var(--spacing-16);
   --pad-card: var(--spacing-24);
   --pad-card-lg: clamp(var(--spacing-24), 20.69px + 0.884vw, var(--spacing-32)); /* 24 at 375 → 32 at 1280 */
-  --radius-card-lg: var(--radius-lg);
+  --radius-card-lg: var(--radius-16);
 
   /* ══ 2. SEMANTIC — shape, borders, focus, effects ═══════════════════════ */
   /* Shape roles. Change one line here to reshape that role in every product.
-     control = anything you press · badge = non-interactive pill labels ·
+     control = anything you press · badge = non-interactive labels ·
      --radius-full stays for true circles only (avatars, dots, round icons, progress tracks). */
-  --radius-control: var(--radius-full);         /* every button, chip, tab, search, icon button, carousel control */
-  --radius-badge: var(--radius-full);           /* Badge, Verdict and other static pill labels */
-  --radius-field: var(--radius-input);          /* rectangular inputs */
-  --radius-menu: var(--radius-md);
-  --radius-menu-item: var(--radius-input);
-  --radius-media: calc(var(--radius-card) - var(--spacing-8)); /* media inset 8px in a card: nested radius = card − inset (20 − 8 = 12) */
+  --radius-control: var(--radius-6);            /* every button, chip, tab, search, icon button, carousel control */
+  --radius-badge: var(--radius-6);              /* Badge, Verdict and other static labels */
+  --radius-field: var(--radius-6);              /* inputs, selects, textareas: the same corner as a button */
+  --radius-menu: var(--radius-8);
+  --radius-menu-item: var(--radius-sm);
+  --radius-media: var(--radius-8);              /* photos inside a card: 12 − 4, a step under the card */
+  --radius-floating: var(--radius-full);        /* the one pill: Tanya AIFA, floating apart from the page */
+  --indicator-width: var(--spacing-2);          /* the red current-page line (nav, tab, sidebar) */
   --radius-tail: var(--radius-sm);              /* chat bubble corner on the speaker's side */
   --radius-check: var(--radius-sm);             /* checkbox corners (a radio is a circle) */
 
   --border-width: 1px;          /* cards, panels, menus, fields, dividers */
-  --border-width-hairline: .5px; /* small pills and chips (Figma "pill edge") */
+  --border-width-hairline: .5px; /* small labels and chips (Figma "pill edge") */
   --underline-thickness: var(--border-width);   /* every text underline */
   --underline-offset: var(--spacing-4);         /* every text underline */
   --focus-ring-width: 2px;
@@ -354,7 +367,7 @@
   --focus-ring-color: var(--color-ring);
   --focus-ring-color-inverse: var(--color-foreground-inverse); /* on photos and dark surfaces */
 
-  --blur-overlay: 10px;                         /* pills over photos */
+  --blur-overlay: 10px;                         /* labels over photos */
   --press-scale: .97;                           /* :active feedback */
   --transition-colors:
     background-color var(--duration-fast) var(--ease-out),

@@ -3,7 +3,8 @@
 import { useRef } from 'react';
 
 /**
- * Tabs — segmented pill control.
+ * Tabs — mode="tabs": a line of tabs with the red indicator under the selected one;
+ *        mode="toggle": a segmented control.
  * Controlled: pass `items` [{ value, label, title?, lang? }], `value` and `onChange`.
  *
  * mode="tabs"   (default) role=tablist/tab, for switching views; arrow keys move

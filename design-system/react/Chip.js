@@ -1,5 +1,5 @@
 /**
- * Chip — taupe pill for suggestions and filters.
+ * Chip — taupe chip for suggestions and filters.
  *   href:    renders a link
  *   pressed: makes it a toggle (aria-pressed); selected = ink fill
  *   dot:     verdict key (palsu | penjelasan | waspada | makluman) for a filter dot

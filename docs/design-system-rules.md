@@ -12,7 +12,7 @@ and these docs. The Paper file is no longer a reference — its canvas does not
 match the current design, so never copy values or layouts from it.
 
 Stack: Next.js 16 (App Router, static export), React 19, JavaScript, plain CSS
-(no Tailwind), Lucide icons, Manrope only.
+(no Tailwind), Lucide icons, Inter only.
 
 ---
 
@@ -39,7 +39,7 @@ Decision guide:
 | Type roles | `--text-display · heading-lg · heading · title · intro · article · body · body-sm · label · label-sm · eyebrow · badge · verdict · caption · stat`, each with `--line-height`, and where it applies `--font-weight` / `--letter-spacing` (Tailwind v4 shape: `--text-label--line-height`) |
 | Size | `--size-control-sm · control · control-lg · control-xl` (fluid control scale, below) `· hit-area (44) · badge-sm (20) · badge (24) · badge-lg (32) · icon-sm/icon/icon-lg/icon-xl · dot · textarea · menu (220) · menu-lg (260)` |
 | Space roles | Content: `--gap-inline · gap-text · gap-group · gap-cards · gap-block`, cards: `--pad-card-sm · pad-card · pad-card-lg`; controls: `--space-control-x-sm · control-x · control-x-lg` (fluid) `· field-x · badge-x-sm/-x/-x-lg · inline-tight · stack · segment`; page: `--space-page-x · section · page-top` |
-| Shape | `--radius-control (pill) · badge (pill) · field (8) · menu · menu-item · media (card − 8 = 12) · card (20) · card-lg (24) · tail (4, chat bubble corner)`; `--radius-full` for true circles only |
+| Shape | `--radius-badge (6) · control (6) · field (6) · menu (8) · menu-item (4) · check (4) · media (8) · card (12) · card-lg (16) · tail (4, chat bubble corner) · floating (pill, Tanya AIFA only)`; `--radius-full` for true circles only |
 | Focus & effects | `--border-width · underline-thickness · underline-offset · focus-ring-width · focus-ring-offset · focus-ring-color · blur-overlay · press-scale · transition-colors · shadow-*` |
 | Motion | `--duration-fast/base/slow/slower · ease-out/in-out/emphasized` |
 
@@ -65,14 +65,14 @@ queries**: components write `font-size: var(--text-heading)` and get the right
 size on every screen. Body, label and small roles are fixed on purpose.
 
 **Font weight — headings vs text:**
-`500` every heading (display H1, section H2, heading, title), intro, labels and
-small text · `400` body, article and stat numbers · `600` verdict only. Headings
-stand apart from body by weight as well as size. Never set a weight on a heading
+`600` every heading (display H1, section H2, heading, title), stat numbers and the
+verdict word · `500` intro, labels (buttons, nav, chips, eyebrows) and small text ·
+`400` body, lead and article. Headings stand apart from body by weight as well as size. Never set a weight on a heading
 by hand; use the role's `--font-weight`.
 
 **Line-height:** only two — `1.2` for every heading, title, intro and stat;
 `1.5` for everything else.
-**Tracking:** `0` everywhere (Manrope is spaced well as drawn). Only UPPERCASE
+**Tracking:** `0` everywhere (Inter is spaced well as drawn). Only UPPERCASE
 labels (eyebrow, verdict) use `--tracking-label` (.04em). Lint enforces this.
 
 **Paragraph rule in one sentence:** all text is 16; the exceptions are the
@@ -98,7 +98,7 @@ controls and a desktop keeps the full size, with no breakpoints.
   to `--size-hit-area` whenever they draw shorter (sm everywhere, md on a phone).
   A hand-built control below 44 adds the same pseudo-element.
 - **Badges are not controls.** `Badge` and `Verdict` use the fixed badge scale:
-  `sm` 20 (12px text) · `md` 24 (default, 13px) · `lg` 32 (14px, the Verdict pill).
+  `sm` 20 (12px text) · `md` 24 (default, 13px) · `lg` 32 (14px, the Verdict label).
 - **Nested controls are derived, never set by hand:** the search button is
   `search height − 2 × (inset + border)`; a tab is `track − 2 × (segment + border)`.
 - Never write a control height in px in `global.css`; take a `--size-control-*` token.
@@ -120,24 +120,26 @@ Ask "what is the relationship between these two things?", never "16 or 24?".
 
 | Card | Padding | Radius | When |
 |---|---|---|---|
-| `sm` | `--pad-card-sm` 16 | `--radius-card` 20 | narrower than ~280px: flip card, news card, poster tile |
-| `md` | `--pad-card` 24 | `--radius-card` 20 | **default**, any card in a grid |
-| `lg` | `--pad-card-lg` 32 → 24 fluid | `--radius-card-lg` 24 | feature card, modal, panel, a card ≥ half the row |
+| `sm` | `--pad-card-sm` 16 | `--radius-card` 12 | narrower than ~280px: flip card, news card, poster tile |
+| `md` | `--pad-card` 24 | `--radius-card` 12 | **default**, any card in a grid |
+| `lg` | `--pad-card-lg` 32 → 24 fluid | `--radius-card-lg` 16 | feature card, modal, panel, a card ≥ half the row |
 
 Four rules:
 1. **Between groups ≥ 2× inside a group** (8 → 16). The page keeps one ratio on every screen:
    between sections ≈ 3× heading → content; between cards < heading → content.
 2. **Inside a card, every gap ≤ the card padding**, so the content belongs to its
    container. A column gutter inside a card equals the card padding.
-3. **Nested radius = outer − inset**: media inset 8px in a 20px card gets 12.
-   Full-bleed media inherits the card radius through `overflow: hidden`.
+3. **Nested radius**: media inside a card sits one step under the card, so it takes
+   `--radius-media` (8) inside a 12px card. Full-bleed media inherits the card radius through
+   `overflow: hidden`.
 4. **Pick the shape by role, never by look.** `--radius-control` for anything you
-   press (buttons, chips, tabs, search, icon buttons, carousel controls, round social
-   buttons); `--radius-badge` for static pill labels (Badge, Verdict, photo pills);
-   `--radius-full` only for true circles (avatars, dots, decorative icon discs,
-   progress tracks). Both roles are pills today, but a rebrand changes each with one
-   line in tokens.css, so a control written with `--radius-full` would be left behind.
-   Cards are never pills; `--radius-media` follows `--radius-card` by itself.
+   press (buttons, chips, tabs, search, icon buttons, carousel controls, social
+   buttons); `--radius-badge` for static labels (Badge, Verdict, photo labels);
+   `--radius-full` only for true circles (avatars, dots, radio, switch, decorative icon
+   discs, progress tracks); `--radius-floating` for the Tanya AIFA pill and nothing
+   else. A rebrand changes each role with one line in tokens.css, so a control written
+   with `--radius-full` would be left behind (this is how the Dec 2026 move from pills
+   to 6px corners was one edit).
 
 Exceptions: a full-screen modal on a phone uses `sm` (= the 16px page gutter).
 Hero stages (`.about-hero-card`) are layout, not cards: they use section spacing.
@@ -238,7 +240,7 @@ Easing `--ease-out` by default. Ambient loops
 4. Icons: Lucide only, always through `design-system/react/Icon.js`.
 5. No `rem` (the root is 62.5% and the CSS is reused in the extension).
 6. Font weights only from `--font-weight-*`; nothing above 600.
-7. Manrope only (`--font-sans`).
+7. Inter only (`--font-sans`).
 8. No `transition: all`.
 9. No `rgb()` / `rgba()` / `hsl()` outside `tokens.css` (masks excepted).
 10. Press feedback on `:active` is `var(--press-scale)`, never a number.
@@ -257,12 +259,12 @@ Import from `@sebenarnya/design-system` in other products, `@/components/ui` in 
 | Icon-only action | `IconButton` | `label` is required (becomes `aria-label`). Default variant outline. |
 | Suggestion / filter | `Chip`, `ChipRow` | `size`: sm · md (default) · lg. `pressed` makes it a toggle (`aria-pressed`). `dot="palsu"` adds a verdict dot. |
 | Static label | `Badge` | variant muted · outline · media · eyebrow; size sm (20) · md (24, default) · lg (32). Not clickable. |
-| Section eyebrow (label above a section heading) | `Badge variant="eyebrow"` | 13px regular, smoke text (`--color-muted-foreground`), no fill, soft 1px edge (35% of the text colour); the one eyebrow style on every page. On a dark card set `--badge-fg` to an inverse tier. |
+| Section eyebrow (label above a section heading) | `Badge variant="eyebrow"` | 13px medium, maroon text (`--color-eyebrow`), no fill, soft 1px edge (35% of the text colour); the one eyebrow style on every page. On a dark card set `--badge-fg` to an inverse tier. Never above or beside a verdict. |
 | Verdict | `Verdict` | Always dot + word (+ agency). variant pill (lg badge 32) · overlay (on photos, 24) · tint (24) · plain (inherits colour). tone default · single. |
-| Segmented / language | `Tabs` | `mode="tabs"` (tablist, arrow keys) or `mode="toggle"` (aria-pressed). |
-| Search | `SearchField` | size lg (default, xl 48 → 56 + "Semak") · md (44 → 48) · sm (40 → 44). `buttonLabel={null}` for live filtering. |
+| Tabs / segmented / language | `Tabs` | `mode="tabs"` (tablist, arrow keys): labels on a hairline; the red indicator shows under a tab on hover and stays under the selected one. `mode="toggle"` (aria-pressed): segmented, selected lifts to white. |
+| Search | `SearchField` | size lg (default, xl 48 → 56 + "Semak"): soft `--color-border` edge + `--shadow-search`, submit 4px inside. md (44 → 48) · sm (40 → 44): field edge, no shadow. `buttonLabel={null}` for live filtering. |
 | Form | `Field` + `Input` / `Textarea` / `Select` | Field wires id, `aria-invalid`, `aria-describedby`. `pill` for toolbar fields. `size` sm · md (default) · lg on Input and Select. |
-| Navigation | `NavLink`, `DropdownMenu` | `current` sets `aria-current="page"`. |
+| Navigation | `NavLink`, `DropdownMenu` | `current` sets `aria-current="page"`: medium weight + the 2px red indicator (`--color-indicator`) under the label. Hover shows the same line; no fill in any state. In a vertical list (mobile menu) the line moves to the left. |
 | Icon | `Icon` | 1.75px stroke, `currentColor`, `aria-hidden`. |
 
 **Dashboard components** (CMS, extension, tools). Native elements, no Radix; API mirrors shadcn/ui.
@@ -290,7 +292,7 @@ Import from `@sebenarnya/design-system` in other products, `@/components/ui` in 
 | One measure over time | `BarChart` | Monochrome, ≤24px columns 2px apart, hairline grid, latest value labelled, hover tooltip, screen-reader table. ≤ ~31 columns; aggregate beyond. Two measures with different scales: two charts, never a second axis. |
 | A short task in a window (edit a title) | `Dialog` | Native `<dialog>` on the shared `.ui-modal` surface. `title`, `description`, `footer`, size sm (400) · md (520) · lg (720). Escape, the X or a scrim click close it; `busy` blocks closing while saving. First focus: the control with `data-autofocus`, else the first control. |
 | A decision before an action (padam, terbit) | `ConfirmDialog`, or `await confirmDialog({…})` with `<ConfirmDialogHost />` once | `role="alertdialog"`: no X, no scrim close; Escape = Batal. `onConfirm` may return a promise: the button shows `pendingLabel`, the dialog closes on success and shows the error on failure. `variant="destructive"` adds the warning mark and starts focus on Batal. **The action button is never red** (design.md): say the verb ("Padam", not "Ya"). |
-| Frame of a tool | `AppShell` + `Sidebar` (`SidebarHeader` `SidebarContent` `SidebarGroup` `SidebarItem` `SidebarFooter`) + `Topbar` + `SidebarTrigger` + `PageContent` + `PageHeader` | Compact by default. Sidebar `--size-sidebar`; items take the control shape, current page = muted fill + medium, `count` for numbers to act on. ≤900: drawer (trigger opens; Escape, scrim or a link closes; focus moves in and back; page inert). One `PageHeader` per page: title (`heading` role), one-line description, main actions. |
+| Frame of a tool | `AppShell` + `Sidebar` (`SidebarHeader` `SidebarContent` `SidebarGroup` `SidebarItem` `SidebarFooter`) + `Topbar` + `SidebarTrigger` + `PageContent` + `PageHeader` | Compact by default. Sidebar `--size-sidebar`; items take the control shape, current page = muted fill + medium (no red line: the CMS is another product), `count` for numbers to act on. ≤900: drawer (trigger opens; Escape, scrim or a link closes; focus moves in and back; page inert). One `PageHeader` per page: title (`heading` role), one-line description, main actions. |
 
 A page-specific class may position a component (`margin`, `grid-area`,
 `align-self`). It must not restyle it (colour, height, radius, font). If a

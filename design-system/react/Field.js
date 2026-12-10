@@ -50,7 +50,7 @@ export function Field({ label, required, hint, error, hideLabel = false, classNa
 
 const fieldSize = (base, size) => (size === 'sm' || size === 'lg' ? ` ${base}--${size}` : '');
 
-/** Input — `pill` for toolbar/search-style fields, `icon` for a leading Lucide icon, `size` sm · md (default) · lg. */
+/** Input — `pill` gives toolbar/search fields the control corner (kept for compatibility; today it equals the field corner), `icon` for a leading Lucide icon, `size` sm · md (default) · lg. */
 export function Input({ pill = false, icon, size = 'md', className = '', ...props }) {
   const input = (
     <input className={`ui-input${pill ? ' ui-input--pill' : ''}${fieldSize('ui-input', size)} ${className}`.trim()} {...props} />

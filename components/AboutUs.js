@@ -322,7 +322,7 @@ function NewsMarquee({ rows }) {
                       >
                         <img src={n.image} alt={copy === 0 ? n.alt : ''} loading="lazy" draggable="false" />
                         <span className="marquee-card__body">
-                          <Badge className="marquee-card__tag">{n.tag}</Badge>
+                          <Badge className="marquee-card__tag" size={n.title ? undefined : 'sm'}>{n.tag}</Badge>
                           {n.title && <span className="marquee-card__title">{n.title}</span>}
                         </span>
                       </button>
