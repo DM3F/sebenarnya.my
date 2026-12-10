@@ -48,12 +48,14 @@ export const claimLink = { label: 'Salur Kepada Kami', href: '/submit-claim/' };
 // Five cards, one per platform (components/Stories.js, elastic gallery).
 // `platform` = id in `socialLinks` (icon + label); `href` = the post or profile;
 // `image` + `alt` = the cover; `date` is optional (omit for a profile link).
-// Pop-up preview (components/SocialPeek.js): `video` = local clip, else `embed` = the platform's
+// Pop-up preview (components/usePeek.js) and the Utama band slides (components/LatestBand.js, which
+// autoplay `video` muted or the `embed` while the slide is shown; `still` keeps the image there):
+// `video` = local clip, else `embed` = the platform's
 // official embed URL (loaded only when the pop-up opens), else the cover image.
 export const stories = [
   {
     platform: 'instagram',
-    title: 'Sebelum kongsi, tanya AIFA dahulu',
+    title: 'Haa sebelum share, tanya AIFA dulu!',
     summary: 'WhatsApp AIFA di 03-8688 7997 atau layari Sebenarnya.my. AIFA akan semak dan jawab guna sumber yang sahih.',
     date: '7 Ogo 2025',
     href: 'https://www.instagram.com/reel/DNCUauizeUu/',
@@ -78,6 +80,7 @@ export const stories = [
     date: '12 Jun 2025',
     href: 'https://x.com/sebenarnyaMY/status/1933107075279966676',
     embed: 'https://platform.twitter.com/embed/Tweet.html?id=1933107075279966676&dnt=true&lang=ms',
+    still: true, // band slide shows the infographic; the pop-up loads the post
     image: withBase('/images/stories/x-aifa.jpg'),
     alt: 'Infografik empat langkah semak maklumat dengan AIFA melalui WhatsApp 03-8688 7997',
   },
@@ -87,7 +90,7 @@ export const stories = [
     summary: 'Video terkini daripada @sebenarnyamy. Tidak pasti, jangan kongsi.',
     date: '14 Sep 2025',
     href: 'https://www.tiktok.com/@sebenarnyamy/video/7549728480137596167',
-    embed: 'https://www.tiktok.com/embed/v2/7549728480137596167',
+    embed: 'https://www.tiktok.com/player/v1/7549728480137596167?description=0&music_info=0&rel=0&loop=1',
     image: withBase('/images/about/galeri-4.jpg'),
     alt: 'Lelaki tersenyum sambil memegang telefon',
   },
@@ -243,43 +246,18 @@ export const viewership = {
 /* About us page (app/about-us) */
 const aboutImg = (name) => withBase(`/images/about/${name}`);
 
-// Utama › "Kenali Sebenarnya.my" (components/KenaliSebenarnya.js, Figma 49-12681). Real milestones only:
-// WSIS Prizes 2026 Champion (July 2026, Media category, Action Line C9), the one-stop verification
-// hub since March 2017 ("Tidak Pasti, Jangan Kongsi"), AIFA on WhatsApp and the portal, Telegram and
-// social media channels.
-export const kenali = {
-  eyebrow: 'Tentang kami',
-  title: 'Kenali Sebenarnya.my',
-  lead: 'Saluran semakan, jawapan yang jelas dan pengiktirafan dunia, dalam satu pandangan.',
-  channels: {
-    title: 'Ikuti kami di media sosial',
-    text: 'Klik logo untuk melihat perkongsian terkini kami.',
-    items: [
-      { label: 'WhatsApp AIFA', value: '03-8688 7997' },
-      { label: 'Telegram', value: 'Saluran makluman rasmi' },
-      { label: 'Bahasa AIFA', value: 'BM · EN · 中文 · தமிழ்' },
-    ],
-  },
-  hub: {
-    eyebrow: 'Sejak Mac 2017',
-    title: 'Pusat sehenti pengesahan maklumat rasmi',
-    text: 'Kenyataan rasmi agensi kerajaan di satu tempat, bersama kempen “Tidak Pasti, Jangan Kongsi”.',
-    value: 4135,
-    unit: 'artikel semakan',
-    chartTitle: 'Peratus artikel mengikut keputusan', // shares are computed from `articles` (KenaliSebenarnya.js)
-  },
-  award: {
-    image: aboutImg('news-wsis-champion.jpg'),
-    alt: 'Wakil Malaysia memegang sijil WSIS Prizes 2026 di pentas Forum WSIS, Geneva',
-    eyebrow: 'WSIS Prizes 2026 · Geneva',
-    title: 'Sebenarnya.my Diiktiraf di WSIS Prizes 2026',
-    text: [
-      'Sebenarnya.my, portal semakan fakta rasmi Malaysia yang dibangunkan oleh MCMC, dinamakan',
-      'bagi kategori Media (Action Line C9) di Geneva, Switzerland pada Julai 2026.',
-    ],
-    strong: 'Champion Project di WSIS Prizes 2026',
-    more: 'Pengiktirafan ini mencerminkan komitmen berterusan MCMC dalam memperkukuh kepercayaan digital melalui penyampaian maklumat sahih, semakan fakta yang berwibawa serta kerjasama strategik dengan agensi kerajaan bagi membendung penyebaran maklumat palsu.',
-  },
+// Utama › WSIS card and first slide of the band between the article blocks (components/LatestBand.js):
+// WSIS Prizes 2026 Champion, July 2026, Media category, Action Line C9.
+export const award = {
+  image: aboutImg('news-wsis-champion.jpg'),
+  alt: 'Wakil Malaysia memegang sijil WSIS Prizes 2026 di pentas Forum WSIS, Geneva',
+  eyebrow: 'WSIS Prizes 2026 · Geneva',
+  title: 'Sebenarnya.my Diiktiraf di WSIS Prizes 2026',
+  text: [
+    'Sebenarnya.my, portal semakan fakta rasmi Malaysia yang dibangunkan oleh MCMC, dinamakan',
+    'bagi kategori Media (Action Line C9) di Geneva, Switzerland pada Julai 2026.',
+  ],
+  strong: 'Champion Project di WSIS Prizes 2026',
 };
 
 // Hero: photo card with "Ikuti kami" + social icons on top, title and lead at the bottom.

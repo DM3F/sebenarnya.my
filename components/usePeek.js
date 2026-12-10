@@ -2,20 +2,19 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Calendar, X } from 'lucide-react';
-import { Icon } from '@/components/ui';
-import { Button, IconButton } from '@/components/ui';
+import { Button, Icon, IconButton } from '@/components/ui';
 import { socialLinks, stories } from '@/data/content';
 
 const platforms = Object.fromEntries(socialLinks.map((p) => [p.id, p]));
 
 /**
- * SocialPeek — a row of platform logos; each opens a modal "sneak peek" of that
- * platform's latest post: badge, date, title, summary, the video (local clip or the
- * platform's own embed) and a link out. Native <dialog>: dark backdrop, Escape and
- * backdrop click close it, focus goes back to the logo that opened it.
- * Embeds mount only while open, so nothing third-party loads until asked for.
+ * usePeek — the "sneak peek" pop-up for a platform's latest post: badge, date, title, summary,
+ * the video (local clip or the platform's own embed) and a link out. `open(i, event)` shows
+ * stories[i]; render `dialog` once. Native <dialog>: dark backdrop, Escape and backdrop click
+ * close it, focus goes back to whatever opened it. Embeds mount only while open, so nothing
+ * third-party loads until asked for.
  */
-export default function SocialPeek({ className = '' }) {
+export function usePeek() {
   const [active, setActive] = useState(null); // index into stories, or null
   const dialogRef = useRef(null);
   const triggerRef = useRef(null);
@@ -47,27 +46,7 @@ export default function SocialPeek({ className = '' }) {
     setActive(i);
   };
 
-  return (
-    <>
-      <ul className={`social-peek ${className}`.trim()} aria-label="Pratonton media sosial">
-        {stories.map((s, i) => {
-          const p = platforms[s.platform];
-          return (
-            <li key={s.platform}>
-              <button
-                type="button"
-                className={`social-peek__logo social-peek__logo--${s.platform}`}
-                aria-label={`Pratonton ${p.label}: ${s.title}`}
-                aria-haspopup="dialog"
-                onClick={(e) => open(i, e)}
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={p.icon} /></svg>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-
+  const dialog = (
       <dialog
         tabIndex={-1}
         ref={dialogRef}
@@ -132,6 +111,7 @@ export default function SocialPeek({ className = '' }) {
           </div>
         )}
       </dialog>
-    </>
   );
+
+  return { open, dialog };
 }

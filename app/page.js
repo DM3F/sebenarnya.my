@@ -4,7 +4,6 @@ import Carousel from '@/components/Carousel';
 import LatestGrid from '@/components/LatestGrid';
 import Footer from '@/components/Footer';
 import Viewership from '@/components/Viewership';
-import KenaliSebenarnya from '@/components/KenaliSebenarnya';
 import Collaborators from '@/components/Collaborators';
 import PageEnter from '@/components/PageEnter';
 
@@ -24,11 +23,8 @@ export default function HomePage() {
         {/* Agency logos: official statements come from these sources */}
         <Collaborators />
 
-        {/* Latest fact-checks */}
+        {/* Latest fact-checks: six, the award / social / process band, six more */}
         <LatestGrid />
-
-        {/* Kenali Sebenarnya.my: channels, verdicts, WSIS award, social previews */}
-        <KenaliSebenarnya />
 
         {/* Tentang ringkas: statement and stats — last, just before the footer */}
         <Viewership />
