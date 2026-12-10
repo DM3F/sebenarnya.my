@@ -1130,7 +1130,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   border-radius: inherit;
   box-shadow: var(--shadow-lift);
   opacity: 0;
-  transition: opacity var(--duration-base) var(--ease-out);
+  transition: opacity var(--duration-slow) var(--ease-out); /* the shadow settles a beat after the rise */
   pointer-events: none;
 }
 @media (hover: hover) and (pointer: fine) {
