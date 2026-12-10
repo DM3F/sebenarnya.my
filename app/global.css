@@ -1255,13 +1255,13 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
    between cells. Outer cell padding is pulled back so text lines up with the page gutter. */
 .articles-results { overflow: hidden; }
 .articles-grid {
-  /* Figma 109-709: three equal columns, 20px between rows and columns; a card is at most 462 wide
+  /* Figma 109-709: three equal columns, --gap-cards (16 → 24) between rows and columns; a card is at most 462 wide
      (photo 462 × 260), so the row stops growing past three of them */
   --card-max: 462px; /* ds-allow: card width from the design */
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--spacing-20); /* ds-allow: 20 between rows and columns, as specified for this grid */
-  max-width: calc(3 * var(--card-max) + 2 * var(--spacing-20));
+  gap: var(--gap-cards);
+  max-width: calc(3 * var(--card-max) + 2 * var(--gap-cards));
   margin: 0;
   padding: 0;
   list-style: none;
