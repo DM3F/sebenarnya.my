@@ -1279,7 +1279,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   padding-bottom: calc(var(--spacing-20) + var(--spacing-8));
   border: var(--border-width) solid var(--color-muted-strong);
   border-radius: var(--card-radius);
-  background: var(--color-muted);
+  background: var(--color-card);
 }
 /* Photo: 462 × 260, its top corners follow the card's (radius minus the 1px edge); the agency mark stays inside it */
 .articles-card__media {
