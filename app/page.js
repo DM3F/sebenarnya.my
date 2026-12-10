@@ -20,11 +20,11 @@ export default function HomePage() {
         {/* Carousel */}
         <Carousel />
 
-        {/* Agency logos: official statements come from these sources */}
-        <Collaborators />
-
         {/* Latest fact-checks: six, the award / social / process band, six more */}
         <LatestGrid />
+
+        {/* Agency logos: official statements come from these sources */}
+        <Collaborators />
 
         {/* Tentang ringkas: statement and stats — last, just before the footer */}
         <Viewership />

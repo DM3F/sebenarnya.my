@@ -3,10 +3,10 @@ import { Verdict } from '@/components/ui';
 import ShareButton from '@/components/ShareButton';
 import { articleStatus } from '@/data/content';
 import { withBase } from '@/lib/basePath';
-import { agencyInitials, articleHref, formatDate, readingMinutes } from '@/lib/articles';
+import { agencyInitials, articleHref, formatDate } from '@/lib/articles';
 
 // Fact-check card used on Artikel and on Utama › Semakan fakta terkini: photo with the agency mark,
-// share button, verdict + date + reading time, title.
+// share button, verdict + date, title.
 
 function AgencyAvatar({ agency }) {
   return (
@@ -36,12 +36,7 @@ export default function ArticleCard({ article, headingLevel = 3 }) {
       <div className="articles-card__body">
         <p className="articles-card__meta">
           <Verdict type={article.status} variant="tint" label={articleStatus[article.status]?.label} />
-          {/* date · reading time wrap as one unit, never leaving a dot at a line end */}
-          <span className="articles-card__when">
-            <time dateTime={article.date}>{formatDate(article.date)}</time>
-            <span aria-hidden="true">·</span>
-            <span>{readingMinutes(article)} minit bacaan</span>
-          </span>
+          <time dateTime={article.date} className="articles-card__when">{formatDate(article.date)}</time>
         </p>
         <Heading className="articles-card__title">
           <Link href={articleHref(article)} className="card-link">{article.title}</Link>

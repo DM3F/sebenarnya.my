@@ -114,7 +114,7 @@ Ask "what is the relationship between these two things?", never "16 or 24?".
 | Between groups inside a card | `--gap-group` | 16 | text ↔ actions, media ↔ body |
 | Between cards | `--gap-cards` | 16 → 24 fluid | every card grid and card row |
 | Section heading → content | `--gap-block` | 24 → 40 fluid | "Semakan fakta terkini" → its grid |
-| Between sections | `--space-section` | 64 → 120 fluid | page rhythm; related blocks (hero → carousel → agency logos) take half |
+| Between sections | `--space-section` | 48 → 72 fluid | page rhythm, the same step between every pair of sections; only the carousel hangs straight under the hero |
 
 **Card size decides padding and radius together** (one decision, two values):
 

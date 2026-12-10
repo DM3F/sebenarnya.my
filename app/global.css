@@ -53,13 +53,12 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
    content's width: wide tracks (carousels, logo ticker) scroll inside instead of widening the page */
 .main > * { box-sizing: border-box; width: 100%; min-width: 0; }
 
-/* Section rhythm (design.md §5): sections sit --space-section apart, 64 → 120 fluid. Each section
-   carries half of it above and below, so two neighbours add up to one full step (not two).
-   Heroes keep their own frame. On Utama the hero, carousel and agency logos are one group. */
+/* Section rhythm (design.md §5): every section sits one --space-section from the next, 48 → 72
+   fluid. Each section carries half of it above and below, so two neighbours add up to one full
+   step (not two). Heroes keep their own frame; the carousel hangs straight under the hero. */
 .main--roomy { --section-pad: calc(var(--space-section) / 2); row-gap: 0; padding-bottom: 0; }
 .main.main--roomy > :where(:not(.about-hero, .hero)) { padding-block: var(--section-pad); }
-.main.main--roomy > .hero-carousel { padding-block: 0; } /* sits right under the hero: one group */
-.main.main--roomy > .partners { padding-top: var(--section-pad); }
+.main.main--roomy > .hero-carousel { padding-top: 0; } /* one group with the hero above it */
 
 .container {
   max-width: var(--max-width);
@@ -373,9 +372,8 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .latest-checks__lead { margin: 0; color: var(--color-text-secondary); text-wrap: pretty; }
 
 /* Utama (components/LatestGrid.js, Figma 113-1180): six checks in the Artikel page's grid, the band,
-   six more. Head on the leading edge like the other home sections. Grids and band share one width
+   six more, straight under the carousel (no visible head). Grids and band share one width
    so every edge lines up; hairlines set the band off from the cards above and below. */
-.latest-grid .latest-checks__head { align-items: flex-start; margin-inline: 0; text-align: start; }
 .latest-grid__body { display: flex; flex-direction: column; gap: var(--gap-block); max-width: calc(3 * 462px + 2 * var(--gap-cards)); } /* ds-allow: three 462px cards, the Artikel grid's width */
 
 .latest-band {
@@ -406,8 +404,8 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .latest-band__award-text strong { font-weight: var(--font-weight-medium); color: var(--color-foreground-inverse); }
 
 /* Slides: a scroll-snap track, one slide per view, bars at the foot */
-.latest-band__slider { position: relative; min-width: 0; aspect-ratio: 656 / 408; overflow: hidden; border-radius: var(--radius-card); background: var(--color-muted-strong); }
-.latest-band__track { display: flex; height: 100%; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.latest-band__slider { position: relative; min-width: 0; overflow: hidden; border-radius: var(--radius-card); background: var(--color-muted-strong); } /* desktop: stretches to the band row, which the process accordion sets */
+.latest-band__track { position: absolute; inset: 0; display: flex; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
 .latest-band__track::-webkit-scrollbar { display: none; }
 .latest-band__slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
 .latest-band__slide img,
@@ -481,24 +479,57 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   background: var(--color-card);
 }
 .latest-band__process .latest-band__title { margin-top: var(--spacing-8); }
-.latest-band__steps { align-self: stretch; margin: var(--spacing-8) 0 0; padding: 0; list-style: none; counter-reset: none; }
+.latest-band__steps { align-self: stretch; margin: var(--spacing-8) 0 0; padding: 0; list-style: none; }
 .latest-band__steps li { border-top: var(--border-width) solid var(--color-border); }
-.latest-band__steps a {
-  display: flex;
-  align-items: baseline;
+.latest-band__steps li:last-child { border-bottom: var(--border-width) solid var(--color-border); }
+.latest-band__step-head { margin: 0; font: inherit; }
+.latest-band__step-head button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   gap: var(--gap-group);
-  padding-block: var(--spacing-10);
+  width: 100%;
+  min-height: var(--size-control);
+  padding: var(--spacing-8) 0;
+  border: 0;
+  background: none;
   color: var(--color-foreground);
+  font: inherit;
   font-size: var(--text-body-sm);
   line-height: var(--text-body-sm--line-height);
-  text-decoration: none;
-  transition: var(--transition-colors);
+  text-align: start;
+  cursor: pointer;
 }
-.latest-band__num { min-width: 3ch; color: var(--color-muted-foreground); font-variant-numeric: tabular-nums; }
+.latest-band__chevron { color: var(--color-muted-foreground); transition: rotate var(--duration-base) var(--ease-out), color var(--duration-fast) var(--ease-out); }
+.latest-band__steps li[data-open] .latest-band__chevron { rotate: 180deg; color: var(--color-foreground); }
 @media (hover: hover) and (pointer: fine) {
-  .latest-band__steps a:hover { text-decoration: underline; text-underline-offset: 3px; } /* ds-allow: underline offset */
+  .latest-band__step-head button:hover .latest-band__chevron { color: var(--color-foreground); }
+  .latest-band__step-head button:hover .latest-band__step-title { text-decoration: underline; text-decoration-thickness: var(--underline-thickness); text-underline-offset: var(--underline-offset); }
 }
-.latest-band__steps a:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-sm); }
+.latest-band__step-head button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-sm); }
+
+/* Panel: the row grows 0fr → 1fr (height without measuring), then the text fades and settles */
+.latest-band__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--duration-base) var(--ease-out); }
+.latest-band__steps li[data-open] .latest-band__panel { grid-template-rows: 1fr; }
+.latest-band__panel-inner { overflow: hidden; }
+.latest-band__panel p {
+  margin: 0;
+  padding: 0 var(--spacing-32) var(--spacing-12) 0;
+  color: var(--color-muted-foreground);
+  font-size: var(--text-body-sm);
+  line-height: var(--text-body-sm--line-height);
+  font-weight: var(--font-weight-light);
+  text-wrap: pretty;
+  opacity: 0;
+  translate: 0 calc(-1 * var(--spacing-4));
+  transition: opacity var(--duration-fast) var(--ease-out), translate var(--duration-fast) var(--ease-out);
+}
+.latest-band__steps li[data-open] .latest-band__panel p { opacity: 1; translate: none; transition-duration: var(--duration-base); transition-delay: 50ms; } /* ds-allow: text follows the row open by a beat */
+@media (prefers-reduced-motion: reduce) {
+  .latest-band__panel,
+  .latest-band__chevron { transition: none; }
+  .latest-band__panel p { translate: none; } /* the fade stays: change without movement */
+}
 
 /* Tablet: slides take the full row, award and stages share the next; phones stack all three */
 @media (max-width: 1100px) {
@@ -1190,13 +1221,11 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .count { display: inline-block; font-variant-numeric: proportional-nums; }
 .count.is-counting { min-width: var(--count-w, auto); font-variant-numeric: tabular-nums; }
 
-/* Agency logos: label block | endless ticker of white logo cards, hairline underneath */
+/* Agency logos: label block | endless ticker of white logo cards (the section rhythm sets it off) */
 .partners-inner {
   display: flex;
   align-items: center;
   gap: var(--gap-cards);
-  padding-bottom: var(--gap-block);
-  border-bottom: var(--border-width) solid var(--color-border);
 }
 
 /* Label block: title, logo stack + one line of support, divider on the right */
@@ -1478,7 +1507,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   font-variant-numeric: tabular-nums;
 }
 .articles-card__meta .ui-verdict { margin-right: var(--space-inline-tight); }
-.articles-card__when { display: inline-flex; gap: var(--space-inline-tight); white-space: nowrap; }
+.articles-card__when { white-space: nowrap; }
 .articles-card__title {
   margin: 0;
   font-family: var(--font-sans);

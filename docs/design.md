@@ -101,7 +101,7 @@ Rules:
 
 The role tokens live in `design-system/tokens.css` (`--text-display`, `--text-heading-lg` = Section, `--text-heading`, `--text-title`, `--text-intro`, `--text-article` (article body only, 16 → 18), `--text-body` (16, Lead included), `--text-stat` = Numbers … + `--line-height`). Large sizes are **fluid** with `clamp()` between 375px and 1280px, so each size is one smooth range (e.g. Display 32 → 48) with no media queries. The "Type roles" block at the end of `app/global.css` maps each website class to its role. Full table: `docs/design-system-rules.md` › Type roles.
 
-**Font weight:** three steps only. **600** for the page H1 (Display), statistics and verdict words; **500** for every other heading (section H2 → card title, `--font-weight-heading`) and labels (buttons, nav, chips); **400** for body, lead and eyebrows.
+**Font weight:** four steps. **600** for the page H1 (Display), statistics and verdict words; **500** for every other heading (section H2 → card title, `--font-weight-heading`) and labels (buttons, nav, chips); **400** for body, lead and eyebrows; **300** (`--font-weight-light`) only for supporting text under a 400 label (the Proses semakan accordion panel).
 
 **Line height & tracking:** every heading 1.2, all other text 1.5. Tracking 0 everywhere (Inter is spaced well as drawn), except small UPPERCASE labels (+0.04em).
 
@@ -171,12 +171,12 @@ Shape language: **firm corners on the shadcn/ui scale.** Hairlines, not shadows.
 
 **Spacious — low density, high confidence.**
 
-- White space is the main material. Sections are 64 → 120px apart (fluid, phone → desktop), about 3× the heading → content gap (24 → 40); page gutter 96px on desktop.
+- White space is the main material. Sections are 48 → 72px apart (fluid, phone → desktop), about 2× the heading → content gap (24 → 40), the same step between every pair; page gutter 96px on desktop.
 - One idea per section: one heading, one row of content, one action. Never stack three grids on one screen.
 - Inside a tight group (8–16px), the space between groups is at least 2× larger. Space builds the structure, not lines.
 - Small text (13–14px) may be dense; headings and big numbers need room to breathe.
 - Cards in a grid: 3–4 per row on desktop, always the same height. No rows of 6 mini cards.
-- **Spacing by relationship, not by number:** inside a text group 8, between groups inside a card 16, between cards 16 → 24, section heading → content 24 → 40, between sections 64 → 120.
+- **Spacing by relationship, not by number:** inside a text group 8, between groups inside a card 16, between cards 16 → 24, section heading → content 24 → 40, between sections 48 → 72.
 - **Card size decides padding + radius together:** small 16/12, regular 24/12 (default), large 32→24/16 (feature, modal). A gap inside a card is never larger than the card's padding. Full table: `docs/design-system-rules.md` › Spacing & radius roles.
 - When in doubt: remove one element, don't shrink everything.
 - **Four breakpoints only:** 1280 · 1100 · 900 · 600. Paragraph reading width at most 68ch; centred section heads 720px.
