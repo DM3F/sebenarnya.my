@@ -249,8 +249,8 @@ const aboutImg = (name) => withBase(`/images/about/${name}`);
 // Utama › WSIS card and first slide of the band between the article blocks (components/LatestBand.js):
 // WSIS Prizes 2026 Champion, July 2026, Media category, Action Line C9.
 export const award = {
-  image: aboutImg('news-wsis-champion.jpg'),
-  alt: 'Wakil Malaysia memegang sijil WSIS Prizes 2026 di pentas Forum WSIS, Geneva',
+  image: aboutImg('wsis-stage-2026.jpg'), // the stage photo with the WSIS Action Line 9 slide behind the winners
+  alt: 'Wakil MCMC dan penganjur memegang sijil di pentas WSIS Prizes 2026, Geneva, dengan skrin Sebenarnya.my Portal, WSIS Action Line 9 Media di belakang',
   eyebrow: 'WSIS Prizes 2026 · Geneva',
   title: 'Sebenarnya.my Diiktiraf di WSIS Prizes 2026',
   text: [

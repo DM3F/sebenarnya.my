@@ -17,7 +17,7 @@ Direction (Dec 2026): **authoritative but human.** A hoax-checking portal must r
 **The feel:** calm, firm, editorial. Like a newsroom's fact-check desk printed on warm cream paper, not a government dashboard and not noisy social media. The interface steps back so that **the claim, the verdict and the official source** do the talking.
 
 - **Calm, not cold.** Warm white (eggshell), ink black, stone greys. No corporate blue, no rainbow gradients.
-- **Confident without shouting.** Semibold (600) headings, never bold 700. Certainty comes from clarity and firm structure.
+- **Confident without shouting.** A semibold (600) H1 over medium (500) headings, never bold 700. Certainty comes from clarity and firm structure.
 - **Colour = meaning.** Colour appears only when it carries information (a verdict), identity (the logo, the sphere) or orientation (the red accent: "you are here", "this section is"). Everything else is achromatic.
 - **Human.** Real photos, everyday Malay, a warm palette. Official but not bureaucratic. Corners are firm, on the shadcn/ui scale (8–16px); only true circles and the Tanya AIFA button are round.
 
@@ -87,21 +87,21 @@ Rules:
 | Role | Size (375 → 1280px) / line height | Weight | Used for |
 |---|---|---|---|
 | Display | 32 → 48 fluid / 1.2 | **600** | Page H1 only (hero, article detail, About us). **48px is the largest size on the site.** |
-| Section | 28 → 36 fluid / 1.2 | 600 | Section H2, carousel slide titles and the WSIS banner: all the same weight as Display. |
-| Heading | 20 → 24 fluid / 1.2 | 600 | Feature titles / subheadings inside a section, large card titles, pop-up titles. |
-| Title | 18 → 20 fluid / 1.2 | 600 | Card titles. |
+| Section | 28 → 36 fluid / 1.2 | 500 | Section H2, carousel slide titles and the WSIS banner. Lighter than Display: only the H1 is 600. |
+| Heading | 20 → 24 fluid / 1.2 | 500 | Feature titles / subheadings inside a section, large card titles, pop-up titles. |
+| Title | 18 → 20 fluid / 1.2 | 500 | Card titles. |
 | Numbers (statistics) | 36 → 48 fluid / 1.2 | **600** | Every statistic. Units (juta+, ribu, jam) at 0.42em. Tabular figures. |
 | Lead | 16 / 1.5 | 400 | The intro paragraph under a heading. Same size as Body; set apart by graphite colour (not ink) and space. |
 | Article | 16 → 18 fluid / 1.5 | 400 | Body text in the article reading column only. |
 | Body | 16 / 1.5 | 400 | Body text (`body` = 16). Graphite. Line length at most ±68 characters. |
 | Label (buttons, nav, chips) | 16 / 1.5 (small: 14) | 500 | Sentence case. |
 | Small / meta | 14 / 1.5 · caption 12 / 1.5 | 400–500 | Dates, meta, small labels. Smoke. |
-| Eyebrow | 13 / 1.5 | 500 (verdict 600) | UPPERCASE, tracking +0.04em (the only tracking that is not 0): verdicts, eyebrows, footer headings. |
-| Eyebrow badge | 13 / 1.5 | 500 | Natural case, maroon text, soft edge (35% of the text colour), no fill: the section label above a heading (`Badge variant="eyebrow"`). |
+| Eyebrow | 13 / 1.5 | 400 (verdict 600) | UPPERCASE, tracking +0.04em (the only tracking that is not 0): verdicts, eyebrows, footer headings. |
+| Eyebrow badge | 13 / 1.5 | 400 | Natural case, maroon text, soft edge (35% of the text colour), no fill: the section label above a heading (`Badge variant="eyebrow"`). |
 
 The role tokens live in `design-system/tokens.css` (`--text-display`, `--text-heading-lg` = Section, `--text-heading`, `--text-title`, `--text-intro`, `--text-article` (article body only, 16 → 18), `--text-body` (16, Lead included), `--text-stat` = Numbers … + `--line-height`). Large sizes are **fluid** with `clamp()` between 375px and 1280px, so each size is one smooth range (e.g. Display 32 → 48) with no media queries. The "Type roles" block at the end of `app/global.css` maps each website class to its role. Full table: `docs/design-system-rules.md` › Type roles.
 
-**Font weight:** three steps only. **600** for every heading (hero Display → card title), statistics and verdict words; **500** for labels (buttons, nav, chips, eyebrows); **400** for body and lead.
+**Font weight:** three steps only. **600** for the page H1 (Display), statistics and verdict words; **500** for every other heading (section H2 → card title, `--font-weight-heading`) and labels (buttons, nav, chips); **400** for body, lead and eyebrows.
 
 **Line height & tracking:** every heading 1.2, all other text 1.5. Tracking 0 everywhere (Inter is spaced well as drawn), except small UPPERCASE labels (+0.04em).
 

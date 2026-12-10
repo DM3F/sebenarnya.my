@@ -7,7 +7,9 @@ import Icon from './Icon';
 /**
  * DropdownMenu — nav-style disclosure: a nav-link trigger with a chevron that opens
  * a list of links. `items` [{ label, href, current? }]; `current` marks the
- * trigger as the active section. Closes on Escape, outside click and blur.
+ * trigger as the active section. With a mouse it opens on hover and closes a beat after the
+ * pointer leaves (so the gap down to the menu can be crossed); click, Enter and Space open it
+ * too. Closes on Escape, outside click and blur.
  * Renders plain <a> links (no framework dependency).
  */
 export default function DropdownMenu({ label, items, current = false, align = 'start', className = '' }) {
@@ -15,6 +17,21 @@ export default function DropdownMenu({ label, items, current = false, align = 's
   const rootRef = useRef(null);
   const triggerRef = useRef(null);
   const menuId = useId();
+  const hovering = useRef(false); // opened by a mouse hover: a click then keeps it open
+  const leaveTimer = useRef(0);
+
+  const enter = (e) => {
+    if (e.pointerType !== 'mouse') return;
+    clearTimeout(leaveTimer.current);
+    hovering.current = true;
+    setOpen(true);
+  };
+  const leave = (e) => {
+    if (e.pointerType !== 'mouse') return;
+    hovering.current = false;
+    leaveTimer.current = setTimeout(() => setOpen(false), 150); // grace to reach the menu
+  };
+  useEffect(() => () => clearTimeout(leaveTimer.current), []);
 
   useEffect(() => {
     if (!open) return;
@@ -38,6 +55,8 @@ export default function DropdownMenu({ label, items, current = false, align = 's
       ref={rootRef}
       className={`ui-dropdown ui-dropdown--${align} ${className}`.trim()}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
+      onPointerEnter={enter}
+      onPointerLeave={leave}
     >
       <button
         ref={triggerRef}
@@ -46,7 +65,7 @@ export default function DropdownMenu({ label, items, current = false, align = 's
         aria-expanded={open}
         aria-controls={menuId}
         data-current={current ? '' : undefined}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => setOpen((o) => (hovering.current ? true : !o))}
       >
         {label}
         <Icon icon={ChevronDown} className="ui-dropdown__chevron" />
