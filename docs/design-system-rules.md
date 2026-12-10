@@ -39,7 +39,7 @@ Decision guide:
 | Type roles | `--text-display · heading-lg · heading · title · intro · article · body · body-sm · label · label-sm · eyebrow · badge · verdict · caption · stat`, each with `--line-height`, and where it applies `--font-weight` / `--letter-spacing` (Tailwind v4 shape: `--text-label--line-height`) |
 | Size | `--size-control-sm · control · control-lg · control-xl` (fluid control scale, below) `· hit-area (44) · badge-sm (20) · badge (24) · badge-lg (32) · icon-sm/icon/icon-lg/icon-xl · dot · textarea · menu (220) · menu-lg (260)` |
 | Space roles | Content: `--gap-inline · gap-text · gap-group · gap-cards · gap-block`, cards: `--pad-card-sm · pad-card · pad-card-lg`; controls: `--space-control-x-sm · control-x · control-x-lg` (fluid) `· field-x · badge-x-sm/-x/-x-lg · inline-tight · stack · segment`; page: `--space-page-x · section · page-top` |
-| Shape | `--radius-badge (6) · control (6) · field (6) · menu (8) · menu-item (4) · check (4) · media (8) · card (12) · card-lg (16) · tail (4, chat bubble corner) · floating (pill, Tanya AIFA only)`; `--radius-full` for true circles only |
+| Shape | `--radius-badge (8) · control (8) · field (8) · menu (8) · menu-item (4) · check (4) · media (8) · card (12) · card-lg (16) · tail (4, chat bubble corner) · floating (pill, Tanya AIFA only)`; `--radius-full` for true circles only |
 | Focus & effects | `--border-width · underline-thickness · underline-offset · focus-ring-width · focus-ring-offset · focus-ring-color · blur-overlay · press-scale · transition-colors · shadow-*` |
 | Motion | `--duration-fast/base/slow/slower · ease-out/in-out/emphasized` |
 
@@ -139,7 +139,7 @@ Four rules:
    discs, progress tracks); `--radius-floating` for the Tanya AIFA pill and nothing
    else. A rebrand changes each role with one line in tokens.css, so a control written
    with `--radius-full` would be left behind (this is how the Dec 2026 move from pills
-   to 6px corners was one edit).
+   to firm corners was one edit).
 
 Exceptions: a full-screen modal on a phone uses `sm` (= the 16px page gutter).
 Hero stages (`.about-hero-card`) are layout, not cards: they use section spacing.

@@ -634,7 +634,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 }
 .fc-read:active { scale: var(--press-scale); }
 .fc-read:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
-/* A square tile inset 6px in the lg control; the badge corner keeps it concentric with the 6px control corner */
+/* A square tile inset 6px in the lg control, with the badge corner */
 .fc-read-icon {
   display: grid;
   place-items: center;
@@ -1280,7 +1280,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   list-style: none;
 }
 .articles-grid > li { display: flex; min-width: 0; }
-/* Card: taupe, a hairline edge, 16px corners; the photo sits flush at the top */
+/* Card: taupe, a hairline edge, 12px corners; the photo sits flush at the top */
 .articles-card {
   --card-radius: var(--radius-card);
   position: relative;

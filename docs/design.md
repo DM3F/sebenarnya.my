@@ -19,7 +19,7 @@ Direction (Dec 2026): **authoritative but human.** A hoax-checking portal must r
 - **Calm, not cold.** Warm white (eggshell), ink black, stone greys. No corporate blue, no rainbow gradients.
 - **Confident without shouting.** Semibold (600) headings, never bold 700. Certainty comes from clarity and firm structure.
 - **Colour = meaning.** Colour appears only when it carries information (a verdict), identity (the logo, the sphere) or orientation (the red accent: "you are here", "this section is"). Everything else is achromatic.
-- **Human.** Real photos, everyday Malay, a warm palette. Official but not bureaucratic. Corners are firm, on the shadcn/ui scale (6–16px); only true circles and the Tanya AIFA button are round.
+- **Human.** Real photos, everyday Malay, a warm palette. Official but not bureaucratic. Corners are firm, on the shadcn/ui scale (8–16px); only true circles and the Tanya AIFA button are round.
 
 Keywords: *warm paper · ink · newsroom authority · one spark of colour*.
 
@@ -120,8 +120,7 @@ Shape language: **firm corners on the shadcn/ui scale.** Hairlines, not shadows.
 | Shape role | Radius | For |
 |---|---|---|
 | `--radius-menu-item` · `--radius-check` | 4px | Menu items, checkboxes |
-| `--radius-control` · `--radius-field` · `--radius-badge` | 6px | Buttons, icon buttons, chips, tabs, search, inputs, selects, badges, verdict labels |
-| `--radius-menu` · `--radius-media` | 8px | Menus, media inside a card |
+| `--radius-control` · `--radius-field` · `--radius-badge` · `--radius-menu` · `--radius-media` | 8px | Buttons, icon buttons, chips, tabs, search, inputs, selects, badges, verdict labels, menus, media inside a card |
 | `--radius-card` | 12px | Cards, panels, tables |
 | `--radius-card-lg` | 16px | Large cards, modals, the AIFA panel |
 | `--radius-full` | circle | Avatars, verdict dots, radio, switch (knob and track), carousel dots |
@@ -147,7 +146,7 @@ Shape language: **firm corners on the shadcn/ui scale.** Hairlines, not shadows.
 - Autoplay meters (e.g. carousel dots) fill linearly and stop when paused.
 
 ### Buttons
-- Every button has **6px corners**, label 16 Medium (500). Height follows the fluid control scale: `sm` 32 → 36 · `md` 40 → 44 (default) · `lg` 44 → 48; the touch target is always 44.
+- Every button has **8px corners**, label 16 Medium (500). Height follows the fluid control scale: `sm` 32 → 36 · `md` 40 → 44 (default) · `lg` 44 → 48; the touch target is always 44.
 - **Filled** (ink, white text) — one per screen, for the most important action.
 - **Outline** (canvas + 1px border) for secondary actions; **ghost** (no border, underlined label) for quiet text actions; **quiet** (no fill, no underline, tinted on hover) for toolbars, pagination and row actions.
 - On photos: a white/canvas button with ink text.
@@ -158,8 +157,8 @@ Shape language: **firm corners on the shadcn/ui scale.** Hairlines, not shadows.
 - Tabs (switching views): a row of labels on a hairline; the selected tab is ink with the 2px red line under it.
 - Segmented control (settings, `mode="toggle"`): a canvas container with a thin border; the selected item "lifts" to white with a fine border — no colour.
 - Nav: no fill on the current page; ink label one weight heavier + the 2px red line under it. Sidebar: the same, with the line on the left.
-- Search: large, 6px corners, a soft edge (`--color-border`) and a light lift (`--shadow-search`) so the page's main task stands out; icon on the left, filled button on the right, 4px inside the field. Toolbar searches (md, sm) keep the field edge and no shadow.
-- Chip: taupe, 6px corners, the same height as a button (scale `sm` · `md` · `lg`); selected = ink.
+- Search: large, 8px corners, a soft edge (`--color-border`) and a light lift (`--shadow-search`) so the page's main task stands out; icon on the left, filled button on the right, 4px inside the field. Toolbar searches (md, sm) keep the field edge and no shadow.
+- Chip: taupe, 8px corners, the same height as a button (scale `sm` · `md` · `lg`); selected = ink.
 
 ### Tanya AIFA (the one pill)
 - A floating **full pill**: white body, `--color-border-strong` hairline (3:1), soft float shadow, ink label "Tanya AIFA" (500).
@@ -204,7 +203,7 @@ Scale 1–3 (1 = low, 3 = high).
 | Let photos, verdicts and the red accent be the only colour | Red buttons, coloured section backgrounds, gradients on cards |
 | Headings, statistics and verdicts at 600 | Bold 700 to "grab attention" |
 | Large statistics on the canvas | Bold numbers in coloured boxes |
-| 6px corners for every action | Pills (except Tanya AIFA), or square buttons mixed with rounded ones |
+| 8px corners for every action | Pills (except Tanya AIFA), or square buttons mixed with rounded ones |
 | A maroon line for "you are here" (and on hover) | Red near a verdict, a grey fill behind a nav link |
 | Elevation through tone (eggshell → taupe → stone) | Layered shadows on every card |
 | One filled button per screen | Three black buttons side by side |
@@ -229,7 +228,7 @@ Decisions (21 Nov 2026 onwards):
 | 8 | Warning colour | No warning colour (yellow/amber) for system status (the Waspada amber is a verdict colour only). `Alert` is default · success · destructive only; a warning is written in clear words in a default `Alert`. Add a colour only if a real need appears, as a new token. | ✅ Decided 26 Nov 2026. |
 | 9 | Font family | **Inter** for all text, through `next/font` (website, CMS) or `@fontsource/inter` (extension). Weights 400 · 500 · 600 only. Chosen over Montserrat and a Montserrat + Inter mix after a side-by-side comparison: denser, fits mobile controls, tabular figures. | ✅ Dec 2026. |
 | 10 | Weights | 600 headings, statistics, verdict words · 500 labels, nav, chips, eyebrows · 400 body and lead. | ✅ Dec 2026. |
-| 11 | Shape | The shadcn/ui scale: control, field, badge and verdict 6 · menu and media 8 · card 12 · large card and modal 16 · menu item and checkbox 4. Circles (switch knob included) stay round. Density unchanged. | ✅ Dec 2026. |
+| 11 | Shape | The shadcn/ui scale: control, field, badge, verdict, menu and media 8 (shadcn `rounded-md`) · card 12 · large card and modal 16 · menu item and checkbox 4. Small parts went from 6 to 8 in Dec 2026 so the steps read 16 → 12 → 8. Circles (switch knob included) stay round. Density unchanged. | ✅ Dec 2026. |
 | 12 | Red accent | One maroon `#8A1813`, darker than the Palsu red so it never competes with it: a 2px line under nav links and tabs (hover and current), section eyebrows, the Tanya AIFA orb. No hover fill on nav. Never near verdicts. The CMS sidebar is excluded (another product). | ✅ Dec 2026. Pending stakeholder (MCMC) review before release. |
 
 For every new decision, update together: `design-system/tokens.css`, `design-system-rules.md` and this file.

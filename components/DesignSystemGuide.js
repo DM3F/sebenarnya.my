@@ -32,7 +32,7 @@ const SECTIONS = [
 const isPrimitive = (n) =>
   /^color-(white|black|grey-\d+|red|red-dark|blue|azure|green|green-dark)$/.test(n)
   || /^(text-\d+|leading-[\w-]+|spacing-\d+)$/.test(n)
-  || /^radius-(sm|6|8|12|16|full)$/.test(n);
+  || /^radius-(sm|8|12|16|full)$/.test(n);
 
 /* ── Live measuring ─────────────────────────────────────────────────────── */
 
@@ -392,7 +392,7 @@ function Shape({ tokens }) {
   const radii = tokens.filter((t) => /^radius-/.test(t.name) && !isPrimitive(t.name));
   const shadows = tokens.filter((t) => /^shadow-/.test(t.name));
   return (
-    <Section id="bentuk" title="Bentuk & kesan" lead="Sudut tegas: 6 label dan kawalan, 8 menu dan media, 12 kad, 16 modal. Bulat hanya untuk bulatan sebenar dan butang Tanya AIFA. Garis rambut, bukan bayang.">
+    <Section id="bentuk" title="Bentuk & kesan" lead="Sudut tegas: 8 untuk kawalan, label, menu dan media; 12 kad; 16 modal. Bulat hanya untuk bulatan sebenar dan butang Tanya AIFA. Garis rambut, bukan bayang.">
       <Group title="Radius">
         <ul className="dsg-tiles">
           {radii.map((t) => (

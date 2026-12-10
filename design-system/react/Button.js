@@ -6,7 +6,7 @@ const renderIcon = (icon, className) =>
   isValidElement(icon) ? icon : <Icon icon={icon} className={className} />;
 
 /**
- * Button — the press control (6px corners), API modelled on shadcn/ui.
+ * Button — the press control (8px corners), API modelled on shadcn/ui.
  *
  *   variant: filled (default) · outline · secondary · ghost · quiet · media · link
  *            `quiet` = no fill, no underline, tinted on hover: toolbars, pagination, row actions.
