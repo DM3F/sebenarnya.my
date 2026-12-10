@@ -7,6 +7,9 @@ import { articles, articleStatus } from '@/data/content';
 import { matchesQuery } from '@/lib/searchArticles';
 import ArticleCard from '@/components/ArticleCard';
 
+// Reduced motion: scroll jumps instead of gliding
+const smoothOrInstant = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
+
 const DATE_OPTIONS = [
   { id: 'all', label: 'Semua tarikh' },
   { id: '7', label: '7 hari lepas' },
@@ -79,7 +82,7 @@ export default function Articles() {
 
   const scrollBar = (dir) => {
     const bar = barRef.current;
-    bar.scrollBy({ left: dir * bar.clientWidth * 0.7, behavior: 'smooth' });
+    bar.scrollBy({ left: dir * bar.clientWidth * 0.7, behavior: smoothOrInstant() });
   };
 
   useEffect(() => {
@@ -188,7 +191,7 @@ export default function Articles() {
                 pressed={category === c.id}
                 onClick={(e) => {
                   setCategory(c.id);
-                  e.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+                  e.currentTarget.scrollIntoView({ behavior: smoothOrInstant(), block: 'nearest', inline: 'nearest' });
                 }}
               >
                 {c.label}

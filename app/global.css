@@ -23,11 +23,12 @@
    Only what is specific to this website stays here. */
 html {
   font-size: 62.5%; /* website only: third-party rem; the design system itself is px */
-  scroll-behavior: smooth;
   /* Anchor jumps (#logo, #main) land below the sticky header; Header.js keeps --header-height current */
   /* Fallback ≈ header row (control + 16 above/below) for the browser's own jump before hydration */
   scroll-padding-top: var(--header-height, calc(var(--size-control) + 2 * var(--spacing-16)));
 }
+/* Smooth anchor jumps only when motion is welcome; reduced motion jumps straight there */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 h1, h2, h3, h4, h5, h6 { width: 100%; }
 
@@ -1055,12 +1056,12 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .hero-carousel .dots button i,
 .latest-checks__dots button i { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - var(--spacing-2)); height: var(--spacing-4); border-radius: var(--radius-full); }
 .hero-carousel .dots button::before,
-.latest-checks__dots button::before { background: var(--color-border-strong); transition: background-color var(--duration-fast) var(--ease-out); }
+.latest-checks__dots button::before { background: var(--color-muted-strong); transition: background-color var(--duration-fast) var(--ease-out); } /* subtle track so the ink fill reads */
 .hero-carousel .dots button i,
 .latest-checks__dots button i { background: var(--color-foreground); transform-origin: left; transform: scaleX(0); }
 @media (hover: hover) and (pointer: fine) {
   .hero-carousel .dots button:hover::before,
-  .latest-checks__dots button:hover::before { background: var(--color-muted-foreground); }
+  .latest-checks__dots button:hover::before { background: var(--color-border); }
 }
 .hero-carousel .dots button:focus-visible,
 .latest-checks__dots button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 0; border-radius: var(--radius-sm); }
@@ -2214,6 +2215,28 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 
 .about-intro__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-cards); height: 340px; } /* equal thirds, padded or not */
 .about-intro__card { min-width: 0; border-radius: var(--radius-card-lg); }
+/* Hover: same lift as the Utama stat cards (rise 4px, soft layered shadow fades in a beat later).
+   Only translate and the shadow layer's opacity move, so it stays on the compositor. */
+.about-intro__card { position: relative; isolation: isolate; transition: translate var(--duration-base) var(--ease-out); }
+.about-intro__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1; /* outer shadow only: never paints over the card's own fill or photo */
+  border-radius: inherit;
+  box-shadow: var(--shadow-lift);
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .about-intro__card:hover { translate: 0 var(--lift-distance); }
+  .about-intro__card:hover::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-intro__card { transition: none; }
+  .about-intro__card:hover { translate: none; } /* the shadow still fades in: depth without movement */
+}
 /* Visi (ink) and Misi (taupe): "/tag" on top, statement at the bottom */
 .about-intro__card--vision,
 .about-intro__card--mission {
@@ -2333,6 +2356,12 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .pf .iso-solid[data-lit] > .iso-shade { fill: var(--anatomy-lit-shade); }
 .pf .iso-solid[data-lit] > .iso-edge { stroke: var(--anatomy-lit); }
 .pf .iso-halo { fill: var(--anatomy-halo); stroke: none; opacity: .14; filter: blur(var(--spacing-8)); }
+/* Scene shadows (process scene): a soft cast shadow down-right, a tighter contact shadow under it */
+.pf .iso-halo.pf-cast { opacity: .025; filter: blur(var(--spacing-6)); }
+.pf .iso-halo.pf-contact { opacity: .08; filter: blur(var(--spacing-2)); }
+/* One thin, even outline on every solid; creases a step lighter */
+.pf .iso-edge { stroke: var(--pf-edge); stroke-width: var(--border-width); }
+.pf .iso-crease, .pf .iso-bevel { stroke: var(--pf-crease); }
 .pf .iso-line { fill: none; stroke: var(--anatomy-lo); stroke-width: var(--anatomy-weight); stroke-linecap: round; stroke-linejoin: round; }
 .pf .iso-line[data-tone="hi"] { stroke: var(--anatomy-hi); }
 .pf .iso-line[data-tone="mid"] { stroke: var(--anatomy-mid); }
@@ -2347,31 +2376,115 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .pf .iso-dots[data-tone="lo"] circle { opacity: .22; }
 .pf .iso-face-text { fill: var(--anatomy-mid); font-family: var(--font-sans); font-weight: var(--font-weight-medium); }
 .pf .iso-face-text[data-tone="hi"] { fill: var(--anatomy-hi); }
-.pf-glass { fill: var(--color-card); }
-.pf-phone { fill: var(--anatomy-faint); opacity: .35; transition: opacity var(--duration-slow) var(--ease-out); }
-.pf[data-step="6"] .pf-phone { opacity: 1; } /* lit screens are the static cue; the pulse only adds rhythm */
+/* Scene colours: ink and accent are grey until a station is active (generated rules set them) */
+.pf { --pf-ink: var(--anatomy-mid); --pf-accent: var(--anatomy-lo); }
+.pf-glass, .pf-white { fill: var(--color-card); }
+.pf-soft { fill: var(--anatomy-shade-1); }
+.pf-ink, .pf-net-face { fill: var(--pf-ink); }
+.pf-acc { fill: var(--pf-accent); }
+.pf-acc-ring, .pf-vg-ring { fill: none; stroke: var(--pf-accent); stroke-width: calc(var(--border-width) * 1.5); }
+.pf-vg-ring { stroke: var(--pf-v-green); }
+/* Verdict colours (the dot shades), used where a verdict is the subject: scores, the seal, the badge */
+.pf-v-red { fill: var(--pf-v-red); }
+.pf-v-blue { fill: var(--pf-v-blue); }
+.pf-v-green { fill: var(--pf-v-green); }
+.pf-v-amber { fill: var(--pf-v-amber); }
+.pf-lens-glass { fill: var(--color-card); opacity: .7; }
+.pf-chip-text, .pf-net-text, .pf-badge-text { fill: var(--color-card); font-family: var(--font-sans); font-weight: var(--font-weight-medium); }
+.pf .iso-line.pf-ink-s { stroke: var(--pf-ink); }
+.pf .iso-line.pf-acc-s { stroke: var(--pf-accent); }
+.pf .iso-line.pf-vg-s { stroke: var(--pf-v-green); }
+.pf .iso-line.pf-soft-s { stroke: var(--anatomy-faint); }
+.pf .iso-line.pf-mid-s { stroke: var(--anatomy-lo); }
+.pf .iso-line.pf-white-s { stroke: var(--color-card); }
+.pf .iso-line.pf-w2 { stroke-width: calc(var(--border-width) * 2); }
+.pf .iso-line.pf-w3 { stroke-width: calc(var(--border-width) * 3); }
+.pf .pf-tick { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.pf-scan, .pf-spark { opacity: 0; }
 
-/* Stations: the active one at full strength, the others recede; the card shows at its station */
-.pf [data-st] { opacity: .32; transition: opacity var(--duration-slow) var(--ease-out); }
-.pf .pf-card { opacity: 0; transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slower) var(--ease-out); }
+/* The report's path: ink draws along the trace up to the active station (generated rules) */
+.pf .iso-line.pf-seg { stroke: var(--color-foreground); stroke-width: calc(var(--border-width) * 1.5); stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--duration-slower) var(--ease-out); }
 
-/* The active station's mechanism loops (never under reduced motion; it stops off screen) */
-@media (prefers-reduced-motion: no-preference) {
-  .process-scroll[data-inview] .pf[data-step="1"] .pf-lift { animation: pf-lift 2400ms var(--ease-in-out) infinite; } /* ds-allow: looping illustration timing */
-  .process-scroll[data-inview] .pf[data-step="2"] .pf-sweep { animation: pf-sweep 3200ms var(--ease-in-out) infinite; } /* ds-allow: looping illustration timing */
-  .process-scroll[data-inview] .pf[data-step="3"] .pf-drawer { animation: pf-drawer 3000ms var(--ease-in-out) infinite; } /* ds-allow: looping illustration timing */
-  .process-scroll[data-inview] .pf[data-step="4"] .pf-press { animation: pf-press 2200ms var(--ease-in-out) infinite; } /* ds-allow: looping illustration timing */
-  .process-scroll[data-inview] .pf[data-step="5"] .pf-type > g { animation: pf-type 3600ms var(--ease-out) infinite; animation-delay: calc(var(--i) * 220ms); } /* ds-allow: looping illustration timing */
-  .process-scroll[data-inview] .pf[data-step="6"] .pf-rings > g { animation: pf-ring 1800ms var(--ease-out) infinite; animation-delay: calc(var(--i) * 300ms); } /* ds-allow: looping illustration timing */
-  .process-scroll[data-inview] .pf[data-step="6"] .pf-phone { animation: pf-phone 1800ms var(--ease-in-out) infinite; animation-delay: calc(var(--i) * 300ms + 600ms); } /* ds-allow: looping illustration timing */
+/* Stations: the active one at full strength; the others recede to a paler but solid drawing,
+   so the trace never shows through them */
+.pf [data-st] {
+  --anatomy-hi: color-mix(in oklab, var(--color-foreground) 34%, var(--color-card));
+  --anatomy-mid: color-mix(in oklab, var(--color-foreground) 26%, var(--color-card));
+  --anatomy-lo: color-mix(in oklab, var(--color-foreground) 19%, var(--color-card));
+  --anatomy-faint: color-mix(in oklab, var(--color-foreground) 10%, var(--color-card));
+  --anatomy-shade-0: color-mix(in oklab, var(--color-foreground) 7%, var(--color-card));
+  --anatomy-shade-1: color-mix(in oklab, var(--color-foreground) 5%, var(--color-card));
+  --anatomy-shade-2: color-mix(in oklab, var(--color-foreground) 4%, var(--color-card));
+  --anatomy-shade-3: color-mix(in oklab, var(--color-foreground) 2%, var(--color-card));
+  --pf-ink: var(--anatomy-mid);
+  --pf-accent: var(--anatomy-mid);
+  --pf-v-red: var(--anatomy-lo);
+  --pf-v-blue: var(--anatomy-lo);
+  --pf-v-green: var(--anatomy-lo);
+  --pf-v-amber: var(--anatomy-lo);
+  --pf-edge: color-mix(in oklab, var(--color-foreground) 28%, var(--color-card));
+  --pf-crease: color-mix(in oklab, var(--color-foreground) 16%, var(--color-card));
 }
-@keyframes pf-lift { 0%, 100% { transform: none; } 50% { transform: translate(var(--lx), var(--ly)); } }
-@keyframes pf-sweep { 0%, 100% { transform: translate(calc(-1 * var(--sx)), calc(-1 * var(--sy))); } 50% { transform: translate(var(--sx), var(--sy)); } }
-@keyframes pf-drawer { 0%, 20%, 100% { transform: none; } 45%, 70% { transform: translate(var(--dx), var(--dy)); } }
-@keyframes pf-press { 0%, 30%, 100% { transform: none; } 50%, 60% { transform: translate(var(--px), var(--py)); } }
-@keyframes pf-type { 0% { opacity: 0; } 12%, 80% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes pf-ring { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes pf-phone { 0%, 100% { opacity: .5; } 40% { opacity: 1; } }
+.pf[data-step="1"] [data-st="1"], .pf[data-step="2"] [data-st="2"], .pf[data-step="3"] [data-st="3"],
+.pf[data-step="4"] [data-st="4"], .pf[data-step="5"] [data-st="5"], .pf[data-step="6"] [data-st="6"] {
+  --anatomy-hi: color-mix(in oklab, var(--color-foreground) 86%, var(--color-card));
+  --anatomy-mid: color-mix(in oklab, var(--color-foreground) 48%, var(--color-card));
+  --anatomy-lo: color-mix(in oklab, var(--color-foreground) 30%, var(--color-card));
+  --anatomy-faint: color-mix(in oklab, var(--color-foreground) 16%, var(--color-card));
+  --anatomy-shade-0: color-mix(in oklab, var(--color-foreground) 14%, var(--color-card));
+  --anatomy-shade-1: color-mix(in oklab, var(--color-foreground) 10%, var(--color-card));
+  --anatomy-shade-2: color-mix(in oklab, var(--color-foreground) 7%, var(--color-card));
+  --anatomy-shade-3: color-mix(in oklab, var(--color-foreground) 4%, var(--color-card));
+  --pf-ink: var(--color-foreground);
+  --pf-accent: var(--color-accent-red);
+  --pf-v-red: var(--color-verdict-palsu-dot);
+  --pf-v-blue: var(--color-verdict-makluman-dot);
+  --pf-v-green: var(--color-verdict-penjelasan-dot);
+  --pf-v-amber: var(--color-verdict-waspada-dot);
+  --pf-edge: color-mix(in oklab, var(--color-foreground) 52%, var(--color-card));
+  --pf-crease: color-mix(in oklab, var(--color-foreground) 24%, var(--color-card));
+}
+
+/* Each station's motion plays once as it becomes active, then rests (never under reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  /* 1 · evidence rises from the phone, then folds into one report */
+  .process-scroll[data-inview] .pf[data-step="1"] [data-st="1"] .pf-ev { animation: pf-rise 500ms var(--ease-out) calc(var(--i) * 80ms) both, pf-merge 450ms var(--ease-in-out) 1100ms forwards; } /* ds-allow: choreographed illustration timing */
+  .process-scroll[data-inview] .pf[data-step="1"] [data-st="1"] .pf-ev--main { animation: pf-rise 500ms var(--ease-out) 80ms both; } /* ds-allow: choreographed illustration timing */
+  /* 2 · a scan line sweeps the report, then the scores fill; the AI chip breathes */
+  .process-scroll[data-inview] .pf[data-step="2"] [data-st="2"] .pf-scan { animation: pf-scan 1000ms var(--ease-in-out) 250ms; } /* ds-allow: choreographed illustration timing */
+  .process-scroll[data-inview] .pf[data-step="2"] [data-st="2"] .pf-bar { animation: pf-fill 500ms var(--ease-out) calc(1150ms + var(--i) * 120ms) both; } /* ds-allow: choreographed illustration timing */
+  .process-scroll[data-inview] .pf[data-step="2"] [data-st="2"] .pf-pulse { animation: pf-pulse 2000ms var(--ease-out) 1600ms infinite; } /* ds-allow: idle loop */
+  /* 3 · the folder arrives and goes in; a lens keeps inspecting */
+  .process-scroll[data-inview] .pf[data-step="3"] [data-st="3"] .pf-folder { animation: pf-folder 1100ms var(--ease-in-out) 150ms both; } /* ds-allow: choreographed illustration timing */
+  .process-scroll[data-inview] .pf[data-step="3"] [data-st="3"] .pf-lens { animation: pf-lens 2400ms var(--ease-in-out) 1200ms infinite; } /* ds-allow: idle loop */
+  /* 4 · the stamp presses, the seal appears, the check draws */
+  .process-scroll[data-inview] .pf[data-step="4"] [data-st="4"] .pf-stamp { animation: pf-press 1000ms var(--ease-in-out) 200ms both; } /* ds-allow: choreographed illustration timing */
+  .process-scroll[data-inview] .pf[data-step="4"] [data-st="4"] .pf-seal { animation: pf-seal 1000ms linear 200ms both; } /* ds-allow: choreographed illustration timing */
+  .process-scroll[data-inview] .pf[data-step="4"] [data-st="4"] .pf-tick { animation: pf-draw 400ms var(--ease-out) 750ms both; } /* ds-allow: choreographed illustration timing */
+  /* 5 · the article sets line by line, the badge pops last */
+  .process-scroll[data-inview] .pf[data-step="5"] [data-st="5"] .pf-line { animation: pf-fill 350ms var(--ease-out) calc(250ms + var(--i) * 90ms) both; } /* ds-allow: choreographed illustration timing */
+  .process-scroll[data-inview] .pf[data-step="5"] [data-st="5"] .pf-badge { animation: pf-pop 250ms var(--ease-out) 1100ms both; } /* ds-allow: choreographed illustration timing */
+  /* 6 · the result rises, sparks fly to the three networks, each answers */
+  .process-scroll[data-inview] .pf[data-step="6"] [data-st="6"] .pf-result { animation: pf-up 450ms var(--ease-out) 150ms both; } /* ds-allow: choreographed illustration timing */
+  .process-scroll[data-inview] .pf[data-step="6"] [data-st="6"] .pf-spark { animation: pf-spark 600ms var(--ease-out) calc(650ms + var(--i) * 100ms) both; } /* ds-allow: choreographed illustration timing */
+  .process-scroll[data-inview] .pf[data-step="6"] [data-st="6"] .pf-net { animation: pf-ping 350ms var(--ease-out) calc(1150ms + var(--i) * 100ms) both; } /* ds-allow: choreographed illustration timing */
+}
+.pf-pulse, .pf-net, .pf-badge { transform-box: fill-box; transform-origin: center; }
+.pf-badge { transform-origin: left center; }
+@keyframes pf-rise { from { opacity: 0; transform: translate(var(--rx), var(--ry)); } }
+@keyframes pf-merge { to { opacity: 0; transform: translate(var(--mx), var(--my)); } }
+@keyframes pf-scan { 0% { opacity: 0; } 12%, 85% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--sx), var(--sy)); } }
+@keyframes pf-fill { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes pf-pulse { 0% { opacity: 0; scale: .85; } 30% { opacity: 1; } 100% { opacity: 0; scale: 1.2; } }
+@keyframes pf-folder { 0% { opacity: 0; transform: translate(var(--ax), var(--ay)); } 30%, 55% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(var(--bx), var(--by)); } }
+@keyframes pf-lens { 0%, 100% { transform: none; } 25% { transform: translate(calc(-1 * var(--lx)), calc(-1 * var(--ly))); } 75% { transform: translate(var(--lx), var(--ly)); } }
+@keyframes pf-press { 0%, 15% { transform: none; } 45%, 60% { transform: translate(var(--px), var(--py)); } 100% { transform: none; } }
+@keyframes pf-seal { 0%, 48% { opacity: 0; } 50%, 100% { opacity: 1; } }
+@keyframes pf-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pf-pop { from { opacity: 0; scale: .9; } }
+@keyframes pf-up { from { opacity: 0; transform: translate(var(--ux), var(--uy)); } }
+@keyframes pf-spark { 0% { opacity: 0; transform: none; } 15%, 80% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--tx), var(--ty)); } }
+@keyframes pf-ping { 50% { scale: 1.12; } }
 
 /* The stages: a quiet rail, the active stage in ink with a red bar, its text open */
 .process-steps { position: relative; margin: 0; padding: 0 0 0 var(--gap-block); list-style: none; }
@@ -2458,8 +2571,8 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   .process-dots button[aria-current="step"] { width: calc(4 * var(--size-dot)); background: var(--color-foreground); }
 }
 @media (prefers-reduced-motion: reduce) {
-  /* No travel: the card cross-fades in place between stations; text and bars change at once */
-  .pf .pf-card { transform: none !important; transition: opacity var(--duration-base) var(--ease-out); }
+  /* No travel: the trace and stations change at once */
+  .pf .iso-line.pf-seg { transition: none; }
   .process-step__text, .process-step__button, .process-step::before { transition: none; }
 }
 
@@ -2664,7 +2777,9 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 }
 .marquee-card__button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: calc(-1 * var(--focus-ring-width)); }
 .marquee-card img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; pointer-events: none; transition: transform var(--duration-slower) var(--ease-out); }
-.marquee-card__button:active img { transform: scale(var(--press-scale)); }
+/* Press scales the whole card on the fast press timing; the slow zoom stays on hover only */
+.marquee-card__button { transition: scale var(--duration-fast) var(--ease-out); }
+.marquee-card__button:active { scale: var(--press-scale); }
 /* Dark foot so white text stays readable on any photo (≥ 4.5:1) */
 .marquee-card__body {
   position: absolute;
@@ -2724,10 +2839,13 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   .marquee__track { animation: none; }
   .marquee__row { overflow-x: auto; }
   .marquee__set[aria-hidden='true'] { display: none; }
+  .marquee-card__button,
   .marquee-card__button img,
   .about-hero-follow a,
   .aifa-card { transition: none; }
   .aifa-card:hover { transform: none; }
+  .marquee-card__button:active,
+  .about-hero-follow a:active { scale: none; transform: none; }
 }
 
 /* ==========================================================================

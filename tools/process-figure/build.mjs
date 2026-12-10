@@ -1,9 +1,13 @@
-// Builds the isometric "fact-check machine" for Tentang Kami › Bagaimana kami menyemak fakta.
-// One bench, one U-shaped conveyor, six stations in the order a report travels:
-//   1 inbox tray → 2 AI scanner gantry → 3 agency filing cabinet → 4 verification stamp press →
-//   5 portal monitor → 6 broadcast mast with phones.
-// The report card rides the belt from station to station; the active station is lit and its
-// mechanism loops (see PROCESS_CSS). Run: node tools/process-figure/build.mjs
+// Builds the isometric process scene for Tentang Kami › Bagaimana kami menyemak fakta.
+// Six objects on a light floor, joined by one circuit trace in the order a report travels:
+//   1 a phone: the public sends a claim, a link and a screenshot
+//   2 a monitor and an AI chip: the report is scanned and scored
+//   3 a government building: the report goes to the agency, a lens inspects it
+//   4 a desk with a stamp: the agency stamps the finding and the check is drawn
+//   5 a browser window: the result is published on the portal, line by line
+//   6 a phone lying flat: the result rises and goes out to social media
+// The active step is lit (ink black, accent red), the rest recede; each step's motion plays once
+// as it becomes active (see the .pf rules in app/global.css). Run: node tools/process-figure/build.mjs
 // Writes components/process-figure/figure.js (static SVG string + generated CSS).
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -16,447 +20,346 @@ const OUT = join(HERE, '../../components/process-figure/figure.js');
 const WIDTH = 640;
 const HEIGHT = 420;
 
-// ── World ───────────────────────────────────────────────────────────────────────────────────
-const PLATE = { x: -172, y: -142, w: 336, d: 276, r: 12 };
-const PLATE_H = 10;
-const FOOT_H = 5;
-const BELT_Z = 0;
-const BELT_H = 3;
-const BELT_TOP = BELT_Z + BELT_H;
-const CARD = { w: 26, d: 18, h: 1.4 };
-const CARD_Z = BELT_TOP + 0.6; // on the rollers
-
-// Station centres = where the card rests (on the belt)
+// ── World: floor at z 0, stations in reading order (back row, then front row) ──────────────
 const S = {
-  1: [-100, -66],
-  2: [4, -66],
-  3: [112, -66],
-  4: [112, 66],
-  5: [4, 66],
-  6: [-100, 66],
+  1: [-130, -60],
+  2: [-10, -60],
+  3: [110, -60],
+  4: [110, 80],
+  5: [-10, 80],
+  6: [-130, 80],
 };
 
-// Belts: back row along x, right side along y, front row along x
-const BELTS = [
-  { x: -128, y: -80, w: 254, d: 28, r: 3, along: 'x' },
-  { x: 98, y: -52, w: 28, d: 104, r: 3, along: 'y' },
-  { x: -128, y: 52, w: 254, d: 28, r: 3, along: 'x' },
+// The trace a report follows: a U, one hop per step
+const HOPS = [
+  [S[1], S[2]],
+  [S[2], S[3]],
+  [S[3], S[4]],
+  [S[4], S[5]],
+  [S[5], S[6]],
 ];
 
+// Fit the objects, not the floor decoration (which may run to the edges)
 const extremes = [
-  ...k.boxCorners(PLATE, -PLATE_H - FOOT_H, 0),
-  [S[3][0] - 22, S[3][1] - 66, 74], // cabinet top
-  [-130, 32, 112], // mast tip
-  [0, 26, 68], // monitor top
+  [-168, 98, 0], [-168, -64, 0], [-146, -64, 82], [146, -86, 60], [182, -48, 0], [144, 104, 0], [-10, -62, 64], [-10, 84, 76], [-50, 84, 0],
 ];
-const P = k.fitProjection(extremes, WIDTH, HEIGHT, { pad: 8, azimuth: 45 });
+const P = k.fitProjection(extremes, WIDTH, HEIGHT, { pad: 14, azimuth: 45 });
 
 const at = (p) => k.iso(p, P);
 const SOL = (paths, style) => k.solidSvg(paths, style);
 const L = (d, style) => k.lineSvg(d, style);
 const D = (pts, style) => k.dotsSvg(pts, style);
 const depth = (x, y, z = 0) => k.depthOf([x, y, z], P);
+const r2 = (n) => +n.toFixed(2);
 const vec = (d) => {
   const a = at([0, 0, 0]);
   const b = at(d);
-  return [+(b[0] - a[0]).toFixed(2), +(b[1] - a[1]).toFixed(2)];
+  return [r2(b[0] - a[0]), r2(b[1] - a[1])];
 };
+// CSS custom properties for a screen-space move of a world vector: --<name>x, --<name>y
+const tv = (name, d) => { const [x, y] = vec(d); return { [`${name}x`]: `${x}px`, [`${name}y`]: `${y}px` }; };
+const styleOf = (o) => Object.entries(o).map(([key, v]) => `--${key}:${v}`).join(';');
+
+// Faces drawn by hand (pediment): a filled polygon with a shade and an outline
+const poly = (pts, { shade = 'top', tone = 'hi' } = {}) => {
+  const d = k.pathOf(pts.map(at), true);
+  const fill = shade === 'top' ? `<path class="iso-top" d="${d}"/>` : `<path class="iso-shade" data-shade="${shade}" d="${d}"/>`;
+  return `<g class="iso-solid"><path class="iso-fill" d="${d}"/>${fill}<path class="iso-line iso-edge" data-tone="${tone}" d="${d}"/></g>`;
+};
+const area = (pts, cls) => `<path class="${cls}" d="${k.pathOf(pts.map(at), true)}"/>`;
+// A rectangle on a wall facing +y (y fixed), x0..x1 across, z0..z1 up
+const qy = (y, x0, x1, z0, z1) => [[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]];
+// A rectangle on the floor or a top face (z fixed)
+const qz = (z, x0, y0, x1, y1) => [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]];
+// A stroke on a +y wall
+const ly = (y, x0, x1, z, cls = 'pf-ink-s') => `<path class="iso-line ${cls}" data-free d="${k.segment([x0, y, z], [x1, y, z], P)}"/>`;
+// A circle on a +y wall
+const circleY = (cx, y, cz, r, n = 28) => Array.from({ length: n }, (_, i) => {
+  const a = (i / n) * Math.PI * 2;
+  return [cx + Math.cos(a) * r, y, cz + Math.sin(a) * r];
+});
 
 // Painter's list: every item has a depth key (larger = nearer = later) and an optional station
 const items = [];
-const add = (key, svg, st = 0, extra = '') => items.push({ key, svg: st || extra ? `<g${st ? ` data-st="${st}"` : ''}${extra}>${svg}</g>` : svg });
+const add = (key, svg, st = 0) => items.push({ key, svg: st ? `<g data-st="${st}">${svg}</g>` : svg });
+// Shadows like a soft key light from the back left: a tight contact shadow under the footprint,
+// and a cast shadow stretched toward +x (down-right on screen), longer the taller the object
+const halo = (plan, z = 0, h = 2, tall = 0) => {
+  const contact = `<path class="iso-halo pf-contact" d="${k.haloOf(k.insetPlan(plan, Math.min(2, plan.w / 6)), z, 0.1, P)}"/>`;
+  if (!tall) return contact;
+  const cast = { x: plan.x + 2, y: plan.y + 1, w: plan.w + tall * 0.42, d: plan.d + tall * 0.12, r: Math.max(plan.r, 4) };
+  return `<path class="iso-halo pf-cast" d="${k.haloOf(cast, z, 0.1, P)}"/>${contact}`;
+};
 
-// ── Bench ───────────────────────────────────────────────────────────────────────────────────
-function bench() {
-  const out = [`<path class="iso-halo" d="${k.haloOf(PLATE, -PLATE_H - FOOT_H, PLATE_H, P)}"/>`];
-  const feet = k.corners(PLATE, 24).sort((a, b) => depth(...a) - depth(...b));
-  for (const [x, y] of feet) {
-    out.push(SOL(k.cylinder(x, y, 8, -PLATE_H - FOOT_H, 1.6, P, 28), { tone: 'lo' }));
-    out.push(SOL(k.cylinder(x, y, 6, -PLATE_H - FOOT_H + 1.6, FOOT_H - 1.6, P, 28), { tone: 'mid' }));
-  }
-  out.push(SOL(k.slabOf(PLATE, -PLATE_H, PLATE_H, P, 10, 1.4), { tone: 'mid', inner: L(k.sideSeam(PLATE, -PLATE_H / 2, P, 10), { tone: 'faint' }) }));
-  out.push(L(k.planOutline(k.insetPlan(PLATE, 6), 0, P, 10), { tone: 'lo' }));
-  const screws = k.corners(PLATE, 12);
-  out.push(L(screws.map(([x, y]) => k.ring(x, y, 2.4, 0, P, 16)).join(''), { tone: 'lo' }));
-  out.push(D(screws.map(([x, y]) => at([x, y, 0])), { size: 0.55, tone: 'mid' }));
-  // Ruler strip along the right edge (x), ticks hanging off its inner edge
-  const strip = { x: PLATE.x + PLATE.w - 16, y: PLATE.y + 22, w: 8, d: PLATE.d - 44, r: 1 };
-  out.push(SOL(k.slabOf(strip, 0, 0.6, P, 3), { tone: 'lo', crease: 'none' }));
-  const t = k.topTicks(strip.y + 4, strip.y + strip.d - 4, 5, 5, strip.x + 0.8, 0.6, [2.2, 4], P, 'y');
-  out.push(L(t.minor, { tone: 'lo' }), L(t.major, { tone: 'mid' }));
-  out.push(D([at([strip.x + 4, strip.y + 2, 0.6]), at([strip.x + 4, strip.y + strip.d - 2, 0.6])], { size: 0.45 }));
-  // Label plate, back-left, three rule lines (printed text)
-  const label = { x: PLATE.x + 14, y: PLATE.y + 14, w: 36, d: 20, r: 1.5 };
-  out.push(SOL(k.slabOf(label, 0, 0.8, P, 3, 0.3), { tone: 'lo', crease: 'none' }));
-  out.push(L([0, 1, 2].map((i) => k.lineOnTop([label.x + 6, label.y + 5 + i * 5], [label.x + (i === 2 ? 20 : 30), label.y + 5 + i * 5], 0.8, P)).join(''), { tone: 'mid', free: true }));
-  out.push(D(k.corners(label, 2.4).map(([x, y]) => at([x, y, 0.8])), { size: 0.4 }));
-  return out.join('');
-}
-
-// ── Conveyor ────────────────────────────────────────────────────────────────────────────────
-function belt(b) {
+// ── Floor: decorative traces, pads and big outline squares, then the report's path ─────────
+function floor() {
   const out = [];
-  const isX = b.along === 'x';
-  // two side rails
-  const rails = isX
-    ? [{ x: b.x, y: b.y, w: b.w, d: 3, r: 1 }, { x: b.x, y: b.y + b.d - 3, w: b.w, d: 3, r: 1 }]
-    : [{ x: b.x, y: b.y, w: 3, d: b.d, r: 1 }, { x: b.x + b.w - 3, y: b.y, w: 3, d: b.d, r: 1 }];
-  const bed = isX ? { x: b.x, y: b.y + 3, w: b.w, d: b.d - 6, r: 1 } : { x: b.x + 3, y: b.y, w: b.w - 6, d: b.d, r: 1 };
-  out.push(SOL(k.slabOf(bed, BELT_Z, BELT_H - 0.6, P, 3), { tone: 'lo', crease: 'none' }));
-  // rollers: cross lines on the bed every 8
-  const lines = [];
-  if (isX) for (let x = bed.x + 4; x < bed.x + bed.w - 2; x += 8) lines.push(k.lineOnTop([x, bed.y], [x, bed.y + bed.d], BELT_H - 0.6, P));
-  else for (let y = bed.y + 4; y < bed.y + bed.d - 2; y += 8) lines.push(k.lineOnTop([bed.x, y], [bed.x + bed.w, y], BELT_H - 0.6, P));
-  out.push(L(lines.join(''), { tone: 'faint' }));
-  for (const r of rails) {
-    out.push(SOL(k.slabOf(r, BELT_Z, BELT_H + 1.6, P, 2, 0.3), { tone: 'mid' }));
-    const ends = isX ? [[r.x + 3, r.y + 1.5], [r.x + r.w - 3, r.y + 1.5]] : [[r.x + 1.5, r.y + 3], [r.x + 1.5, r.y + r.d - 3]];
-    out.push(D(ends.map(([x, y]) => at([x, y, BELT_H + 1.6])), { size: 0.4, tone: 'lo' }));
+  const deco = [
+    [[-130, -90], [-130, -108], [-142, -120]],
+    [[-10, -92], [-10, -114]],
+    [[110, -100], [110, -112], [122, -124]],
+    [[152, -60], [178, -60]],
+    [[-170, 80], [-186, 80]],
+    [[-10, 112], [-10, 126], [4, 140]],
+    [[144, 80], [166, 80]],
+    [[-130, 104], [-130, 124]],
+  ];
+  for (const t of deco) out.push(L(k.onTop(t, 0, P), { tone: 'faint' }));
+  out.push(D(deco.flatMap((t) => t.slice(1, -1)).map(([x, y]) => at([x, y, 0])), { size: 0.45, tone: 'lo' }));
+  // ends: small square pads and ring nodes
+  deco.map((t) => t[t.length - 1]).forEach(([x, y], n) => {
+    if (n % 2) out.push(L(k.ring(x, y, 3, 0, P, 20), { tone: 'lo' }) + D([at([x, y, 0])], { size: 0.7, tone: 'mid' }));
+    else out.push(SOL(k.slabOf({ x: x - 5, y: y - 5, w: 10, d: 10, r: 1.5 }, 0, 1.2, P, 2, 0.3), { tone: 'lo', crease: 'none' }));
+  });
+  // big rounded squares lying on the floor, like tiles of a larger system
+  for (const sq of [{ x: -84, y: -128, w: 34, d: 34, r: 4 }, { x: 150, y: -18, w: 32, d: 32, r: 4 }, { x: 36, y: 116, w: 34, d: 26, r: 4 }]) {
+    out.push(L(k.planOutline(sq, 0, P, 6), { tone: 'faint' }));
   }
+  // the report's path: a quiet base trace, and over it one ink segment per hop that draws in
+  HOPS.forEach((hop, n) => {
+    const d = k.onTop(hop, 0, P);
+    out.push(L(d, { tone: 'lo' }));
+    out.push(`<path class="iso-line pf-seg" data-seg="${n + 1}" pathLength="1" d="${d}"/>`);
+  });
+  out.push(D(HOPS.flatMap((h) => h.slice(1, -1)).map(([x, y]) => at([x, y, 0])), { size: 0.55, tone: 'mid' }));
   return out.join('');
 }
 
-// ── The report card (one per station slot; only the active one shows) ──────────────────────
-function cardAt([cx, cy], i) {
-  const plan = { x: cx - CARD.w / 2, y: cy - CARD.d / 2, w: CARD.w, d: CARD.d, r: 1.2 };
-  const out = [`<path class="iso-halo" style="filter:blur(3px)" d="${k.haloOf(k.insetPlan(plan, 2), CARD_Z, 0.1, P)}"/>`];
-  out.push(SOL(k.slabOf(plan, CARD_Z, CARD.h, P, 3, 0.3), { tone: 'hi', lit: true }));
-  const z = CARD_Z + CARD.h;
-  // screenshot thumbnail (a phone screen) on the left, rule lines (the claim) on the right
-  const shot = { x: plan.x + 3, y: plan.y + 3, w: 8, d: 12, r: 1 };
-  out.push(L(k.planOutline(shot, z, P, 3), { tone: 'mid' }));
-  out.push(L([0, 1, 2].map((n) => k.lineOnTop([shot.x + 2, shot.y + 3 + n * 3], [shot.x + 6, shot.y + 3 + n * 3], z, P)).join(''), { tone: 'lo', free: true }));
-  out.push(L([0, 1, 2, 3].map((n) => k.lineOnTop([plan.x + 14, plan.y + 4 + n * 3.2], [plan.x + (n === 3 ? 18 : 23), plan.y + 4 + n * 3.2], z, P)).join(''), { tone: 'mid', free: true }));
-  // from station 4 on, the card carries the agency's check mark
-  if (i >= 4) {
-    const c = [plan.x + 20, plan.y + 15.4];
-    out.push(L(k.onTop([[c[0] - 3, c[1] - 0.6], [c[0] - 1, c[1] + 1.2], [c[0] + 3, c[1] - 2]], z + 0.05, P), { tone: 'lit', className: 'pf-check', free: true }));
-  }
-  return out.join('');
-}
-
-// ── Station 1: inbox tray with a stack of incoming reports ──────────────────────────────────
+// ── 1 Penerimaan Laporan: a phone on a stand, three pieces of evidence rise from it ────────
 function station1() {
   const [cx, cy] = S[1];
-  const tray = { x: cx - 26, y: cy - 64, w: 52, d: 36, r: 3 };
-  add(depth(cx, cy - 46), [
-    `<path class="iso-halo" d="${k.haloOf(tray, 0, 14, P)}"/>`,
-    SOL(k.slabOf(tray, 0, 4, P, 4, 0.5), { tone: 'mid' }),
-    SOL(k.slabOf(k.insetPlan(tray, 2), 4, 10, P, 4, 0.5), { tone: 'mid', inner: L(k.sideSeam(k.insetPlan(tray, 2), 9, P, 4), { tone: 'faint' }) }),
-    L(k.planOutline(k.insetPlan(tray, 6), 14, P, 3), { tone: 'lo' }),
-  ].join(''), 1);
-  // stacked reports in the tray; the top one lifts while the station is active
-  const stack = [0, 1, 2].map((n) => {
-    const plan = { x: cx - 13 + n * 1.2, y: cy - 55 + n * 0.8, w: CARD.w, d: CARD.d, r: 1.2 };
-    const z = 14 + n * 1.6;
-    return SOL(k.slabOf(plan, z, 1.4, P, 3, 0.3), { tone: n === 2 ? 'hi' : 'mid' })
-      + L([0, 1, 2].map((m) => k.lineOnTop([plan.x + 13, plan.y + 4 + m * 3.2], [plan.x + 22, plan.y + 4 + m * 3.2], z + 1.4, P)).join(''), { tone: 'lo', free: true });
+  const out = [halo({ x: cx - 18, y: cy - 10, w: 36, d: 20, r: 4 }, 0, 2, 60)];
+  out.push(SOL(k.slabOf({ x: cx - 15, y: cy - 9, w: 30, d: 18, r: 4 }, 0, 3, P, 4, 0.5), { tone: 'mid' }));
+  out.push(SOL(k.slabOf({ x: cx - 16, y: cy - 5, w: 32, d: 8, r: 3 }, 3, 60, P, 4, 0.8), { tone: 'hi' }));
+  const fy = cy + 3;
+  const scr = qy(fy, cx - 13, cx + 13, 7, 59);
+  out.push(area(scr, 'pf-glass'), L(k.pathOf(scr.map(at), true), { tone: 'mid' }));
+  // chat: a header, three bubbles (theirs grey, the forwarded claim in ink), an input bar
+  out.push(ly(fy, cx - 10, cx - 2, 55, 'pf-soft-s pf-w2'));
+  out.push(area(qy(fy, cx - 11, cx + 3, 44, 50), 'pf-soft'));
+  out.push(area(qy(fy, cx - 3, cx + 11, 35, 41), 'pf-ink'));
+  out.push(area(qy(fy, cx - 11, cx + 5, 26, 32), 'pf-soft'));
+  out.push(L(k.pathOf(qy(fy, cx - 11, cx + 11, 10, 15).map(at), true), { tone: 'lo' }));
+  out.push(area(qy(fy, cx + 6, cx + 10, 11, 14), 'pf-acc'));
+  // evidence cards floating in front: a claim, a link, a screenshot
+  const f = cy + 16;
+  [-24, 0, 24].forEach((dx, i) => {
+    const x0 = cx + dx - 11, x1 = cx + dx + 11, z0 = 60, z1 = 74;
+    const plan = { x: x0, y: f - 3, w: 22, d: 3, r: 0.8 };
+    let content = '';
+    if (i === 0) content = [ly(f, x0 + 4, x1 - 4, 70, 'pf-ink-s pf-w2'), ly(f, x0 + 4, x1 - 6, 66, 'pf-soft-s pf-w2'), ly(f, x0 + 4, x1 - 9, 63, 'pf-soft-s pf-w2')].join('');
+    if (i === 1) {
+      const a = circleY(cx + dx - 3, f, 67, 3.2, 20), b = circleY(cx + dx + 3, f, 67, 3.2, 20);
+      content = `<path class="iso-line pf-ink-s pf-w2" data-free d="${k.pathOf(a.map(at), true)}"/><path class="iso-line pf-acc-s pf-w2" data-free d="${k.pathOf(b.map(at), true)}"/>`;
+    }
+    if (i === 2) {
+      content = area(qy(f, x0 + 4, x1 - 4, 62.5, 71.5), 'pf-soft')
+        + `<path class="iso-line pf-ink-s" data-free d="${k.pathOf([[x0 + 5, f, 63], [x0 + 9, f, 68], [x0 + 12, f, 65], [x0 + 15, f, 69], [x1 - 5, f, 63]].map(at))}"/>`
+        + D([at([x1 - 7, f, 70])], { size: 0.6, tone: 'hi' });
+    }
+    const merge = i === 1 ? {} : tv('m', [-dx, 0, 0]);
+    out.push(`<g class="pf-ev${i === 1 ? ' pf-ev--main' : ''}" style="${styleOf({ i, ...tv('r', [0, 0, -16]), ...merge })}">${SOL(k.slabOf(plan, z0, z1 - z0, P, 2, 0.2), { tone: 'hi', className: 'pf-card' })}${content}</g>`);
   });
-  add(depth(cx, cy - 46) + 0.1, stack.slice(0, 2).join(''), 1);
-  const lift = vec([0, 0, 6]);
-  add(depth(cx, cy - 46) + 0.2, stack[2], 1, ` class="pf-lift" style="--lx:${lift[0]}px;--ly:${lift[1]}px"`);
-  // feeder lever on the side with a knurled knob
-  const kx = cx + 30, ky = cy - 50;
-  add(depth(kx, ky), [
-    SOL(k.slabOf({ x: kx - 2, y: ky - 4, w: 4, d: 8, r: 1 }, 0, 12, P, 2, 0.3), { tone: 'mid' }),
-    SOL(k.cylinder(kx, ky, 4, 12, 4, P, 24), { tone: 'mid' }),
-    L(k.knurl(kx, ky, 4, 12, 16, 24, P), { tone: 'lo' }),
-    D([at([kx, ky, 16])], { size: 0.5, tone: 'hi' }),
-  ].join(''), 1);
-  plateNo(1, [cx - 30, cy + 20]);
+  add(depth(cx, cy), out.join(''), 1);
 }
 
-// ── Station 2: AI scanner gantry over the belt, compute box behind ──────────────────────────
+// ── 2 Analisis Awal: a monitor scans the report and scores it; an AI chip beside it ────────
 function station2() {
   const [cx, cy] = S[2];
-  const postH = 50;
-  const box = { x: cx - 22, y: cy - 66, w: 44, d: 22, r: 2 };
-  add(depth(cx, cy - 55), [
-    `<path class="iso-halo" d="${k.haloOf(box, 0, 22, P)}"/>`,
-    SOL(k.slabOf(box, 0, 22, P, 3, 0.6), { tone: 'mid', inner: L(k.sideSeam(box, 6, P, 3), { tone: 'faint' }) }),
-    // vent slots on top, closed
-    L([0, 1, 2, 3, 4].map((n) => k.planOutline({ x: box.x + 6 + n * 6.4, y: box.y + 5, w: 3, d: 12, r: 1.2 }, 22, P, 3)).join(''), { tone: 'lo' }),
-    D([at([box.x + box.w - 5, box.y + 4, 22]), at([box.x + box.w - 9, box.y + 4, 22])], { size: 0.7, tone: 'hi' }),
-  ].join(''), 2);
-  // cable from box to the back post (terminal dots on both ends)
-  add(depth(cx, cy - 40), k.wireSvg(at([cx + 4, box.y + box.d, 8]), at([cx, cy - 22, 4]), { via: [at([cx + 6, cy - 32, 2])], tone: 'lo' }), 2);
-  const post = (y) => SOL(k.cylinder(cx, y, 3, 0, postH, P, 24), { tone: 'mid' }) + L(k.sideArc(cx, y, 3, 8, P, 12), { tone: 'faint' });
-  const footing = (y) => SOL(k.cylinder(cx, y, 5.5, 0, 2.4, P, 24), { tone: 'lo' });
-  add(depth(cx, cy - 20), footing(cy - 20) + post(cy - 20), 2);
-  add(depth(cx, cy + 20) + 0.5, footing(cy + 20) + post(cy + 20), 2);
-  // beam across the top
-  const beam = { x: cx - 5, y: cy - 25, w: 10, d: 50, r: 1.5 };
-  add(depth(cx, cy + 20) + 1, SOL(k.slabOf(beam, postH, 6, P, 3, 0.5), { tone: 'mid' }) + D([at([cx, beam.y + 3, postH + 6]), at([cx, beam.y + beam.d - 3, postH + 6])], { size: 0.45 }), 2);
-  // carriage + lens + scan line, sweeping along the beam while active
-  const car = { x: cx - 8, y: cy - 6, w: 16, d: 12, r: 2 };
-  const sweep = vec([0, 14, 0]);
-  add(depth(cx, cy + 20) + 0.8, [
-    SOL(k.slabOf(car, postH - 9, 9, P, 3, 0.5), { tone: 'hi' }),
-    SOL(k.cylinder(cx, cy, 4.2, postH - 15, 6, P, 28), { tone: 'hi', crease: 'lo' }),
-    L(k.ring(cx, cy, 2.4, postH - 15, P, 20), { tone: 'mid' }),
-    `<g class="pf-beam">${D([at([cx, cy, postH - 15])], { size: 0.7, tone: 'hi' })}${L(k.segment([cx, cy, postH - 15], [cx, cy, CARD_Z + CARD.h + 0.2], P), { tone: 'lit' })}${L(k.lineOnTop([cx - 12, cy], [cx + 12, cy], CARD_Z + CARD.h + 0.3, P), { tone: 'lit' })}</g>`,
-  ].join(''), 2, ` class="pf-sweep" style="--sx:${sweep[0]}px;--sy:${sweep[1]}px"`);
-  plateNo(2, [cx - 30, cy + 20]);
+  const out = [halo({ x: cx - 34, y: cy - 8, w: 68, d: 16, r: 4 }, 0, 2, 58)];
+  // AI chip on the floor, front right, wired to the monitor foot (drawn first: it sits behind the screen's edge)
+  const [ax, ay] = [cx + 30, cy + 26];
+  out.push(L(k.onTop([[cx + 8, cy + 6], [cx + 8, ay], [ax - 11, ay]], 0, P), { tone: 'lo' }));
+  out.push(`<g class="pf-pulse">${L(k.ring(ax, ay, 15, 0, P, 40), { tone: 'lit', className: 'pf-acc-s' })}</g>`);
+  const pins = [];
+  for (let n = 0; n < 4; n++) {
+    const o = -6 + n * 4;
+    pins.push(at([ax + o, ay - 11, 0]), at([ax + o, ay + 11, 0]), at([ax - 11, ay + o, 0]), at([ax + 11, ay + o, 0]));
+  }
+  out.push(D(pins, { size: 0.5, tone: 'mid' }));
+  out.push(SOL(k.slabOf({ x: ax - 9, y: ay - 9, w: 18, d: 18, r: 2 }, 0, 4, P, 3, 0.6), { tone: 'hi' }));
+  out.push(area(qz(4.01, ax - 6.4, ay - 6.4, ax + 6.4, ay + 6.4), 'pf-ink'));
+  out.push(`<text class="pf-chip-text" transform="${k.topMatrix([ax - 4.4, ay + 2.4], 4.05, P)}" font-size="6.4">AI</text>`);
+  // the monitor
+  out.push(SOL(k.slabOf({ x: cx - 13, y: cy - 7, w: 26, d: 14, r: 3 }, 0, 2.4, P, 4, 0.5), { tone: 'mid' }));
+  out.push(SOL(k.slabOf({ x: cx - 3, y: cy - 3, w: 6, d: 4, r: 1 }, 2.4, 14, P, 2), { tone: 'mid' }));
+  out.push(SOL(k.slabOf({ x: cx - 36, y: cy - 3, w: 72, d: 8, r: 2 }, 16, 46, P, 3, 0.8), { tone: 'hi' }));
+  const fy = cy + 5;
+  const scr = qy(fy, cx - 33, cx + 33, 19, 59);
+  out.push(area(scr, 'pf-glass'), L(k.pathOf(scr.map(at), true), { tone: 'mid' }));
+  // the report card on the left of the screen
+  const card = qy(fy, cx - 29, cx - 7, 23, 55);
+  out.push(area(card, 'pf-soft'), L(k.pathOf(card.map(at), true), { tone: 'lo' }));
+  out.push(area(qy(fy, cx - 26, cx - 10, 40, 52), 'pf-white'));
+  [36, 32, 28].forEach((z, n) => out.push(ly(fy, cx - 26, cx - (n === 2 ? 15 : 10), z, 'pf-mid-s pf-w2')));
+  // scores: one track per verdict (Penjelasan, Waspada, Palsu), each fills in turn; Palsu wins
+  [50, 42, 34].forEach((z, n) => {
+    out.push(area(qy(fy, cx - 2, cx + 28, z, z + 3.4), 'pf-soft'));
+    out.push(`<g class="pf-bar" style="--i:${n}">${area(qy(fy, cx - 2, cx - 2 + [9, 16, 28][n], z, z + 3.4), ['pf-v-green', 'pf-v-amber', 'pf-v-red'][n])}</g>`);
+  });
+  out.push(ly(fy, cx - 2, cx + 12, 27, 'pf-soft-s pf-w2'), ly(fy, cx - 2, cx + 20, 23, 'pf-soft-s pf-w2'));
+  // the scan line, moving down over the card
+  out.push(`<g class="pf-scan" style="${styleOf(tv('s', [0, 0, -30]))}">${ly(fy, cx - 31, cx - 5, 54, 'pf-acc-s pf-w2')}${D([at([cx - 31, fy, 54]), at([cx - 5, fy, 54])], { size: 0.7, tone: 'hi' })}</g>`);
+  add(depth(cx, cy), out.join(''), 2);
 }
 
-// ── Station 3: the agency's filing cabinet, fed by a pneumatic tube from the scanner ───────
+// ── 3 Semakan Agensi: a government building takes the report in; a lens inspects it ────────
 function station3() {
   const [cx, cy] = S[3];
-  const cab = { x: cx - 22, y: cy - 66, w: 44, d: 34, r: 2 };
-  const H = 66;
-  const front = cab.y + cab.d;
-  add(depth(cx, cy - 50), [
-    `<path class="iso-halo" d="${k.haloOf(cab, 0, H, P)}"/>`,
-    SOL(k.slabOf(cab, 0, H, P, 3, 0.8), { tone: 'mid' }),
-    L(k.planOutline(k.insetPlan(cab, 4), H, P, 3), { tone: 'faint' }),
-    // round agency seal on top
-    L(k.ring(cx - 6, cab.y + 12, 7, H, P, 40) + k.ring(cx - 6, cab.y + 12, 4.4, H, P, 32), { tone: 'lo' }),
-    D([at([cx - 6, cab.y + 12, H])], { size: 0.6, tone: 'mid' }),
-  ].join(''), 3);
-  // inlet cap where the tube lands
-  const inlet = [cx + 10, cab.y + 12];
-  add(depth(cx, cy - 50) + 0.1, SOL(k.cylinder(inlet[0], inlet[1], 4.2, H, 4, P, 24), { tone: 'mid' }) + L(k.ring(inlet[0], inlet[1], 2.4, H + 4, P, 20), { tone: 'lo' }), 3);
-  // three drawers on the front face; the middle one slides out while active
-  const drawer = (z, cls) => {
-    const plan = { x: cab.x + 4, y: front, w: cab.w - 8, d: 2.4, r: 0.6 };
-    const handle = { x: cx - 6, y: front + 2.4, w: 12, d: 2, r: 0.8 };
-    return `<g${cls}>${SOL(k.slabOf(plan, z, 17, P, 2, 0.3), { tone: 'hi' })}${SOL(k.slabOf(handle, z + 10, 2.4, P, 2), { tone: 'mid' })}${L(k.segment([cab.x + 8, front + 2.4, z + 5], [cab.x + 18, front + 2.4, z + 5], P), { tone: 'lo', free: true })}</g>`;
-  };
-  const slide = vec([0, 9, 0]);
-  add(depth(cx, front), drawer(46, ''), 3);
-  add(depth(cx, front) + 0.1, drawer(25, ` class="pf-drawer" style="--dx:${slide[0]}px;--dy:${slide[1]}px"`), 3);
-  add(depth(cx, front) + 0.2, drawer(4, ''), 3);
-  // pneumatic tube from the scanner beam to the cabinet inlet (a wire with terminal dots)
-  const [sx, sy] = S[2];
-  add(depth(cx, cy - 50) + 0.2, k.wireSvg(at([sx + 22, sy - 55, 18]), at([inlet[0], inlet[1], H + 4]), { via: [at([sx + 40, sy - 56, 30]), at([inlet[0] - 22, inlet[1], H + 22]), at([inlet[0] - 6, inlet[1], H + 22])], tone: 'mid', size: 1.4 }), 3);
-  plateNo(3, [cx - 34, cy + 18]);
+  const out = [halo({ x: cx - 36, y: cy - 24, w: 72, d: 52, r: 4 }, 0, 2, 52)];
+  out.push(SOL(k.slabOf({ x: cx - 36, y: cy - 24, w: 72, d: 52, r: 2 }, 0, 3, P, 3, 0.5), { tone: 'mid' }));
+  out.push(SOL(k.slabOf({ x: cx - 33, y: cy - 21, w: 66, d: 46, r: 1.5 }, 3, 3, P, 3, 0.5), { tone: 'mid' }));
+  const body = { x: cx - 28, y: cy - 18, w: 56, d: 28, r: 1 };
+  out.push(SOL(k.slabOf(body, 6, 36, P, 2, 0.5), { tone: 'hi' }));
+  const fy = body.y + body.d;
+  // door and two windows on the front
+  const door = qy(fy, cx - 7, cx + 7, 6, 26);
+  out.push(area(door, 'pf-soft'), L(k.pathOf(door.map(at), true), { tone: 'lo' }));
+  out.push(`<path class="iso-line" data-tone="lo" d="${k.segment([cx, fy, 6], [cx, fy, 26], P)}"/>`);
+  for (const x of [-22, 13]) out.push(area(qy(fy, cx + x, cx + x + 9, 28, 36), 'pf-soft'));
+  // the folder: it arrives at the steps and slides in through the door
+  const fold = { x: cx - 6, y: fy + 14, w: 12, d: 9, r: 0.6 };
+  out.push(`<g class="pf-folder" style="${styleOf({ ...tv('a', [0, 16, 0]), ...tv('b', [0, -20, 0]) })}">${SOL(k.slabOf(fold, 7, 1.6, P, 2, 0.2), { tone: 'hi', className: 'pf-card' })}${area(qz(8.65, fold.x + 1, fold.y + 1, fold.x + 6, fold.y + 3), 'pf-acc')}${L(k.lineOnTop([fold.x + 3, fold.y + 5.4], [fold.x + 9, fold.y + 5.4], 8.6, P), { tone: 'mid', free: true })}</g>`);
+  // columns across the portico
+  for (const x of [-24, -12, 0, 12, 24].map((o) => cx + o)) {
+    if (x === cx) continue; // the middle bay is the entrance
+    out.push(SOL(k.cylinder(x, fy + 6, 2.4, 6, 34, P, 20), { tone: 'hi', crease: 'none' }));
+  }
+  out.push(SOL(k.slabOf({ x: cx - 31, y: body.y - 2, w: 62, d: body.d + 12, r: 1 }, 40, 5, P, 2, 0.5), { tone: 'hi' }));
+  // pediment: a triangular prism along y
+  const yb = body.y - 2, yf = fy + 10, z0 = 45, z1 = 58;
+  out.push(poly([[cx - 31, yb, z0], [cx, yb, z1], [cx, yf, z1], [cx - 31, yf, z0]], { shade: 'top' }));
+  out.push(poly([[cx + 31, yb, z0], [cx, yb, z1], [cx, yf, z1], [cx + 31, yf, z0]], { shade: '1' }));
+  out.push(poly([[cx - 31, yf, z0], [cx + 31, yf, z0], [cx, yf, z1]], { shade: '3' }));
+  out.push(L(k.pathOf([[cx - 18, yf, 47.6], [cx + 18, yf, 47.6], [cx, yf, 54.4]].map(at), true), { tone: 'lo' }));
+  // a document panel to the right, with a lens sweeping across it
+  const dx0 = cx + 42, dx1 = cx + 68, dy = cy + 12;
+  out.push(halo({ x: dx0, y: dy - 4, w: 26, d: 5, r: 1 }, 0, 1, 40));
+  out.push(SOL(k.slabOf({ x: dx0, y: dy - 3, w: dx1 - dx0, d: 3, r: 0.8 }, 14, 34, P, 2, 0.4), { tone: 'hi', className: 'pf-card' }));
+  [42, 38, 34, 26, 22].forEach((z, n) => out.push(ly(dy, dx0 + 4, dx1 - (n % 2 ? 7 : 4), z, n === 0 ? 'pf-ink-s pf-w2' : 'pf-soft-s pf-w2')));
+  out.push(area(qy(dy, dx0 + 4, dx0 + 12, 16.5, 19.5), 'pf-acc'));
+  const lens = circleY(dx0 + 10, dy + 4, 32, 6.4, 32);
+  const lensD = k.pathOf(lens.map(at), true);
+  out.push(`<g class="pf-lens" style="${styleOf(tv('l', [8, 0, 0]))}"><path class="pf-lens-glass" d="${lensD}"/><path class="iso-line pf-ink-s pf-w2" data-free d="${lensD}"/><path class="iso-line pf-ink-s pf-w3" data-free d="${k.segment([dx0 + 14.6, dy + 4, 27.4], [dx0 + 20, dy + 4, 21], P)}"/></g>`);
+  add(depth(cx, cy), out.join(''), 3);
 }
 
-// ── Station 4: verification stamp press over the belt ──────────────────────────────────────
+// ── 4 Pengesahan Maklumat: a stamp presses the document; its seal and a check appear ───────
 function station4() {
   const [cx, cy] = S[4];
-  const col = [cx - 30, cy - 28];
-  const top = 60;
-  add(depth(...col), [
-    `<path class="iso-halo" d="${k.haloOf({ x: col[0] - 9, y: col[1] - 9, w: 18, d: 18, r: 3 }, 0, 4, P)}"/>`,
-    SOL(k.slabOf({ x: col[0] - 9, y: col[1] - 9, w: 18, d: 18, r: 3 }, 0, 4, P, 3, 0.5), { tone: 'mid' }),
-    D(k.corners({ x: col[0] - 9, y: col[1] - 9, w: 18, d: 18 }, 3).map(([x, y]) => at([x, y, 4])), { size: 0.45 }),
-    SOL(k.cylinder(col[0], col[1], 4, 4, top - 4, P, 28), { tone: 'mid' }),
-    L(k.sideArc(col[0], col[1], 4, 20, P, 14) + k.sideArc(col[0], col[1], 4, 40, P, 14), { tone: 'faint' }),
-  ].join(''), 4);
-  // arm from the column to above the belt (a diagonal bar)
-  const a0 = [col[0], col[1]];
-  const ux = (cx - col[0]) / Math.hypot(cx - col[0], cy - col[1]);
-  const uy = (cy - col[1]) / Math.hypot(cx - col[0], cy - col[1]);
-  const nx = -uy * 4, ny = ux * 4;
-  const arm = [[a0[0] + nx - ux * 5, a0[1] + ny - uy * 5], [cx + nx + ux * 7, cy + ny + uy * 7], [cx - nx + ux * 7, cy - ny + uy * 7], [a0[0] - nx - ux * 5, a0[1] - ny - uy * 5]];
-  add(depth(cx, cy) + 1.2, SOL(k.extrude(arm, top, 7, P, { bevel: 0.4 }), { tone: 'mid' }) + D([at([a0[0], a0[1], top + 7]), at([cx, cy, top + 7])], { size: 0.5 }), 4);
-  // stamp: rod + head + rubber, pressing down onto the card while active
-  const headZ = 30;
-  const press = vec([0, 0, -(headZ - (CARD_Z + CARD.h + 2.4))]);
-  add(depth(cx, cy) + 1, [
-    SOL(k.cylinder(cx, cy, 1.8, headZ + 10, top - headZ - 10, P, 16), { tone: 'hi', crease: 'none' }),
-    SOL(k.cylinder(cx, cy, 9, headZ + 2.4, 7.6, P, 36, 0.5), { tone: 'hi', crease: 'lo' }),
-    L(k.knurl(cx, cy, 9, headZ + 5, headZ + 9, 36, P), { tone: 'lo' }),
-    SOL(k.cylinder(cx, cy, 8, headZ, 2.4, P, 36), { tone: 'mid' }),
-  ].join(''), 4, ` class="pf-press" style="--px:${press[0]}px;--py:${press[1]}px"`);
-  // ink pad beside the belt
-  const pad = { x: cx + 18, y: cy - 34, w: 16, d: 12, r: 2 };
-  add(depth(pad.x + 8, pad.y + 6), SOL(k.slabOf(pad, 0, 4, P, 3, 0.4), { tone: 'mid' }) + L(k.planOutline(k.insetPlan(pad, 2), 4, P, 3), { tone: 'lo' }), 4);
-  plateNo(4, [cx + 28, cy - 2], 'y');
+  const desk = { x: cx - 30, y: cy - 22, w: 60, d: 44, r: 4 };
+  const out = [halo({ x: cx - 30, y: cy - 22, w: 60, d: 44, r: 4 }, 0, 2, 14)];
+  out.push(SOL(k.slabOf(desk, 0, 6, P, 4, 0.8), { tone: 'hi', inner: L(k.sideSeam(desk, 3, P, 4), { tone: 'faint' }) }));
+  const doc = { x: cx - 20, y: cy - 16, w: 30, d: 34, r: 1 };
+  out.push(SOL(k.slabOf(doc, 6, 0.8, P, 2, 0.2), { tone: 'hi', crease: 'none', className: 'pf-card' }));
+  const z = 6.8;
+  out.push(L(k.lineOnTop([doc.x + 4, doc.y + 5], [doc.x + 20, doc.y + 5], z, P), { tone: 'hi', free: true, className: 'pf-ink-s pf-w2' }));
+  [10, 14, 18].forEach((o, n) => out.push(L(k.lineOnTop([doc.x + 4, doc.y + o], [doc.x + (n === 2 ? 16 : 25), doc.y + o], z, P), { tone: 'lo', free: true, className: 'pf-w2' })));
+  // the verdicts the agency picks from: four dots down the left margin
+  ['pf-v-red', 'pf-v-blue', 'pf-v-green', 'pf-v-amber'].forEach((cls, n) => {
+    out.push(area(k.circleRing(doc.x + 5, doc.y + 22.5 + n * 3, 1.1, 14).map(([a, b]) => [a, b, z + 0.01]), cls));
+  });
+  // the seal: a ring with a check, where the stamp lands
+  const [sx, sy] = [doc.x + 19, doc.y + 26];
+  out.push(`<g class="pf-seal">${L(k.ring(sx, sy, 6.4, z, P, 36), { tone: 'lit', className: 'pf-vg-s pf-w2' })}${L(k.ring(sx, sy, 5, z, P, 36), { tone: 'lit', className: 'pf-vg-s' })}<path class="iso-line pf-vg-s pf-w2 pf-tick" data-free pathLength="1" d="${k.onTop([[sx - 2.8, sy - 0.4], [sx - 0.8, sy + 2], [sx + 3, sy - 2.4]], z, P)}"/></g>`);
+  // pen beside the document
+  out.push(SOL(k.slabOf({ x: cx + 16, y: cy - 14, w: 3, d: 26, r: 1.4 }, 6, 2.4, P, 3), { tone: 'mid' }));
+  // the stamp: head, grip, neck, knob; it rests above the seal and presses down
+  const top = 30;
+  out.push(`<g class="pf-stamp" style="${styleOf(tv('p', [0, 0, -(top - z - 0.2)]))}">${SOL(k.cylinder(sx, sy, 8, top, 4, P, 36, 0.5), { tone: 'hi' })}${area(k.circleRing(sx, sy, 8, 36).map(([a, b]) => [a, b, top]), 'pf-vg-ring')}${SOL(k.cylinder(sx, sy, 6.6, top + 4, 4, P, 32), { tone: 'mid' })}${SOL(k.cylinder(sx, sy, 2.4, top + 8, 10, P, 18), { tone: 'hi', crease: 'none' })}${SOL(k.cylinder(sx, sy, 5, top + 18, 6, P, 28, 0.8), { tone: 'hi' })}</g>`);
+  add(depth(cx, cy), out.join(''), 4);
 }
 
-// ── Station 5: the portal monitor ──────────────────────────────────────────────────────────
+// ── 5 Penerbitan Hasil Semakan: a browser window on the portal; the article sets line by line
 function station5() {
-  const [cx] = S[5];
-  const fy = 30; // screen front plane (y)
-  const scr = { x: cx - 38, y: fy - 4, w: 76, d: 4, r: 1 };
-  const z0 = 20, z1 = 68;
-  add(depth(cx, 20), [
-    `<path class="iso-halo" d="${k.haloOf({ x: cx - 16, y: 12, w: 32, d: 14, r: 3 }, 0, 3, P)}"/>`,
-    SOL(k.slabOf({ x: cx - 16, y: 12, w: 32, d: 14, r: 3 }, 0, 3, P, 3, 0.5), { tone: 'mid' }),
-    SOL(k.slabOf({ x: cx - 4, y: 16, w: 8, d: 4, r: 1 }, 3, z0 - 3, P, 2), { tone: 'mid' }),
-    SOL(k.slabOf(scr, z0, z1 - z0, P, 2, 0.4), { tone: 'mid' }),
-  ].join(''), 5);
-  // screen glass inset on the front face, with the published page drawn on it
-  const glass = [[scr.x + 3, fy, z0 + 3], [scr.x + scr.w - 3, fy, z0 + 3], [scr.x + scr.w - 3, fy, z1 - 3], [scr.x + 3, fy, z1 - 3]];
-  const g = glass.map(at);
-  const xL = scr.x + 7, xR = scr.x + scr.w - 7;
-  const line = (x0, x1, z) => k.segment([x0, fy, z], [x1, fy, z], P);
-  add(depth(cx, fy) + 0.1, [
-    `<path class="pf-glass" d="M${g.map((p) => p.join(' ')).join('L')}Z"/>`,
-    L(k.pathOf(g, true), { tone: 'lo' }),
-    // browser bar
-    L(line(scr.x + 3, scr.x + scr.w - 3, z1 - 9), { tone: 'faint' }),
-    D([at([xL, fy, z1 - 6]), at([xL + 3, fy, z1 - 6]), at([xL + 6, fy, z1 - 6])], { size: 0.6, tone: 'mid' }),
-    // the published fact-check appears line by line
-    `<g class="pf-type">`,
-    `<g style="--i:0">${L(line(xL, xL + 30, z1 - 15), { tone: 'hi', free: true })}</g>`,
-    `<g style="--i:1">${L(line(xL, xL + 44, z1 - 20), { tone: 'mid', free: true })}</g>`,
-    `<g style="--i:2">${L(line(xL, xL + 40, z1 - 24), { tone: 'mid', free: true })}</g>`,
-    `<g style="--i:3">${L(line(xL, xL + 26, z1 - 28), { tone: 'mid', free: true })}</g>`,
-    `<g style="--i:4">${L(k.pathOf([at([xL, fy, z0 + 12]), at([xL + 14, fy, z0 + 12]), at([xL + 14, fy, z0 + 7]), at([xL, fy, z0 + 7])], true), { tone: 'lit' })}</g>`,
-    `</g>`,
-    // photo block on the right of the page
-    L(k.pathOf([at([xR - 18, fy, z1 - 14]), at([xR, fy, z1 - 14]), at([xR, fy, z0 + 7]), at([xR - 18, fy, z0 + 7])], true), { tone: 'lo' }),
-  ].join(''), 5);
-  plateNo(5, [cx - 30, 98]);
+  const [cx, cy] = S[5];
+  const out = [halo({ x: cx - 40, y: cy - 8, w: 80, d: 16, r: 6 }, 0, 2, 70)];
+  out.push(SOL(k.slabOf({ x: cx - 16, y: cy - 10, w: 32, d: 14, r: 3 }, 0, 2.4, P, 4, 0.5), { tone: 'mid' }));
+  out.push(SOL(k.slabOf({ x: cx - 3, y: cy - 6, w: 6, d: 4, r: 1 }, 2.4, 10, P, 2), { tone: 'mid' }));
+  out.push(SOL(k.slabOf({ x: cx - 40, y: cy - 6, w: 80, d: 8, r: 2.5 }, 12, 62, P, 3, 0.8), { tone: 'hi' }));
+  const fy = cy + 2;
+  const page = qy(fy, cx - 37, cx + 37, 15, 71);
+  out.push(area(page, 'pf-glass'), L(k.pathOf(page.map(at), true), { tone: 'mid' }));
+  // browser bar: three dots and the address
+  out.push(L(k.segment([cx - 37, fy, 64], [cx + 37, fy, 64], P), { tone: 'lo' }));
+  out.push(D([at([cx - 34, fy, 67.5]), at([cx - 31, fy, 67.5]), at([cx - 28, fy, 67.5])], { size: 0.65, tone: 'mid' }));
+  out.push(L(k.pathOf(qy(fy, cx - 22, cx + 20, 66, 69).map(at), true), { tone: 'faint' }));
+  // the article: verdict badge, title, lead, a photo and body lines, each sets in turn
+  const lines = [];
+  lines.push(`${area(qy(fy, cx - 33, cx - 15, 55, 61), 'pf-v-red')}${area(circleY(cx - 30, fy, 58, 1.1, 14), 'pf-white')}<text class="pf-badge-text" transform="${k.sideMatrix([cx - 27.6, fy], 56.7, P, 'left')}" font-size="3.6">PALSU</text>`);
+  lines.push(ly(fy, cx - 33, cx + 26, 50, 'pf-ink-s pf-w3'));
+  lines.push(ly(fy, cx - 33, cx + 12, 45.4, 'pf-ink-s pf-w3'));
+  lines.push(area(qy(fy, cx - 33, cx - 6, 19, 40), 'pf-soft') + `<path class="iso-line" data-tone="lo" data-free d="${k.pathOf([[cx - 31, fy, 20], [cx - 24, fy, 30], [cx - 19, fy, 25], [cx - 14, fy, 31], [cx - 8, fy, 20]].map(at))}"/>` + D([at([cx - 12, fy, 36])], { size: 0.7, tone: 'mid' }));
+  [39, 35, 31, 27, 23].forEach((z, n) => lines.push(ly(fy, cx - 2, cx + (n === 4 ? 18 : 33), z, 'pf-soft-s pf-w2')));
+  out.push(...lines.map((s, n) => `<g class="pf-line${n === 0 ? ' pf-badge' : ''}" style="--i:${n}">${s}</g>`));
+  add(depth(cx, cy), out.join(''), 5);
 }
 
-// ── Station 6: broadcast mast sending the result to phones ─────────────────────────────────
+// ── 6 Penyebaran Maklumat: a phone lying flat; the result rises and goes to three networks ──
 function station6() {
   const [cx, cy] = S[6];
-  const m = [cx - 30, cy - 34];
-  const base = { x: m[0] - 12, y: m[1] - 12, w: 24, d: 24, r: 3 };
-  add(depth(...m), [
-    `<path class="iso-halo" d="${k.haloOf(base, 0, 4, P)}"/>`,
-    SOL(k.slabOf(base, 0, 4, P, 3, 0.5), { tone: 'mid' }),
-    D(k.corners(base, 3).map(([x, y]) => at([x, y, 4])), { size: 0.45 }),
-    SOL(k.cylinder(m[0], m[1], 5, 4, 30, P, 28), { tone: 'mid' }),
-    SOL(k.cylinder(m[0], m[1], 3.6, 34, 34, P, 24), { tone: 'mid' }),
-    SOL(k.cylinder(m[0], m[1], 2.2, 68, 30, P, 20), { tone: 'mid' }),
-    L([20, 50, 84].map((z, n) => k.sideArc(m[0], m[1], [5, 3.6, 2.2][n], z, P, 12)).join(''), { tone: 'faint' }),
-    SOL(k.cylinder(m[0], m[1], 7, 96, 2, P, 32), { tone: 'hi' }),
-    SOL(k.cylinder(m[0], m[1], 1, 98, 14, P, 12), { tone: 'hi', crease: 'none' }),
-    D([at([m[0], m[1], 112])], { size: 0.9, tone: 'hi' }),
-  ].join(''), 6);
-  // signal rings around the mast head, pulsing outwards while active
-  add(depth(...m) + 0.5, `<g class="pf-rings">${[10, 16, 22].map((r, n) => `<g style="--i:${n}">${L(k.ring(m[0], m[1], r, 104, P, 48), { tone: 'lit' })}</g>`).join('')}</g>`, 6);
-  // three phones standing in front, their screens light up while active
-  const phones = [[-150, 108], [-100, 112], [-50, 108]];
-  for (const [n, [px, py]] of phones.entries()) {
-    const body = { x: px - 7, y: py - 1.5, w: 14, d: 3, r: 1 };
-    const screen = [[px - 5.6, py + 1.5, 3.4], [px + 5.6, py + 1.5, 3.4], [px + 5.6, py + 1.5, 23.6], [px - 5.6, py + 1.5, 23.6]].map(at);
-    add(depth(px, py), [
-      SOL(k.slabOf({ x: px - 9, y: py - 4, w: 18, d: 8, r: 2 }, 0, 2, P, 3), { tone: 'lo' }),
-      SOL(k.slabOf(body, 2, 24, P, 2, 0.3), { tone: 'mid' }),
-      `<path class="pf-phone" style="--i:${n}" d="M${screen.map((p) => p.join(' ')).join('L')}Z"/>`,
-      L(k.pathOf(screen, true), { tone: 'lo' }),
-      L(k.segment([px - 3, py + 1.5, 19], [px + 3, py + 1.5, 19], P) + k.segment([px - 3, py + 1.5, 16], [px + 1, py + 1.5, 16], P), { tone: 'mid', free: true }),
-    ].join(''), 6);
-  }
-  plateNo(6, [cx + 30, cy + 22]);
-}
-
-// Small engraved number plate at each station (01–06), lying on the bench
-function plateNo(n, [x, y], along = 'x') {
-  const plan = along === 'x' ? { x: x - 7, y: y - 4, w: 14, d: 8, r: 1 } : { x: x - 4, y: y - 7, w: 8, d: 14, r: 1 };
-  add(depth(x, y) - 0.2, SOL(k.slabOf(plan, 0, 0.8, P, 2, 0.3), { tone: 'lo', crease: 'none' })
-    + k.faceTextSvg(k.topMatrix([x, y + (along === 'x' ? 1.8 : 0)], 0.8, P, along === 'x' ? 'x' : 'y'), String(n).padStart(2, '0'), { size: 5, tone: 'hi', anchor: 'middle' }), n);
-}
-
-
-// ── Extra detail: the parts that hold the parts ───────────────────────────────────────────
-function details() {
-  const seal = (x, y, z, r = 2.2) => L(k.ring(x, y, r, z, P, 16), { tone: 'lo' }) + D([at([x, y, z])], { size: 0.45, tone: 'mid' });
-
-  // Belt drive: a motor housing at the start of the back belt, pulley with knurl, power cable
-  const motor = { x: -160, y: -84, w: 26, d: 22, r: 2.5 };
-  add(depth(-147, -73) - 2, [
-    `<path class="iso-halo" d="${k.haloOf(motor, 0, 16, P)}"/>`,
-    SOL(k.slabOf(motor, 0, 16, P, 3, 0.6), { tone: 'mid', inner: L(k.sideSeam(motor, 5, P, 3), { tone: 'faint' }) }),
-    L([0, 1, 2, 3].map((n) => k.planOutline({ x: motor.x + 4 + n * 5, y: motor.y + 4, w: 2.4, d: 14, r: 1.1 }, 16, P, 3)).join(''), { tone: 'lo' }),
-    D(k.corners(motor, 2.6).map(([x, y]) => at([x, y, 16])), { size: 0.4 }),
-  ].join(''));
-  add(depth(-147, -73) - 1.9, SOL(k.cylinder(-134, -66, 6, 4, 6, P, 28), { tone: 'mid' }) + L(k.knurl(-134, -66, 6, 4, 10, 30, P), { tone: 'lo' }) + seal(-134, -66, 10, 2));
-  add(depth(-150, -100), k.wireSvg(at([-150, -84, 6]), at([PLATE.x + 30, PLATE.y + 40, 0]), { via: [at([-152, -104, 1]), at([PLATE.x + 30, -104, 0.6])], tone: 'lo' }));
-  // emergency stop: a round mushroom button on a small pedestal by the motor
-  add(depth(-158, -112), SOL(k.slabOf({ x: -164, y: -118, w: 12, d: 12, r: 2 }, 0, 6, P, 3, 0.4), { tone: 'mid' }) + SOL(k.cylinder(-158, -112, 4.2, 6, 3, P, 24), { tone: 'hi', crease: 'lo' }) + L(k.ring(-158, -112, 2.4, 9, P, 16), { tone: 'mid' }));
-
-  // Corner guards where the belts turn, with two screws each
-  for (const [x, y] of [[98, -80], [98, 52]]) {
-    const g = { x, y, w: 28, d: 28, r: 4 };
-    add(depth(x + 14, y + 14) - 0.5, SOL(k.slabOf(g, 0, 2, P, 4, 0.4), { tone: 'lo', crease: 'none' }) + D([at([x + 5, y + 5, 2]), at([x + 23, y + 23, 2])], { size: 0.45, tone: 'mid' }));
-  }
-  // Rail feet along the belts (small blocks under the outer rails)
-  const feet = [];
-  for (let x = -116; x <= 112; x += 38) feet.push([x, -84], [x, 82]);
-  for (let y = -40; y <= 40; y += 38) feet.push([129, y]);
-  for (const [x, y] of feet) add(depth(x, y) - 0.4, SOL(k.slabOf({ x: x - 3, y: y - 3, w: 6, d: 6, r: 1 }, 0, 1.6, P, 2), { tone: 'lo', crease: 'none' }) + D([at([x, y, 1.6])], { size: 0.35, tone: 'mid' }));
-
-  // S1: a guide fence beside the tray and an "incoming" counter with three digits
-  const [x1, y1] = S[1];
-  add(depth(x1 - 34, y1 - 46), SOL(k.slabOf({ x: x1 - 36, y: y1 - 62, w: 4, d: 32, r: 1 }, 0, 12, P, 2, 0.3), { tone: 'mid' }) + D([at([x1 - 34, y1 - 58, 12]), at([x1 - 34, y1 - 34, 12])], { size: 0.4 }));
-  const ctr = { x: x1 + 24, y: y1 - 74, w: 20, d: 12, r: 1.5 };
-  add(depth(x1 + 34, y1 - 68), SOL(k.slabOf(ctr, 0, 8, P, 3, 0.4), { tone: 'mid' }) + [0, 1, 2].map((n) => L(k.planOutline({ x: ctr.x + 3 + n * 5, y: ctr.y + 3, w: 4, d: 6, r: 0.6 }, 8, P, 2), { tone: 'lo' })).join('') + D([at([ctr.x + 5, ctr.y + 6, 8])], { size: 0.5, tone: 'hi' }), 1);
-
-  // S2: cable chain along the beam, status LEDs on the carriage side, a knob on the compute box
-  const [x2, y2] = S[2];
-  add(depth(x2, y2 + 20) + 1.1, L(k.onTop([[x2 + 6, y2 - 22], [x2 + 9, y2 - 16], [x2 + 6, y2 - 10], [x2 + 9, y2 - 4], [x2 + 6, y2 + 2]], 56, P), { tone: 'lo' }) + D([at([x2 + 6, y2 - 22, 56]), at([x2 + 6, y2 + 2, 56])], { size: 0.5 }), 2);
-  add(depth(x2 - 18, y2 - 50), SOL(k.cylinder(x2 - 14, y2 - 52, 3.2, 22, 3, P, 20), { tone: 'mid' }) + L(k.knurl(x2 - 14, y2 - 52, 3.2, 22, 25, 18, P), { tone: 'lo' }), 2);
-
-  // S3: cabinet feet, keyholes on each drawer, tube clamps on the pneumatic line
-  const [x3, y3] = S[3];
-  const front = y3 - 66 + 34;
-  add(depth(x3, front) + 0.3, D([4 + 12, 25 + 12, 46 + 12].map((z) => at([x3 + 14, front + 2.4, z])), { size: 0.6, tone: 'hi' }), 3);
-  for (const [x, y] of [[x3 - 18, y3 - 62], [x3 + 18, y3 - 62], [x3 - 18, y3 - 36], [x3 + 18, y3 - 36]]) add(depth(x, y) - 0.6, SOL(k.cylinder(x, y, 2.2, -0.01, 0.8, P, 12), { tone: 'lo' }), 3);
-  add(depth(76, -126), seal(...[S[2][0] + 40, S[2][1] - 56], 30, 2.4), 3);
-
-  // S4: a return spring around the stamp rod and a clamp collar on the column
-  const [x4, y4] = S[4];
-  // return spring: a coil sleeve around the rod, its turns drawn on the sleeve so each ends on its outline
-  const turns = [];
-  for (let z = 44.6; z <= 57; z += 2.6) turns.push(k.sideArc(x4, y4, 3.4, z, P, 16));
-  add(depth(x4, y4) + 1.05, SOL(k.cylinder(x4, y4, 3.4, 42, 18, P, 20), { tone: 'mid', crease: 'none', inner: L(turns.join(''), { tone: 'lo' }) }), 4);
-  add(depth(x4 - 30, y4 - 28) + 0.1, SOL(k.cylinder(x4 - 30, y4 - 28, 5.6, 46, 5, P, 28), { tone: 'mid' }) + SOL(k.cylinder(x4 - 30 + 6.6, y4 - 28, 1.6, 47, 3, P, 12), { tone: 'mid' }), 4);
-
-  // S5: keyboard in front of the monitor (key grid), a webcam on top
-  const [x5] = S[5];
-  const kb = { x: x5 - 26, y: 36, w: 52, d: 12, r: 1.5 };
-  add(depth(x5, 42), SOL(k.slabOf(kb, 0, 2.4, P, 3, 0.4), { tone: 'mid' }) + D(k.dotGrid(kb.x + 4, kb.y + 3, 12, 3, 4, 2.4, P), { tone: 'lo' }), 5);
-  add(depth(x5, 26) + 0.2, SOL(k.slabOf({ x: x5 - 4, y: 26.5, w: 8, d: 3, r: 1 }, 68, 2.4, P, 2), { tone: 'mid' }) + D([at([x5, 29.5, 69.2])], { size: 0.5, tone: 'hi' }), 5);
-
-  // S6: guy wires from the mast to anchors on the bench, a control box at its foot
-  const m = [S[6][0] - 30, S[6][1] - 34];
-  for (const [ax, ay] of [[m[0] - 26, m[1] - 18], [m[0] + 24, m[1] - 22], [m[0] - 14, m[1] + 26]]) {
-    add(depth(ax, ay) - 0.3, SOL(k.cylinder(ax, ay, 2.6, 0, 2, P, 16), { tone: 'mid' }) + k.wireSvg(at([ax, ay, 2]), at([m[0], m[1], 66]), { tone: 'faint', size: 0.9 }), 6);
-  }
-  const box6 = { x: m[0] + 14, y: m[1] + 6, w: 16, d: 12, r: 1.5 };
-  add(depth(m[0] + 22, m[1] + 12), SOL(k.slabOf(box6, 0, 10, P, 3, 0.4), { tone: 'mid' }) + D([at([box6.x + 4, box6.y + 4, 10]), at([box6.x + 8, box6.y + 4, 10]), at([box6.x + 12, box6.y + 4, 10])], { size: 0.55, tone: 'hi' }) + k.wireSvg(at([box6.x, box6.y + 6, 4]), at([m[0], m[1], 10]), { tone: 'lo' }), 6);
+  const out = [halo({ x: cx - 36, y: cy - 18, w: 72, d: 36, r: 6 }, 0, 2, 8)];
+  const phone = { x: cx - 36, y: cy - 18, w: 72, d: 36, r: 6 };
+  out.push(SOL(k.slabOf(phone, 0, 4, P, 6, 0.8), { tone: 'hi', inner: L(k.sideSeam(phone, 2, P, 6), { tone: 'faint' }) }));
+  out.push(L(k.planOutline({ x: cx - 31, y: cy - 14, w: 62, d: 28, r: 3 }, 4, P, 4), { tone: 'mid' }));
+  out.push(D([at([cx + 33, cy, 4])], { size: 0.8, tone: 'mid' }));
+  // the result card rising above the screen
+  const card = { x: cx - 20, y: cy - 11, w: 34, d: 22, r: 2 };
+  const cz = 16;
+  const res = [
+    `<path class="iso-halo pf-cast" d="${k.haloOf({ x: card.x + 6, y: card.y + 2, w: card.w, d: card.d, r: 2 }, 4, 0.1, P)}"/>`,
+    SOL(k.slabOf(card, cz, 3, P, 3, 0.5), { tone: 'hi', className: 'pf-card' }),
+    area(qz(cz + 3.01, card.x + 3, card.y + 3, card.x + 11, card.y + 7), 'pf-v-red'), // the verdict chip travels with the result
+    L(k.lineOnTop([card.x + 3, card.y + 11], [card.x + 28, card.y + 11], cz + 3, P), { tone: 'mid', free: true, className: 'pf-w2' }),
+    L(k.lineOnTop([card.x + 3, card.y + 15], [card.x + 22, card.y + 15], cz + 3, P), { tone: 'lo', free: true, className: 'pf-w2' }),
+  ].join('');
+  out.push(`<g class="pf-result" style="${styleOf(tv('u', [0, 0, -10]))}">${res}</g>`);
+  // three networks floating above: facebook, X, telegram; connectors and sparks from the card
+  const nets = [[cx - 24, cy - 30], [cx + 4, cy - 38], [cx + 30, cy - 24]];
+  const nz = 40;
+  const from = [card.x + card.w / 2, card.y + card.d / 2, cz + 3];
+  const f0 = at(from);
+  nets.forEach(([x, y], n) => {
+    out.push(`<path class="iso-line" data-tone="faint" d="${k.pathOf([f0, at([x, y, nz])])}"/>`);
+    const [ux, uy] = vec([x - from[0], y - from[1], nz - from[2]]);
+    out.push(`<circle class="pf-spark ${['pf-v-red', 'pf-v-blue', 'pf-v-green'][n]}" style="${styleOf({ i: n, tx: `${ux}px`, ty: `${uy}px` })}" cx="${r2(f0[0])}" cy="${r2(f0[1])}" r="1.8"/>`);
+  });
+  nets.forEach(([x, y], n) => {
+    const tz = nz + 2.45;
+    const glyph = n === 0
+      ? `<text class="pf-net-text" transform="${k.topMatrix([x - 1.4, y + 3], tz, P)}" font-size="8">f</text>`
+      : n === 1
+        ? `<text class="pf-net-text" transform="${k.topMatrix([x - 2.4, y + 2.4], tz, P)}" font-size="6.6">X</text>`
+        : `<path class="iso-line pf-white-s" data-free d="${k.onTop([[x - 3.6, y + 0.4], [x + 3.4, y - 3.2], [x + 1.2, y + 3.6], [x - 0.6, y + 1.2]], tz, P, true)}"/>`;
+    out.push(`<g class="pf-net" style="--i:${n}">${SOL(k.cylinder(x, y, 7, nz, 2.4, P, 32, 0.5), { tone: 'hi' })}${area(k.circleRing(x, y, 5.6, 28).map(([a, b]) => [a, b, nz + 2.42]), 'pf-net-face')}${glyph}</g>`);
+  });
+  add(depth(cx, cy), out.join(''), 6);
 }
 
 // ── Assemble ───────────────────────────────────────────────────────────────────────────────
-add(-1e6, bench());
-BELTS.forEach((b) => add(-1e5 + depth(b.x + b.w / 2, b.y + b.d / 2), belt(b)));
+add(-1e6, floor());
 station1();
 station2();
 station3();
 station4();
 station5();
 station6();
-details();
-
-// Card slots: drawn just after everything behind its station, before what stands in front or above
-const order = [1, 2, 3, 4, 5, 6];
-for (const i of order) {
-  const [cx, cy] = S[i];
-  const prev = S[Math.max(1, i - 1)];
-  const next = S[Math.min(6, i + 1)];
-  const from = vec([(prev[0] - cx) * 0.55, (prev[1] - cy) * 0.55, 0]);
-  const to = vec([(next[0] - cx) * 0.55, (next[1] - cy) * 0.55, 0]);
-  add(depth(cx, cy) + 0.3, cardAt(S[i], i), 0, ` class="pf-card" data-card="${i}" style="--fx:${from[0]}px;--fy:${from[1]}px;--tx:${to[0]}px;--ty:${to[1]}px"`);
-}
-
 items.sort((a, b) => a.key - b.key);
 
 const svg = k.figureSvg({
   width: WIDTH,
   height: HEIGHT,
   label:
-    'Mesin semakan fakta: sebuah laporan bergerak di atas tali sawat melalui enam stesen: dulang penerimaan, pengimbas AI, kabinet agensi, cop pengesahan, monitor portal dan menara penyiar ke telefon.',
+    'Perjalanan sebuah laporan: telefon orang ramai menghantar dakwaan, AI menyaring dan menilai, agensi kerajaan menyemak, cop pengesahan, hasil diterbitkan di portal, kemudian dikongsi ke media sosial.',
   body: items.map((it) => it.svg),
   className: 'pf-svg',
 });
 
-// Generated CSS: which card shows at each step, and where the others wait (before/after)
-const cardRules = [];
+// Generated CSS: the active station is lit; the trace is drawn up to the active station
+const rules = [];
 for (let s = 1; s <= 6; s++) {
-  for (let i = 1; i <= 6; i++) {
-    if (i === s) continue;
-    cardRules.push(`.pf[data-step="${s}"] .pf-card[data-card="${i}"]{transform:translate(var(--${i < s ? 'tx' : 'fx'}),var(--${i < s ? 'ty' : 'fy'}))}`);
-  }
-  cardRules.push(`.pf[data-step="${s}"] [data-st="${s}"]{opacity:1}`);
-  cardRules.push(`.pf[data-step="${s}"] .pf-card[data-card="${s}"]{opacity:1;transform:none}`);
+  rules.push(`.pf[data-step="${s}"] [data-st="${s}"]{--pf-on:1}`);
+  for (let n = 1; n < s; n++) rules.push(`.pf[data-step="${s}"] .pf-seg[data-seg="${n}"]{stroke-dashoffset:0}`);
 }
 
 mkdirSync(dirname(OUT), { recursive: true });
@@ -464,6 +367,6 @@ writeFileSync(
   OUT,
   `// Generated by tools/process-figure/build.mjs — do not edit by hand.\n` +
     `export const PROCESS_SVG = ${JSON.stringify(svg)};\n` +
-    `export const PROCESS_STEP_CSS = ${JSON.stringify(cardRules.join('\n'))};\n`,
+    `export const PROCESS_STEP_CSS = ${JSON.stringify(rules.join('\n'))};\n`,
 );
 console.log('wrote', OUT, `(${(svg.length / 1024).toFixed(0)} KB, ${items.length} items)`);
