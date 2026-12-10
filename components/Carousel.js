@@ -269,6 +269,7 @@ export default function Carousel() {
                     src={s.image}
                     alt=""
                     draggable={false}
+                    fetchPriority={i === START ? 'high' : undefined}
                     style={s.position ? { objectPosition: s.position } : undefined}
                   />
                   <div className="ct">

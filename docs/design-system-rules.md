@@ -90,7 +90,7 @@ controls and a desktop keeps the full size, with no breakpoints.
 | Size | Token | Height (375 → 1280) | Side padding | Label | Use |
 |---|---|---|---|---|---|
 | `sm` | `--size-control-sm` | 32 → 36 | `--space-control-x-sm` 12 → 16 | `label-sm` 14 | dense rows, inline actions (remove file, download chips) |
-| `md` (default) | `--size-control` | 40 → 44 | `--space-control-x` 16 → 20 | `label` 16 | every button, chip, tab, field, nav link, menu item |
+| `md` (default) | `--size-control` | 44 (fixed: fields have no `::after` hit area) | `--space-control-x` 16 → 20 | `label` 16 | every button, chip, tab, field, nav link, menu item |
 | `lg` | `--size-control-lg` | 44 → 48 | `--space-control-x-lg` 20 → 24 | `label` 16 | a page's main action, carousel controls, icon discs |
 | `xl` | `--size-control-xl` | 48 → 56 | — | — | the primary search and the floating AIFA button only |
 

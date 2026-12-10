@@ -227,7 +227,7 @@ export const heroSlides = [
 // lives in the partner logos above, so this section keeps three stats.
 export const viewership = {
   eyebrow: 'Mengapa Memilih Kami', // EN: Why choose us
-  title: 'Mengapa Sebenarnya.my Pilihan Rakyat Malaysia?',
+  title: 'Sebenarnya.my ialah Pilihan Rakyat Malaysia',
   // Copy and figures from the client (29 Nov 2026). Ink first, then the muted half.
   lead: {
     strong: 'Menjadi platform semakan fakta yang dipercayai dan menjadi',

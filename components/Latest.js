@@ -1,11 +1,9 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Pause, Play } from 'lucide-react';
 import FlipCard from './FlipCard';
 import { articles, articleStatus } from '@/data/content';
 import { agencyInitials, articleHref } from '@/lib/articles';
-import { IconButton } from '@/components/ui';
 
 const COUNT = 12; // newest fact-checks in one row; every one has its own photo
 const MIN_RING = 8; // a short row is repeated up to this many cards so the ring fills wide screens
@@ -89,7 +87,7 @@ export default function Latest({ status, exclude }) {
   };
   useEffect(() => () => clearTimeout(hoverTimer.current), []);
 
-  // Play / pause for the row; reduced motion starts paused
+  // Auto-glide; reduced motion keeps the rows still. No pause button: hover and focus already hold a row
   const [playing, setPlaying] = useState(true);
   const playingRef = useRef(true);
   useEffect(() => {
@@ -156,13 +154,6 @@ export default function Latest({ status, exclude }) {
 
       {lead.length > 1 && (
         <div className="latest-checks__controls">
-          <IconButton
-            variant="secondary"
-            size="icon-lg"
-            icon={playing ? Pause : Play}
-            label={playing ? 'Jeda pergerakan kad' : 'Mainkan pergerakan kad'}
-            onClick={() => setPlaying((p) => !p)}
-          />
           <div className="latest-checks__dots" role="group" aria-label="Pilih semakan">
             {lead.map((post, i) => (
               <button

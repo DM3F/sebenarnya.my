@@ -44,7 +44,7 @@ function Hero() {
   return (
     <section className="about-hero" aria-labelledby="about-hero-title">
       <div className="about-hero-card">
-        <img className="about-hero-bg" src={hero.image} alt="" />
+        <img className="about-hero-bg" src={hero.image} alt="" fetchPriority="high" />
 
         <div className="about-hero-follow">
           <p>{hero.follow}</p>
@@ -187,7 +187,6 @@ function Process() {
     if (i >= 1 && i <= n) requestAnimationFrame(() => go(i));
   }, [n]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const pad = (i) => String(i).padStart(2, '0');
 
   return (
     <section className="about-process" id="proses" aria-labelledby="about-process-title">
@@ -211,7 +210,6 @@ function Process() {
               {process.steps.map((s, i) => (
                 <li key={s.title} className="process-step" aria-current={step === i + 1 ? 'step' : undefined}>
                   <button type="button" className="process-step__button" onClick={() => go(i + 1)}>
-                    <span className="process-step__num" aria-hidden="true">/{pad(i + 1)}</span>
                     <span className="process-step__title">{s.title}</span>
                   </button>
                   <div className="process-step__text">
