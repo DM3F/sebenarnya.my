@@ -362,8 +362,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 /* Utama: the eight newest checks in the Artikel page's hairline grid (components/LatestGrid.js,
    Figma 49-13805). Head on the leading edge like the other home sections. */
 .latest-grid .latest-checks__head { align-items: flex-start; margin-inline: 0; text-align: start; }
-.latest-grid__frame { overflow: hidden; } /* the grid's negative margins hide its outer hairlines */
-.latest-grid .articles-grid { --cell-pad-x: var(--gap-group); grid-template-columns: repeat(4, minmax(0, 1fr)); } /* 4 × 2 as in the design; 8 cards always fill the rows */
+.latest-grid .articles-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; } /* Utama: 4 × 2, 8 cards always fill the rows */
 @media (max-width: 1280px) { .latest-grid .articles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .latest-grid .articles-grid { grid-template-columns: minmax(0, 1fr); } }
 
@@ -1224,7 +1223,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .card-link:focus-visible { outline: none; }
 
 /* Ring the card only when its title link has keyboard focus; a click on the share button must not ring the card */
-.articles-card:has(.card-link:focus-visible) { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--spacing-8); border-radius: var(--radius-card); }
+.articles-card:has(.card-link:focus-visible) { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
 
 /* Agency avatar (logo or monogram) */
 .agency-avatar {
@@ -1256,44 +1255,45 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
    between cells. Outer cell padding is pulled back so text lines up with the page gutter. */
 .articles-results { overflow: hidden; }
 .articles-grid {
-  --cell-pad: var(--gap-block);   /* above / below */
-  --cell-pad-x: var(--pad-card);  /* either side of the column line */
-  --media-min: 320px; /* ds-allow: minimum card photo width, not spacing */
+  /* Figma 109-709: three equal columns, 20px between rows and columns; a card is at most 462 wide
+     (photo 462 × 260), so the row stops growing past three of them */
+  --card-max: 462px; /* ds-allow: card width from the design */
   display: grid;
-  /* photo ≥ --media-min plus the cell padding, never more than 4 columns (each ≥ a quarter of the row) */
-  grid-template-columns: repeat(auto-fill, minmax(max(min(100%, var(--media-min) + 2 * var(--cell-pad-x)), 25% - var(--border-width)), 1fr));
-  margin: calc(-1 * var(--cell-pad)) calc(-1 * var(--cell-pad-x) - var(--border-width)) calc(-1 * var(--cell-pad) - var(--border-width)) calc(-1 * var(--cell-pad-x)); /* hides the outer hairlines */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-20); /* ds-allow: 20 between rows and columns, as specified for this grid */
+  max-width: calc(3 * var(--card-max) + 2 * var(--spacing-20));
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.articles-grid > li {
-  display: flex;
-  min-width: 0;
-  padding: var(--cell-pad) var(--cell-pad-x);
-  border-right: var(--border-width) solid var(--color-muted-strong);
-  border-bottom: var(--border-width) solid var(--color-muted-strong);
-}
+.articles-grid > li { display: flex; min-width: 0; }
+/* Card: taupe, a hairline edge, 16px corners; the photo sits flush at the top */
 .articles-card {
+  --card-radius: calc(var(--radius-md) + var(--spacing-4)); /* 16 */
   position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
   gap: var(--gap-group);
   min-width: 0;
+  padding-bottom: calc(var(--spacing-20) + var(--spacing-8));
+  border: var(--border-width) solid var(--color-muted-strong);
+  border-radius: var(--card-radius);
+  background: var(--color-muted);
 }
-/* Photo: its own rounded frame; the agency mark stays inside it */
+/* Photo: 462 × 260, its top corners follow the card's (radius minus the 1px edge); the agency mark stays inside it */
 .articles-card__media {
   position: relative;
-  aspect-ratio: 42 / 23; /* 420 × 230 */
+  aspect-ratio: 462 / 260;
   overflow: hidden;
-  border-radius: var(--radius-card);
+  border-radius: calc(var(--card-radius) - var(--border-width)) calc(var(--card-radius) - var(--border-width)) 0 0;
   background: var(--color-muted-strong);
 }
 .articles-card__media > img { width: 100%; height: 100%; object-fit: cover; }
 .articles-card__media .agency-avatar { position: absolute; left: var(--spacing-16); bottom: var(--spacing-16); }
 /* Share sits over the photo's top-right corner, above the card-wide link (z-index 2) */
 .articles-card .articles-card__share { position: absolute; top: var(--spacing-16); right: var(--spacing-16); z-index: 3; }
-.articles-card__body { display: flex; flex-direction: column; gap: var(--gap-group); }
+.articles-card__body { display: flex; flex-direction: column; gap: var(--gap-group); padding-inline: var(--spacing-20); }
 /* Verdict · date · read time */
 .articles-card__meta {
   display: flex;
@@ -1338,13 +1338,14 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 }
 
 
+@media (max-width: 1100px) {
+  .articles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* two per row: each card keeps ≥ 280 wide down to 600 */
+}
 @media (max-width: 900px) {
   .articles-count { flex-basis: 100%; margin-left: 0; }
 }
 @media (max-width: 600px) {
-  /* One column: only row lines remain; less air so a phone shows more than one card */
-  .articles-grid { --cell-pad: var(--pad-card); margin-inline: 0 calc(-1 * var(--border-width)); }
-  .articles-grid > li { padding-inline: 0; }
+  .articles-grid { grid-template-columns: minmax(0, 1fr); } /* one card per row; it never gets narrower than the phone */
   .articles-select { flex: none; } /* natural width; wraps to its own line when two don't fit */
 }
 @media (prefers-reduced-motion: reduce) {
