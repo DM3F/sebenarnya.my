@@ -20,7 +20,7 @@ export default function Collaborators() {
                 </li>
               ))}
             </ul>
-            <p className="partners-intro__text">Disahkan oleh lebih 20 kementerian dan agensi kerajaan</p>
+            <p className="partners-intro__text">Disahkan oleh lebih 20 agensi kerajaan</p>
           </div>
         </div>
 

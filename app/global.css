@@ -1055,12 +1055,12 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .hero-carousel .dots button i,
 .latest-checks__dots button i { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - var(--spacing-2)); height: var(--spacing-4); border-radius: var(--radius-full); }
 .hero-carousel .dots button::before,
-.latest-checks__dots button::before { background: var(--color-border-strong); transition: background-color var(--duration-fast) var(--ease-out); }
+.latest-checks__dots button::before { background: var(--color-muted-strong); transition: background-color var(--duration-fast) var(--ease-out); } /* subtle track so the ink fill reads */
 .hero-carousel .dots button i,
 .latest-checks__dots button i { background: var(--color-foreground); transform-origin: left; transform: scaleX(0); }
 @media (hover: hover) and (pointer: fine) {
   .hero-carousel .dots button:hover::before,
-  .latest-checks__dots button:hover::before { background: var(--color-muted-foreground); }
+  .latest-checks__dots button:hover::before { background: var(--color-border); }
 }
 .hero-carousel .dots button:focus-visible,
 .latest-checks__dots button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 0; border-radius: var(--radius-sm); }
@@ -2214,6 +2214,28 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 
 .about-intro__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-cards); height: 340px; } /* equal thirds, padded or not */
 .about-intro__card { min-width: 0; border-radius: var(--radius-card-lg); }
+/* Hover: same lift as the Utama stat cards (rise 4px, soft layered shadow fades in a beat later).
+   Only translate and the shadow layer's opacity move, so it stays on the compositor. */
+.about-intro__card { position: relative; isolation: isolate; transition: translate var(--duration-base) var(--ease-out); }
+.about-intro__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1; /* outer shadow only: never paints over the card's own fill or photo */
+  border-radius: inherit;
+  box-shadow: var(--shadow-lift);
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .about-intro__card:hover { translate: 0 var(--lift-distance); }
+  .about-intro__card:hover::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-intro__card { transition: none; }
+  .about-intro__card:hover { translate: none; } /* the shadow still fades in: depth without movement */
+}
 /* Visi (ink) and Misi (taupe): "/tag" on top, statement at the bottom */
 .about-intro__card--vision,
 .about-intro__card--mission {
