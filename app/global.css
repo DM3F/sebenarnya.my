@@ -518,6 +518,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   color: var(--color-muted-foreground);
   font-size: var(--text-body-sm);
   line-height: var(--text-body-sm--line-height);
+  font-weight: var(--font-weight-light);
   text-wrap: pretty;
   opacity: 0;
   translate: 0 calc(-1 * var(--spacing-4));
@@ -1506,7 +1507,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   font-variant-numeric: tabular-nums;
 }
 .articles-card__meta .ui-verdict { margin-right: var(--space-inline-tight); }
-.articles-card__when { display: inline-flex; gap: var(--space-inline-tight); white-space: nowrap; }
+.articles-card__when { white-space: nowrap; }
 .articles-card__title {
   margin: 0;
   font-family: var(--font-sans);

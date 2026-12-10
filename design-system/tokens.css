@@ -102,6 +102,7 @@
   --color-verdict-waspada-dot: var(--color-amber);
 
   /* ── Font weight — every headline (Display & Heading) is medium ───────── */
+  --font-weight-light: 300;    /* supporting text under a regular label (accordion panels) */
   --font-weight-regular: 400;  /* body, lead */
   --font-weight-medium: 500;   /* headings below the H1; labels: buttons, nav, chips; small text */
   --font-weight-semibold: 600; /* the page H1, statistics, verdict words */

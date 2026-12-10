@@ -503,7 +503,7 @@ Tablet (≤1024) 2 columns, phone (≤600) one column. Card gap `--spacing-20` (
 - **Continuous hairlines** between columns and rows: each cell draws a right + bottom `--color-muted-strong` line; the `.articles-results` wrapper (overflow hidden) + negative margins hide the outer edge lines. Cell padding: `--cell-pad` top/bottom `--gap-block` (24 → 40 fluid), `--cell-pad-x` left/right `--pad-card` (24) so photos are wider; phone `--pad-card` top/bottom, no vertical lines.
 - **Open card** (no background/border): a 42:23 photo (420 × 230) radius `--radius-card` with the agency logo inside (bottom-left); under the photo a meta row `Verdict tint · date · N minit bacaan` (caption 12, smoke), then the title (title role). Hover: photo zoom 1.03.
 - **`Verdict` variant `tint`** (new, `app/ui.css`): a 28px pill on the verdict colour at 22% over white.
-- **Reading time:** `readingMinutes()` (`lib/articles.js`): words of the title + lead + explanation ÷ 200, minimum 1.
+- **Reading time:** removed (Dec 2026); the meta row is `Verdict tint · date`.
 
 - **Language picker (22 Nov 2026):** no more flags. The button shows the language code (`BM` / `EN`, label role 16/500) + a chevron; the menu lists the codes only, without a "Bahasa" title (3 × `--size-control` wide). The full name stays in the accessible name ("BM — Bahasa Melayu"). `public/images/flags/` removed.
 

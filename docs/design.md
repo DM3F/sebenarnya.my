@@ -101,7 +101,7 @@ Rules:
 
 The role tokens live in `design-system/tokens.css` (`--text-display`, `--text-heading-lg` = Section, `--text-heading`, `--text-title`, `--text-intro`, `--text-article` (article body only, 16 → 18), `--text-body` (16, Lead included), `--text-stat` = Numbers … + `--line-height`). Large sizes are **fluid** with `clamp()` between 375px and 1280px, so each size is one smooth range (e.g. Display 32 → 48) with no media queries. The "Type roles" block at the end of `app/global.css` maps each website class to its role. Full table: `docs/design-system-rules.md` › Type roles.
 
-**Font weight:** three steps only. **600** for the page H1 (Display), statistics and verdict words; **500** for every other heading (section H2 → card title, `--font-weight-heading`) and labels (buttons, nav, chips); **400** for body, lead and eyebrows.
+**Font weight:** four steps. **600** for the page H1 (Display), statistics and verdict words; **500** for every other heading (section H2 → card title, `--font-weight-heading`) and labels (buttons, nav, chips); **400** for body, lead and eyebrows; **300** (`--font-weight-light`) only for supporting text under a 400 label (the Proses semakan accordion panel).
 
 **Line height & tracking:** every heading 1.2, all other text 1.5. Tracking 0 everywhere (Inter is spaced well as drawn), except small UPPERCASE labels (+0.04em).
 

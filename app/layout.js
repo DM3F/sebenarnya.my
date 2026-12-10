@@ -9,7 +9,7 @@ import PageTransition from '@/components/PageTransition';
 import ClaimForm from '@/components/ClaimForm';
 import { withBase } from '@/lib/basePath';
 
-// Inter (variable font; we use 400, 500, 600) is the only family: content, headings and UI controls.
+// Inter (variable font; we use 300, 400, 500, 600) is the only family: content, headings and UI controls.
 // tokens.css reads it through var(--font-inter).
 const inter = Inter({
   subsets: ['latin', 'latin-ext'],
