@@ -471,6 +471,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .latest-band__process {
   display: flex;
   flex-direction: column;
+  justify-content: center; /* centred in the band's height, like the award card */
   align-items: flex-start;
   gap: var(--gap-text);
   min-width: 0;
@@ -1060,8 +1061,8 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .viewership dd { margin: 0; }
 
 /* Row 1: question | statement, two equal columns */
-.viewership-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-block); align-items: start; }
-.viewership-heading { display: flex; flex-direction: column; align-items: flex-start; gap: var(--gap-group); }
+.viewership-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-group) var(--gap-block); align-items: start; }
+.viewership-eyebrow { grid-column: 1 / -1; justify-self: start; } /* row 1: eyebrow; row 2: title and lead share one top edge */
 .viewership-title {
   max-width: 14em; /* the question breaks into two lines */
   margin: 0;
@@ -1071,14 +1072,13 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   color: var(--color-foreground);
   text-wrap: balance;
 }
-/* The statement opens with an indent; ink first, then the muted half */
+/* The statement: ink first, then the muted half; every line on one left edge */
 .viewership-lead {
   max-width: 640px; /* ds-allow: reading measure */
   font-size: var(--text-title);
   line-height: var(--text-body--line-height);
   font-weight: var(--font-weight-regular);
   color: var(--color-foreground);
-  text-indent: var(--spacing-32);
   text-wrap: pretty;
 }
 .viewership-lead span { color: var(--color-muted-foreground); }
