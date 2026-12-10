@@ -2357,8 +2357,8 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .pf .iso-solid[data-lit] > .iso-edge { stroke: var(--anatomy-lit); }
 .pf .iso-halo { fill: var(--anatomy-halo); stroke: none; opacity: .14; filter: blur(var(--spacing-8)); }
 /* Scene shadows (process scene): a soft cast shadow down-right, a tighter contact shadow under it */
-.pf .iso-halo.pf-cast { opacity: .07; filter: blur(var(--spacing-6)); }
-.pf .iso-halo.pf-contact { opacity: .16; filter: blur(var(--spacing-2)); }
+.pf .iso-halo.pf-cast { opacity: .025; filter: blur(var(--spacing-6)); }
+.pf .iso-halo.pf-contact { opacity: .08; filter: blur(var(--spacing-2)); }
 /* One thin, even outline on every solid; creases a step lighter */
 .pf .iso-edge { stroke: var(--pf-edge); stroke-width: var(--border-width); }
 .pf .iso-crease, .pf .iso-bevel { stroke: var(--pf-crease); }
