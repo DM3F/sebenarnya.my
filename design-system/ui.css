@@ -566,7 +566,7 @@
    ------------------------------------------------------------------------- */
 .ui-search {
   --search-height: var(--size-control-xl);
-  --search-inset: var(--spacing-4);
+  --search-inset: var(--spacing-2);
   --search-pad: 0 var(--search-inset) 0 var(--space-control-x);
   --search-border: var(--color-input);
   --search-ring: transparent;
