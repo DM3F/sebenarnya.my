@@ -44,7 +44,8 @@ const BELTS = [
 ];
 
 const extremes = [
-  ...k.boxCorners(PLATE, -PLATE_H - FOOT_H, 0),
+  ...k.boxCorners(PLATE, -24, 0),
+  [PLATE.x - 6, PLATE.y + PLATE.d + 6, -24], [PLATE.x + PLATE.w + 6, PLATE.y + PLATE.d + 6, -24], [PLATE.x + PLATE.w + 6, PLATE.y - 6, -24],
   [S[3][0] - 22, S[3][1] - 66, 74], // cabinet top
   [-130, 32, 112], // mast tip
   [0, 26, 68], // monitor top
@@ -66,27 +67,79 @@ const vec = (d) => {
 const items = [];
 const add = (key, svg, st = 0, extra = '') => items.push({ key, svg: st || extra ? `<g${st ? ` data-st="${st}"` : ''}${extra}>${svg}</g>` : svg });
 
-// ── Bench ───────────────────────────────────────────────────────────────────────────────────
-function bench() {
-  const out = [`<path class="iso-halo" d="${k.haloOf(PLATE, -PLATE_H - FOOT_H, PLATE_H, P)}"/>`];
-  const feet = k.corners(PLATE, 24).sort((a, b) => depth(...a) - depth(...b));
-  for (const [x, y] of feet) {
-    out.push(SOL(k.cylinder(x, y, 8, -PLATE_H - FOOT_H, 1.6, P, 28), { tone: 'lo' }));
-    out.push(SOL(k.cylinder(x, y, 6, -PLATE_H - FOOT_H + 1.6, FOOT_H - 1.6, P, 28), { tone: 'mid' }));
+// ── Platform ────────────────────────────────────────────────────────────────────────────────
+// A thick white slab in layers (a recessed foot, the body, a cap with a lip) standing on
+// the floor, with thin circuit traces running out from under it to square pads.
+const BODY_H = 16;
+const CAP_H = 3;
+const PLINTH_H = 5;
+const FLOOR_Z = -(BODY_H + CAP_H + PLINTH_H); // top of the cap is z 0
+const PLINTH = k.insetPlan(PLATE, 6); // recessed foot: casts a shadow line under the body
+
+// Circuit traces on the floor: [start under the plinth, ...turn points, end] + what sits on the end
+const TRACES = [
+  // front-left side (+y)
+  { pts: [[-132, 128], [-132, 158], [-142, 168]], end: 'pad' },
+  { pts: [[-84, 128], [-84, 172]], end: 'dot' },
+  { pts: [[-36, 128], [-36, 158], [-22, 172], [-22, 204]], end: 'chip' },
+  { pts: [[30, 128], [30, 166], [44, 180]], end: 'pad' },
+  { pts: [[92, 128], [92, 156], [108, 172], [108, 186]], end: 'pad' },
+  // front-right side (+x)
+  { pts: [[158, -118], [190, -118], [202, -130]], end: 'pad' },
+  { pts: [[158, -64], [204, -64]], end: 'dot' },
+  { pts: [[158, -12], [184, -12], [196, 0]], end: 'chip' },
+  { pts: [[158, 48], [196, 48], [210, 62]], end: 'pad' },
+  { pts: [[158, 104], [184, 104], [198, 118], [198, 132]], end: 'pad' },
+];
+
+function floor() {
+  const out = [];
+  for (const t of TRACES) {
+    out.push(L(k.onTop(t.pts, FLOOR_Z, P), { tone: 'faint' }));
+    // a via at every turn
+    out.push(D(t.pts.slice(1, -1).map(([x, y]) => at([x, y, FLOOR_Z])), { size: 0.45, tone: 'lo' }));
   }
-  out.push(SOL(k.slabOf(PLATE, -PLATE_H, PLATE_H, P, 10, 1.4), { tone: 'mid', inner: L(k.sideSeam(PLATE, -PLATE_H / 2, P, 10), { tone: 'faint' }) }));
-  out.push(L(k.planOutline(k.insetPlan(PLATE, 6), 0, P, 10), { tone: 'lo' }));
-  const screws = k.corners(PLATE, 12);
+  const ends = TRACES.map((t) => ({ ...t, p: t.pts[t.pts.length - 1] })).sort((a, b) => depth(...a.p) - depth(...b.p));
+  for (const { p: [x, y], end } of ends) {
+    if (end === 'dot') {
+      out.push(L(k.ring(x, y, 2.6, FLOOR_Z, P, 20), { tone: 'lo' }) + D([at([x, y, FLOOR_Z])], { size: 0.6, tone: 'mid' }));
+    } else if (end === 'pad') {
+      const pad = { x: x - 4, y: y - 4, w: 8, d: 8, r: 1 };
+      out.push(SOL(k.slabOf(pad, FLOOR_Z, 1.2, P, 2, 0.3), { tone: 'lo', crease: 'none' }) + D([at([x, y, FLOOR_Z + 1.2])], { size: 0.5, tone: 'mid' }));
+    } else {
+      // a small chip with pins on two sides
+      const c = { x: x - 8, y: y - 6, w: 16, d: 12, r: 1.2 };
+      const pins = [];
+      for (let n = 0; n < 4; n++) pins.push(at([c.x + 2.5 + n * 3.6, c.y - 1, FLOOR_Z]), at([c.x + 2.5 + n * 3.6, c.y + c.d + 1, FLOOR_Z]));
+      out.push(D(pins, { size: 0.45, tone: 'lo' }));
+      out.push(SOL(k.slabOf(c, FLOOR_Z, 2.4, P, 2, 0.4), { tone: 'mid' }) + L(k.ring(c.x + 3.4, c.y + 3.4, 1.2, FLOOR_Z + 2.4, P, 12), { tone: 'lo' }));
+    }
+  }
+  return out.join('');
+}
+
+function bench() {
+  const z0 = FLOOR_Z;
+  const out = [`<path class="iso-halo" d="${k.haloOf(k.insetPlan(PLATE, -4), z0, 2, P)}"/>`];
+  // plinth: the darker, recessed foot the body sits on
+  out.push(SOL(k.slabOf(PLINTH, z0, PLINTH_H, P, 12, 1), { tone: 'lo' }));
+  // body: the thick white slab, a seam a third of the way up
+  out.push(SOL(k.slabOf(PLATE, z0 + PLINTH_H, BODY_H, P, 10, 1.6), { tone: 'mid', inner: L(k.sideSeam(PLATE, z0 + PLINTH_H + 6, P, 10), { tone: 'faint' }) }));
+  // cap: a thin lip that steps in, so the edge reads in layers
+  const cap = k.insetPlan(PLATE, 3);
+  out.push(SOL(k.slabOf(cap, -CAP_H, CAP_H, P, 10, 0.8), { tone: 'mid' }));
+  out.push(L(k.planOutline(k.insetPlan(PLATE, 9), 0, P, 10), { tone: 'lo' }));
+  const screws = k.corners(PLATE, 15);
   out.push(L(screws.map(([x, y]) => k.ring(x, y, 2.4, 0, P, 16)).join(''), { tone: 'lo' }));
   out.push(D(screws.map(([x, y]) => at([x, y, 0])), { size: 0.55, tone: 'mid' }));
   // Ruler strip along the right edge (x), ticks hanging off its inner edge
-  const strip = { x: PLATE.x + PLATE.w - 16, y: PLATE.y + 22, w: 8, d: PLATE.d - 44, r: 1 };
+  const strip = { x: PLATE.x + PLATE.w - 19, y: PLATE.y + 24, w: 8, d: PLATE.d - 48, r: 1 };
   out.push(SOL(k.slabOf(strip, 0, 0.6, P, 3), { tone: 'lo', crease: 'none' }));
   const t = k.topTicks(strip.y + 4, strip.y + strip.d - 4, 5, 5, strip.x + 0.8, 0.6, [2.2, 4], P, 'y');
   out.push(L(t.minor, { tone: 'lo' }), L(t.major, { tone: 'mid' }));
   out.push(D([at([strip.x + 4, strip.y + 2, 0.6]), at([strip.x + 4, strip.y + strip.d - 2, 0.6])], { size: 0.45 }));
   // Label plate, back-left, three rule lines (printed text)
-  const label = { x: PLATE.x + 14, y: PLATE.y + 14, w: 36, d: 20, r: 1.5 };
+  const label = { x: PLATE.x + 16, y: PLATE.y + 16, w: 36, d: 20, r: 1.5 };
   out.push(SOL(k.slabOf(label, 0, 0.8, P, 3, 0.3), { tone: 'lo', crease: 'none' }));
   out.push(L([0, 1, 2].map((i) => k.lineOnTop([label.x + 6, label.y + 5 + i * 5], [label.x + (i === 2 ? 20 : 30), label.y + 5 + i * 5], 0.8, P)).join(''), { tone: 'mid', free: true }));
   out.push(D(k.corners(label, 2.4).map(([x, y]) => at([x, y, 0.8])), { size: 0.4 }));
@@ -162,6 +215,22 @@ function station1() {
     SOL(k.cylinder(kx, ky, 4, 12, 4, P, 24), { tone: 'mid' }),
     L(k.knurl(kx, ky, 4, 12, 16, 24, P), { tone: 'lo' }),
     D([at([kx, ky, 16])], { size: 0.5, tone: 'hi' }),
+  ].join(''), 1);
+  // where reports come from: a member of the public's phone on a dock, a chat open on screen
+  const [px, py] = [-150, -30];
+  const body = { x: px - 7, y: py - 1.5, w: 14, d: 3, r: 1 };
+  const scr = [[px - 5.6, py + 1.5, 4.4], [px + 5.6, py + 1.5, 4.4], [px + 5.6, py + 1.5, 24.6], [px - 5.6, py + 1.5, 24.6]].map(at);
+  const bubble = (x0, x1, z0, z1) => k.pathOf([[x0, py + 1.5, z0], [x1, py + 1.5, z0], [x1, py + 1.5, z1], [x0, py + 1.5, z1]].map(at), true);
+  add(depth(px, py), [
+    `<path class="iso-halo" d="${k.haloOf({ x: px - 10, y: py - 5, w: 20, d: 10, r: 2 }, 0, 3, P)}"/>`,
+    SOL(k.slabOf({ x: px - 10, y: py - 5, w: 20, d: 10, r: 2 }, 0, 3, P, 3, 0.4), { tone: 'mid' }),
+    SOL(k.slabOf(body, 3, 24, P, 2, 0.3), { tone: 'mid' }),
+    `<path class="pf-glass" d="M${scr.map((q) => q.join(' ')).join('L')}Z"/>`,
+    L(k.pathOf(scr, true), { tone: 'lo' }),
+    L(bubble(px - 4.2, px + 1.6, 18, 22.4), { tone: 'mid' }),
+    L(bubble(px - 1.6, px + 4.2, 12, 16.4), { tone: 'hi' }),
+    L(k.segment([px - 3.4, py + 1.5, 7.4], [px + 3.4, py + 1.5, 7.4], P), { tone: 'lo', free: true }),
+    D([at([px, py + 1.5, 26])], { size: 0.45, tone: 'mid' }),
   ].join(''), 1);
   plateNo(1, [cx - 30, cy + 20]);
 }
@@ -416,6 +485,7 @@ function details() {
 }
 
 // ── Assemble ───────────────────────────────────────────────────────────────────────────────
+add(-2e6, floor());
 add(-1e6, bench());
 BELTS.forEach((b) => add(-1e5 + depth(b.x + b.w / 2, b.y + b.d / 2), belt(b)));
 station1();
