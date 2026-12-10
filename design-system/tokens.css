@@ -157,7 +157,6 @@
   /* Firm corners on the shadcn/ui scale (design.md § 4): 6 for what you press and read as a label,
      12 / 16 for what holds content. Read through the shape roles below. */
   --radius-sm: 4px;
-  --radius-6: 6px;
   --radius-8: 8px;
   --radius-12: 12px;
   --radius-16: 16px;
@@ -347,9 +346,9 @@
   /* Shape roles. Change one line here to reshape that role in every product.
      control = anything you press · badge = non-interactive labels ·
      --radius-full stays for true circles only (avatars, dots, round icons, progress tracks). */
-  --radius-control: var(--radius-6);            /* every button, chip, tab, search, icon button, carousel control */
-  --radius-badge: var(--radius-6);              /* Badge, Verdict and other static labels */
-  --radius-field: var(--radius-6);              /* inputs, selects, textareas: the same corner as a button */
+  --radius-control: var(--radius-8);            /* every button, chip, tab, search, icon button, carousel control */
+  --radius-badge: var(--radius-8);              /* Badge, Verdict and other static labels */
+  --radius-field: var(--radius-8);              /* inputs, selects, textareas: the same corner as a button */
   --radius-menu: var(--radius-8);
   --radius-menu-item: var(--radius-sm);
   --radius-media: var(--radius-8);              /* photos inside a card: 12 − 4, a step under the card */

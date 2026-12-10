@@ -17,12 +17,12 @@ except where marked.
   labels, nav, chips and eyebrows 500; body and lead 400. `--font-weight-display` is now 600.
   `base.css` sets h1–h6 to 600.
 - **Shape: firm corners instead of pills** (shadcn/ui scale). `--radius-control`,
-  `--radius-field` and `--radius-badge` 6px; `--radius-menu` and `--radius-media` 8px;
-  `--radius-card` 12px; `--radius-card-lg` 16px; `--radius-menu-item` and `--radius-check` 4px.
-  New `--radius-floating` (pill) for the Tanya AIFA button only. The switch track and knob stay
-  true circles (`--radius-full`). **Breaking:** the primitives `--radius-input`, `--radius-md`
-  and `--radius-lg` are gone (use the roles; new steps `--radius-6`, `--radius-8`,
-  `--radius-12`, `--radius-16`).
+  `--radius-field`, `--radius-badge`, `--radius-menu` and `--radius-media` 8px (shadcn
+  `rounded-md`); `--radius-card` 12px; `--radius-card-lg` 16px; `--radius-menu-item` and
+  `--radius-check` 4px. New `--radius-floating` (pill) for the Tanya AIFA button only. The switch
+  track and knob stay true circles (`--radius-full`). **Breaking:** the primitives
+  `--radius-input`, `--radius-md` and `--radius-lg` are gone (use the roles; new steps
+  `--radius-8`, `--radius-12`, `--radius-16`).
 - **Red accent** (new tokens): one maroon `--color-red-deep` `#8A1813`, darker than the Palsu
   verdict red, read through `--color-accent-red` by `--color-indicator`, `--color-eyebrow` and
   `--color-assistant` (9.2:1 on eggshell); `--indicator-width` (2px).

@@ -120,7 +120,7 @@ Legend: `[x]` done & pushed · `[~]` partly · `[ ]` not yet · `[?]` needs the 
 | Font: Inter only; every heading 600 | [x] |
 | Interactive labels 16/24 Medium | [ ] |
 | Verdict: the same 3 colours + dot everywhere | [ ] |
-| Button / chip / input / badge 6px; menu and media 8px; card 12px; modal 16px; only AIFA is a pill | [x] |
+| Button / chip / input / badge / menu / media 8px; card 12px; modal 16px; only AIFA is a pill | [x] |
 | 2px `--color-ring` focus visible on every control | [x] |
 | Lucide icons 1.75px, colour follows the text | [ ] |
 | Red only for brand, errors and the three accent places; never near a verdict | [x] |
@@ -162,7 +162,7 @@ The agreed order. Gaps per product: [`README.md`](README.md) › Known gaps.
 - [x] 4e. Charts and meters: `Stat` (+ sparkline), `Meter`, `BarList`, `BarChart` (monochrome, hairline grid, latest value labelled, hover tooltip, screen-reader table). Tokens `--color-chart*`, `--size-chart`, `--size-chart-bar`, `--size-meter`, `--size-sparkline`.
 - [x] 4. Manrope for the extension: `@fontsource/manrope` (in the guide). Scoped mode (Shadow DOM) only if the extension uses a content script.
 - [x] Contribution process: [`contributing.md`](contributing.md), owner `endahbyu`, CODEOWNERS, request template, PR template, `design-system/CHANGELOG.md`.
-- [x] 7. **New direction, Dec 2026 (branch `endahbyu`, pending MCMC review):** Inter (chosen over Montserrat and a mix after a side-by-side test); weights 600 / 500 / 400; shadcn/ui corners (6 · 8 · 12 · 16, circles stay round, Tanya AIFA the one pill); one maroon accent `#8A1813` (2px line under nav and tabs on hover and current; eyebrows; AIFA orb); CMS sidebar unchanged. Checked: lint, build, no new clipped text at 320–1440, Inter tabular figures. Release as 0.2.0 after approval.
+- [x] 7. **New direction, Dec 2026 (branch `endahbyu`, pending MCMC review):** Inter (chosen over Montserrat and a mix after a side-by-side test); weights 600 / 500 / 400; shadcn/ui corners (8 · 12 · 16, circles stay round, Tanya AIFA the one pill); one maroon accent `#8A1813` (2px line under nav and tabs on hover and current; eyebrows; AIFA orb); CMS sidebar unchanged. Checked: lint, build, no new clipped text at 320–1440, Inter tabular figures. Release as 0.2.0 after approval.
 - [ ] 5. Dark mode: **deferred** (not needed, 26 Nov 2026).
 - [ ] 6. Optional: Figma variables, text styles and components generated from the code.
 
