@@ -434,6 +434,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   text-align: start;
 }
 .latest-band__caption svg { flex: none; }
+p.latest-band__caption { border-radius: var(--radius-badge); } /* the award caption is a static label, the post captions are buttons */
 .latest-band__peek svg { width: var(--size-icon); height: var(--size-icon); fill: currentColor; }
 .latest-band__caption > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .latest-band__peek { cursor: pointer; transition: var(--transition-colors), scale var(--duration-fast) var(--ease-out); }
