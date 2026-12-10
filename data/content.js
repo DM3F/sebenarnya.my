@@ -48,12 +48,14 @@ export const claimLink = { label: 'Salur Kepada Kami', href: '/submit-claim/' };
 // Five cards, one per platform (components/Stories.js, elastic gallery).
 // `platform` = id in `socialLinks` (icon + label); `href` = the post or profile;
 // `image` + `alt` = the cover; `date` is optional (omit for a profile link).
-// Pop-up preview (components/usePeek.js): `video` = local clip, else `embed` = the platform's
+// Pop-up preview (components/usePeek.js) and the Utama band slides (components/LatestBand.js, which
+// autoplay `video` muted or the `embed` while the slide is shown; `still` keeps the image there):
+// `video` = local clip, else `embed` = the platform's
 // official embed URL (loaded only when the pop-up opens), else the cover image.
 export const stories = [
   {
     platform: 'instagram',
-    title: 'Sebelum kongsi, tanya AIFA dahulu',
+    title: 'Haa sebelum share, tanya AIFA dulu!',
     summary: 'WhatsApp AIFA di 03-8688 7997 atau layari Sebenarnya.my. AIFA akan semak dan jawab guna sumber yang sahih.',
     date: '7 Ogo 2025',
     href: 'https://www.instagram.com/reel/DNCUauizeUu/',
@@ -78,6 +80,7 @@ export const stories = [
     date: '12 Jun 2025',
     href: 'https://x.com/sebenarnyaMY/status/1933107075279966676',
     embed: 'https://platform.twitter.com/embed/Tweet.html?id=1933107075279966676&dnt=true&lang=ms',
+    still: true, // band slide shows the infographic; the pop-up loads the post
     image: withBase('/images/stories/x-aifa.jpg'),
     alt: 'Infografik empat langkah semak maklumat dengan AIFA melalui WhatsApp 03-8688 7997',
   },
@@ -87,7 +90,7 @@ export const stories = [
     summary: 'Video terkini daripada @sebenarnyamy. Tidak pasti, jangan kongsi.',
     date: '14 Sep 2025',
     href: 'https://www.tiktok.com/@sebenarnyamy/video/7549728480137596167',
-    embed: 'https://www.tiktok.com/embed/v2/7549728480137596167',
+    embed: 'https://www.tiktok.com/player/v1/7549728480137596167?description=0&music_info=0&rel=0&loop=1',
     image: withBase('/images/about/galeri-4.jpg'),
     alt: 'Lelaki tersenyum sambil memegang telefon',
   },

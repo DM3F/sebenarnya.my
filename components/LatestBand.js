@@ -8,10 +8,11 @@ import { usePeek } from '@/components/usePeek';
 import { aboutProcess, award, socialLinks, stories } from '@/data/content';
 
 const platforms = Object.fromEntries(socialLinks.map((p) => [p.id, p]));
-const INTERVAL = 6000; // ms per slide while auto-playing (the bar's fill time)
+const INTERVAL = 6000; // ms on a photo slide while auto-playing (the bar's fill time)
+const MEDIA_INTERVAL = 15000; // ms on a slide that plays a video or a post
 
 // Utama › the band between the two article blocks (Figma 113-1180):
-//   ink WSIS award card | slides (award photo, then each platform's latest post) | the six stages.
+//   ink WSIS award card | slides (award photo, then each platform's latest post, playing) | the six stages.
 // Slides are a scroll-snap track, so swipe and trackpad work natively; the bars under them jump
 // to a slide. They advance on their own until someone hovers, focuses or picks a slide, and not
 // at all under reduced motion or off screen. A post slide opens the same sneak-peek pop-up the
@@ -24,10 +25,15 @@ export default function LatestBand() {
   const [held, setHeld] = useState(false); // hover / focus inside
   const [stopped, setStopped] = useState(false); // someone picked a slide: stop for good
   const [inView, setInView] = useState(false);
+  const [reduce, setReduce] = useState(false);
+  const videoRefs = useRef([]);
 
   const slides = [
     { key: 'award', image: award.image, alt: award.alt, label: award.eyebrow },
-    ...stories.map((s, i) => ({ key: s.platform, image: s.image, alt: s.alt, label: s.title, story: i, platform: platforms[s.platform] })),
+    ...stories.map((s, i) => ({
+      key: s.platform, image: s.image, alt: s.alt, label: s.title, story: i, platform: platforms[s.platform],
+      video: s.video, embed: !s.still && !s.video ? s.embed : undefined,
+    })),
   ];
   const n = slides.length;
 
@@ -52,12 +58,35 @@ export default function LatestBand() {
     track.addEventListener('scroll', onScroll, { passive: true });
     const seen = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.4 });
     seen.observe(rootRef.current);
+    setReduce(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     return () => { cancelAnimationFrame(frame); track.removeEventListener('scroll', onScroll); seen.disconnect(); };
   }, []);
 
   // Auto-play is the active bar's fill animation (CSS): when it ends, the next slide comes in.
   // Hover, focus or off screen pause the fill where it is; picking a slide stops it for good.
   const next = (e) => { if (e.animationName === 'latest-band-fill') go((index + 1) % n); };
+
+  // Only the slide in view plays: its video runs muted on a loop, its post embed is mounted
+  // (and dropped again when the slide leaves, so nothing keeps playing off screen).
+  const live = (i) => i === index && inView;
+  useEffect(() => {
+    videoRefs.current.forEach((v, i) => {
+      if (!v) return;
+      if (live(i) && !reduce) v.play().catch(() => {});
+      else v.pause();
+    });
+  }, [index, inView, reduce]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const media = (s, i) => {
+    if (s.video) {
+      return <video ref={(el) => { videoRefs.current[i] = el; }} src={s.video} poster={s.image} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />;
+    }
+    if (s.embed && live(i)) {
+      const src = s.platform.id === 'tiktok' ? `${s.embed}&autoplay=${reduce ? 0 : 1}&mute=1` : s.embed;
+      return <iframe src={src} title={`${s.platform.label}: ${s.label}`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" />;
+    }
+    return <img src={s.image} alt={s.story === undefined ? s.alt : ''} loading="lazy" />;
+  };
 
   const pad = (i) => String(i).padStart(2, '0');
 
@@ -74,7 +103,7 @@ export default function LatestBand() {
       <section
         className="latest-band__slider"
         data-play={stopped ? 'off' : held || !inView ? 'paused' : 'on'}
-        style={{ '--slide-ms': `${INTERVAL}ms` }}
+        style={{ '--slide-ms': `${slides[index]?.video || slides[index]?.embed ? MEDIA_INTERVAL : INTERVAL}ms` }}
         aria-roledescription="karusel"
         aria-label="Pengiktirafan dan media sosial"
         onPointerEnter={(e) => e.pointerType === 'mouse' && setHeld(true)}
@@ -91,7 +120,7 @@ export default function LatestBand() {
               aria-label={`${i + 1} daripada ${n}`}
               inert={i !== index || undefined}
             >
-              <img src={s.image} alt={s.story === undefined ? s.alt : ''} loading="lazy" />
+              {media(s, i)}
               {s.story === undefined ? (
                 <p className="latest-band__caption">
                   <Icon icon={Trophy} />
