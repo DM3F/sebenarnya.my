@@ -485,7 +485,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .latest-band__step-head { margin: 0; font: inherit; }
 .latest-band__step-head button {
   display: grid;
-  grid-template-columns: 3ch minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--gap-group);
   width: 100%;
@@ -500,7 +500,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   text-align: start;
   cursor: pointer;
 }
-.latest-band__num { color: var(--color-muted-foreground); font-variant-numeric: tabular-nums; }
 .latest-band__chevron { color: var(--color-muted-foreground); transition: rotate var(--duration-base) var(--ease-out), color var(--duration-fast) var(--ease-out); }
 .latest-band__steps li[data-open] .latest-band__chevron { rotate: 180deg; color: var(--color-foreground); }
 @media (hover: hover) and (pointer: fine) {
@@ -515,7 +514,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .latest-band__panel-inner { overflow: hidden; }
 .latest-band__panel p {
   margin: 0;
-  padding: 0 0 var(--spacing-12) calc(3ch + var(--gap-group));
+  padding: 0 var(--spacing-32) var(--spacing-12) 0;
   color: var(--color-muted-foreground);
   font-size: var(--text-body-sm);
   line-height: var(--text-body-sm--line-height);

@@ -89,7 +89,6 @@ export default function LatestBand() {
     return <img src={s.image} alt={s.story === undefined ? s.alt : ''} loading="lazy" />;
   };
 
-  const pad = (i) => String(i).padStart(2, '0');
 
   return (
     <div className="latest-band" ref={rootRef}>
@@ -174,7 +173,6 @@ export default function LatestBand() {
                     aria-controls={`band-step-panel-${i}`}
                     onClick={() => setOpenStep(isOpen ? -1 : i)}
                   >
-                    <span className="latest-band__num" aria-hidden="true">/{pad(i + 1)}</span>
                     <span className="latest-band__step-title">{s.title}</span>
                     <Icon icon={ChevronDown} className="latest-band__chevron" />
                   </button>
