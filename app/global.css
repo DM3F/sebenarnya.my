@@ -2376,11 +2376,18 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .pf-soft { fill: var(--anatomy-shade-1); }
 .pf-ink, .pf-net-face { fill: var(--pf-ink); }
 .pf-acc { fill: var(--pf-accent); }
-.pf-acc-ring { fill: none; stroke: var(--pf-accent); stroke-width: calc(var(--border-width) * 1.5); }
+.pf-acc-ring, .pf-vg-ring { fill: none; stroke: var(--pf-accent); stroke-width: calc(var(--border-width) * 1.5); }
+.pf-vg-ring { stroke: var(--pf-v-green); }
+/* Verdict colours (the dot shades), used where a verdict is the subject: scores, the seal, the badge */
+.pf-v-red { fill: var(--pf-v-red); }
+.pf-v-blue { fill: var(--pf-v-blue); }
+.pf-v-green { fill: var(--pf-v-green); }
+.pf-v-amber { fill: var(--pf-v-amber); }
 .pf-lens-glass { fill: var(--color-card); opacity: .7; }
 .pf-chip-text, .pf-net-text, .pf-badge-text { fill: var(--color-card); font-family: var(--font-sans); font-weight: var(--font-weight-medium); }
 .pf .iso-line.pf-ink-s { stroke: var(--pf-ink); }
 .pf .iso-line.pf-acc-s { stroke: var(--pf-accent); }
+.pf .iso-line.pf-vg-s { stroke: var(--pf-v-green); }
 .pf .iso-line.pf-soft-s { stroke: var(--anatomy-faint); }
 .pf .iso-line.pf-mid-s { stroke: var(--anatomy-lo); }
 .pf .iso-line.pf-white-s { stroke: var(--color-card); }
@@ -2388,7 +2395,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .pf .iso-line.pf-w3 { stroke-width: calc(var(--border-width) * 3); }
 .pf .pf-tick { stroke-dasharray: 1; stroke-dashoffset: 0; }
 .pf-scan, .pf-spark { opacity: 0; }
-.pf-spark { fill: var(--color-accent-red); }
 
 /* The report's path: ink draws along the trace up to the active station (generated rules) */
 .pf .iso-line.pf-seg { stroke: var(--color-foreground); stroke-width: calc(var(--border-width) * 1.5); stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--duration-slower) var(--ease-out); }
@@ -2406,6 +2412,10 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   --anatomy-shade-3: color-mix(in oklab, var(--color-foreground) 2%, var(--color-card));
   --pf-ink: var(--anatomy-mid);
   --pf-accent: var(--anatomy-mid);
+  --pf-v-red: var(--anatomy-lo);
+  --pf-v-blue: var(--anatomy-lo);
+  --pf-v-green: var(--anatomy-lo);
+  --pf-v-amber: var(--anatomy-lo);
 }
 .pf[data-step="1"] [data-st="1"], .pf[data-step="2"] [data-st="2"], .pf[data-step="3"] [data-st="3"],
 .pf[data-step="4"] [data-st="4"], .pf[data-step="5"] [data-st="5"], .pf[data-step="6"] [data-st="6"] {
@@ -2419,6 +2429,10 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   --anatomy-shade-3: color-mix(in oklab, var(--color-foreground) 4%, var(--color-card));
   --pf-ink: var(--color-foreground);
   --pf-accent: var(--color-accent-red);
+  --pf-v-red: var(--color-verdict-palsu-dot);
+  --pf-v-blue: var(--color-verdict-makluman-dot);
+  --pf-v-green: var(--color-verdict-penjelasan-dot);
+  --pf-v-amber: var(--color-verdict-waspada-dot);
 }
 
 /* Each station's motion plays once as it becomes active, then rests (never under reduced motion) */

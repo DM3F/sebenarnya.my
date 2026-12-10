@@ -185,10 +185,10 @@ function station2() {
   out.push(area(card, 'pf-soft'), L(k.pathOf(card.map(at), true), { tone: 'lo' }));
   out.push(area(qy(fy, cx - 26, cx - 10, 40, 52), 'pf-white'));
   [36, 32, 28].forEach((z, n) => out.push(ly(fy, cx - 26, cx - (n === 2 ? 15 : 10), z, 'pf-mid-s pf-w2')));
-  // scores: three tracks, each fills in turn; the last one is the flagged claim
+  // scores: one track per verdict (Penjelasan, Waspada, Palsu), each fills in turn; Palsu wins
   [50, 42, 34].forEach((z, n) => {
     out.push(area(qy(fy, cx - 2, cx + 28, z, z + 3.4), 'pf-soft'));
-    out.push(`<g class="pf-bar" style="--i:${n}">${area(qy(fy, cx - 2, cx - 2 + [22, 14, 27][n], z, z + 3.4), n === 2 ? 'pf-acc' : 'pf-ink')}</g>`);
+    out.push(`<g class="pf-bar" style="--i:${n}">${area(qy(fy, cx - 2, cx - 2 + [9, 16, 28][n], z, z + 3.4), ['pf-v-green', 'pf-v-amber', 'pf-v-red'][n])}</g>`);
   });
   out.push(ly(fy, cx - 2, cx + 12, 27, 'pf-soft-s pf-w2'), ly(fy, cx - 2, cx + 20, 23, 'pf-soft-s pf-w2'));
   // the scan line, moving down over the card
@@ -252,14 +252,18 @@ function station4() {
   const z = 6.8;
   out.push(L(k.lineOnTop([doc.x + 4, doc.y + 5], [doc.x + 20, doc.y + 5], z, P), { tone: 'hi', free: true, className: 'pf-ink-s pf-w2' }));
   [10, 14, 18].forEach((o, n) => out.push(L(k.lineOnTop([doc.x + 4, doc.y + o], [doc.x + (n === 2 ? 16 : 25), doc.y + o], z, P), { tone: 'lo', free: true, className: 'pf-w2' })));
+  // the verdicts the agency picks from: four dots down the left margin
+  ['pf-v-red', 'pf-v-blue', 'pf-v-green', 'pf-v-amber'].forEach((cls, n) => {
+    out.push(area(k.circleRing(doc.x + 5, doc.y + 22.5 + n * 3, 1.1, 14).map(([a, b]) => [a, b, z + 0.01]), cls));
+  });
   // the seal: a ring with a check, where the stamp lands
   const [sx, sy] = [doc.x + 19, doc.y + 26];
-  out.push(`<g class="pf-seal">${L(k.ring(sx, sy, 6.4, z, P, 36), { tone: 'lit', className: 'pf-acc-s pf-w2' })}${L(k.ring(sx, sy, 5, z, P, 36), { tone: 'lit', className: 'pf-acc-s' })}<path class="iso-line pf-acc-s pf-w2 pf-tick" data-free pathLength="1" d="${k.onTop([[sx - 2.8, sy - 0.4], [sx - 0.8, sy + 2], [sx + 3, sy - 2.4]], z, P)}"/></g>`);
+  out.push(`<g class="pf-seal">${L(k.ring(sx, sy, 6.4, z, P, 36), { tone: 'lit', className: 'pf-vg-s pf-w2' })}${L(k.ring(sx, sy, 5, z, P, 36), { tone: 'lit', className: 'pf-vg-s' })}<path class="iso-line pf-vg-s pf-w2 pf-tick" data-free pathLength="1" d="${k.onTop([[sx - 2.8, sy - 0.4], [sx - 0.8, sy + 2], [sx + 3, sy - 2.4]], z, P)}"/></g>`);
   // pen beside the document
   out.push(SOL(k.slabOf({ x: cx + 16, y: cy - 14, w: 3, d: 26, r: 1.4 }, 6, 2.4, P, 3), { tone: 'mid' }));
   // the stamp: head, grip, neck, knob; it rests above the seal and presses down
   const top = 30;
-  out.push(`<g class="pf-stamp" style="${styleOf(tv('p', [0, 0, -(top - z - 0.2)]))}">${SOL(k.cylinder(sx, sy, 8, top, 4, P, 36, 0.5), { tone: 'hi' })}${area(k.circleRing(sx, sy, 8, 36).map(([a, b]) => [a, b, top]), 'pf-acc-ring')}${SOL(k.cylinder(sx, sy, 6.6, top + 4, 4, P, 32), { tone: 'mid' })}${SOL(k.cylinder(sx, sy, 2.4, top + 8, 10, P, 18), { tone: 'hi', crease: 'none' })}${SOL(k.cylinder(sx, sy, 5, top + 18, 6, P, 28, 0.8), { tone: 'hi' })}</g>`);
+  out.push(`<g class="pf-stamp" style="${styleOf(tv('p', [0, 0, -(top - z - 0.2)]))}">${SOL(k.cylinder(sx, sy, 8, top, 4, P, 36, 0.5), { tone: 'hi' })}${area(k.circleRing(sx, sy, 8, 36).map(([a, b]) => [a, b, top]), 'pf-vg-ring')}${SOL(k.cylinder(sx, sy, 6.6, top + 4, 4, P, 32), { tone: 'mid' })}${SOL(k.cylinder(sx, sy, 2.4, top + 8, 10, P, 18), { tone: 'hi', crease: 'none' })}${SOL(k.cylinder(sx, sy, 5, top + 18, 6, P, 28, 0.8), { tone: 'hi' })}</g>`);
   add(depth(cx, cy), out.join(''), 4);
 }
 
@@ -279,7 +283,7 @@ function station5() {
   out.push(L(k.pathOf(qy(fy, cx - 22, cx + 20, 66, 69).map(at), true), { tone: 'faint' }));
   // the article: verdict badge, title, lead, a photo and body lines, each sets in turn
   const lines = [];
-  lines.push(`${area(qy(fy, cx - 33, cx - 8, 55, 61), 'pf-ink')}<path class="iso-line pf-white-s pf-w2" data-free d="${k.pathOf([[cx - 30.6, fy, 58.2], [cx - 29.2, fy, 56.8], [cx - 26.8, fy, 59.6]].map(at))}"/><text class="pf-badge-text" transform="${k.sideMatrix([cx - 25, fy], 56.6, P, 'left')}" font-size="3.4">DISEMAK</text>`);
+  lines.push(`${area(qy(fy, cx - 33, cx - 15, 55, 61), 'pf-v-red')}${area(circleY(cx - 30, fy, 58, 1.1, 14), 'pf-white')}<text class="pf-badge-text" transform="${k.sideMatrix([cx - 27.6, fy], 56.7, P, 'left')}" font-size="3.6">PALSU</text>`);
   lines.push(ly(fy, cx - 33, cx + 26, 50, 'pf-ink-s pf-w3'));
   lines.push(ly(fy, cx - 33, cx + 12, 45.4, 'pf-ink-s pf-w3'));
   lines.push(area(qy(fy, cx - 33, cx - 6, 19, 40), 'pf-soft') + `<path class="iso-line" data-tone="lo" data-free d="${k.pathOf([[cx - 31, fy, 20], [cx - 24, fy, 30], [cx - 19, fy, 25], [cx - 14, fy, 31], [cx - 8, fy, 20]].map(at))}"/>` + D([at([cx - 12, fy, 36])], { size: 0.7, tone: 'mid' }));
@@ -302,7 +306,7 @@ function station6() {
   const res = [
     halo(card, 4, 1),
     SOL(k.slabOf(card, cz, 1.6, P, 3, 0.3), { tone: 'hi', className: 'pf-card' }),
-    area(qz(cz + 1.61, card.x + 3, card.y + 3, card.x + 11, card.y + 7), 'pf-ink'),
+    area(qz(cz + 1.61, card.x + 3, card.y + 3, card.x + 11, card.y + 7), 'pf-v-red'), // the verdict chip travels with the result
     L(k.lineOnTop([card.x + 3, card.y + 11], [card.x + 28, card.y + 11], cz + 1.6, P), { tone: 'mid', free: true, className: 'pf-w2' }),
     L(k.lineOnTop([card.x + 3, card.y + 15], [card.x + 22, card.y + 15], cz + 1.6, P), { tone: 'lo', free: true, className: 'pf-w2' }),
   ].join('');
@@ -315,7 +319,7 @@ function station6() {
   nets.forEach(([x, y], n) => {
     out.push(`<path class="iso-line" data-tone="faint" d="${k.pathOf([f0, at([x, y, nz])])}"/>`);
     const [ux, uy] = vec([x - from[0], y - from[1], nz - from[2]]);
-    out.push(`<circle class="pf-spark" style="${styleOf({ i: n, tx: `${ux}px`, ty: `${uy}px` })}" cx="${r2(f0[0])}" cy="${r2(f0[1])}" r="1.8"/>`);
+    out.push(`<circle class="pf-spark ${['pf-v-red', 'pf-v-blue', 'pf-v-green'][n]}" style="${styleOf({ i: n, tx: `${ux}px`, ty: `${uy}px` })}" cx="${r2(f0[0])}" cy="${r2(f0[1])}" r="1.8"/>`);
   });
   nets.forEach(([x, y], n) => {
     const tz = nz + 2.45;
