@@ -1310,19 +1310,19 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 /* Left to right: the doubled list starts shifted by one set and slides back to 0 */
 @keyframes partners-scroll { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 
-/* Logo card: white, 229 × 96 with a hairline edge, logo centred at 56 high so crests read at a glance.
-   The right margin (not gap) keeps both halves equal */
+/* Logo card: white, 229 × 82, logo centred at 40 high. The right margin (not gap) keeps both halves equal */
 .partners-logo {
   display: grid;
   place-items: center;
   box-sizing: border-box;
   width: 229px;  /* ds-allow: logo card size from the design */
-  height: 96px;  /* ds-allow: logo card size, 56 artwork + 20 each side */
+  height: 82px;  /* ds-allow: logo card size from the design */
   margin-right: var(--spacing-12);
   padding: var(--spacing-20) var(--spacing-12);
-  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-field);
   background: var(--color-card);
+  /* Barely-there lift: only enough to separate the white card from the page background */
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--color-foreground) 4%, transparent);
 }
 
 .partners-logo img {
@@ -1330,7 +1330,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: var(--spacing-56); /* logo artwork height */
+  max-height: 40px; /* ds-allow: logo artwork height from the design */
 }
 
 @media (max-width: 900px) {
@@ -1349,8 +1349,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 @media (max-width: 600px) {
   .partners-inner { flex-direction: column; align-items: stretch; gap: var(--gap-group); }
   .partners-intro { width: auto; padding-right: 0; border-right: 0; }
-  .partners-logo { width: 180px; height: 80px; } /* ds-allow: smaller logo card on phones */
-  .partners-logo img { max-height: var(--spacing-40); }
+  .partners-logo { width: 180px; height: 72px; } /* ds-allow: smaller logo card on phones */
 }
 @media (prefers-reduced-motion: reduce) {
   .partners-track { animation: none; }
