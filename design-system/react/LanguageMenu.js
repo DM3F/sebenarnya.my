@@ -5,7 +5,7 @@ import { ChevronDown } from 'lucide-react';
 import Icon from './Icon';
 
 /**
- * LanguageMenu — pill showing the language code (BM / EN) that opens a short list of codes.
+ * LanguageMenu — a control showing the language code (BM / EN) that opens a short list of codes.
  *   items: [{ value, label, lang }]   value = code shown ("BM"), label = full name (accessible name only)
  *   value / onChange: controlled selection; groupLabel: small heading in the menu.
  * Closes on Escape (focus returns to the trigger), outside click, blur and selection.

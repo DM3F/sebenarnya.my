@@ -6,7 +6,7 @@ import { Search } from 'lucide-react';
 import Icon from './Icon';
 
 /**
- * SearchField — pill search with a filled submit button, in a <form role="search">.
+ * SearchField — search with a filled submit button, in a <form role="search">.
  * Uncontrolled by default; pass `value` + `onChange(text)` to control it.
  * `onSubmit(query)` receives the trimmed query (default submit is prevented).
  * `error` shows a message under the field and marks the input invalid.

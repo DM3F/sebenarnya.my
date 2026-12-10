@@ -109,7 +109,7 @@ module.exports = {
 | Text (size + line height + weight in one class) | `text-display` `text-heading-lg` `text-heading` `text-title` `text-body` `text-body-sm` `text-label` `text-eyebrow` `text-verdict` `text-caption` `text-stat` |
 | Control height | `h-control-sm` `h-control` `h-control-lg` `h-control-xl` · padding `px-control-x-sm` `px-control-x` `px-control-x-lg` |
 | Spacing by relationship | `gap-inline` `gap-text` `gap-group` `gap-cards` `gap-block` · cards `p-card-sm` `p-card` `p-card-lg` |
-| Shape | `rounded-control` (anything you press) `rounded-badge` `rounded-card` `rounded-card-lg` `rounded-field` `rounded-media` `rounded-full` (circles only) |
+| Shape | `rounded-control` (anything you press) `rounded-badge` `rounded-card` `rounded-card-lg` `rounded-field` `rounded-media` `rounded-full` (circles only) `rounded-floating` (Tanya AIFA only) |
 | Badge, dot, avatar | `h-badge` `h-badge-lg` `px-badge-x` `size-dot` `size-avatar` |
 | Effects | `shadow-float` `shadow-overlay` `duration-fast` `duration-base` `ease-out` `active:scale-press` `z-dropdown` |
 | Focus ring | `focus-visible:outline outline-focus outline-offset-focus` |
@@ -125,8 +125,8 @@ Two things differ from stock Tailwind on purpose:
   host page's root size. Prefer the relationship roles (`gap-group`, `p-card`) over
   numbers.
 
-Load Manrope (400 · 500 · 600) inside the extension under the family name `Manrope`;
-`--font-sans` falls back to it when `--font-manrope` (the website's `next/font`
+Load Montserrat (400 · 500 · 600) inside the extension under the family name `Montserrat`;
+`--font-sans` falls back to it when `--font-montserrat` (the website's `next/font`
 variable) is not set.
 
 ### Known gaps per product

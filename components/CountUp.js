@@ -9,7 +9,7 @@ const format = (n, sep) => (sep ? Math.round(n).toLocaleString('en-US') : String
  * CountUp — a statistic that counts from 0 to `value` once it scrolls into view.
  * - Width is locked first (in tabular figures) so nothing around it moves while it counts.
  * - Tabular figures only while counting; settles on proportional figures, which read tighter
- *   at display size (tabular "1" leaves a wide gap in Manrope).
+ *   at display size (a tabular "1" leaves a wide gap).
  * - Server HTML and reduced motion show the final number straight away.
  * - Screen readers read the final number from a hidden copy; the moving digits are hidden from them.
  */

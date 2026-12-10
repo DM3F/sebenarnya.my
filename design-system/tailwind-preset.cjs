@@ -28,6 +28,7 @@
  *   colour     bg-background  text-foreground  text-muted-foreground  border-border
  *              bg-primary  text-primary-foreground  hover:bg-primary-hover
  *              text-verdict-palsu  bg-verdict-palsu-dot …
+ *              accent: text-eyebrow  bg-indicator  bg-assistant (design.md § 2: three places only)
  *   type       text-display  text-heading  text-title  text-body  text-body-sm
  *              text-label  text-caption  text-verdict …  (size + line height + weight)
  *   size       h-control  h-control-sm  h-control-lg  size-avatar  w-dot …
@@ -36,6 +37,7 @@
  *              numbers are px and match --spacing-N: p-16 = 16px, gap-8 = 8px
  *   shape      rounded-control  rounded-badge  rounded-card  rounded-card-lg
  *              rounded-field  rounded-media  rounded-full (circles only)
+ *              rounded-floating (the Tanya AIFA pill only)
  *   effects    shadow-float  shadow-overlay  duration-fast  ease-out  z-dropdown
  *   focus      outline-focus outline-offset-focus outline-ring
  *   screens    xl: lg: md: sm: are MAX-width (1280 / 1100 / 900 / 600), mobile last
@@ -56,7 +58,7 @@ function tokenNames(file) {
 const isPrimitive = (n) =>
   /^color-(white|black|grey-\d+|red|red-dark|blue|azure|green|green-dark)$/.test(n)
   || /^(text-\d+|leading-[\w-]+)$/.test(n)
-  || /^radius-(sm|input|md|lg)$/.test(n);
+  || /^radius-(sm|6|8|12)$/.test(n);
 
 const v = (name) => `var(--${name})`;
 const pick = (names, re, key = (m) => m[1]) =>

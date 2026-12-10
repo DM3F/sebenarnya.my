@@ -32,7 +32,7 @@ const SECTIONS = [
 const isPrimitive = (n) =>
   /^color-(white|black|grey-\d+|red|red-dark|blue|azure|green|green-dark)$/.test(n)
   || /^(text-\d+|leading-[\w-]+|spacing-\d+)$/.test(n)
-  || /^radius-(sm|input|md|lg|full)$/.test(n);
+  || /^radius-(sm|6|8|12|full)$/.test(n);
 
 /* ── Live measuring ─────────────────────────────────────────────────────── */
 
@@ -178,7 +178,7 @@ const COLOUR_GROUPS = [
     /^color-(background|card|muted|muted-strong|secondary|secondary-hover|accent|disabled|surface-[\w-]+|scrim|primary|primary-hover)$/],
   ['Teks', 'Tinta untuk tajuk dan label, graphite untuk perenggan panjang, smoke untuk meta. Varian -inverse untuk atas gelap atau foto.',
     /^color-(foreground|text-secondary|muted-foreground|primary-foreground|secondary-foreground|disabled-foreground|link|destructive|[\w-]+-inverse)$/],
-  ['Tepi & fokus', 'Garis rambut untuk kad dan pill, tepi kuat (3:1) untuk medan. Fokus sentiasa tinta.',
+  ['Tepi & fokus', 'Garis rambut untuk kad dan kawalan, tepi kuat (3:1) untuk medan. Fokus sentiasa tinta.',
     /^color-(border|border-strong|input|ring|hairline|hairline-strong)$/],
   ['Jenama & verdict', 'Satu-satunya warna kromatik. Merah jenama bukan untuk aksi; warna verdict sentiasa bersama perkataannya.',
     /^color-(brand[\w-]*|verdict-[\w-]+)$/],
@@ -296,7 +296,7 @@ const UPPER = new Set(['eyebrow', 'verdict']);
 function Typography({ tokens, vw }) {
   const roles = tokens.filter((t) => /^text-[a-z][\w-]*$/.test(t.name) && !t.name.includes('--'));
   return (
-    <Section id="tipografi" title="Tipografi" lead="Manrope sahaja. Saiz teks hanya melalui peranan (--text-*); peranan besar fluid antara 375 dan 1280px tanpa media query.">
+    <Section id="tipografi" title="Tipografi" lead="Montserrat sahaja. Saiz teks hanya melalui peranan (--text-*); peranan besar fluid antara 375 dan 1280px tanpa media query.">
       <ul className="dsg-type-list">
         {roles.map((t) => <TypeRole key={t.name} token={t} vw={vw} />)}
       </ul>
@@ -392,7 +392,7 @@ function Shape({ tokens }) {
   const radii = tokens.filter((t) => /^radius-/.test(t.name) && !isPrimitive(t.name));
   const shadows = tokens.filter((t) => /^shadow-/.test(t.name));
   return (
-    <Section id="bentuk" title="Bentuk & kesan" lead="Pill untuk apa yang ditekan, kotak membulat lembut untuk apa yang dibaca. Garis rambut, bukan bayang.">
+    <Section id="bentuk" title="Bentuk & kesan" lead="Sudut kecil dan tegas: 4 label, 6 kawalan, 8 kad, 12 modal. Bulat hanya untuk bulatan sebenar dan butang Tanya AIFA. Garis rambut, bukan bayang.">
       <Group title="Radius">
         <ul className="dsg-tiles">
           {radii.map((t) => (
@@ -467,7 +467,7 @@ function Components({ vw }) {
 
   return (
     <Section id="komponen" title="Komponen" lead="Import daripada @/components/ui. API ikut shadcn/ui (variant + size). Kelas halaman boleh meletakkan komponen, tetapi tidak menukar rupanya.">
-      <Group title="Button" note="Satu butang filled per pandangan. Aksi tidak pernah merah.">
+      <Group title="Button" note="Satu butang filled per pandangan. Aksi tidak pernah merah (kecuali bulatan Tanya AIFA).">
         <div className="dsg-demos">
           {['filled', 'outline', 'secondary', 'ghost', 'link'].map((v) => (
             <Demo key={v} code={`<Button variant="${v}">`}>
@@ -605,7 +605,7 @@ function Components({ vw }) {
             </Select>
           </Field>
           <Field label="Tapis" hideLabel>
-            <Input pill icon={Search} placeholder="Input pill dengan ikon" />
+            <Input pill icon={Search} placeholder="Input dengan ikon" />
           </Field>
           <Field label="Butiran dakwaan" className="dsg-form__full">
             <Textarea name="butiran" placeholder="Tampal mesej atau terangkan dakwaan…" />
