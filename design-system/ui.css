@@ -568,8 +568,9 @@
   --search-height: var(--size-control-xl);
   --search-inset: var(--spacing-2);
   --search-pad: 0 var(--search-inset) 0 var(--space-control-x);
-  --search-border: var(--color-input);
+  --search-border: var(--color-border);  /* soft edge; the shadow and white fill carry the shape */
   --search-ring: transparent;
+  --search-shadow: var(--shadow-search);
 
   box-sizing: border-box;
   display: flex;
@@ -580,12 +581,15 @@
   background: var(--color-card);
   border: var(--border-width) solid var(--search-border);
   border-radius: var(--radius-control);
-  box-shadow: 0 0 0 var(--border-width) var(--search-ring);
+  box-shadow: 0 0 0 var(--border-width) var(--search-ring), var(--search-shadow);
   transition: var(--transition-colors);
 }
 .ui-search:focus-within { --search-border: var(--focus-ring-color); --search-ring: var(--focus-ring-color); }
 .ui-search[data-invalid] { --search-border: var(--color-destructive); }
-.ui-search .ui-btn { --btn-height: calc(var(--search-height) - 2 * (var(--search-inset) + var(--border-width))); }
+.ui-search .ui-btn { --btn-height: calc(var(--search-height) - 2 * (var(--search-inset) + var(--border-width))); border-radius: var(--radius-inset); }
+/* md and sm sit in toolbars beside other fields: the field edge, no lift */
+.ui-search--md,
+.ui-search--sm { --search-border: var(--color-input); --search-shadow: 0 0 transparent; }
 .ui-search--md { --search-height: var(--size-control-lg); }
 .ui-search--sm { --search-height: var(--size-control); --search-pad: 0 var(--space-field-x); gap: var(--spacing-10); }
 .ui-search__icon { width: var(--size-icon-lg); height: var(--size-icon-lg); flex-shrink: 0; color: var(--color-muted-foreground); }

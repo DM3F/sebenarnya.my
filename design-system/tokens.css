@@ -178,6 +178,7 @@
   --color-folder-glow: color-mix(in srgb, var(--color-foreground-inverse) 10%, transparent);
   --color-folder-label: rgb(0 0 0 / .55);
   --color-tile: var(--color-card);             /* every file-type tile: white, the icon carries the colour */
+  --shadow-search: 0 1px 2px rgb(0 0 0 / .04), 0 6px 20px rgb(0 0 0 / .07); /* the primary search: a soft lift so it stands out on the canvas */
   --shadow-tile: 0 0 0 .5px rgb(0 0 0 / .08), 0 12px 32px rgb(0 0 0 / .14); /* soft lift for a white tile */
 
   /* ── Motion (docs/design.md §6: purposeful, ease-out, 150–600ms) ────────── */
@@ -355,6 +356,7 @@
   --radius-floating: var(--radius-full);        /* the one pill: Tanya AIFA, floating apart from the page */
   --indicator-width: var(--spacing-2);          /* the red current-page line (nav, tab, sidebar) */
   --radius-tail: var(--radius-sm);              /* chat bubble corner on the speaker's side */
+  --radius-inset: var(--radius-sm);             /* a control nested inside a field (search submit): concentric with the field's 6 */
   --radius-check: var(--radius-sm);             /* checkbox corners (a radio is a circle) */
 
   --border-width: 1px;          /* cards, panels, menus, fields, dividers */
