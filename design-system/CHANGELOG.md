@@ -31,9 +31,7 @@ except where marked.
   - `Tabs mode="tabs"`: a line of tabs on a hairline; the line shows on hover and stays under the
     selected tab. `mode="toggle"` stays segmented.
   - Sidebar: unchanged (muted fill for the current item, no red).
-- **SearchField lg:** soft edge (`--color-border`) and a light lift (new `--shadow-search`); the
-  submit sits 2px inside the field (`--search-inset`) with new `--radius-inset` (4px) corners.
-  md and sm keep the field edge and no shadow.
+- **SearchField lg:** soft edge (`--color-border`) and a light lift (new `--shadow-search`). md and sm keep the field edge and no shadow.
 - **Badge:** new `variant="eyebrow"` for the section label above a heading: 13px medium, maroon
   text (`--color-eyebrow`), no fill, soft 1px edge (35% of the text colour). On dark surfaces set
   `--badge-fg` to an inverse tier and the edge follows. Never above or beside a verdict.

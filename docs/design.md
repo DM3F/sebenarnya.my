@@ -158,7 +158,7 @@ Shape language: **firm corners on the shadcn/ui scale.** Hairlines, not shadows.
 - Tabs (switching views): a row of labels on a hairline; the selected tab is ink with the 2px red line under it.
 - Segmented control (settings, `mode="toggle"`): a canvas container with a thin border; the selected item "lifts" to white with a fine border — no colour.
 - Nav: no fill on the current page; ink label one weight heavier + the 2px red line under it. Sidebar: the same, with the line on the left.
-- Search: large, 6px corners, a soft edge (`--color-border`) and a light lift (`--shadow-search`) so the page's main task stands out; icon on the left, filled button on the right, 2px inside the field with 4px corners (concentric). Toolbar searches (md, sm) keep the field edge and no shadow.
+- Search: large, 6px corners, a soft edge (`--color-border`) and a light lift (`--shadow-search`) so the page's main task stands out; icon on the left, filled button on the right, 4px inside the field. Toolbar searches (md, sm) keep the field edge and no shadow.
 - Chip: taupe, 6px corners, the same height as a button (scale `sm` · `md` · `lg`); selected = ink.
 
 ### Tanya AIFA (the one pill)

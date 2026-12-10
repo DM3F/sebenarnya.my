@@ -356,7 +356,6 @@
   --radius-floating: var(--radius-full);        /* the one pill: Tanya AIFA, floating apart from the page */
   --indicator-width: var(--spacing-2);          /* the red current-page line (nav, tab, sidebar) */
   --radius-tail: var(--radius-sm);              /* chat bubble corner on the speaker's side */
-  --radius-inset: var(--radius-sm);             /* a control nested inside a field (search submit): concentric with the field's 6 */
   --radius-check: var(--radius-sm);             /* checkbox corners (a radio is a circle) */
 
   --border-width: 1px;          /* cards, panels, menus, fields, dividers */
