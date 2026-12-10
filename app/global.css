@@ -1112,9 +1112,34 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   justify-content: space-between;
   gap: var(--gap-block);
   min-height: 240px; /* ds-allow: card height from the design */
-  padding: var(--pad-card-lg); /* same card tier as Kenali above it */
+  position: relative;
+  isolation: isolate;
+  padding: var(--pad-card-lg);
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-card-lg);
-  background: var(--color-muted) center / cover no-repeat;
+  background: var(--color-card) center / cover no-repeat;
+  transition: translate var(--duration-base) var(--ease-out);
+}
+/* Hover: the card rises 4px and a soft layered shadow fades in under it (Figma 73-1809).
+   Only translate and the shadow layer's opacity move, so it stays on the compositor. */
+.viewership-stat::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--border-width));
+  z-index: -1; /* outer shadow only: never paints over the photo layer */
+  border-radius: inherit;
+  box-shadow: var(--shadow-lift);
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .viewership-stat:hover { translate: 0 var(--lift-distance); }
+  .viewership-stat:hover::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewership-stat { transition: none; }
+  .viewership-stat:hover { translate: none; } /* the shadow still fades in: depth without movement */
 }
 .viewership-stat__index {
   font-size: var(--text-title);
@@ -1124,7 +1149,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 }
 .viewership-stat__body { display: flex; flex-direction: column; gap: var(--spacing-8); }
 /* Photo card: white text over an even 40% ink layer (as in the design), plus a soft halo on the glyphs */
-.viewership-stat--image { position: relative; isolation: isolate; color: var(--color-primary-foreground); }
+.viewership-stat--image { border-color: transparent; color: var(--color-primary-foreground); }
 .viewership-stat--image::before {
   content: '';
   position: absolute;
