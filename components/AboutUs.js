@@ -180,10 +180,17 @@ function Process() {
     window.scrollTo({ top: top + (travel * (i - 0.5)) / n, behavior: reduce ? 'auto' : 'smooth' });
   };
 
+  // Utama links each stage here as #proses-N: open on that stage once the page has laid out
+  useEffect(() => {
+    const m = window.location.hash.match(/^#proses-(\d)$/);
+    const i = m && Number(m[1]);
+    if (i >= 1 && i <= n) requestAnimationFrame(() => go(i));
+  }, [n]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const pad = (i) => String(i).padStart(2, '0');
 
   return (
-    <section className="about-process" aria-labelledby="about-process-title">
+    <section className="about-process" id="proses" aria-labelledby="about-process-title">
       <div className="process-scroll" ref={trackRef} style={{ '--steps': n }}>
         {/* Desktop pins the head with the panel so the title stays in view; phones pin the panel only */}
         <div className="process-pin">

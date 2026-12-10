@@ -359,12 +359,127 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .latest-checks__title { text-wrap: balance; }
 .latest-checks__lead { margin: 0; color: var(--color-text-secondary); text-wrap: pretty; }
 
-/* Utama: the eight newest checks in the Artikel page's hairline grid (components/LatestGrid.js,
-   Figma 49-13805). Head on the leading edge like the other home sections. */
+/* Utama (components/LatestGrid.js, Figma 113-1180): six checks in the Artikel page's grid, the band,
+   six more. Head on the leading edge like the other home sections. Grids and band share one width
+   so every edge lines up; hairlines set the band off from the cards above and below. */
 .latest-grid .latest-checks__head { align-items: flex-start; margin-inline: 0; text-align: start; }
-.latest-grid .articles-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; } /* Utama: 4 × 2, 8 cards always fill the rows */
-@media (max-width: 1280px) { .latest-grid .articles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .latest-grid .articles-grid { grid-template-columns: minmax(0, 1fr); } }
+.latest-grid__body { display: flex; flex-direction: column; gap: var(--gap-block); max-width: calc(3 * 462px + 2 * var(--gap-cards)); } /* ds-allow: three 462px cards, the Artikel grid's width */
+
+.latest-band {
+  display: grid;
+  grid-template-columns: minmax(0, 260fr) minmax(0, 656fr) minmax(0, 284fr); /* ds-allow: column ratio from the design */
+  gap: var(--gap-cards);
+  padding-block: var(--gap-block);
+  border-block: var(--border-width) solid var(--color-border);
+}
+.latest-band__title { margin: 0; font-size: var(--text-title); line-height: var(--text-title--line-height); font-weight: var(--text-title--font-weight); text-wrap: balance; }
+
+/* Award: the one ink surface in the band */
+.latest-band__award {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--gap-text);
+  min-width: 0;
+  padding: var(--pad-card-sm);
+  border-radius: var(--radius-card);
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+.latest-band__award .latest-band__title { margin-top: var(--spacing-8); }
+.latest-band__award-eyebrow.ui-badge { --badge-fg: var(--color-muted-foreground-inverse); } /* hairline + text in the dimmed inverse tier (7:1) */
+.latest-band__award-text { margin: 0; font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: var(--color-muted-foreground-inverse); text-wrap: pretty; }
+.latest-band__award-text strong { font-weight: var(--font-weight-medium); color: var(--color-foreground-inverse); }
+
+/* Slides: a scroll-snap track, one slide per view, bars at the foot */
+.latest-band__slider { position: relative; min-width: 0; aspect-ratio: 656 / 408; overflow: hidden; border-radius: var(--radius-card); background: var(--color-muted-strong); }
+.latest-band__track { display: flex; height: 100%; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.latest-band__track::-webkit-scrollbar { display: none; }
+.latest-band__slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.latest-band__slide img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.latest-band__caption {
+  position: absolute;
+  left: var(--spacing-16);
+  bottom: calc(var(--spacing-16) + var(--spacing-24));
+  display: flex;
+  align-items: center;
+  gap: var(--gap-inline);
+  max-width: calc(100% - 2 * var(--spacing-16));
+  margin: 0;
+  padding: var(--spacing-8) var(--spacing-16);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-card);
+  color: var(--color-foreground);
+  font: inherit;
+  font-size: var(--text-label-sm);
+  line-height: var(--text-label-sm--line-height);
+  font-weight: var(--text-label-sm--font-weight);
+  text-align: start;
+}
+.latest-band__caption svg { flex: none; }
+.latest-band__peek svg { width: var(--size-icon); height: var(--size-icon); fill: currentColor; }
+.latest-band__caption > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.latest-band__peek { cursor: pointer; transition: var(--transition-colors), scale var(--duration-fast) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .latest-band__peek:hover { background: var(--color-primary); color: var(--color-primary-foreground); }
+}
+.latest-band__peek:active { scale: var(--press-scale); }
+.latest-band__peek:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+
+/* Bars: one per slide; the hit area is 24 tall, the bar 2 */
+.latest-band__bars { position: absolute; left: var(--spacing-16); right: var(--spacing-16); bottom: var(--spacing-4); display: flex; gap: var(--spacing-4); margin: 0; padding: 0; list-style: none; }
+.latest-band__bars li { flex: 1; }
+.latest-band__bars button { position: relative; display: block; width: 100%; height: var(--spacing-24); padding: 0; border: 0; background: none; cursor: pointer; }
+.latest-band__bars button::before { content: ""; position: absolute; inset: calc(50% - 1px) 0 auto; height: 2px; border-radius: var(--radius-full); background: color-mix(in srgb, var(--color-foreground-inverse) 45%, transparent); transition: background-color var(--duration-base) var(--ease-out); } /* ds-allow: 2px progress bar */
+.latest-band__bars button[aria-current]::before { background: var(--color-foreground-inverse); }
+.latest-band__bars button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 0; border-radius: var(--radius-sm); }
+
+/* Six stages, each a link to that stage on Tentang Kami */
+.latest-band__process {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap-text);
+  min-width: 0;
+  padding: var(--spacing-20);
+  border: var(--border-width) solid var(--color-muted-strong);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+}
+.latest-band__process .latest-band__title { margin-top: var(--spacing-8); }
+.latest-band__steps { align-self: stretch; margin: var(--spacing-8) 0 0; padding: 0; list-style: none; counter-reset: none; }
+.latest-band__steps li { border-top: var(--border-width) solid var(--color-border); }
+.latest-band__steps a {
+  display: flex;
+  align-items: baseline;
+  gap: var(--gap-group);
+  padding-block: var(--spacing-10);
+  color: var(--color-foreground);
+  font-size: var(--text-body-sm);
+  line-height: var(--text-body-sm--line-height);
+  text-decoration: none;
+  transition: var(--transition-colors);
+}
+.latest-band__num { min-width: 3ch; color: var(--color-muted-foreground); font-variant-numeric: tabular-nums; }
+@media (hover: hover) and (pointer: fine) {
+  .latest-band__steps a:hover { text-decoration: underline; text-underline-offset: 3px; } /* ds-allow: underline offset */
+}
+.latest-band__steps a:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-sm); }
+
+/* Tablet: slides take the full row, award and stages share the next; phones stack all three */
+@media (max-width: 1100px) {
+  .latest-band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .latest-band__slider { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 16 / 9; }
+}
+@media (max-width: 600px) {
+  .latest-band { grid-template-columns: minmax(0, 1fr); }
+  .latest-band__slider { aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .latest-band__peek:active { scale: none; }
+}
 
 /* Two gliding rows, opposite directions (Figma: 40px between rows at desktop) */
 .latest-checks__carousel {
@@ -2774,159 +2889,6 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 /* Page rhythm (design.md §5): see .main--roomy at the top. Close groups get half a pad:
    the hero carousel belongs to the hero, the agency logos to the carousel. */
 
-/* ── Kenali Sebenarnya.my (components/KenaliSebenarnya.js, Figma 49-12681) ──────────────
-   Head on the leading edge, then two rows of cards on taupe (elevation by tone, no shadow):
-   social + channels | verification hub (count + a dot per month), then WSIS photo | ink award. */
-.kenali { display: flex; flex-direction: column; gap: var(--gap-block); padding: 0 var(--space-page-x); }
-.kenali__head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--gap-text); max-width: var(--measure-head); }
-.kenali__eyebrow { margin-bottom: var(--spacing-8); } /* eyebrow → title 16 in all, like the other section heads */
-.kenali__title { margin: 0; text-wrap: balance; }
-.kenali__lead { margin: 0; color: var(--color-text-secondary); text-wrap: pretty; }
-
-.kenali__row { display: grid; gap: var(--gap-cards); }
-.kenali__row--top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); }   /* 505 : 948 in the design */
-.kenali__row--bottom { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); } /* photo : award */
-
-.kenali__card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-group);
-  min-width: 0;
-  margin: 0;
-  padding: var(--pad-card-lg);
-  overflow: hidden;
-  border-radius: var(--radius-card-lg);
-  background: var(--color-muted);
-  color: var(--color-foreground);
-}
-.kenali__card-head { display: flex; flex-direction: column; gap: var(--spacing-4); }
-.kenali__card-title { margin: 0; font-size: var(--text-heading); line-height: var(--text-heading--line-height); font-weight: var(--text-heading--font-weight); text-wrap: balance; } /* same role as the hub and award titles beside it */
-.kenali__card-text { margin: 0; font-size: var(--text-body); line-height: var(--text-body--line-height); color: var(--color-text-secondary); max-width: 40ch; text-wrap: pretty; }
-
-/* Social + channels: logos, then three label | value rows on hairlines */
-.kenali__card--social .social-peek { margin-top: auto; padding-top: 0; }
-.kenali__channels { display: flex; flex-direction: column; margin: 0; }
-.kenali__channels > div {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--gap-group);
-  padding-block: var(--spacing-8);
-  border-top: var(--border-width) solid var(--color-border);
-  font-size: var(--text-body-sm);
-  line-height: var(--text-body-sm--line-height);
-}
-.kenali__channels dt { color: var(--color-muted-foreground); }
-.kenali__channels dd { margin: 0; color: var(--color-foreground); text-align: end; }
-
-/* Verification hub: copy on the leading side, the count on the trailing side, months below */
-.kenali__card--hub { justify-content: space-between; gap: var(--gap-block); }
-.kenali__hub-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--gap-block); }
-.kenali__hub-copy { display: flex; flex-direction: column; gap: var(--spacing-8); min-width: 0; }
-.kenali__hub-eyebrow { margin: 0; font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: var(--color-text-secondary); }
-.kenali__hub-title {
-  margin: 0;
-  font-size: var(--text-heading);
-  line-height: var(--text-heading--line-height);
-  font-weight: var(--text-heading--font-weight);
-  text-wrap: balance;
-}
-.kenali__hub-stat { display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: var(--spacing-2); margin: 0; }
-.kenali__hub-number {
-  font-size: var(--text-stat);
-  line-height: var(--text-stat--line-height);
-  font-weight: var(--text-stat--font-weight);
-  letter-spacing: var(--text-stat--letter-spacing);
-}
-.kenali__hub-unit { font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: var(--color-text-secondary); }
-
-/* Share of articles per verdict as dots: 100 dots, one per percent, filled verdict by verdict in
-   the order of the legend under them. Neutral, not the verdict hues (calm section, design.md: colour stays with
-   photos and verdict labels): four well-spaced steps of the site's ink → grey ramp. The legend
-   (swatch + name + %) carries the numbers, so shade is never the only cue. */
-.kenali__chart {
-  --dot-penjelasan: var(--color-foreground);     /* ink */
-  --dot-palsu: var(--color-text-secondary);      /* graphite */
-  --dot-makluman: var(--color-border-strong);    /* mid grey */
-  --dot-waspada: var(--color-border);            /* light grey */
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-group);
-  margin: 0;
-}
-.kenali__chart [data-v='penjelasan'] { --dot: var(--dot-penjelasan); }
-.kenali__chart [data-v='palsu'] { --dot: var(--dot-palsu); }
-.kenali__chart [data-v='makluman'] { --dot: var(--dot-makluman); }
-.kenali__chart [data-v='waspada'] { --dot: var(--dot-waspada); }
-.kenali__chart-title {
-  font-size: var(--text-eyebrow);
-  line-height: var(--text-eyebrow--line-height);
-  letter-spacing: var(--text-eyebrow--letter-spacing);
-  text-transform: uppercase;
-  color: var(--color-muted-foreground);
-}
-.kenali__legend { display: flex; flex-wrap: wrap; gap: var(--spacing-8) var(--gap-block); margin: 0; padding: 0; list-style: none; }
-.kenali__legend li { display: flex; align-items: center; gap: var(--spacing-8); font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); }
-.kenali__swatch { width: var(--spacing-12); height: var(--spacing-12); border-radius: var(--radius-full); background: var(--dot); }
-.kenali__legend-label { color: var(--color-text-secondary); }
-.kenali__legend-value { font-weight: var(--font-weight-medium); color: var(--color-foreground); font-variant-numeric: tabular-nums; }
-.kenali__dots {
-  --size: calc(var(--spacing-12) + var(--spacing-2)); /* 14px */
-  display: grid;
-  grid-template-columns: repeat(25, var(--size)); /* 25 × 4 = 100: a whole rectangle, no stray dot */
-  justify-content: space-between; /* the rectangle spans the card width */
-  gap: var(--spacing-8);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-@media (max-width: 1100px) { .kenali__dots { grid-template-columns: repeat(20, var(--size)); } } /* 20 × 5 */
-@media (max-width: 600px) { .kenali__dots { grid-template-columns: repeat(10, var(--size)); } }  /* 10 × 10 */
-.kenali__dots li { width: var(--size); height: var(--size); border-radius: var(--radius-full); background: var(--dot); }
-@media (forced-colors: active) { .kenali__dots li, .kenali__swatch { background: CanvasText; } }
-
-/* WSIS photo: full bleed, slow zoom on hover (design.md §4) */
-.kenali__card--photo { min-height: 490px; padding: 0; background: var(--color-muted-strong); } /* ds-allow: card height from the design */
-.kenali__card--photo img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 30%;
-  transition: scale var(--duration-slower) var(--ease-out);
-}
-@media (hover: hover) and (pointer: fine) {
-  .kenali__card--photo:hover img { scale: 1.03; }
-}
-
-/* Award: the one ink surface in the section */
-.kenali__card--award { justify-content: space-between; background: var(--color-primary); color: var(--color-primary-foreground); }
-.kenali__award-eyebrow.ui-badge { --badge-fg: var(--color-muted-foreground-inverse); } /* eyebrow badge on the ink card: hairline + text in the dimmed inverse tier (7:1) */
-.kenali__award-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--gap-text); }
-.kenali__award-title { margin: 0; font-size: var(--text-heading); line-height: var(--text-heading--line-height); font-weight: var(--text-heading--font-weight); text-wrap: balance; }
-.kenali__award-text {
-  margin: 0;
-  font-size: var(--text-body);
-  line-height: var(--text-body--line-height);
-  color: var(--color-muted-foreground-inverse);
-  text-wrap: pretty;
-}
-.kenali__award-text strong { font-weight: var(--font-weight-medium); color: var(--color-foreground-inverse); } /* the award name reads first */
-
-@media (max-width: 1100px) {
-  .kenali__row--top,
-  .kenali__row--bottom { grid-template-columns: minmax(0, 1fr); }
-  .kenali__card--photo { min-height: 0; aspect-ratio: 3 / 2; }
-}
-@media (max-width: 600px) {
-  .kenali__card { padding: var(--pad-card); }
-  .kenali__hub-head { flex-direction: column; gap: var(--gap-group); }
-  .kenali__hub-stat { align-items: flex-start; }
-}
-@media (prefers-reduced-motion: reduce) { .kenali__card--photo img { transition: none; } }
-
 /* ═══ Type roles ═══════════════════════════════════════════════════════════
    One hierarchy for every page (tokens.css › SEMANTIC typography roles; 48px ceiling, hero H1 only).
    Components set colour, margins and wrapping; size and line-height come from here. */
@@ -2938,7 +2900,6 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   font-weight: var(--text-display--font-weight);
 }
 .latest-checks__title,
-.kenali__title,
 .about-title,
 .logo-kit-title,
 .hero-carousel h3 {
@@ -2963,7 +2924,6 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   font-weight: var(--font-weight-medium);
 }
 .about-news-intro,
-.kenali__lead,
 .latest-checks__lead,
 .logo-kit-intro,
 .post-subtitle,
@@ -2981,28 +2941,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 /* Captions under numbers: regular weight (light 300 is too thin below 18px) */
 .viewership-stats dd { font-weight: var(--font-weight-regular); }
 
-/* ── Social logos + sneak-peek pop-up (components/SocialPeek.js) ──────────── */
-.social-peek { display: flex; flex-wrap: wrap; gap: var(--gap-inline); margin: auto 0 0; padding: var(--gap-group) 0 0; list-style: none; }
-.social-peek__logo {
-  display: grid;
-  place-items: center;
-  width: var(--size-control-lg); /* lg icon control */
-  height: var(--size-control-lg);
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-control);
-  background: var(--color-background);
-  color: var(--color-foreground);
-  cursor: pointer;
-  transition: var(--transition-colors), scale var(--duration-fast) var(--ease-out);
-}
-.social-peek__logo svg { width: var(--size-icon-lg); height: var(--size-icon-lg); fill: currentColor; }
-@media (hover: hover) and (pointer: fine) {
-  .social-peek__logo:hover { background: var(--color-primary); color: var(--color-primary-foreground); }
-}
-.social-peek__logo:active { scale: var(--press-scale); }
-.social-peek__logo:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
-
+/* ── Sneak-peek pop-up (components/usePeek.js) ──────────── */
 /* Modal: native <dialog>, dark backdrop; pops in from slightly smaller (never from 0) */
 .peek-modal {
   width: min(960px, calc(100vw - 2 * var(--space-page-x)));
@@ -3062,9 +3001,6 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   .peek-modal__inner { grid-template-columns: minmax(0, 1fr); gap: var(--pad-card-lg); padding: var(--pad-card-lg); }
   .peek-modal__body { padding-right: calc(var(--size-control) + var(--gap-inline)); }
   .peek-modal__media { width: auto; height: 48dvh; justify-self: center; max-height: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .social-peek__logo:active { scale: none; }
 }
 
 @media (prefers-reduced-motion: reduce) { .aifa-card__media video { display: none; } .aifa-card__media { background: var(--color-muted-strong) center / cover no-repeat; } }
