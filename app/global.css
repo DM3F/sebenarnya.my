@@ -2390,6 +2390,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .pf-v-green { fill: var(--pf-v-green); }
 .pf-v-amber { fill: var(--pf-v-amber); }
 .pf-lens-glass { fill: var(--color-card); opacity: .7; }
+.pf-net-dot { fill: var(--color-card); }
 .pf-chip-text, .pf-net-text, .pf-badge-text { fill: var(--color-card); font-family: var(--font-sans); font-weight: var(--font-weight-medium); }
 .pf .iso-line.pf-ink-s { stroke: var(--pf-ink); }
 .pf .iso-line.pf-acc-s { stroke: var(--pf-accent); }
@@ -2399,6 +2400,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .pf .iso-line.pf-white-s { stroke: var(--color-card); }
 .pf .iso-line.pf-w2 { stroke-width: calc(var(--border-width) * 2); }
 .pf .iso-line.pf-w3 { stroke-width: calc(var(--border-width) * 3); }
+.pf .iso-line.pf-w15 { stroke-width: calc(var(--border-width) * 1.5); }
 .pf .pf-tick { stroke-dasharray: 1; stroke-dashoffset: 0; }
 .pf-scan, .pf-spark { opacity: 0; }
 

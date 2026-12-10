@@ -79,6 +79,16 @@ const circleY = (cx, y, cz, r, n = 28) => Array.from({ length: n }, (_, i) => {
   return [cx + Math.cos(a) * r, y, cz + Math.sin(a) * r];
 });
 
+// Convex hull of screen points (monotone chain), for round bodies seen from an angle
+const hullOf = (pts) => {
+  const p = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lower = [], upper = [];
+  for (const q of p) { while (lower.length > 1 && cross(lower[lower.length - 2], lower[lower.length - 1], q) <= 0) lower.pop(); lower.push(q); }
+  for (const q of p.reverse()) { while (upper.length > 1 && cross(upper[upper.length - 2], upper[upper.length - 1], q) <= 0) upper.pop(); upper.push(q); }
+  return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+};
+
 // Painter's list: every item has a depth key (larger = nearer = later) and an optional station
 const items = [];
 const add = (key, svg, st = 0) => items.push({ key, svg: st ? `<g data-st="${st}">${svg}</g>` : svg });
@@ -314,24 +324,37 @@ function station6() {
     L(k.lineOnTop([card.x + 3, card.y + 15], [card.x + 22, card.y + 15], cz + 3, P), { tone: 'lo', free: true, className: 'pf-w2' }),
   ].join('');
   out.push(`<g class="pf-result" style="${styleOf(tv('u', [0, 0, -10]))}">${res}</g>`);
-  // three networks floating above: facebook, X, telegram; connectors and sparks from the card
-  const nets = [[cx - 24, cy - 30], [cx + 4, cy - 38], [cx + 30, cy - 24]];
-  const nz = 40;
+  // three networks floating above, as coins standing face-on: WhatsApp, Instagram, Facebook
+  const Y = cy - 8; // the coins' front plane
+  const nets = [[cx - 24, 38], [cx + 2, 44], [cx + 28, 38]];
   const from = [card.x + card.w / 2, card.y + card.d / 2, cz + 3];
   const f0 = at(from);
-  nets.forEach(([x, y], n) => {
-    out.push(`<path class="iso-line" data-tone="faint" d="${k.pathOf([f0, at([x, y, nz])])}"/>`);
-    const [ux, uy] = vec([x - from[0], y - from[1], nz - from[2]]);
-    out.push(`<circle class="pf-spark ${['pf-v-red', 'pf-v-blue', 'pf-v-green'][n]}" style="${styleOf({ i: n, tx: `${ux}px`, ty: `${uy}px` })}" cx="${r2(f0[0])}" cy="${r2(f0[1])}" r="1.8"/>`);
+  nets.forEach(([x, z], n) => {
+    out.push(`<path class="iso-line" data-tone="faint" d="${k.pathOf([f0, at([x, Y - 1.3, z])])}"/>`);
+    const [ux, uy] = vec([x - from[0], Y - 1.3 - from[1], z - from[2]]);
+    out.push(`<circle class="pf-spark ${['pf-v-green', 'pf-v-red', 'pf-v-blue'][n]}" style="${styleOf({ i: n, tx: `${ux}px`, ty: `${uy}px` })}" cx="${r2(f0[0])}" cy="${r2(f0[1])}" r="1.8"/>`);
   });
-  nets.forEach(([x, y], n) => {
-    const tz = nz + 2.45;
+  nets.forEach(([x, z], n) => {
+    const on = (u, v) => [x + u, Y + 0.01, z + v]; // a point on the coin face: u right, v up
+    const path = (uv, closed = false) => k.pathOf(uv.map(([u, v]) => at(on(u, v))), closed);
+    const stroke = (d, w = 'pf-w2') => `<path class="iso-line pf-white-s ${w}" data-free d="${d}"/>`;
+    const circ = (cu, cv, r, m = 28) => Array.from({ length: m }, (_, i) => [cu + Math.cos((i / m) * Math.PI * 2) * r, cv + Math.sin((i / m) * Math.PI * 2) * r]);
+    // the coin: front and back rims joined by their hull, the ink face inset on the front
+    const front = circleY(x, Y, z, 7.5, 36), back = circleY(x, Y - 2.6, z, 7.5, 36);
+    const hull = k.pathOf(hullOf([...front, ...back].map(at)), true);
+    const coin = `<g class="iso-solid"><path class="iso-fill" d="${hull}"/><path class="iso-shade" data-shade="1" d="${hull}"/><path class="iso-top" d="${k.pathOf(front.map(at), true)}"/><path class="iso-line iso-edge" data-tone="hi" d="${hull}"/><path class="iso-line iso-crease" data-tone="faint" d="${k.pathOf(front.map(at), true)}"/></g>`;
+    const face = `<path class="pf-net-face" d="${path(circ(0, 0, 6.2, 36), true)}"/>`;
     const glyph = n === 0
-      ? `<text class="pf-net-text" transform="${k.topMatrix([x - 1.4, y + 3], tz, P)}" font-size="8">f</text>`
+      // WhatsApp: a round speech bubble with its tail at the bottom left, a handset inside
+      ? stroke(path(circ(0.3, 0.3, 3.5), true)) + stroke(path([[-2.3, -2.4], [-3.7, -3.9], [-1.1, -3.2]]))
+        + stroke(path([[-1.5, 1.5], [-1.3, 0], [0.3, -1.4], [1.8, -1.3]]), 'pf-w15')
       : n === 1
-        ? `<text class="pf-net-text" transform="${k.topMatrix([x - 2.4, y + 2.4], tz, P)}" font-size="6.6">X</text>`
-        : `<path class="iso-line pf-white-s" data-free d="${k.onTop([[x - 3.6, y + 0.4], [x + 3.4, y - 3.2], [x + 1.2, y + 3.6], [x - 0.6, y + 1.2]], tz, P, true)}"/>`;
-    out.push(`<g class="pf-net" style="--i:${n}">${SOL(k.cylinder(x, y, 7, nz, 2.4, P, 32, 0.5), { tone: 'hi' })}${area(k.circleRing(x, y, 5.6, 28).map(([a, b]) => [a, b, nz + 2.42]), 'pf-net-face')}${glyph}</g>`);
+        // Instagram: a rounded square, the lens ring, the flash dot
+        ? stroke(path(k.roundedPlan({ x: -3.6, y: -3.6, w: 7.2, d: 7.2, r: 2.2 }, 6), true)) + stroke(path(circ(0, 0, 1.7, 20), true))
+          + `<circle class="pf-net-dot" cx="${r2(at(on(2.1, 2.1))[0])}" cy="${r2(at(on(2.1, 2.1))[1])}" r="0.8"/>`
+        // Facebook: the f
+        : `<text class="pf-net-text" transform="${k.sideMatrix([x - 1.9, Y + 0.01], z - 3.6, P, 'left')}" font-size="9.5">f</text>`;
+    out.push(`<g class="pf-net" style="--i:${n}">${coin}${face}${glyph}</g>`);
   });
   add(depth(cx, cy), out.join(''), 6);
 }
