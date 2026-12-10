@@ -403,7 +403,7 @@ function details() {
   // S5: keyboard in front of the monitor (key grid), a webcam on top
   const [x5] = S[5];
   const kb = { x: x5 - 26, y: 36, w: 52, d: 12, r: 1.5 };
-  add(depth(x5, 42), SOL(k.slabOf(kb, 0, 2.4, P, 3, 0.4), { tone: 'mid' }) + L(k.dotGrid(kb.x + 4, kb.y + 3, 12, 3, 4, 2.4, P), { tone: 'lo' }), 5);
+  add(depth(x5, 42), SOL(k.slabOf(kb, 0, 2.4, P, 3, 0.4), { tone: 'mid' }) + D(k.dotGrid(kb.x + 4, kb.y + 3, 12, 3, 4, 2.4, P), { tone: 'lo' }), 5);
   add(depth(x5, 26) + 0.2, SOL(k.slabOf({ x: x5 - 4, y: 26.5, w: 8, d: 3, r: 1 }, 68, 2.4, P, 2), { tone: 'mid' }) + D([at([x5, 29.5, 69.2])], { size: 0.5, tone: 'hi' }), 5);
 
   // S6: guy wires from the mast to anchors on the bench, a control box at its foot

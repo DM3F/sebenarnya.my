@@ -146,7 +146,7 @@ Shape language: **firm corners on the shadcn/ui scale.** Hairlines, not shadows.
 - Autoplay meters (e.g. carousel dots) fill linearly and stop when paused.
 
 ### Buttons
-- Every button has **8px corners**, label 16 Medium (500). Height follows the fluid control scale: `sm` 32 → 36 · `md` 40 → 44 (default) · `lg` 44 → 48; the touch target is always 44.
+- Every button has **8px corners**, label 16 Medium (500). Height follows the fluid control scale: `sm` 32 → 36 · `md` 44 (default, fixed so fields meet the touch target) · `lg` 44 → 48; the touch target is always 44.
 - **Filled** (ink, white text) — one per screen, for the most important action.
 - **Outline** (canvas + 1px border) for secondary actions; **ghost** (no border, underlined label) for quiet text actions; **quiet** (no fill, no underline, tinted on hover) for toolbars, pagination and row actions.
 - On photos: a white/canvas button with ink text.

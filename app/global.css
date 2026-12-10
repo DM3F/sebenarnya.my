@@ -446,9 +446,9 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
    The active bar fills over --slide-ms while auto-playing (its animationend advances the slide);
    paused, the fill holds; stopped or reduced motion, the active bar is simply full. */
 .latest-band__slider::after { content: ""; position: absolute; inset: auto 0 0; height: var(--spacing-96); background: linear-gradient(to top, color-mix(in srgb, var(--color-primary) 55%, transparent), transparent); pointer-events: none; }
-.latest-band__bars { position: absolute; z-index: 1; left: var(--spacing-16); right: var(--spacing-16); bottom: var(--spacing-8); display: flex; gap: var(--spacing-6); margin: 0; padding: 0; list-style: none; }
+.latest-band__bars { position: absolute; z-index: 1; left: var(--spacing-16); right: var(--spacing-16); bottom: 0; display: flex; gap: var(--spacing-6); margin: 0; padding: 0; list-style: none; }
 .latest-band__bars li { flex: 1; }
-.latest-band__bars button { position: relative; display: block; width: 100%; height: var(--spacing-24); padding: 0; border: 0; background: none; cursor: pointer; }
+.latest-band__bars button { position: relative; display: block; width: 100%; height: var(--size-hit-area); padding: 0; border: 0; background: none; cursor: pointer; }
 .latest-band__bars button::before,
 .latest-band__bars button::after { content: ""; position: absolute; left: 0; top: calc(50% - var(--spacing-2)); height: var(--spacing-4); border-radius: var(--radius-full); }
 .latest-band__bars button::before { right: 0; background: color-mix(in srgb, var(--color-foreground-inverse) 40%, transparent); transition: background-color var(--duration-fast) var(--ease-out); }
@@ -564,22 +564,9 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .latest-checks__rail { display: flex; gap: var(--gap-cards); }
 .latest-checks__rail > .fc { flex: 0 0 340px; will-change: transform; }
 
-/* Pause button + progress dots, centred under the rows. Same pill and dots as the hero
-   carousel; the long dot fills as its card glides off the first row. */
-.latest-checks__controls { display: flex; justify-content: center; align-items: center; gap: var(--gap-inline); }
-.latest-checks__dots { display: flex; align-items: center; gap: var(--spacing-16); /* ds-allow: keeps the 24px dot hit areas from overlapping */ height: var(--size-control-lg); padding: 0 var(--spacing-20); border-radius: var(--radius-control); background: var(--color-muted); }
-.latest-checks__dots:hover { background: var(--color-muted-strong); }
-.latest-checks__dots button { position: relative; width: var(--size-dot); height: var(--size-dot); padding: 0; border: 0; border-radius: var(--radius-full); background: var(--color-border-strong); cursor: pointer; }
-/* Invisible 24×44 hit area for the 8px dots (WCAG 2.5.8) */
-.latest-checks__dots button::before { content: ""; position: absolute; inset: -18px -8px; }
-.latest-checks__dots button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
-.latest-checks__dots button.on { width: calc(4 * var(--size-dot)); background: var(--color-border); }
-.latest-checks__dots button.on i { position: absolute; inset: 0; border-radius: inherit; background: var(--color-foreground); transform-origin: left; transform: scaleX(0); }
-@media (forced-colors: active) {
-  .latest-checks__dots button { background: CanvasText; }
-  .latest-checks__dots button.on { background: Canvas; border: var(--border-width) solid CanvasText; }
-  .latest-checks__dots button.on i { background: CanvasText; }
-}
+/* Progress bars centred under the rows (shared bar style, see "Slide bars" below);
+   the current bar fills as its card glides off the first row. */
+.latest-checks__controls { display: flex; justify-content: center; }
 
 /* "Lihat lagi": outline pill with a foreground edge */
 
@@ -900,6 +887,12 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 }
 
 /* Row 2: badge + wordmark, the wordmark fills the rest of the row and scales with it */
+/* Touch screens: each link grows to the 44px target; the 12px list gap moves into its padding */
+@media (max-width: 900px) {
+  .site-footer__col ul { gap: 0; }
+  .site-footer__col a,
+  .site-footer__legal a { padding-block: var(--spacing-10); }
+}
 .site-footer__brand { display: flex; align-items: center; gap: var(--gap-cards); }
 .site-footer__badge { flex: none; display: block; width: 124px; height: auto; } /* ds-allow: badge size from the design */
 .site-footer__wordmark { flex: 1 1 0; min-width: 0; display: block; width: 100%; height: auto; }
@@ -1045,18 +1038,38 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 }
 /* CTA: light pill on media ("Baca semakan") */
 
-/* Dots + pause */
-.hero-carousel .gctl { display: flex; justify-content: center; align-items: center; gap: var(--gap-inline); margin-top: var(--gap-group); }
-.hero-carousel .dots { display: flex; align-items: center; gap: var(--spacing-16); /* ds-allow: keeps the 24px dot hit areas from overlapping */ height: var(--size-control-lg); padding: 0 var(--spacing-20); border-radius: var(--radius-control); background: var(--color-muted); }
-.hero-carousel .dots button { position: relative; width: var(--size-dot); height: var(--size-dot); padding: 0; border: 0; border-radius: var(--radius-full); background: var(--color-border-strong); cursor: pointer; } /* width snaps: animating it relayouts every frame; the fill bar shows progress */
-/* Invisible 24×44 hit area for the 8px dots (WCAG 2.5.8); gap 16 keeps them from overlapping */
-.hero-carousel .dots button::before { content: ""; position: absolute; inset: -18px -8px; }
-.hero-carousel .dots button.on { width: calc(4 * var(--size-dot)); background: var(--color-border); }
-.hero-carousel .dots button.on i { position: absolute; inset: 0; border-radius: inherit; background: var(--color-foreground); transform-origin: left; transform: scaleX(0); }
+/* Progress bars under the carousel (shared bar style, see "Slide bars" below) */
+.hero-carousel .gctl { display: flex; justify-content: center; margin-top: var(--gap-inline); }
 .hero-carousel .dots button.on.run i { animation: hero-carousel-fill 6s linear forwards; }
 .hero-carousel .paused .dots button.on i { animation: none; transform: scaleX(1); }
 
-.hero-carousel .dots:hover { background: var(--color-muted-strong); }
+/* Slide bars: the one indicator for every slider (Utama carousel, "Dakwaan palsu lain", and the
+   award slider's light-on-photo variant). One 4px track per slide; the current one fills as it plays.
+   Each button is a full 44px hit area; the track is ::before, the fill is <i> (scale only: compositor). */
+.hero-carousel .dots,
+.latest-checks__dots { display: flex; gap: var(--spacing-6); width: min(calc(var(--spacing-56) * 6), 100%); margin: 0; padding: 0; }
+.hero-carousel .dots button,
+.latest-checks__dots button { position: relative; flex: 1; height: var(--size-hit-area); padding: 0; border: 0; background: none; cursor: pointer; }
+.hero-carousel .dots button::before,
+.latest-checks__dots button::before,
+.hero-carousel .dots button i,
+.latest-checks__dots button i { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - var(--spacing-2)); height: var(--spacing-4); border-radius: var(--radius-full); }
+.hero-carousel .dots button::before,
+.latest-checks__dots button::before { background: var(--color-border-strong); transition: background-color var(--duration-fast) var(--ease-out); }
+.hero-carousel .dots button i,
+.latest-checks__dots button i { background: var(--color-foreground); transform-origin: left; transform: scaleX(0); }
+@media (hover: hover) and (pointer: fine) {
+  .hero-carousel .dots button:hover::before,
+  .latest-checks__dots button:hover::before { background: var(--color-muted-foreground); }
+}
+.hero-carousel .dots button:focus-visible,
+.latest-checks__dots button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 0; border-radius: var(--radius-sm); }
+@media (forced-colors: active) {
+  .hero-carousel .dots button::before,
+  .latest-checks__dots button::before { background: GrayText; }
+  .hero-carousel .dots button i,
+  .latest-checks__dots button i { background: CanvasText; }
+}
 
 @keyframes hero-carousel-fill { to { transform: scaleX(1); } }
 
@@ -1241,9 +1254,9 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .partners-intro__row { display: flex; align-items: center; gap: var(--gap-inline); }
 .partners-intro__text {
   margin: 0;
-  font-size: var(--text-body-sm);
-  line-height: var(--text-body-sm--line-height);
-  color: var(--color-muted-foreground);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  color: var(--color-text-secondary);
   text-wrap: balance;
 }
 .partners-stack { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
@@ -1289,24 +1302,26 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   animation: partners-scroll 40s linear infinite;
 }
 
-.partners-ticker:hover .partners-track { animation-play-state: paused; }
+.partners-ticker:hover .partners-track,
+.partners-ticker:focus-within .partners-track { animation-play-state: paused; }
+.partners-ticker:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
 
 /* Left to right: the doubled list starts shifted by one set and slides back to 0 */
 @keyframes partners-scroll { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 
-/* Logo card: white, 229 × 82, logo centred at 40 high. The right margin (not gap) keeps both halves equal */
+/* Logo card: white, 229 × 96 with a hairline edge, logo centred at 56 high so crests read at a glance.
+   The right margin (not gap) keeps both halves equal */
 .partners-logo {
   display: grid;
   place-items: center;
   box-sizing: border-box;
   width: 229px;  /* ds-allow: logo card size from the design */
-  height: 82px;  /* ds-allow: logo card size from the design */
+  height: 96px;  /* ds-allow: logo card size, 56 artwork + 20 each side */
   margin-right: var(--spacing-12);
   padding: var(--spacing-20) var(--spacing-12);
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-field);
   background: var(--color-card);
-  /* Barely-there lift: only enough to separate the white card from the page background */
-  box-shadow: 0 1px 4px color-mix(in srgb, var(--color-foreground) 4%, transparent);
 }
 
 .partners-logo img {
@@ -1314,7 +1329,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: 40px; /* ds-allow: logo artwork height from the design */
+  max-height: var(--spacing-56); /* logo artwork height */
 }
 
 @media (max-width: 900px) {
@@ -1333,7 +1348,8 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 @media (max-width: 600px) {
   .partners-inner { flex-direction: column; align-items: stretch; gap: var(--gap-group); }
   .partners-intro { width: auto; padding-right: 0; border-right: 0; }
-  .partners-logo { width: 180px; height: 72px; } /* ds-allow: smaller logo card on phones */
+  .partners-logo { width: 180px; height: 80px; } /* ds-allow: smaller logo card on phones */
+  .partners-logo img { max-height: var(--spacing-40); }
 }
 @media (prefers-reduced-motion: reduce) {
   .partners-track { animation: none; }
@@ -1621,6 +1637,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .post-image {
   display: block;
   width: 100%;
+  height: auto; /* the width/height attributes reserve the box; CSS keeps it fluid */
   max-width: 1100px;
   aspect-ratio: 2 / 1;
   object-fit: cover;
@@ -1655,20 +1672,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   color: var(--color-text-secondary);
 }
 .post-body p { margin: 0; }
-
-.post-section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-group);
-  margin-top: var(--gap-block);
-  padding-top: var(--gap-block);
-  border-top: var(--border-width) solid var(--color-border);
-}
-.post-section h2 {
-  margin: 0;
-  font-weight: var(--font-weight-heading);
-  color: var(--color-foreground);
-}
 
 @media (max-width: 600px) {
   .post-image { aspect-ratio: 4 / 3; }
@@ -2267,7 +2270,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .about-process__head .about-title { margin: 0; }
 .about-process__lead { max-width: 42em; margin: 0; color: var(--color-text-secondary); text-wrap: pretty; }
 
-.process-scroll { --steps: 6; position: relative; height: calc(100svh + var(--steps) * 45svh); }
+.process-scroll { --steps: 6; position: relative; height: calc(100svh + var(--steps) * 20svh); } /* ~one scroll flick per stage: 6 stages ≈ 2.2 screens */
 .process-pin {
   position: sticky;
   top: var(--header-height, var(--spacing-72));
@@ -2400,11 +2403,12 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   transition: opacity var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out);
 }
 .process-step[aria-current="step"] .process-step__button { color: var(--color-foreground); opacity: 1; }
+.process-step__button { position: relative; }
+.process-step__button::after { content: ''; position: absolute; inset: calc(-1 * var(--spacing-12)) 0; } /* one-line title reaches the 44 touch target */
 @media (hover: hover) and (pointer: fine) {
   .process-step__button:hover { opacity: 1; }
 }
 .process-step__button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-sm); }
-.process-step__num { font-size: var(--text-body); line-height: var(--text-body--line-height); font-variant-numeric: tabular-nums; }
 .process-step__title { margin: 0; font-size: var(--text-title); line-height: var(--text-title--line-height); font-weight: var(--font-weight-heading); }
 .process-step__text {
   display: grid;
@@ -2429,7 +2433,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 }
 
 @media (max-width: 900px) {
-  .process-scroll { height: calc(100svh + var(--steps) * 40svh); }
+  .process-scroll { height: calc(100svh + var(--steps) * 20svh); }
   .process-pin { position: static; display: block; height: 100%; padding-top: 0; } /* phones: the head scrolls away, the panel pins */
   .about-process__head { margin-bottom: var(--gap-block); }
   .process-panel {
@@ -2448,9 +2452,9 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   .process-step[aria-current="step"] { display: block; }
   .process-step::before { left: calc(-1 * var(--gap-group)); }
   .process-step__text { grid-template-rows: 1fr; }
-  .process-dots { display: flex; gap: var(--spacing-12); margin: 0; padding: 0; list-style: none; }
+  .process-dots { display: flex; gap: var(--spacing-16); /* ds-allow: keeps the 24px dot hit areas from overlapping */ margin: 0; padding: 0; list-style: none; }
   .process-dots button { position: relative; width: var(--size-dot); height: var(--size-dot); padding: 0; border: 0; border-radius: var(--radius-full); background: var(--color-border-strong); cursor: pointer; }
-  .process-dots button::before { content: ''; position: absolute; inset: -10px; } /* 24px target */
+  .process-dots button::before { content: ''; position: absolute; inset: calc((var(--size-dot) - var(--size-hit-area)) / 2) calc(-1 * var(--spacing-8)); } /* 24 × 44; the 16px gap is split so neighbours never overlap */
   .process-dots button[aria-current="step"] { width: calc(4 * var(--size-dot)); background: var(--color-foreground); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2633,6 +2637,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 @media (hover: hover) and (pointer: fine) {
   .marquee__rows:hover .marquee__track { animation-play-state: paused; }
 }
+.marquee__rows:focus-within .marquee__track { animation-play-state: paused; } /* Tab into a card stops both rows until focus leaves */
 
 .marquee-card {
   position: relative;
@@ -2940,6 +2945,8 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   text-decoration: none;
   transition: background-color var(--duration-fast) var(--ease-out), scale var(--duration-fast) var(--ease-out);
 }
+.folder__chip { position: relative; }
+.folder__chip::after { content: ''; position: absolute; inset: calc((var(--size-control-sm) - var(--size-hit-area)) / 2) 0; } /* 44 touch target, drawn 32 */
 .folder__chip:active { scale: var(--press-scale); }
 .folder__chip:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color-inverse); outline-offset: var(--focus-ring-offset); }
 .folder__chip[data-active] { background: var(--color-folder-edge); }
@@ -2993,11 +3000,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   font-size: var(--text-heading-lg);
   line-height: var(--text-heading-lg--line-height);
   font-weight: var(--text-heading-lg--font-weight); /* same weight as the hero H1 */
-}
-.post-section h2 {
-  font-size: var(--text-heading);
-  line-height: var(--text-heading--line-height);
-  font-weight: var(--text-heading--font-weight);
 }
 .fc-title,
 .fc-back-title,

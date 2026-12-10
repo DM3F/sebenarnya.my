@@ -274,7 +274,7 @@
      a desktop keeps the full size, with no breakpoints. Anything below 44 keeps a 44px
      touch target through its ::after (ui.css). */
   --size-control-sm: clamp(var(--spacing-32), 30.34px + 0.442vw, 36px);            /* sm · 32 → 36 · dense rows, inline actions */
-  --size-control: clamp(var(--spacing-40), 38.34px + 0.442vw, var(--spacing-44));  /* md · 40 → 44 · default button, chip, tab, field */
+  --size-control: var(--spacing-44);  /* md · 44 · default button, chip, tab, field: never under the 44 touch target (fields have no ::after hit area) */
   --size-control-lg: clamp(var(--spacing-44), 42.34px + 0.442vw, var(--spacing-48)); /* lg · 44 → 48 · carousel controls, a page's main action */
   --size-control-xl: clamp(var(--spacing-48), 44.69px + 0.884vw, var(--spacing-56)); /* xl · 48 → 56 · the primary search only */
   --size-hit-area: var(--spacing-44);           /* minimum touch target */

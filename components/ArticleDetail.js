@@ -8,7 +8,7 @@ import { Verdict } from '@/components/ui';
 /**
  * Article detail.
  * Back link, verdict pill, title, subtitle, meta + share,
- * 1100×550 image, then a 680px reading column: lead, divider, "Penjelasan rasmi".
+ * 1100×550 image, then the 514px reading column with the lead.
  */
 export default function ArticleDetail({ article }) {
   const { short, full } = agencyParts(article.agency.name);
@@ -37,17 +37,11 @@ export default function ArticleDetail({ article }) {
           <ShareButton title={article.title} />
         </div>
 
-        <img className="post-image" src={article.image} alt={article.alt} />
+        <img className="post-image" src={article.image} alt={article.alt} width="1100" height="550" fetchPriority="high" />
       </header>
 
       <div className="post-body">
         <p className="post-lead">{article.lead}</p>
-
-        <section className="post-section">
-          <h2>Penjelasan rasmi</h2>
-          {article.explanation && <p>{article.explanation}</p>}
-          <p>Sentiasa rujuk saluran rasmi {short} untuk perkembangan terkini.</p>
-        </section>
       </div>
     </article>
   );
