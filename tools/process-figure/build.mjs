@@ -82,7 +82,14 @@ const circleY = (cx, y, cz, r, n = 28) => Array.from({ length: n }, (_, i) => {
 // Painter's list: every item has a depth key (larger = nearer = later) and an optional station
 const items = [];
 const add = (key, svg, st = 0) => items.push({ key, svg: st ? `<g data-st="${st}">${svg}</g>` : svg });
-const halo = (plan, z = 0, h = 2) => `<path class="iso-halo" d="${k.haloOf(plan, z, h, P)}"/>`;
+// Shadows like a soft key light from the back left: a tight contact shadow under the footprint,
+// and a cast shadow stretched toward +x (down-right on screen), longer the taller the object
+const halo = (plan, z = 0, h = 2, tall = 0) => {
+  const contact = `<path class="iso-halo pf-contact" d="${k.haloOf(k.insetPlan(plan, Math.min(2, plan.w / 6)), z, 0.1, P)}"/>`;
+  if (!tall) return contact;
+  const cast = { x: plan.x + 2, y: plan.y + 1, w: plan.w + tall * 0.42, d: plan.d + tall * 0.12, r: Math.max(plan.r, 4) };
+  return `<path class="iso-halo pf-cast" d="${k.haloOf(cast, z, 0.1, P)}"/>${contact}`;
+};
 
 // ── Floor: decorative traces, pads and big outline squares, then the report's path ─────────
 function floor() {
@@ -121,9 +128,9 @@ function floor() {
 // ── 1 Penerimaan Laporan: a phone on a stand, three pieces of evidence rise from it ────────
 function station1() {
   const [cx, cy] = S[1];
-  const out = [halo({ x: cx - 18, y: cy - 10, w: 36, d: 20, r: 4 })];
+  const out = [halo({ x: cx - 18, y: cy - 10, w: 36, d: 20, r: 4 }, 0, 2, 60)];
   out.push(SOL(k.slabOf({ x: cx - 15, y: cy - 9, w: 30, d: 18, r: 4 }, 0, 3, P, 4, 0.5), { tone: 'mid' }));
-  out.push(SOL(k.slabOf({ x: cx - 16, y: cy - 3, w: 32, d: 6, r: 2.5 }, 3, 60, P, 4, 0.6), { tone: 'hi' }));
+  out.push(SOL(k.slabOf({ x: cx - 16, y: cy - 5, w: 32, d: 8, r: 3 }, 3, 60, P, 4, 0.8), { tone: 'hi' }));
   const fy = cy + 3;
   const scr = qy(fy, cx - 13, cx + 13, 7, 59);
   out.push(area(scr, 'pf-glass'), L(k.pathOf(scr.map(at), true), { tone: 'mid' }));
@@ -138,7 +145,7 @@ function station1() {
   const f = cy + 16;
   [-24, 0, 24].forEach((dx, i) => {
     const x0 = cx + dx - 11, x1 = cx + dx + 11, z0 = 60, z1 = 74;
-    const plan = { x: x0, y: f - 1.2, w: 22, d: 1.2, r: 0.4 };
+    const plan = { x: x0, y: f - 3, w: 22, d: 3, r: 0.8 };
     let content = '';
     if (i === 0) content = [ly(f, x0 + 4, x1 - 4, 70, 'pf-ink-s pf-w2'), ly(f, x0 + 4, x1 - 6, 66, 'pf-soft-s pf-w2'), ly(f, x0 + 4, x1 - 9, 63, 'pf-soft-s pf-w2')].join('');
     if (i === 1) {
@@ -159,7 +166,7 @@ function station1() {
 // ── 2 Analisis Awal: a monitor scans the report and scores it; an AI chip beside it ────────
 function station2() {
   const [cx, cy] = S[2];
-  const out = [halo({ x: cx - 30, y: cy - 10, w: 60, d: 20, r: 4 })];
+  const out = [halo({ x: cx - 34, y: cy - 8, w: 68, d: 16, r: 4 }, 0, 2, 58)];
   // AI chip on the floor, front right, wired to the monitor foot (drawn first: it sits behind the screen's edge)
   const [ax, ay] = [cx + 30, cy + 26];
   out.push(L(k.onTop([[cx + 8, cy + 6], [cx + 8, ay], [ax - 11, ay]], 0, P), { tone: 'lo' }));
@@ -176,7 +183,7 @@ function station2() {
   // the monitor
   out.push(SOL(k.slabOf({ x: cx - 13, y: cy - 7, w: 26, d: 14, r: 3 }, 0, 2.4, P, 4, 0.5), { tone: 'mid' }));
   out.push(SOL(k.slabOf({ x: cx - 3, y: cy - 3, w: 6, d: 4, r: 1 }, 2.4, 14, P, 2), { tone: 'mid' }));
-  out.push(SOL(k.slabOf({ x: cx - 36, y: cy + 1, w: 72, d: 4, r: 1.5 }, 16, 46, P, 3, 0.5), { tone: 'hi' }));
+  out.push(SOL(k.slabOf({ x: cx - 36, y: cy - 3, w: 72, d: 8, r: 2 }, 16, 46, P, 3, 0.8), { tone: 'hi' }));
   const fy = cy + 5;
   const scr = qy(fy, cx - 33, cx + 33, 19, 59);
   out.push(area(scr, 'pf-glass'), L(k.pathOf(scr.map(at), true), { tone: 'mid' }));
@@ -199,7 +206,7 @@ function station2() {
 // ── 3 Semakan Agensi: a government building takes the report in; a lens inspects it ────────
 function station3() {
   const [cx, cy] = S[3];
-  const out = [halo({ x: cx - 40, y: cy - 26, w: 80, d: 56, r: 4 })];
+  const out = [halo({ x: cx - 36, y: cy - 24, w: 72, d: 52, r: 4 }, 0, 2, 52)];
   out.push(SOL(k.slabOf({ x: cx - 36, y: cy - 24, w: 72, d: 52, r: 2 }, 0, 3, P, 3, 0.5), { tone: 'mid' }));
   out.push(SOL(k.slabOf({ x: cx - 33, y: cy - 21, w: 66, d: 46, r: 1.5 }, 3, 3, P, 3, 0.5), { tone: 'mid' }));
   const body = { x: cx - 28, y: cy - 18, w: 56, d: 28, r: 1 };
@@ -231,8 +238,8 @@ function station3() {
   out.push(area(qy(fyy, fx, fx + 11, z1 + 11, z1 + 18), 'pf-acc'));
   // a document panel to the right, with a lens sweeping across it
   const dx0 = cx + 42, dx1 = cx + 68, dy = cy + 12;
-  out.push(halo({ x: dx0, y: dy - 3, w: 26, d: 4, r: 1 }, 0, 1));
-  out.push(SOL(k.slabOf({ x: dx0, y: dy - 1.4, w: dx1 - dx0, d: 1.4, r: 0.4 }, 14, 34, P, 2, 0.2), { tone: 'hi', className: 'pf-card' }));
+  out.push(halo({ x: dx0, y: dy - 4, w: 26, d: 5, r: 1 }, 0, 1, 40));
+  out.push(SOL(k.slabOf({ x: dx0, y: dy - 3, w: dx1 - dx0, d: 3, r: 0.8 }, 14, 34, P, 2, 0.4), { tone: 'hi', className: 'pf-card' }));
   [42, 38, 34, 26, 22].forEach((z, n) => out.push(ly(dy, dx0 + 4, dx1 - (n % 2 ? 7 : 4), z, n === 0 ? 'pf-ink-s pf-w2' : 'pf-soft-s pf-w2')));
   out.push(area(qy(dy, dx0 + 4, dx0 + 12, 16.5, 19.5), 'pf-acc'));
   const lens = circleY(dx0 + 10, dy + 4, 32, 6.4, 32);
@@ -245,7 +252,7 @@ function station3() {
 function station4() {
   const [cx, cy] = S[4];
   const desk = { x: cx - 30, y: cy - 22, w: 60, d: 44, r: 4 };
-  const out = [halo({ x: cx - 32, y: cy - 24, w: 64, d: 48, r: 4 })];
+  const out = [halo({ x: cx - 30, y: cy - 22, w: 60, d: 44, r: 4 }, 0, 2, 14)];
   out.push(SOL(k.slabOf(desk, 0, 6, P, 4, 0.8), { tone: 'hi', inner: L(k.sideSeam(desk, 3, P, 4), { tone: 'faint' }) }));
   const doc = { x: cx - 20, y: cy - 16, w: 30, d: 34, r: 1 };
   out.push(SOL(k.slabOf(doc, 6, 0.8, P, 2, 0.2), { tone: 'hi', crease: 'none', className: 'pf-card' }));
@@ -270,10 +277,10 @@ function station4() {
 // ── 5 Penerbitan Hasil Semakan: a browser window on the portal; the article sets line by line
 function station5() {
   const [cx, cy] = S[5];
-  const out = [halo({ x: cx - 40, y: cy - 8, w: 80, d: 16, r: 6 })];
-  out.push(SOL(k.slabOf({ x: cx - 16, y: cy - 8, w: 32, d: 14, r: 3 }, 0, 2.4, P, 4, 0.5), { tone: 'mid' }));
-  out.push(SOL(k.slabOf({ x: cx - 3, y: cy - 4, w: 6, d: 4, r: 1 }, 2.4, 10, P, 2), { tone: 'mid' }));
-  out.push(SOL(k.slabOf({ x: cx - 40, y: cy - 2, w: 80, d: 4, r: 2 }, 12, 62, P, 3, 0.5), { tone: 'hi' }));
+  const out = [halo({ x: cx - 40, y: cy - 8, w: 80, d: 16, r: 6 }, 0, 2, 70)];
+  out.push(SOL(k.slabOf({ x: cx - 16, y: cy - 10, w: 32, d: 14, r: 3 }, 0, 2.4, P, 4, 0.5), { tone: 'mid' }));
+  out.push(SOL(k.slabOf({ x: cx - 3, y: cy - 6, w: 6, d: 4, r: 1 }, 2.4, 10, P, 2), { tone: 'mid' }));
+  out.push(SOL(k.slabOf({ x: cx - 40, y: cy - 6, w: 80, d: 8, r: 2.5 }, 12, 62, P, 3, 0.8), { tone: 'hi' }));
   const fy = cy + 2;
   const page = qy(fy, cx - 37, cx + 37, 15, 71);
   out.push(area(page, 'pf-glass'), L(k.pathOf(page.map(at), true), { tone: 'mid' }));
@@ -295,7 +302,7 @@ function station5() {
 // ── 6 Penyebaran Maklumat: a phone lying flat; the result rises and goes to three networks ──
 function station6() {
   const [cx, cy] = S[6];
-  const out = [halo({ x: cx - 38, y: cy - 20, w: 76, d: 40, r: 6 })];
+  const out = [halo({ x: cx - 36, y: cy - 18, w: 72, d: 36, r: 6 }, 0, 2, 8)];
   const phone = { x: cx - 36, y: cy - 18, w: 72, d: 36, r: 6 };
   out.push(SOL(k.slabOf(phone, 0, 4, P, 6, 0.8), { tone: 'hi', inner: L(k.sideSeam(phone, 2, P, 6), { tone: 'faint' }) }));
   out.push(L(k.planOutline({ x: cx - 31, y: cy - 14, w: 62, d: 28, r: 3 }, 4, P, 4), { tone: 'mid' }));
@@ -304,17 +311,17 @@ function station6() {
   const card = { x: cx - 20, y: cy - 11, w: 34, d: 22, r: 2 };
   const cz = 16;
   const res = [
-    halo(card, 4, 1),
-    SOL(k.slabOf(card, cz, 1.6, P, 3, 0.3), { tone: 'hi', className: 'pf-card' }),
-    area(qz(cz + 1.61, card.x + 3, card.y + 3, card.x + 11, card.y + 7), 'pf-v-red'), // the verdict chip travels with the result
-    L(k.lineOnTop([card.x + 3, card.y + 11], [card.x + 28, card.y + 11], cz + 1.6, P), { tone: 'mid', free: true, className: 'pf-w2' }),
-    L(k.lineOnTop([card.x + 3, card.y + 15], [card.x + 22, card.y + 15], cz + 1.6, P), { tone: 'lo', free: true, className: 'pf-w2' }),
+    `<path class="iso-halo pf-cast" d="${k.haloOf({ x: card.x + 6, y: card.y + 2, w: card.w, d: card.d, r: 2 }, 4, 0.1, P)}"/>`,
+    SOL(k.slabOf(card, cz, 3, P, 3, 0.5), { tone: 'hi', className: 'pf-card' }),
+    area(qz(cz + 3.01, card.x + 3, card.y + 3, card.x + 11, card.y + 7), 'pf-v-red'), // the verdict chip travels with the result
+    L(k.lineOnTop([card.x + 3, card.y + 11], [card.x + 28, card.y + 11], cz + 3, P), { tone: 'mid', free: true, className: 'pf-w2' }),
+    L(k.lineOnTop([card.x + 3, card.y + 15], [card.x + 22, card.y + 15], cz + 3, P), { tone: 'lo', free: true, className: 'pf-w2' }),
   ].join('');
   out.push(`<g class="pf-result" style="${styleOf(tv('u', [0, 0, -10]))}">${res}</g>`);
   // three networks floating above: facebook, X, telegram; connectors and sparks from the card
   const nets = [[cx - 24, cy - 30], [cx + 4, cy - 38], [cx + 30, cy - 24]];
   const nz = 40;
-  const from = [card.x + card.w / 2, card.y + card.d / 2, cz + 1.6];
+  const from = [card.x + card.w / 2, card.y + card.d / 2, cz + 3];
   const f0 = at(from);
   nets.forEach(([x, y], n) => {
     out.push(`<path class="iso-line" data-tone="faint" d="${k.pathOf([f0, at([x, y, nz])])}"/>`);
