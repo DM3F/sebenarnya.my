@@ -135,11 +135,11 @@ function Intro() {
   );
 }
 
-// Bagaimana kami menyemak fakta: the head, then a pinned panel. On the left an isometric machine
-// (tools/process-figure/build.mjs): a report rides a conveyor through six stations, one per stage.
+// Bagaimana kami menyemak fakta: the head, then a pinned panel. On the left an isometric scene
+// (tools/process-figure/build.mjs): six objects on one circuit trace, one per stage.
 // On the right the six stages; the active one is in ink with a red bar and its text open. The
-// scroll track is six steps long: scrolling through it moves the active stage, the card rides to
-// that station and its mechanism loops. A stage (or a dot on phones) scrolls straight to it.
+// scroll track is six steps long: scrolling through it moves the active stage, the trace draws to
+// that object and its motion plays once. A stage (or a dot on phones) scrolls straight to it.
 // Everything reads without JS: the first stage is active and all texts are in the DOM.
 function Process() {
   const trackRef = useRef(null);
