@@ -2359,8 +2359,8 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 /* Scene shadows (process scene): a soft cast shadow down-right, a tighter contact shadow under it */
 .pf .iso-halo.pf-cast { opacity: .07; filter: blur(var(--spacing-6)); }
 .pf .iso-halo.pf-contact { opacity: .16; filter: blur(var(--spacing-2)); }
-/* One firm outline on every solid, like a technical illustration; creases a step lighter */
-.pf .iso-edge { stroke: var(--pf-edge); stroke-width: calc(var(--border-width) * 1.25); }
+/* One thin, even outline on every solid; creases a step lighter */
+.pf .iso-edge { stroke: var(--pf-edge); stroke-width: var(--border-width); }
 .pf .iso-crease, .pf .iso-bevel { stroke: var(--pf-crease); }
 .pf .iso-line { fill: none; stroke: var(--anatomy-lo); stroke-width: var(--anatomy-weight); stroke-linecap: round; stroke-linejoin: round; }
 .pf .iso-line[data-tone="hi"] { stroke: var(--anatomy-hi); }
@@ -2422,7 +2422,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   --pf-v-blue: var(--anatomy-lo);
   --pf-v-green: var(--anatomy-lo);
   --pf-v-amber: var(--anatomy-lo);
-  --pf-edge: color-mix(in oklab, var(--color-foreground) 34%, var(--color-card));
+  --pf-edge: color-mix(in oklab, var(--color-foreground) 28%, var(--color-card));
   --pf-crease: color-mix(in oklab, var(--color-foreground) 16%, var(--color-card));
 }
 .pf[data-step="1"] [data-st="1"], .pf[data-step="2"] [data-st="2"], .pf[data-step="3"] [data-st="3"],
@@ -2441,8 +2441,8 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   --pf-v-blue: var(--color-verdict-makluman-dot);
   --pf-v-green: var(--color-verdict-penjelasan-dot);
   --pf-v-amber: var(--color-verdict-waspada-dot);
-  --pf-edge: color-mix(in oklab, var(--color-foreground) 72%, var(--color-card));
-  --pf-crease: color-mix(in oklab, var(--color-foreground) 34%, var(--color-card));
+  --pf-edge: color-mix(in oklab, var(--color-foreground) 52%, var(--color-card));
+  --pf-crease: color-mix(in oklab, var(--color-foreground) 24%, var(--color-card));
 }
 
 /* Each station's motion plays once as it becomes active, then rests (never under reduced motion) */

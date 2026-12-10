@@ -41,7 +41,7 @@ const HOPS = [
 
 // Fit the objects, not the floor decoration (which may run to the edges)
 const extremes = [
-  [-168, 98, 0], [-168, -64, 0], [-146, -64, 82], [146, -86, 80], [182, -48, 0], [144, 104, 0], [-10, -62, 64], [-10, 84, 76], [-50, 84, 0],
+  [-168, 98, 0], [-168, -64, 0], [-146, -64, 82], [146, -86, 60], [182, -48, 0], [144, 104, 0], [-10, -62, 64], [-10, 84, 76], [-50, 84, 0],
 ];
 const P = k.fitProjection(extremes, WIDTH, HEIGHT, { pad: 14, azimuth: 45 });
 
@@ -232,10 +232,6 @@ function station3() {
   out.push(poly([[cx + 31, yb, z0], [cx, yb, z1], [cx, yf, z1], [cx + 31, yf, z0]], { shade: '1' }));
   out.push(poly([[cx - 31, yf, z0], [cx + 31, yf, z0], [cx, yf, z1]], { shade: '3' }));
   out.push(L(k.pathOf([[cx - 18, yf, 47.6], [cx + 18, yf, 47.6], [cx, yf, 54.4]].map(at), true), { tone: 'lo' }));
-  // flag on the ridge
-  const fx = cx, fyy = yb + 6;
-  out.push(`<path class="iso-line" data-tone="hi" d="${k.segment([fx, fyy, z1], [fx, fyy, z1 + 18], P)}"/>`);
-  out.push(area(qy(fyy, fx, fx + 11, z1 + 11, z1 + 18), 'pf-acc'));
   // a document panel to the right, with a lens sweeping across it
   const dx0 = cx + 42, dx1 = cx + 68, dy = cy + 12;
   out.push(halo({ x: dx0, y: dy - 4, w: 26, d: 5, r: 1 }, 0, 1, 40));
