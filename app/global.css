@@ -441,12 +441,27 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .latest-band__peek:active { scale: var(--press-scale); }
 .latest-band__peek:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
 
-/* Bars: one per slide; the hit area is 24 tall, the bar 2 */
-.latest-band__bars { position: absolute; left: var(--spacing-16); right: var(--spacing-16); bottom: var(--spacing-4); display: flex; gap: var(--spacing-4); margin: 0; padding: 0; list-style: none; }
+/* Bars: one per slide, on a soft shade so they read on any photo. Hit area 24 tall, bar 4.
+   The active bar fills over --slide-ms while auto-playing (its animationend advances the slide);
+   paused, the fill holds; stopped or reduced motion, the active bar is simply full. */
+.latest-band__slider::after { content: ""; position: absolute; inset: auto 0 0; height: var(--spacing-96); background: linear-gradient(to top, color-mix(in srgb, var(--color-primary) 55%, transparent), transparent); pointer-events: none; }
+.latest-band__bars { position: absolute; z-index: 1; left: var(--spacing-16); right: var(--spacing-16); bottom: var(--spacing-8); display: flex; gap: var(--spacing-6); margin: 0; padding: 0; list-style: none; }
 .latest-band__bars li { flex: 1; }
 .latest-band__bars button { position: relative; display: block; width: 100%; height: var(--spacing-24); padding: 0; border: 0; background: none; cursor: pointer; }
-.latest-band__bars button::before { content: ""; position: absolute; inset: calc(50% - 1px) 0 auto; height: 2px; border-radius: var(--radius-full); background: color-mix(in srgb, var(--color-foreground-inverse) 45%, transparent); transition: background-color var(--duration-base) var(--ease-out); } /* ds-allow: 2px progress bar */
-.latest-band__bars button[aria-current]::before { background: var(--color-foreground-inverse); }
+.latest-band__bars button::before,
+.latest-band__bars button::after { content: ""; position: absolute; left: 0; top: calc(50% - var(--spacing-2)); height: var(--spacing-4); border-radius: var(--radius-full); }
+.latest-band__bars button::before { right: 0; background: color-mix(in srgb, var(--color-foreground-inverse) 40%, transparent); transition: background-color var(--duration-fast) var(--ease-out); }
+.latest-band__bars button::after { right: 0; scale: 0 1; transform-origin: left; background: var(--color-foreground-inverse); } /* fill grows by scale: compositor only */
+@media (hover: hover) and (pointer: fine) {
+  .latest-band__bars button:hover::before { background: color-mix(in srgb, var(--color-foreground-inverse) 65%, transparent); }
+}
+.latest-band__bars button[aria-current]::after { scale: 1 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .latest-band__slider:not([data-play='off']) .latest-band__bars button[aria-current]::after { animation: latest-band-fill var(--slide-ms) linear both; }
+  .latest-band__slider[data-play='paused'] .latest-band__bars button[aria-current]::after { animation-play-state: paused; }
+}
+@keyframes latest-band-fill { from { scale: 0 1; } to { scale: 1 1; } }
+.latest-band__caption { z-index: 1; }
 .latest-band__bars button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 0; border-radius: var(--radius-sm); }
 
 /* Six stages, each a link to that stage on Tentang Kami */

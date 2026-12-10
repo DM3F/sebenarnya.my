@@ -8,7 +8,7 @@ import { usePeek } from '@/components/usePeek';
 import { aboutProcess, award, socialLinks, stories } from '@/data/content';
 
 const platforms = Object.fromEntries(socialLinks.map((p) => [p.id, p]));
-const INTERVAL = 6000; // ms per slide while auto-playing
+const INTERVAL = 6000; // ms per slide while auto-playing (the bar's fill time)
 
 // Utama › the band between the two article blocks (Figma 113-1180):
 //   ink WSIS award card | slides (award photo, then each platform's latest post) | the six stages.
@@ -55,12 +55,9 @@ export default function LatestBand() {
     return () => { cancelAnimationFrame(frame); track.removeEventListener('scroll', onScroll); seen.disconnect(); };
   }, []);
 
-  useEffect(() => {
-    if (held || stopped || !inView) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = setTimeout(() => go((index + 1) % n), INTERVAL);
-    return () => clearTimeout(t);
-  }, [index, held, stopped, inView, n]);
+  // Auto-play is the active bar's fill animation (CSS): when it ends, the next slide comes in.
+  // Hover, focus or off screen pause the fill where it is; picking a slide stops it for good.
+  const next = (e) => { if (e.animationName === 'latest-band-fill') go((index + 1) % n); };
 
   const pad = (i) => String(i).padStart(2, '0');
 
@@ -76,6 +73,8 @@ export default function LatestBand() {
 
       <section
         className="latest-band__slider"
+        data-play={stopped ? 'off' : held || !inView ? 'paused' : 'on'}
+        style={{ '--slide-ms': `${INTERVAL}ms` }}
         aria-roledescription="karusel"
         aria-label="Pengiktirafan dan media sosial"
         onPointerEnter={(e) => e.pointerType === 'mouse' && setHeld(true)}
@@ -120,6 +119,7 @@ export default function LatestBand() {
                 aria-label={`Slaid ${i + 1}: ${s.story === undefined ? s.label : `${s.platform.label}, ${s.label}`}`}
                 aria-current={i === index || undefined}
                 onClick={() => { setStopped(true); go(i); }}
+                onAnimationEnd={i === index ? next : undefined}
               />
             </li>
           ))}
