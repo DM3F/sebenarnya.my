@@ -32,7 +32,7 @@ const SECTIONS = [
 const isPrimitive = (n) =>
   /^color-(white|black|grey-\d+|red|red-dark|blue|azure|green|green-dark)$/.test(n)
   || /^(text-\d+|leading-[\w-]+|spacing-\d+)$/.test(n)
-  || /^radius-(sm|6|8|12|full)$/.test(n);
+  || /^radius-(sm|6|8|12|16|full)$/.test(n);
 
 /* ── Live measuring ─────────────────────────────────────────────────────── */
 
@@ -296,7 +296,7 @@ const UPPER = new Set(['eyebrow', 'verdict']);
 function Typography({ tokens, vw }) {
   const roles = tokens.filter((t) => /^text-[a-z][\w-]*$/.test(t.name) && !t.name.includes('--'));
   return (
-    <Section id="tipografi" title="Tipografi" lead="Montserrat sahaja. Saiz teks hanya melalui peranan (--text-*); peranan besar fluid antara 375 dan 1280px tanpa media query.">
+    <Section id="tipografi" title="Tipografi" lead="Inter sahaja. Saiz teks hanya melalui peranan (--text-*); peranan besar fluid antara 375 dan 1280px tanpa media query.">
       <ul className="dsg-type-list">
         {roles.map((t) => <TypeRole key={t.name} token={t} vw={vw} />)}
       </ul>
@@ -311,7 +311,7 @@ function TypeRole({ token, vw }) {
   useLayoutEffect(() => {
     if (!ref.current) return;
     const s = getComputedStyle(ref.current);
-    setM({ size: parseFloat(s.fontSize), lh: parseFloat(s.lineHeight) / parseFloat(s.fontSize), weight: s.fontWeight });
+    setM({ size: parseFloat(s.fontSize), lh: parseFloat(s.lineHeight) / parseFloat(s.fontSize), weight: s.fontWeight, family: s.fontFamily.split(',')[0].replace(/["']/g, '') });
   }, [vw]);
   const style = {
     '--dsg-size': `var(--${token.name})`,
@@ -323,7 +323,7 @@ function TypeRole({ token, vw }) {
     <li className="dsg-type">
       <div className="dsg-type__meta">
         <Tok>{token.name}</Tok>
-        {m && <span className="dsg-live">{round(m.size)}px · {round(m.lh)} · {m.weight}</span>}
+        {m && <span className="dsg-live">{round(m.size)}px · {round(m.lh)} · {m.weight} · {m.family}</span>}
         {token.comment && <span className="dsg-type__note">{token.comment}</span>}
       </div>
       <p ref={ref} className={`dsg-type__sample${UPPER.has(role) ? ' dsg-type__sample--upper' : ''}`} style={style}>
@@ -392,7 +392,7 @@ function Shape({ tokens }) {
   const radii = tokens.filter((t) => /^radius-/.test(t.name) && !isPrimitive(t.name));
   const shadows = tokens.filter((t) => /^shadow-/.test(t.name));
   return (
-    <Section id="bentuk" title="Bentuk & kesan" lead="Sudut kecil dan tegas: 4 label, 6 kawalan, 8 kad, 12 modal. Bulat hanya untuk bulatan sebenar dan butang Tanya AIFA. Garis rambut, bukan bayang.">
+    <Section id="bentuk" title="Bentuk & kesan" lead="Sudut tegas: 6 label dan kawalan, 8 menu dan media, 12 kad, 16 modal. Bulat hanya untuk bulatan sebenar dan butang Tanya AIFA. Garis rambut, bukan bayang.">
       <Group title="Radius">
         <ul className="dsg-tiles">
           {radii.map((t) => (

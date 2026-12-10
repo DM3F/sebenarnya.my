@@ -58,7 +58,7 @@ function tokenNames(file) {
 const isPrimitive = (n) =>
   /^color-(white|black|grey-\d+|red|red-dark|blue|azure|green|green-dark)$/.test(n)
   || /^(text-\d+|leading-[\w-]+)$/.test(n)
-  || /^radius-(sm|6|8|12)$/.test(n);
+  || /^radius-(sm|6|8|12|16)$/.test(n);
 
 const v = (name) => `var(--${name})`;
 const pick = (names, re, key = (m) => m[1]) =>

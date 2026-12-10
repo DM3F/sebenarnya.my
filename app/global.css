@@ -3,7 +3,7 @@
    Sizes are px tokens (the 62.5% root stays for third-party rem).
    ========================================================================== */
 
-/* Font: Montserrat is loaded in app/layout.js (next/font) as --font-montserrat.
+/* Font: Inter is loaded in app/layout.js (next/font) as --font-inter.
    Design tokens live in design-system/tokens.css. Only layout and motion helpers are defined here. */
 
 /* Variables */
@@ -260,12 +260,18 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
     color: var(--color-muted-foreground);
   }
   .menu-panel .menu-group .ui-navlink[aria-current='page'] { color: var(--color-foreground); }
-  /* A vertical list: the current-page line stands on the left, as in the sidebar */
-  .menu-panel .ui-navlink[aria-current='page']::after,
-  .menu-panel .ui-dropdown__trigger[data-current]::after {
+  /* A vertical list: the hover / current-page line stands on the left and grows downwards */
+  .menu-panel .ui-navlink::after {
     inset: var(--spacing-8) auto var(--spacing-8) 0;
     width: var(--indicator-width);
     height: auto;
+    transform: scaleY(0);
+  }
+  .menu-panel .ui-navlink[aria-current='page']::after,
+  .menu-panel .ui-dropdown__trigger[data-current]::after,
+  .menu-panel .ui-dropdown__trigger[aria-expanded='true']::after { transform: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .menu-panel .ui-navlink:hover::after { transform: none; }
   }
   .menu-panel .menu-claim { display: none; }
 }
@@ -1525,7 +1531,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   aspect-ratio: 1;
   border-radius: var(--radius-full);
   color: var(--color-primary-foreground);
-  background: var(--color-assistant); /* dark red: the one red control in the system (white icon 5.7:1) */
+  background: var(--color-assistant); /* maroon: the one red control in the system (white icon 9.5:1) */
 }
 
 /* Hover warms the pill a touch (no jump); press scales like every other button */
@@ -2969,7 +2975,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .folder__title {
   font-size: var(--text-title);
   line-height: var(--text-title--line-height);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--text-title--font-weight);
 }
 .about-news-intro,
 .kenali__lead,
@@ -3047,7 +3053,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   margin: 0;
   font-size: var(--text-heading);
   line-height: var(--text-heading--line-height);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--text-heading--font-weight);
   text-wrap: balance;
 }
 .peek-modal__summary { margin: 0; max-width: 46ch; font-size: var(--text-body); line-height: var(--text-body--line-height); color: var(--color-text-secondary); text-wrap: pretty; }

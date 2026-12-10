@@ -16,9 +16,9 @@
 
 :root {
   /* ── Fonts (loaded in app/layout.js via next/font) ───────────────────── */
-  /* the only family: content, headings, UI. The website sets --font-montserrat (next/font); other
-     products load Montserrat under its own name, so the var() needs a fallback or the whole list is invalid */
-  --font-sans: var(--font-montserrat, 'Montserrat'), system-ui, sans-serif;
+  /* the only family: content, headings, UI. The website sets --font-inter (next/font); other
+     products load Inter under its own name, so the var() needs a fallback or the whole list is invalid */
+  --font-sans: var(--font-inter, 'Inter'), system-ui, sans-serif;
 
   /* ══ 1. PRIMITIVE ═══════════════════════════════════════════════════════ */
 
@@ -35,6 +35,7 @@
   --color-black: #000000;     /* ink */
   --color-red: #e8302a;       /* Kebenaran red */
   --color-red-dark: #c8211c;
+  --color-red-deep: #8a1813;  /* the accent: darker than the Palsu red so the two never compete (9.2:1 on eggshell) */
   --color-blue: #3a46f5;      /* spark: Makluman verdict dot, AIFA avatar only — never focus or links */
   --color-azure: #2f5fd0;
   --color-green: #1fa463;
@@ -70,11 +71,12 @@
   --color-chart-track: var(--color-muted-strong);  /* meter track */
   --color-brand: var(--color-red);                 /* logo, sphere — never actions */
   --color-brand-strong: var(--color-red-dark);
-  /* The red accent (design.md § 2): marks and labels, never a button or a field.
-     Bright red only as a shape (4.2:1, below AA for text); red text is always the dark red (5.6:1). */
-  --color-indicator: var(--color-brand);           /* 2px mark on the active nav item, tab and sidebar item */
-  --color-eyebrow: var(--color-brand-strong);      /* section eyebrow text and its edge */
-  --color-assistant: var(--color-brand-strong);    /* the Tanya AIFA orb (white icon on it: 5.7:1) */
+  /* The red accent (design.md § 2): marks and labels, never a button or a field. One deep red,
+     clearly darker than the Palsu verdict red (ΔE 25 from its text), so an accent never reads as a verdict. */
+  --color-accent-red: var(--color-red-deep);
+  --color-indicator: var(--color-accent-red);      /* 2px line under a nav link or tab: hover and current page */
+  --color-eyebrow: var(--color-accent-red);        /* section eyebrow text and its edge (9.2:1) */
+  --color-assistant: var(--color-accent-red);      /* the Tanya AIFA orb (white icon on it: 9.5:1) */
   --color-brand-spark: var(--color-blue);          /* decorative spark */
   --color-hairline: rgba(0, 0, 0, .05);
   --color-hairline-strong: rgba(0, 0, 0, .08); /* edge that lifts a small logo off a photo */
@@ -124,7 +126,7 @@
   --leading-heading: 1.2;   /* every heading, title, intro and stat */
   --leading-body: 1.5;      /* every paragraph, label and small text */
 
-  /* ── Letter spacing — Montserrat is spaced well as drawn: 0 everywhere.
+  /* ── Letter spacing — Inter is spaced well as drawn: 0 everywhere.
      Only UPPERCASE small labels (eyebrow, verdict) get tracking, because
      capitals set at default spacing look cramped at 13px. ───────────────── */
   --tracking-label: .04em;   /* UPPERCASE labels only */
@@ -152,12 +154,14 @@
   --spacing-120: 120px;
 
   /* ── Radius ────────────────────────────────────────────────────────────── */
-  /* Firm, small corners (design.md § 4): authority over friendliness. Read through the shape roles below. */
+  /* Firm corners on the shadcn/ui scale (design.md § 4): 6 for what you press and read as a label,
+     12 / 16 for what holds content. Read through the shape roles below. */
   --radius-sm: 4px;
   --radius-6: 6px;
   --radius-8: 8px;
   --radius-12: 12px;
-  --radius-card: var(--radius-8);  /* cards, stages, panels, tables */
+  --radius-16: 16px;
+  --radius-card: var(--radius-12);  /* cards, stages, panels, tables */
   --radius-full: 9999px; /* true circles only, and the Tanya AIFA pill */
 
   /* ── Shadow — elevation comes from tone, not shadow ───────────────────── */
@@ -329,25 +333,25 @@
   --gap-block: clamp(var(--spacing-24), 17.37px + 1.768vw, var(--spacing-40)); /* section heading → its content · 24 → 40 */
 
   /* ── Card size: padding and radius always travel together ─────────────
-     sm  card narrower than ~280px (flip card, news card)   16 · radius 20
-     md  DEFAULT, any card in a grid                         24 · radius 20
-     lg  feature card, modal, panel, ≥ half the row         32→24 · radius 24
+     sm  card narrower than ~280px (flip card, news card)   16 · radius 12
+     md  DEFAULT, any card in a grid                         24 · radius 12
+     lg  feature card, modal, panel, ≥ half the row         32→24 · radius 16
      A full-screen modal on a phone uses sm (= the 16px page gutter). */
   --pad-card-sm: var(--spacing-16);
   --pad-card: var(--spacing-24);
   --pad-card-lg: clamp(var(--spacing-24), 20.69px + 0.884vw, var(--spacing-32)); /* 24 at 375 → 32 at 1280 */
-  --radius-card-lg: var(--radius-12);
+  --radius-card-lg: var(--radius-16);
 
   /* ══ 2. SEMANTIC — shape, borders, focus, effects ═══════════════════════ */
   /* Shape roles. Change one line here to reshape that role in every product.
      control = anything you press · badge = non-interactive labels ·
      --radius-full stays for true circles only (avatars, dots, round icons, progress tracks). */
   --radius-control: var(--radius-6);            /* every button, chip, tab, search, icon button, carousel control */
-  --radius-badge: var(--radius-sm);             /* Badge, Verdict and other static labels */
+  --radius-badge: var(--radius-6);              /* Badge, Verdict and other static labels */
   --radius-field: var(--radius-6);              /* inputs, selects, textareas: the same corner as a button */
   --radius-menu: var(--radius-8);
   --radius-menu-item: var(--radius-sm);
-  --radius-media: var(--radius-sm);             /* photos inside a card (8 − 8 inset would be square; 4 keeps them soft) */
+  --radius-media: var(--radius-8);              /* photos inside a card: 12 − 4, a step under the card */
   --radius-floating: var(--radius-full);        /* the one pill: Tanya AIFA, floating apart from the page */
   --indicator-width: var(--spacing-2);          /* the red current-page line (nav, tab, sidebar) */
   --radius-tail: var(--radius-sm);              /* chat bubble corner on the speaker's side */

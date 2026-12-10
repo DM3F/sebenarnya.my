@@ -17,7 +17,7 @@ CMS when a token changes.
   Prefer the relationship roles (`gap-group`, `p-card`) over numbers.
 - The React components (Button, Dialog, Table…) work here too; use them for anything
   interactive instead of rebuilding a button from classes.
-- Lucide icons only, through `<Icon>`. Montserrat only.
+- Lucide icons only, through `<Icon>`. Inter only.
 
 ---
 
@@ -28,10 +28,10 @@ npm install https://github.com/DM3F/sebenarnya.my/releases/download/ds-v0.1.0/se
 ```
 
 ```bash
-npm install lucide-react @fontsource/montserrat
+npm install lucide-react @fontsource/inter
 ```
 
-`@fontsource/montserrat` bundles the font files inside the extension (an extension's content
+`@fontsource/inter` bundles the font files inside the extension (an extension's content
 security policy blocks font CDNs).
 
 ## 2. Tailwind config
@@ -51,9 +51,9 @@ the design system's `tokens.css`.
 ## 3. CSS entry
 
 ```css
-@import '@fontsource/montserrat/400.css';
-@import '@fontsource/montserrat/500.css';
-@import '@fontsource/montserrat/600.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
 @import '@sebenarnya/design-system/tokens.css';
 @import 'tailwindcss/base';
 @import '@sebenarnya/design-system/base.css';
@@ -64,7 +64,7 @@ the design system's `tokens.css`.
 
 Everything is an `@import` (Tailwind 3's way to mix its layers with other files; an `@import`
 after a `@tailwind` line is dropped). Tokens first, then Tailwind's preflight, then our base on top of it. `ui.css` is only needed
-when you use the React components. `--font-sans` falls back to `Montserrat`, the family name
+when you use the React components. `--font-sans` falls back to `Inter`, the family name
 `@fontsource` registers.
 
 For a dense popup or side panel, put `data-density="compact"` on its root element. The popup's
@@ -131,6 +131,6 @@ and options pages are fine as they are.
 > Keep Tailwind CSS 3.4 and use the `@sebenarnya/design-system/tailwind-preset` preset; use only
 > preset classes (no default Tailwind colours or sizes, no arbitrary values with colours or px,
 > no `theme.extend`). Use the package's React components for buttons, dialogs, forms and tables,
-> Lucide icons through `<Icon>`, and Montserrat from `@fontsource/montserrat`. Do not copy or edit the
+> Lucide icons through `<Icon>`, and Inter from `@fontsource/inter`. Do not copy or edit the
 > package's files. Finish only when `npm run lint:ds` prints "Design system: clean." and the
 > extension builds. List anything the design system could not cover instead of inventing a style.

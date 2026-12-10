@@ -4,7 +4,7 @@ Taste and visual language. This document answers **"what should it feel like"**;
 
 Taste references (the *look* only; no layouts, content or code are copied):
 - **shadcn/ui** for shape and tidiness: small, firm corners, hairline borders, quiet controls.
-- **Reuters / AP Fact Check** for editorial firmness: a newsroom voice, semibold headings, a red mark that says "this is where you are".
+- **Reuters / AP Fact Check** for editorial firmness: a newsroom voice, semibold headings, a deep red mark that says "this is where you are".
 
 Direction (Dec 2026): **authoritative but human.** A hoax-checking portal must read as serious first; warmth comes from the paper-and-ink palette and real photos, not from round shapes.
 
@@ -19,7 +19,7 @@ Direction (Dec 2026): **authoritative but human.** A hoax-checking portal must r
 - **Calm, not cold.** Warm white (eggshell), ink black, stone greys. No corporate blue, no rainbow gradients.
 - **Confident without shouting.** Semibold (600) headings, never bold 700. Certainty comes from clarity and firm structure.
 - **Colour = meaning.** Colour appears only when it carries information (a verdict), identity (the logo, the sphere) or orientation (the red accent: "you are here", "this section is"). Everything else is achromatic.
-- **Human.** Real photos, everyday Malay, a warm palette. Official but not bureaucratic. Corners are small and firm (4–12px); only true circles and the Tanya AIFA button are round.
+- **Human.** Real photos, everyday Malay, a warm palette. Official but not bureaucratic. Corners are firm, on the shadcn/ui scale (6–16px); only true circles and the Tanya AIFA button are round.
 
 Keywords: *warm paper · ink · newsroom authority · one spark of colour*.
 
@@ -51,7 +51,7 @@ Almost everything is warm achromatic (±97%). Chromatic colours are locked to sp
 | Primary action | Ink `#000` | One filled button per screen (e.g. "Salur Kepada Kami", "Semak"). Actions are **never red** (one exception: the Tanya AIFA orb, below). |
 | Focus / link | Ink `#000` (on dark or photos: white) | 2px focus ring (offset 2) and the field border while focused; text links = ink + underline. **No blue or violet** on focus or links. |
 | Brand | Kebenaran red `#E8302A` | The logo and identity elements (the sphere, the atmosphere). Not for buttons or ordinary errors. |
-| Accent | bright red `#E8302A` (shapes) · dark red `#C8211C` (text) | The three places listed under *Red accent* below. Nowhere else. |
+| Accent | maroon `#8A1813` (`--color-accent-red`) | The three places listed under *Red accent* below. Nowhere else. |
 | Verdict — Palsu | dot `#E8302A`, text `#C8211C` | Verdict labels only. |
 | Verdict — Makluman | dot `#3A46F5`, text `#2F5FD0` | Verdict labels only. |
 | Verdict — Penjelasan | dot `#1FA463`, text `#137A49` | Verdict labels only. |
@@ -61,14 +61,14 @@ Almost everything is warm achromatic (±97%). Chromatic colours are locked to sp
 
 The logo is black, white and red, so red is the one accent. It **orients** the reader; it never decorates and is never pressed (except the AIFA orb). It appears in exactly three places:
 
-1. **Current place** — a 2px **bright red** line (`--color-indicator`) on the current nav item and the selected tab (under the label) and the current sidebar item (on the left). It replaces the old taupe fill.
-2. **Section eyebrows** — the label above a section heading (`Badge variant="eyebrow"`) in **dark red** text (`--color-eyebrow`, 5.6:1 on eggshell) with a soft edge. On an ink card the eyebrow switches to the inverse tier (dark red on black is only 3.7:1).
-3. **The Tanya AIFA orb** — the circle that holds the chat icon, dark red (`--color-assistant`), white icon 5.7:1.
+1. **Current place** — a 2px maroon line (`--color-indicator`) under a nav link or tab. It shows on hover (a preview) and stays on the current page or selected tab. No fill behind the label. In the vertical mobile menu the line sits on the left. The CMS sidebar is a separate product and keeps its muted fill, no red line.
+2. **Section eyebrows** — the label above a section heading (`Badge variant="eyebrow"`) in maroon text (`--color-eyebrow`, 9.2:1 on eggshell) with a soft edge. On an ink card the eyebrow switches to the inverse tier.
+3. **The Tanya AIFA orb** — the circle that holds the chat icon, maroon (`--color-assistant`), white icon 9.5:1.
 
 Rules:
-- **Red text is always the dark red** `#C8211C`. The bright red (4.2:1 on eggshell) is only a line or a shape.
-- **Never near a verdict:** no red accent inside fact-check cards, beside a verdict or on the hero H1. Palsu uses the same red as the brand and is told apart by its shape (dot + WORD); an accent nearby would blur that.
-- Focus stays ink. Errors stay `--color-destructive` (the same dark red, but always with an icon and words).
+- **One accent colour:** maroon `#8A1813` for the line, the eyebrow and the orb. It is much darker than the Palsu verdict red (dot `#E8302A`, text `#C8211C`), so an accent never reads as a verdict.
+- **Never near a verdict:** no red accent inside fact-check cards, beside a verdict or on the hero H1. Palsu is told apart by its shape (dot + WORD); an accent nearby would blur that.
+- Focus stays ink. Errors stay `--color-destructive` (always with an icon and words).
 
 **Taste rules:**
 - One "spark" of colour per view is enough. If a screen has more than two chromatic colours outside verdicts, something is wrong.
@@ -80,9 +80,9 @@ Rules:
 
 ## 3. Typography
 
-**One family: Montserrat.** One voice from the hero heading to button labels and numbers: geometric, firm, readable in Malay. Contrast comes from **size, weight step and colour**, never from switching fonts or going bold.
+**One family: Inter.** One voice from the hero heading to button labels and numbers: neutral, dense, very readable in Malay at small sizes. Contrast comes from **size, weight step and colour**, never from switching fonts or going bold.
 
-> Note: Montserrat replaced Manrope in Dec 2026 (it carries more authority at 600 and has true tabular figures). Inter and `--font-ui` were removed in Nov 2026.
+> Note: Manrope (until Nov 2026) → Montserrat (briefly, Dec 2026) → **Inter** (Dec 2026, decision 9). Inter won a side-by-side test of Montserrat, Inter and a Montserrat + Inter mix: it is denser (shorter pages on mobile, filters fit on one row), it fits small controls better, and it has true tabular figures. One family keeps the voice simple.
 
 | Role | Size (375 → 1280px) / line height | Weight | Used for |
 |---|---|---|---|
@@ -97,13 +97,13 @@ Rules:
 | Label (buttons, nav, chips) | 16 / 1.5 (small: 14) | 500 | Sentence case. |
 | Small / meta | 14 / 1.5 · caption 12 / 1.5 | 400–500 | Dates, meta, small labels. Smoke. |
 | Eyebrow | 13 / 1.5 | 500 (verdict 600) | UPPERCASE, tracking +0.04em (the only tracking that is not 0): verdicts, eyebrows, footer headings. |
-| Eyebrow badge | 13 / 1.5 | 500 | Natural case, dark red text, soft 4px edge (35% of the text colour), no fill: the section label above a heading (`Badge variant="eyebrow"`). |
+| Eyebrow badge | 13 / 1.5 | 500 | Natural case, maroon text, soft edge (35% of the text colour), no fill: the section label above a heading (`Badge variant="eyebrow"`). |
 
 The role tokens live in `design-system/tokens.css` (`--text-display`, `--text-heading-lg` = Section, `--text-heading`, `--text-title`, `--text-intro`, `--text-article` (article body only, 16 → 18), `--text-body` (16, Lead included), `--text-stat` = Numbers … + `--line-height`). Large sizes are **fluid** with `clamp()` between 375px and 1280px, so each size is one smooth range (e.g. Display 32 → 48) with no media queries. The "Type roles" block at the end of `app/global.css` maps each website class to its role. Full table: `docs/design-system-rules.md` › Type roles.
 
 **Font weight:** three steps only. **600** for every heading (hero Display → card title), statistics and verdict words; **500** for labels (buttons, nav, chips, eyebrows); **400** for body and lead.
 
-**Line height & tracking:** every heading 1.2, all other text 1.5. Tracking 0 everywhere (Montserrat is balanced as drawn), except small UPPERCASE labels (+0.04em).
+**Line height & tracking:** every heading 1.2, all other text 1.5. Tracking 0 everywhere (Inter is spaced well as drawn), except small UPPERCASE labels (+0.04em).
 
 **Taste rules:**
 - No weight 700+ anywhere. Emphasis = size, ink vs smoke, or white space.
@@ -115,21 +115,22 @@ The role tokens live in `design-system/tokens.css` (`--text-display`, `--text-he
 
 ## 4. Components
 
-Shape language: **small, firm corners.** Hairlines, not shadows. Round only where something is truly a circle.
+Shape language: **firm corners on the shadcn/ui scale.** Hairlines, not shadows. Round only where something is truly a circle.
 
 | Shape role | Radius | For |
 |---|---|---|
-| `--radius-badge` | 4px | Badges, verdict labels, menu items, checkboxes, media inside a card |
-| `--radius-control` · `--radius-field` | 6px | Buttons, icon buttons, chips, tabs, search, inputs, selects |
-| `--radius-menu` · `--radius-card` | 8px | Menus, cards, panels, tables |
-| `--radius-card-lg` | 12px | Large cards, modals, the AIFA panel |
+| `--radius-menu-item` · `--radius-check` | 4px | Menu items, checkboxes |
+| `--radius-control` · `--radius-field` · `--radius-badge` | 6px | Buttons, icon buttons, chips, tabs, search, inputs, selects, badges, verdict labels |
+| `--radius-menu` · `--radius-media` | 8px | Menus, media inside a card |
+| `--radius-card` | 12px | Cards, panels, tables |
+| `--radius-card-lg` | 16px | Large cards, modals, the AIFA panel |
 | `--radius-full` | circle | Avatars, verdict dots, radio, switch (knob and track), carousel dots |
 | `--radius-floating` | pill | **The one pill: the Tanya AIFA button** (it floats apart from the page) |
 
 ### Card
-- 8px corners (large cards and modals 12px). Warm taupe on the eggshell canvas — a card "sits" on the paper, it does not float.
+- 12px corners (large cards and modals 16px). Warm taupe on the eggshell canvas — a card "sits" on the paper, it does not float.
 - No shadow at rest. If separation is needed, a 0.5–1px `#D7D2CC` border or a layer of tone.
-- Media inside a card: 4px corners.
+- Media inside a card: 8px corners.
 - Photos may run full-bleed with a soft dark scrim behind the text; white text on a photo must pass 4.5:1.
 - Hover: a subtle photo zoom (1.03), not a jumping card or a growing shadow.
 
@@ -177,7 +178,7 @@ Shape language: **small, firm corners.** Hairlines, not shadows. Round only wher
 - Small text (13–14px) may be dense; headings and big numbers need room to breathe.
 - Cards in a grid: 3–4 per row on desktop, always the same height. No rows of 6 mini cards.
 - **Spacing by relationship, not by number:** inside a text group 8, between groups inside a card 16, between cards 16 → 24, section heading → content 24 → 40, between sections 64 → 120.
-- **Card size decides padding + radius together:** small 16/8, regular 24/8 (default), large 32→24/12 (feature, modal). A gap inside a card is never larger than the card's padding. Full table: `docs/design-system-rules.md` › Spacing & radius roles.
+- **Card size decides padding + radius together:** small 16/12, regular 24/12 (default), large 32→24/16 (feature, modal). A gap inside a card is never larger than the card's padding. Full table: `docs/design-system-rules.md` › Spacing & radius roles.
 - When in doubt: remove one element, don't shrink everything.
 - **Four breakpoints only:** 1280 · 1100 · 900 · 600. Paragraph reading width at most 68ch; centred section heads 720px.
 - **Tools (the CMS) use `data-density="compact"`:** the same components with shorter controls and tighter gaps (`design-system-rules.md` › Density). The public website stays spacious.
@@ -204,7 +205,7 @@ Scale 1–3 (1 = low, 3 = high).
 | Headings, statistics and verdicts at 600 | Bold 700 to "grab attention" |
 | Large statistics on the canvas | Bold numbers in coloured boxes |
 | 6px corners for every action | Pills (except Tanya AIFA), or square buttons mixed with rounded ones |
-| A red line for "you are here" | Red near a verdict, red text in bright red |
+| A maroon line for "you are here" (and on hover) | Red near a verdict, a grey fill behind a nav link |
 | Elevation through tone (eggshell → taupe → stone) | Layered shadows on every card |
 | One filled button per screen | Three black buttons side by side |
 | White space as the separator | A divider line between every block |
@@ -218,17 +219,17 @@ Decisions (21 Nov 2026 onwards):
 
 | # | Topic | Decision | Implementation status |
 |---|---|---|---|
-| 1 | Font family | ~~Manrope only.~~ **Montserrat only** (Dec 2026, decision 9). Inter / `--font-ui` removed. | ✅ Done. |
+| 1 | Font family | ~~Manrope only.~~ ~~Montserrat only.~~ **Inter only** (Dec 2026, decision 9). | ✅ Done. |
 | 2 | Display weight | ~~Every heading 500.~~ **Every heading 600** (Dec 2026, decision 10); body and lead 400. | ✅ Done. |
 | 3 | Large numbers | ~~400.~~ **600** for every statistic (`--font-weight-display`). | ✅ Done. |
-| 4 | Tanya AIFA | **A white pill with a dark red orb** — the one pill and the one red control (decision 12). | ✅ Closed Dec 2026. |
+| 4 | Tanya AIFA | **A white pill with a maroon orb** — the one pill and the one red control (decision 12). | ✅ Closed Dec 2026. |
 | 5 | Charts & meters | The § 4 guidelines are the starting point when needed (e.g. the CMS dashboard). | ✅ Done: `Stat`, `Meter`, `BarList`, `BarChart` (monochrome). |
 | 6 | System-status green | `--color-success` (dark green) for status in tools such as the CMS: "Disimpan", "Diterbitkan". Only on `Alert` icons and edges (and toast icons), never as a background or a button colour. Not a verdict: the Benar verdict keeps its own token. | ✅ Decided 26 Nov 2026. |
 | 7 | Touch target in compact density | 24px (WCAG 2.2 AA 2.5.8) in `data-density="compact"`, because 44px targets overlap 40px table rows. Compact is only for mouse-first desktop tools (the CMS); the website and anything used on a phone keep 44px. | ✅ Decided 26 Nov 2026. |
 | 8 | Warning colour | No warning colour (yellow/amber) for system status (the Waspada amber is a verdict colour only). `Alert` is default · success · destructive only; a warning is written in clear words in a default `Alert`. Add a colour only if a real need appears, as a new token. | ✅ Decided 26 Nov 2026. |
-| 9 | Font family | **Montserrat** for all text, through `next/font` (website, CMS) or `@fontsource/montserrat` (extension). Weights 400 · 500 · 600 only. | ✅ Dec 2026. |
+| 9 | Font family | **Inter** for all text, through `next/font` (website, CMS) or `@fontsource/inter` (extension). Weights 400 · 500 · 600 only. Chosen over Montserrat and a Montserrat + Inter mix after a side-by-side comparison: denser, fits mobile controls, tabular figures. | ✅ Dec 2026. |
 | 10 | Weights | 600 headings, statistics, verdict words · 500 labels, nav, chips, eyebrows · 400 body and lead. | ✅ Dec 2026. |
-| 11 | Shape | Firm corners: badge 4 · control and field 6 · card and menu 8 · large card and modal 12 · media 4. Circles stay round. Density unchanged. | ✅ Dec 2026. |
-| 12 | Red accent | Bright red 2px line on the current nav, tab and sidebar item; dark red section eyebrows; the dark red Tanya AIFA orb. Never near verdicts; red text always dark red. | ✅ Dec 2026. Pending stakeholder (MCMC) review before release. |
+| 11 | Shape | The shadcn/ui scale: control, field, badge and verdict 6 · menu and media 8 · card 12 · large card and modal 16 · menu item and checkbox 4. Circles (switch knob included) stay round. Density unchanged. | ✅ Dec 2026. |
+| 12 | Red accent | One maroon `#8A1813`, darker than the Palsu red so it never competes with it: a 2px line under nav links and tabs (hover and current), section eyebrows, the Tanya AIFA orb. No hover fill on nav. Never near verdicts. The CMS sidebar is excluded (another product). | ✅ Dec 2026. Pending stakeholder (MCMC) review before release. |
 
 For every new decision, update together: `design-system/tokens.css`, `design-system-rules.md` and this file.

@@ -125,8 +125,8 @@ Two things differ from stock Tailwind on purpose:
   host page's root size. Prefer the relationship roles (`gap-group`, `p-card`) over
   numbers.
 
-Load Montserrat (400 · 500 · 600) inside the extension under the family name `Montserrat`;
-`--font-sans` falls back to it when `--font-montserrat` (the website's `next/font`
+Load Inter (400 · 500 · 600) inside the extension under the family name `Inter`;
+`--font-sans` falls back to it when `--font-inter` (the website's `next/font`
 variable) is not set.
 
 ### Known gaps per product

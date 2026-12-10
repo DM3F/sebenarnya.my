@@ -274,8 +274,8 @@
 .ui-badge .ui-icon { width: var(--badge-icon); height: var(--badge-icon); }
 .ui-badge--outline { --badge-bg: var(--color-background); --badge-border: var(--color-border); }
 /* Eyebrow: the section label above a heading, one of the three places the red accent lives
-   (design.md § 2). Dark red text (5.6:1 on eggshell) and a soft edge mixed from the text colour,
-   so on a dark card it is enough to set --badge-fg to an inverse tier (dark red on ink fails).
+   (design.md § 2). Maroon text (9.2:1 on eggshell) and a soft edge mixed from the text colour,
+   so on a dark card it is enough to set --badge-fg to an inverse tier (maroon on ink fails).
    Never on a verdict: a verdict's label is the Verdict component, not an eyebrow. */
 .ui-badge--eyebrow {
   --badge-bg: transparent;
@@ -306,7 +306,7 @@
 /* ── Tabs / segmented / language switcher ─────────────────────────────────
    mode="toggle" (role=group): segmented, selected lifts to white with a fine edge.
    mode="tabs" (role=tablist): a line of tabs on a hairline; the selected tab gets
-   the red indicator under it (design.md § 2), like the current nav link.
+   the red indicator under it (design.md § 2); hover previews it, like a nav link.
    ------------------------------------------------------------------------- */
 .ui-tabs {
   --tabs-height: var(--size-control); /* the whole track is one control tall, like a button */
@@ -368,13 +368,19 @@
 }
 .ui-tabs[role='tablist'] .ui-tab:focus-visible { outline-offset: calc(-1 * var(--focus-ring-width)); }
 .ui-tab[aria-selected='true'] { --tab-fg: var(--color-foreground); }
-.ui-tab[aria-selected='true']::after {
+.ui-tabs[role='tablist'] .ui-tab::after {
   content: '';
   position: absolute;
   inset: auto 0 0;
   height: var(--indicator-width);
   background: var(--color-indicator);
+  transform: scaleX(0);
+  transition: transform var(--duration-fast) var(--ease-out);
 }
+@media (hover: hover) and (pointer: fine) {
+  .ui-tabs[role='tablist'] .ui-tab:hover::after { transform: none; }
+}
+.ui-tabs[role='tablist'] .ui-tab[aria-selected='true']::after { transform: none; }
 
 /* ── Verdict — dot + WORD + agency, always ────────────────────────────────
    variant: pill (default) · overlay (on photos) · plain (inherits colour)
@@ -616,25 +622,28 @@
   white-space: nowrap;
   transition: var(--transition-colors);
 }
-/* States: rest regular weight · hover light fill (pointer only) · pressed 0.97 ·
-   current page one weight step heavier, no fill (fill is for hover only), a red line
-   under the label (design.md § 2) · focus ring above.
-   Screen readers get the current page from aria-current. */
+/* States (design.md § 2): no fill in any state. Hover (pointer only) and an open dropdown draw the
+   red line under the label; the current page keeps it and is one weight step heavier ·
+   pressed 0.97 · focus ring above. Screen readers get the current page from aria-current. */
 .ui-navlink { position: relative; font-weight: var(--font-weight-regular); transition: var(--transition-colors), scale var(--duration-fast) var(--ease-out); }
-@media (hover: hover) and (pointer: fine) {
-  .ui-navlink:hover { background: var(--color-accent); }
-}
-.ui-navlink:active { background: var(--color-accent); scale: var(--press-scale); }
-.ui-navlink[aria-current='page'],
-.ui-dropdown__trigger[data-current] { font-weight: var(--font-weight-medium); }
-.ui-navlink[aria-current='page']::after,
-.ui-dropdown__trigger[data-current]::after {
+.ui-navlink::after {
   content: '';
   position: absolute;
   inset: auto var(--space-control-x) 0;
   height: var(--indicator-width);
   background: var(--color-indicator);
+  transform: scaleX(0);
+  transition: transform var(--duration-fast) var(--ease-out);
 }
+@media (hover: hover) and (pointer: fine) {
+  .ui-navlink:hover::after { transform: none; }
+}
+.ui-navlink:active { scale: var(--press-scale); }
+.ui-navlink[aria-current='page'],
+.ui-dropdown__trigger[data-current] { font-weight: var(--font-weight-medium); }
+.ui-navlink[aria-current='page']::after,
+.ui-dropdown__trigger[data-current]::after,
+.ui-dropdown__trigger[aria-expanded='true']::after { transform: none; }
 
 /* ── Dropdown menu (nav) — trigger is a .ui-navlink with a chevron ─────── */
 .ui-dropdown { position: relative; display: inline-flex; }
@@ -646,7 +655,6 @@
   transition: transform var(--duration-fast) var(--ease-out);
 }
 .ui-dropdown__trigger[aria-expanded='true'] .ui-dropdown__chevron { transform: rotate(180deg); }
-.ui-dropdown__trigger[aria-expanded='true']:not([data-current]) { background: var(--color-accent); }
 /* ── Menu surface — every pop-up list (nav dropdown, language, Kongsi) ────
    One surface, one shadow, one pop-in from the trigger edge. Components add
    .ui-menu to their list and only set width and transform-origin. */
@@ -778,6 +786,8 @@
   .ui-chip,
   .ui-tab,
   .ui-navlink,
+  .ui-navlink::after,
+  .ui-tab::after,
   .ui-dropdown__chevron,
   .ui-lang__trigger,
   .ui-lang__chevron,
@@ -1005,7 +1015,7 @@ dialog:focus { outline: none; }
   left: var(--switch-inset);
   width: var(--switch-knob);
   height: var(--switch-knob);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-full);
   background: var(--color-card);
   box-shadow: var(--shadow-tile);
   transition: translate var(--duration-base) var(--ease-out);
@@ -1487,7 +1497,7 @@ a.ui-barlist__label:hover { text-decoration: underline; text-decoration-thicknes
 }
 .ui-sidebar__list { display: flex; flex-direction: column; gap: var(--spacing-2); margin: 0; padding: 0; list-style: none; }
 
-/* Items are pressed, so they take the control shape; current page = red bar on the left + medium */
+/* Items are pressed, so they take the control shape; current page = muted fill + medium */
 .ui-sidebar__item {
   box-sizing: border-box;
   display: flex;
@@ -1498,7 +1508,6 @@ a.ui-barlist__label:hover { text-decoration: underline; text-decoration-thicknes
   margin: 0;
   padding: 0 var(--space-control-x-sm);
   border: 0;
-  position: relative;
   border-radius: var(--radius-control);
   background: transparent;
   color: var(--color-text-secondary);
@@ -1517,14 +1526,7 @@ a.ui-barlist__label:hover { text-decoration: underline; text-decoration-thicknes
   .ui-sidebar__item:hover { background: var(--color-accent); color: var(--color-foreground); }
 }
 .ui-sidebar__item:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: calc(-1 * var(--focus-ring-width)); }
-.ui-sidebar__item[aria-current='page'] { color: var(--color-foreground); font-weight: var(--font-weight-medium); }
-.ui-sidebar__item[aria-current='page']::before {
-  content: '';
-  position: absolute;
-  inset: var(--spacing-8) auto var(--spacing-8) 0;
-  width: var(--indicator-width);
-  background: var(--color-indicator);
-}
+.ui-sidebar__item[aria-current='page'] { background: var(--color-muted); color: var(--color-foreground); font-weight: var(--font-weight-medium); }
 .ui-sidebar__item[aria-current='page'] .ui-icon { color: var(--color-foreground); }
 .ui-sidebar__count {
   flex: none;

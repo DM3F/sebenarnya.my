@@ -9,8 +9,8 @@ The design system's work checklist. Update this file **in the same commit** when
 
 **Standing rules**
 - Components use **semantic tokens only** (`--color-background`, `--color-foreground`, `--color-muted*`, `--color-border*`, `--color-primary*`, `--color-ring`, `--color-verdict-*`…) plus the type roles, spacing roles and shape roles. Never palette primitives.
-- Font: **Montserrat only** (content, headings, navigation and UI controls; Manrope until Dec 2026). Every heading, statistic and verdict word **600**; labels, nav, chips and eyebrows **500**; body and lead **400**. Nothing above 600. See [`design.md`](design.md).
-- Kebenaran red is not an action colour (buttons, links). It is the one accent, in three places only: the 2px current-place line, section eyebrows (dark red) and the Tanya AIFA orb (design.md § 2).
+- Font: **Inter only** (content, headings, navigation and UI controls; Manrope until Nov 2026, Montserrat briefly in Dec 2026). Every heading, statistic and verdict word **600**; labels, nav, chips and eyebrows **500**; body and lead **400**. Nothing above 600. See [`design.md`](design.md).
+- Kebenaran red is not an action colour (buttons, links). It is the one accent, one maroon `#8A1813` in three places only: the 2px line under nav and tabs (hover and current), section eyebrows and the Tanya AIFA orb (design.md § 2).
 - Icons: **Lucide** only, through `design-system/react/Icon.js` (1.75px stroke with `absoluteStrokeWidth`, currentColor, `aria-hidden`). Brand logos (Facebook, TikTok…) stay as brand SVGs.
 - Every interactive label (button, nav, tab, chip, dropdown, CTA, footer link) = **16 / 24 Medium**.
 - **px** only in tokens and components (no `rem`): the website sets `html { font-size: 62.5% }`.
@@ -117,10 +117,10 @@ Legend: `[x]` done & pushed · `[~]` partly · `[ ]` not yet · `[?]` needs the 
 
 | Check | Web |
 |---|:-:|
-| Font: Montserrat only; every heading 600 | [x] |
+| Font: Inter only; every heading 600 | [x] |
 | Interactive labels 16/24 Medium | [ ] |
 | Verdict: the same 3 colours + dot everywhere | [ ] |
-| Button / chip / input 6px; badge 4px; card 8px; modal 12px; only AIFA is a pill | [x] |
+| Button / chip / input / badge 6px; menu and media 8px; card 12px; modal 16px; only AIFA is a pill | [x] |
 | 2px `--color-ring` focus visible on every control | [x] |
 | Lucide icons 1.75px, colour follows the text | [ ] |
 | Red only for brand, errors and the three accent places; never near a verdict | [x] |
@@ -162,7 +162,7 @@ The agreed order. Gaps per product: [`README.md`](README.md) › Known gaps.
 - [x] 4e. Charts and meters: `Stat` (+ sparkline), `Meter`, `BarList`, `BarChart` (monochrome, hairline grid, latest value labelled, hover tooltip, screen-reader table). Tokens `--color-chart*`, `--size-chart`, `--size-chart-bar`, `--size-meter`, `--size-sparkline`.
 - [x] 4. Manrope for the extension: `@fontsource/manrope` (in the guide). Scoped mode (Shadow DOM) only if the extension uses a content script.
 - [x] Contribution process: [`contributing.md`](contributing.md), owner `endahbyu`, CODEOWNERS, request template, PR template, `design-system/CHANGELOG.md`.
-- [x] 7. **New direction, Dec 2026 (branch `endahbyu`, pending MCMC review):** Montserrat; weights 600 / 500 / 400; firm corners (4 · 6 · 8 · 12, circles stay round, Tanya AIFA the one pill); red accent (2px current-place line on nav, tabs and sidebar; dark red eyebrows; dark red AIFA orb). Checked: lint, build, no new clipped text at 320–1440, Montserrat tabular figures. Release as 0.2.0 after approval.
+- [x] 7. **New direction, Dec 2026 (branch `endahbyu`, pending MCMC review):** Inter (chosen over Montserrat and a mix after a side-by-side test); weights 600 / 500 / 400; shadcn/ui corners (6 · 8 · 12 · 16, circles stay round, Tanya AIFA the one pill); one maroon accent `#8A1813` (2px line under nav and tabs on hover and current; eyebrows; AIFA orb); CMS sidebar unchanged. Checked: lint, build, no new clipped text at 320–1440, Inter tabular figures. Release as 0.2.0 after approval.
 - [ ] 5. Dark mode: **deferred** (not needed, 26 Nov 2026).
 - [ ] 6. Optional: Figma variables, text styles and components generated from the code.
 

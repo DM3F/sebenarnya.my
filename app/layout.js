@@ -3,18 +3,18 @@ import '../design-system/tokens.css';
 import '../design-system/base.css';
 import './global.css';
 import '../design-system/ui.css';
-import { Montserrat } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import Chatbot from '@/components/Chatbot';
 import PageTransition from '@/components/PageTransition';
 import ClaimForm from '@/components/ClaimForm';
 import { withBase } from '@/lib/basePath';
 
-// Montserrat (variable font, 100–900; we use 400, 500, 600) is the only family: content, headings and UI controls.
-// tokens.css reads it through var(--font-montserrat).
-const montserrat = Montserrat({
+// Inter (variable font; we use 400, 500, 600) is the only family: content, headings and UI controls.
+// tokens.css reads it through var(--font-inter).
+const inter = Inter({
   subsets: ['latin', 'latin-ext'],
   display: 'swap',
-  variable: '--font-montserrat',
+  variable: '--font-inter',
 });
 
 
@@ -42,7 +42,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ms" className={montserrat.variable}>
+    <html lang="ms" className={inter.variable}>
       <body>
         {children}
         {/* Page transition between routes (animation in global.css) */}
