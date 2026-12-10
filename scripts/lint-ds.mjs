@@ -94,7 +94,7 @@ const rules = [
   },
   {
     id: 'letter-spacing',
-    why: 'Tracking is 0 (Manrope as drawn). Only UPPERCASE labels take var(--tracking-label) or a role\'s --letter-spacing.',
+    why: 'Tracking is 0 (Inter as drawn). Only UPPERCASE labels take var(--tracking-label) or a role\'s --letter-spacing.',
     test: (l, p) => !isTokens(p) && isCss(p) && /letter-spacing:/.test(code(l))
       && !/letter-spacing:\s*(0|normal|inherit|var\(--tracking-label\)|var\(--text-[\w-]+--letter-spacing\))\s*[;}]/.test(code(l)),
   },
@@ -209,7 +209,7 @@ const rules = [
   },
   {
     id: 'font-family',
-    why: 'Only Manrope (--font-sans).',
+    why: 'Only Inter (--font-sans).',
     test: (l, p) => {
       if (isTokens(p)) return false;
       const m = code(l).match(/font-family:\s*([^;}]+)/);

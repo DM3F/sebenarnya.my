@@ -3,11 +3,38 @@
 Install a version: `npm install https://github.com/DM3F/sebenarnya.my/releases/download/ds-vX.Y.Z/sebenarnya-design-system-X.Y.Z.tgz`.
 How versions are numbered and released: [`docs/contributing.md`](../docs/contributing.md).
 
-## 0.2.0 — 28 Nov 2026
+## 0.2.0 — unreleased (pending stakeholder review)
 
-- **Badge:** new `variant="eyebrow"` for the section label above a heading: 13px regular, smoke
-  text, no fill, soft 1px edge (35% of the text colour). On dark surfaces set `--badge-fg` to an
-  inverse tier and the edge follows.
+**New direction: authoritative but human** (`docs/design.md` § 1, decisions 9–12). Inter,
+semibold headings, firm corners on the shadcn/ui scale and one maroon accent. No API changes
+except where marked.
+
+- **Font: Inter replaces Manrope.** `--font-sans` reads `--font-inter` and falls back to the
+  family name `Inter`. **Action:** in Next.js load it with `next/font/google`
+  (`variable: '--font-inter'`); in the extension install `@fontsource/inter` (400, 500, 600)
+  instead of `@fontsource/manrope`.
+- **Weights:** every heading role (display → title), `--text-stat` and the verdict word are 600;
+  labels, nav, chips and eyebrows 500; body and lead 400. `--font-weight-display` is now 600.
+  `base.css` sets h1–h6 to 600.
+- **Shape: firm corners instead of pills** (shadcn/ui scale). `--radius-control`,
+  `--radius-field`, `--radius-badge`, `--radius-menu` and `--radius-media` 8px (shadcn
+  `rounded-md`); `--radius-card` 12px; `--radius-card-lg` 16px; `--radius-menu-item` and
+  `--radius-check` 4px. New `--radius-floating` (pill) for the Tanya AIFA button only. The switch
+  track and knob stay true circles (`--radius-full`). **Breaking:** the primitives
+  `--radius-input`, `--radius-md` and `--radius-lg` are gone (use the roles; new steps
+  `--radius-8`, `--radius-12`, `--radius-16`).
+- **Red accent** (new tokens): one maroon `--color-red-deep` `#8A1813`, darker than the Palsu
+  verdict red, read through `--color-accent-red` by `--color-indicator`, `--color-eyebrow` and
+  `--color-assistant` (9.2:1 on eggshell); `--indicator-width` (2px).
+  - `NavLink` / `DropdownMenu`: no fill in any state; a 2px maroon line under the label on hover
+    and on the current page (medium weight).
+  - `Tabs mode="tabs"`: a line of tabs on a hairline; the line shows on hover and stays under the
+    selected tab. `mode="toggle"` stays segmented.
+  - Sidebar: unchanged (muted fill for the current item, no red).
+- **SearchField lg:** soft edge (`--color-border`) and a light lift (new `--shadow-search`). md and sm keep the field edge and no shadow.
+- **Badge:** new `variant="eyebrow"` for the section label above a heading: 13px medium, maroon
+  text (`--color-eyebrow`), no fill, soft 1px edge (35% of the text colour). On dark surfaces set
+  `--badge-fg` to an inverse tier and the edge follows. Never above or beside a verdict.
 - **Verdict:** four verdicts: `palsu`, `penjelasan` (green, replaces `benar`), `waspada` (new,
   amber) and `makluman`. Tokens `--color-verdict-penjelasan(-dot)` and
   `--color-verdict-waspada(-dot)`; `--color-verdict-benar(-dot)` removed. Chip `dot` takes the

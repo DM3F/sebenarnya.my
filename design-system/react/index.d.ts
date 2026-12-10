@@ -60,7 +60,7 @@ export interface ChipProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   dot?: VerdictType;
   size?: 'sm' | 'md' | 'lg';
 }
-/** Taupe pill for suggestions and filters. */
+/** Taupe chip for suggestions and filters. */
 export declare function Chip(props: ChipProps): ReactElement;
 export declare function ChipRow(props: { label?: ReactNode; className?: string; children?: ReactNode }): ReactElement;
 
@@ -172,7 +172,7 @@ export interface FieldProps {
 }
 export declare function Field(props: FieldProps): ReactElement;
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
-  /** Pill shape for toolbar fields. */
+  /** Control corner for toolbar fields (kept for compatibility; equals the field corner today). */
   pill?: boolean;
   /** Leading Lucide icon. */
   icon?: IconComponent;

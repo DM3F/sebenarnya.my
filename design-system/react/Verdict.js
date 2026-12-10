@@ -9,7 +9,7 @@ const WORDS = {
  * Verdict — always dot + word (+ agency), so meaning never relies on colour alone.
  *   type:    palsu | penjelasan | waspada | makluman — the only four verdicts
  *   tone:    default (word in ink) | single (word in the verdict colour)
- *   variant: pill (default, lg badge 32) | overlay (md badge 24, on photos) | tint (md badge 24) | plain (no surface)
+ *   variant: pill (default, lg badge 32; the name is historical, it has 4px corners) | overlay (md badge 24, on photos) | tint (md badge 24) | plain (no surface)
  */
 export default function Verdict({ type = 'penjelasan', tone = 'default', variant = 'pill', agency, label, className = '' }) {
   const key = WORDS[type] ? type : 'makluman';

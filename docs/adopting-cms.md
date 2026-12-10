@@ -46,18 +46,18 @@ import '@sebenarnya/design-system/base.css';
 import './cms.css'; // the CMS's own layout CSS (optional), between base and ui
 import '@sebenarnya/design-system/ui.css';
 import type { Metadata } from 'next';
-import { Manrope } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import { ConfirmDialogHost, Toaster } from '@sebenarnya/design-system';
 
-// Manrope is the only family. tokens.css reads it through --font-manrope.
-const manrope = Manrope({ subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-manrope' });
+// Inter is the only family. tokens.css reads it through --font-inter.
+const inter = Inter({ subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-inter' });
 
 export const metadata: Metadata = { title: 'Sebenarnya CMS' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // data-density="compact": the CMS is a desktop tool (shorter controls, 40px table rows)
-    <html lang="ms" data-density="compact" className={manrope.variable}>
+    <html lang="ms" data-density="compact" className={inter.variable}>
       <body>
         {children}
         <Toaster />
@@ -70,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 Order matters: tokens → base → CMS CSS → ui. No root `font-size`; every size is px.
 
-**Check:** `npm run dev`, the page background is warm white (`#FDFCFC`) and text is Manrope.
+**Check:** `npm run dev`, the page background is warm white (`#FDFCFC`) and text is Inter.
 
 ## 3. App shell: sidebar, top bar, page
 
