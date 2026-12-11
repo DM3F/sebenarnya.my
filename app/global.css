@@ -1497,12 +1497,13 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   border-radius: var(--card-radius);
   background: var(--color-card);
 }
-/* Photo: full card width, a fixed 300 high inside the card's 8px padding; the agency mark stays inside it */
+/* Photo: full card width, a fixed 280 high inside the card's 8px padding; the agency mark stays inside it.
+   Its corner is the card's minus the padding and the edge, so the two curves run parallel */
 .articles-card__media {
   position: relative;
-  height: 300px; /* ds-allow: card photo height from the design */
+  height: 280px; /* ds-allow: card photo height from the design */
   overflow: hidden;
-  border-radius: var(--radius-8);
+  border-radius: calc(var(--card-radius) - var(--spacing-8) - var(--border-width));
   background: var(--color-muted-strong);
 }
 .articles-card__media > img { width: 100%; height: 100%; object-fit: cover; }
