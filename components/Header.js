@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Logo from './Logo';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, X } from 'lucide-react';
 import { Button, DropdownMenu, Icon, LanguageMenu, NavLink } from '@/components/ui';
 import { claimLink, menuClaimLead, menuSocialTitle, navLinks, socialLinks } from '@/data/content';
 import { withBase } from '@/lib/basePath';
@@ -39,11 +39,20 @@ export default function Header() {
     const root = document.documentElement;
     root.style.overflow = 'hidden';
     root.dataset.menuOpen = ''; // global.css hides the floating Tanya AIFA button meanwhile
+    closeRef.current?.focus();
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('keydown', onKey);
+    const toggle = toggleRef.current;
     return () => {
       root.style.overflow = '';
       delete root.dataset.menuOpen;
+      document.removeEventListener('keydown', onKey);
+      toggle?.focus({ preventScroll: true });
     };
   }, [open]);
+
+  const closeRef = useRef(null);
+  const toggleRef = useRef(null);
 
   // Sub-links of a group in the compact menu (e.g. Tentang Kami): shown while its section is current
   const [expanded, setExpanded] = useState({});
@@ -111,6 +120,7 @@ export default function Header() {
             {claimLink.label}
           </Button>
           <button
+            ref={toggleRef}
             type="button"
             className={open ? 'menu-toggle open' : 'menu-toggle'}
             aria-label="Menu"
@@ -126,8 +136,9 @@ export default function Header() {
           </button>
         </div>
 
-        {/* Compact menu (<=1100px): fills the screen under the header. A group's label links to its
-            page; the chevron beside it shows or hides its sub-links. */}
+        {/* Compact menu (<=1100px): a drawer from the right edge over a scrim, full height.
+            A group's label links to its page; the chevron beside it shows or hides its sub-links. */}
+        {open && <div className="menu-scrim" aria-hidden="true" onClick={() => setOpen(false)} />}
         {/* Any link in the compact menu closes it: the claim link opens the form without navigating,
             and same-page links (#logo) don't change the path */}
         <nav
@@ -136,6 +147,11 @@ export default function Header() {
           aria-label="Utama"
           onClick={(e) => e.target.closest('a') && setOpen(false)}
         >
+          <div className="menu-panel__head">
+            <button ref={closeRef} type="button" className="menu-close" aria-label="Tutup menu" onClick={() => setOpen(false)}>
+              <Icon icon={X} />
+            </button>
+          </div>
           <ul className="menu-links">
             {navLinks.map((link) => {
               const here = isCurrent(pathname, link.href);
