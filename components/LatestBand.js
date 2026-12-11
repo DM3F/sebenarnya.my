@@ -98,6 +98,7 @@ export default function LatestBand() {
         <p className="latest-band__award-text">
           {award.text[0]} <strong>{award.strong}</strong> {award.text[1]}
         </p>
+        <p className="latest-band__award-text">{award.more}</p>
       </article>
 
       <section
