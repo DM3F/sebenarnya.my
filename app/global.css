@@ -2416,12 +2416,28 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
     height: calc(100svh - var(--header-height, var(--spacing-72)));
     padding-top: var(--gap-group);
   }
-  .process-figure__art { max-height: 42svh; }
-  .process-figure { padding: var(--spacing-12); }
-  .process-steps { padding-left: var(--gap-group); }
+  .process-figure__art { aspect-ratio: 1; max-height: 46svh; } /* square stage: the zoomed camera fills it, the viewBox is centred in it */
+  .process-figure { padding: 0; overflow: hidden; }
+  /* Phones: a camera frames only the active station (its own motion plays large) and pans
+     along the trace to the next one, so the neighbours peek in at the edges and the line
+     visibly carries the report across. Centres are the stations' boxes in viewBox units. */
+  .pf .pf-cam {
+    --cam-s: 2.1;
+    transform-box: view-box;
+    transform-origin: 0 0;
+    transform: translate(320px, 210px) scale(var(--cam-s)) translate(calc(var(--cam-x) * -1px), calc(var(--cam-y) * -1px)); /* ds-allow: SVG user units (viewBox 640 × 420), not CSS layout px */
+    transition: transform var(--duration-slower) var(--ease-in-out);
+  }
+  .pf[data-step="1"] .pf-cam { --cam-x: 258; --cam-y: 103; }
+  .pf[data-step="2"] .pf-cam { --cam-x: 411; --cam-y: 183; }
+  .pf[data-step="3"] .pf-cam { --cam-x: 551; --cam-y: 271; }
+  .pf[data-step="4"] .pf-cam { --cam-x: 380; --cam-y: 351; }
+  .pf[data-step="5"] .pf-cam { --cam-x: 247; --cam-y: 258; }
+  .pf[data-step="6"] .pf-cam { --cam-x: 98; --cam-y: 196; }
+  .process-steps { padding-left: 0; }
+  .process-steps::before, .process-step::before { display: none; } /* no rail on phones: the dots carry the progress */
   .process-step { display: none; min-height: calc(var(--spacing-120) + var(--spacing-40)); } /* one height for every stage, so the bar fills the rail and the dots never jump */
   .process-step[aria-current="step"] { display: block; }
-  .process-step::before { left: calc(-1 * var(--gap-group)); }
   .process-step__text { grid-template-rows: 1fr; }
   .process-dots { display: flex; gap: var(--spacing-16); /* ds-allow: keeps the 24px dot hit areas from overlapping */ margin: 0; padding: 0; list-style: none; }
   .process-dots button { position: relative; width: var(--size-dot); height: var(--size-dot); padding: 0; border: 0; border-radius: var(--radius-full); background: var(--color-border-strong); cursor: pointer; }
@@ -2430,7 +2446,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 }
 @media (prefers-reduced-motion: reduce) {
   /* No travel: the trace and stations change at once */
-  .pf .iso-line.pf-seg { transition: none; }
+  .pf .iso-line.pf-seg, .pf .pf-cam { transition: none; }
   .process-step__text, .process-step__button, .process-step::before { transition: none; }
 }
 
