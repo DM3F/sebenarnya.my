@@ -7,6 +7,10 @@ import LogoKit from '@/components/LogoKit';
 import CountUp from '@/components/CountUp';
 import { withBase } from '@/lib/basePath';
 import { PROCESS_STEP_CSS, PROCESS_SVG } from '@/components/process-figure/figure';
+
+// One camera group around the whole drawing: on phones it frames the active station and pans
+// along the trace to the next one (app/global.css › .pf-cam). Desktop leaves it untransformed.
+const PROCESS_ART = PROCESS_SVG.replace(/(<svg[^>]*>)/, '$1<g class="pf-cam">').replace(/<\/svg>\s*$/, '</g></svg>');
 import { aboutHero as hero, aboutIntro as intro, aboutNews, aboutProcess as process, aboutRoles as roles, socialLinks } from '@/data/content';
 
 // "275 juta+" → <CountUp 275/> juta+ ; "1,016" keeps its thousands separator
@@ -202,7 +206,7 @@ function Process() {
           <div className="process-panel">
           <figure className="process-figure">
             <style dangerouslySetInnerHTML={{ __html: PROCESS_STEP_CSS }} />
-            <div className="process-figure__art pf" data-step={step} dangerouslySetInnerHTML={{ __html: PROCESS_SVG }} />
+            <div className="process-figure__art pf" data-step={step} dangerouslySetInnerHTML={{ __html: PROCESS_ART }} />
           </figure>
 
           <div className="process-side">
