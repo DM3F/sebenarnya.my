@@ -34,7 +34,7 @@ Almost everything is warm achromatic (±97%). Chromatic colours are locked to sp
 | Role | Colour | When |
 |---|---|---|
 | Canvas | `#FDFCFC` eggshell | Page background, control backgrounds (search, chip, outline button). Not pure white — slightly warm. |
-| Raised surface | `#FFFFFF` | Only for something that must "lift" off the canvas: the selected panel in a segmented control, a dropdown. |
+| Raised surface | `#FFFDFB` paper | Only for something that must "lift" off the canvas: the selected panel in a segmented control, a dropdown. |
 | Stage | `#F5F3F1` warm taupe | Bands, article card backgrounds, areas that frame content. Elevation comes from **tone**, not shadow. |
 | Inset / divider | `#EBE8E4` stone | Hairlines, disabled fills, empty thumbnails, progress tracks. |
 | Edge | `#D7D2CC` | Control and card borders (0.5–1px). |

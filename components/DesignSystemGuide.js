@@ -30,7 +30,7 @@ const SECTIONS = [
 
 // The names lint-ds treats as primitives: only tokens.css may read them
 const isPrimitive = (n) =>
-  /^color-(white|black|grey-\d+|red|red-dark|blue|azure|green|green-dark)$/.test(n)
+  /^color-(paper|ink|grey-\d+|red|red-dark|blue|azure|green|green-dark)$/.test(n)
   || /^(text-\d+|leading-[\w-]+|spacing-\d+)$/.test(n)
   || /^radius-(sm|8|12|16|full)$/.test(n);
 
