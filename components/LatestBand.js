@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Minus, Plus, Trophy } from 'lucide-react';
+import { Plus, Trophy } from 'lucide-react';
 import { Badge, Icon } from '@/components/ui';
 import { usePeek } from '@/components/usePeek';
 import { aboutProcess, award, socialLinks, stories } from '@/data/content';
@@ -27,6 +27,22 @@ export default function LatestBand() {
   const [inView, setInView] = useState(false);
   const [reduce, setReduce] = useState(false);
   const [openStep, setOpenStep] = useState(0); // process accordion: first stage open
+  // With a mouse, resting on a stage opens it (after a beat, so sweeping past doesn't flick
+  // through every stage); it stays open until another stage opens. Only a real pointer move counts:
+  // when a stage opens the rows shift under a still cursor, and that must not open the next one.
+  const hoverTimer = useRef(0);
+  const lastPointer = useRef(null);
+  const hoverStep = (e, i) => {
+    if (e.pointerType !== 'mouse') return;
+    const p = lastPointer.current;
+    lastPointer.current = { x: e.screenX, y: e.screenY };
+    if (p && p.x === e.screenX && p.y === e.screenY) return; // the page moved, not the mouse
+    if (openStep === i) return;
+    clearTimeout(hoverTimer.current);
+    hoverTimer.current = setTimeout(() => setOpenStep(i), 120);
+  };
+  const leaveStep = () => clearTimeout(hoverTimer.current);
+  useEffect(() => () => clearTimeout(hoverTimer.current), []);
   const videoRefs = useRef([]);
 
   const slides = [
@@ -161,12 +177,13 @@ export default function LatestBand() {
         <h3 className="latest-band__title">{aboutProcess.title}</h3>
         {/* Accordion: one stage open at a time, the first open by default. The panel opens by
             animating its grid row 0fr → 1fr (no measuring), the text fades in. Icons as in Figma 189-4820:
-            plus on the open stage, minus on the others. */}
+            plus on the open stage, minus on the others: one Plus whose upright bar grows in as the
+            icon turns a quarter, so the two states morph rather than swap. */}
         <ol className="latest-band__steps">
           {aboutProcess.steps.map((s, i) => {
             const isOpen = openStep === i;
             return (
-              <li key={s.title} data-open={isOpen || undefined}>
+              <li key={s.title} data-open={isOpen || undefined} onPointerMove={(e) => hoverStep(e, i)} onPointerLeave={leaveStep}>
                 <h4 className="latest-band__step-head">
                   <button
                     type="button"
@@ -176,7 +193,7 @@ export default function LatestBand() {
                     onClick={() => setOpenStep(isOpen ? -1 : i)}
                   >
                     <span className="latest-band__step-title">{s.title}</span>
-                    <Icon icon={isOpen ? Plus : Minus} className="latest-band__step-icon" />
+                    <Icon icon={Plus} className="latest-band__step-icon" />
                   </button>
                 </h4>
                 <div className="latest-band__panel" id={`band-step-panel-${i}`} role="region" aria-labelledby={`band-step-${i}`} inert={!isOpen || undefined}>

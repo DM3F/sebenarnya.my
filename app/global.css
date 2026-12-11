@@ -598,6 +598,16 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   cursor: pointer;
 }
 .latest-band__step-icon { width: var(--spacing-16); height: var(--spacing-16); color: var(--color-foreground); } /* 16, as in the design */
+/* Plus ↔ minus: the upright bar (Lucide's second path) lies down on the cross bar when closed, so the
+   icon reads as minus, and swings up a quarter turn when the stage opens. A transition, so a quick
+   hover across stages retargets mid-way instead of restarting */
+.latest-band__step-icon path:last-child {
+  transform-box: fill-box;
+  transform-origin: center;
+  rotate: 90deg;
+  transition: rotate var(--duration-base) var(--ease-out);
+}
+.latest-band__steps li[data-open] .latest-band__step-icon path:last-child { rotate: none; }
 @media (hover: hover) and (pointer: fine) {
   .latest-band__step-head button:hover .latest-band__step-title { text-decoration: underline; text-decoration-thickness: var(--underline-thickness); text-underline-offset: var(--underline-offset); }
 }
@@ -623,6 +633,9 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 @media (prefers-reduced-motion: reduce) {
   .latest-band__panel,
   .latest-band__steps li { transition: none; }
+  /* No turn: the upright bar fades in and out instead */
+  .latest-band__step-icon path:last-child { rotate: none; opacity: 0; transition: opacity var(--duration-fast) var(--ease-out); }
+  .latest-band__steps li[data-open] .latest-band__step-icon path:last-child { opacity: 1; }
   .latest-band__panel p { translate: none; } /* the fade stays: change without movement */
 }
 
