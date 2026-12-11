@@ -17,6 +17,9 @@ except where marked.
   `--color-paper` (`#fffdfb`): cards, text on ink and the inverse text tiers read it. Shadows
   and scrims are ink at an alpha (`rgb(28 25 23 / …)`) instead of pure black.
   **Breaking:** `--color-white` is gone; use the roles.
+- **No raw colour values outside the palette.** Every shadow, scrim and hairline is
+  `color-mix()` of `--color-ink` (the folder front of `--color-grey-25`), so changing a palette
+  value reaches all of them. The unused `--color-grey-41` is removed.
 - **Font: Inter replaces Manrope.** `--font-sans` reads `--font-inter` and falls back to the
   family name `Inter`. **Action:** in Next.js load it with `next/font/google`
   (`variable: '--font-inter'`); in the extension install `@fontsource/inter` (400, 500, 600)

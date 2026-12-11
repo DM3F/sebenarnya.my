@@ -30,7 +30,6 @@
   --color-grey-82: #d7d2cc;   /* control edge */
   --color-grey-50: #878179;   /* field edge (3:1) */
   --color-grey-43: #6f6a63;   /* smoke */
-  --color-grey-41: #6b6a68;
   --color-grey-25: #44403b;   /* graphite */
   --color-ink: #1c1917;       /* ink: warm near-black (never pure black) · 17.1:1 on eggshell */
   --color-red: #e8302a;       /* Kebenaran red */
@@ -78,8 +77,8 @@
   --color-eyebrow: var(--color-accent-red);        /* section eyebrow text and its edge (9.2:1) */
   --color-assistant: var(--color-accent-red);      /* the Tanya AIFA orb (white icon on it: 9.5:1) */
   --color-brand-spark: var(--color-blue);          /* decorative spark */
-  --color-hairline: rgb(28 25 23 / .05);
-  --color-hairline-strong: rgb(28 25 23 / .08); /* edge that lifts a small logo off a photo */
+  --color-hairline: color-mix(in srgb, var(--color-ink) 5%, transparent);
+  --color-hairline-strong: color-mix(in srgb, var(--color-ink) 8%, transparent); /* edge that lifts a small logo off a photo */
   --color-input: var(--color-border-strong);       /* field + outline-button edge (3:1) */
   --color-secondary: var(--color-muted);           /* secondary button / chip fill */
   --color-secondary-hover: var(--color-muted-strong);
@@ -166,22 +165,22 @@
   --radius-full: 9999px; /* true circles only, and the Tanya AIFA pill */
 
   /* ── Shadow — elevation comes from tone, not shadow ───────────────────── */
-  --shadow-float: 0 0 0 .5px rgb(28 25 23 / .2), 0 8px 24px rgb(28 25 23 / .12); /* floating only */
-  --shadow-overlay: 0 0 0 .5px rgb(28 25 23 / .2), 0 24px 64px rgb(28 25 23 / .2); /* modals and the AIFA panel: above a scrim */
-  --shadow-header: 0 .5px 0 rgb(28 25 23 / .08), 0 4px 16px rgb(28 25 23 / .06); /* sticky header once the page scrolls: hairline + soft fall-off */
+  --shadow-float: 0 0 0 .5px color-mix(in srgb, var(--color-ink) 20%, transparent), 0 8px 24px color-mix(in srgb, var(--color-ink) 12%, transparent); /* floating only */
+  --shadow-overlay: 0 0 0 .5px color-mix(in srgb, var(--color-ink) 20%, transparent), 0 24px 64px color-mix(in srgb, var(--color-ink) 20%, transparent); /* modals and the AIFA panel: above a scrim */
+  --shadow-header: 0 .5px 0 color-mix(in srgb, var(--color-ink) 8%, transparent), 0 4px 16px color-mix(in srgb, var(--color-ink) 6%, transparent); /* sticky header once the page scrolls: hairline + soft fall-off */
 
   /* ── Format folder (components/FormatFolder.js, Logo section) ───────────
      Colours of the folder card and its file-type tiles (all white). */
   --color-folder-back: var(--color-border);
-  --color-folder-front: rgb(71 67 64 / .95);
+  --color-folder-front: color-mix(in srgb, var(--color-grey-25) 95%, transparent);
   --color-folder-chip: var(--color-grey-95);   /* chip text on the dark pocket */
   --color-folder-edge: color-mix(in srgb, var(--color-foreground-inverse) 15%, transparent);
   --color-folder-glow: color-mix(in srgb, var(--color-foreground-inverse) 10%, transparent);
-  --color-folder-label: rgb(28 25 23 / .55);
+  --color-folder-label: color-mix(in srgb, var(--color-ink) 55%, transparent);
   --color-tile: var(--color-card);             /* every file-type tile: white, the icon carries the colour */
-  --shadow-search: 0 1px 2px rgb(28 25 23 / .04), 0 6px 20px rgb(28 25 23 / .07); /* the primary search: a soft lift so it stands out on the canvas */
-  --shadow-tile: 0 0 0 .5px rgb(28 25 23 / .08), 0 12px 32px rgb(28 25 23 / .14); /* soft lift for a white tile */
-  --shadow-lift: 0 1px 2px rgb(28 25 23 / .02), 0 6px 16px rgb(28 25 23 / .03), 0 18px 36px rgb(28 25 23 / .04), 0 36px 72px rgb(28 25 23 / .05); /* card raised on hover: four soft layers, no hard edge (faded in, never animated itself) */
+  --shadow-search: 0 1px 2px color-mix(in srgb, var(--color-ink) 4%, transparent), 0 6px 20px color-mix(in srgb, var(--color-ink) 7%, transparent); /* the primary search: a soft lift so it stands out on the canvas */
+  --shadow-tile: 0 0 0 .5px color-mix(in srgb, var(--color-ink) 8%, transparent), 0 12px 32px color-mix(in srgb, var(--color-ink) 14%, transparent); /* soft lift for a white tile */
+  --shadow-lift: 0 1px 2px color-mix(in srgb, var(--color-ink) 2%, transparent), 0 6px 16px color-mix(in srgb, var(--color-ink) 3%, transparent), 0 18px 36px color-mix(in srgb, var(--color-ink) 4%, transparent), 0 36px 72px color-mix(in srgb, var(--color-ink) 5%, transparent); /* card raised on hover: four soft layers, no hard edge (faded in, never animated itself) */
   --lift-distance: -4px; /* how far a card rises on hover */
 
   /* ── Motion (docs/design.md §6: purposeful, ease-out, 150–600ms) ────────── */
@@ -194,11 +193,11 @@
   --ease-emphasized: cubic-bezier(.2, 0, 0, 1);     /* tiny nudges (CTA arrow) */
 
   /* ── Media scrims (text on photos: hero carousel, FlipCard) ───────────── */
-  --gradient-scrim-media: linear-gradient(90deg, rgb(28 25 23 / .78) 0%, rgb(28 25 23 / .45) 45%, rgb(28 25 23 / .05) 85%);
+  --gradient-scrim-media: linear-gradient(90deg, color-mix(in srgb, var(--color-ink) 78%, transparent) 0%, color-mix(in srgb, var(--color-ink) 45%, transparent) 45%, color-mix(in srgb, var(--color-ink) 5%, transparent) 85%);
   --gradient-scrim-media-wide: linear-gradient(90deg, var(--color-ink) 0%, var(--color-ink) 26%, color-mix(in srgb, var(--color-ink) 70%, transparent) 42%, color-mix(in srgb, var(--color-ink) 10%, transparent) 62%, transparent 75%);
-  --gradient-scrim-bottom: linear-gradient(0deg, rgb(28 25 23 / .8) 0%, rgb(28 25 23 / .55) 45%, transparent 100%);
-  --gradient-scrim-bottom-short: linear-gradient(0deg, rgb(28 25 23 / .85) 0%, rgb(28 25 23 / .55) 45%, transparent 75%); /* mobile hero slides */
-  --gradient-scrim-top: linear-gradient(180deg, rgb(28 25 23 / .35), transparent);
+  --gradient-scrim-bottom: linear-gradient(0deg, color-mix(in srgb, var(--color-ink) 80%, transparent) 0%, color-mix(in srgb, var(--color-ink) 55%, transparent) 45%, transparent 100%);
+  --gradient-scrim-bottom-short: linear-gradient(0deg, color-mix(in srgb, var(--color-ink) 85%, transparent) 0%, color-mix(in srgb, var(--color-ink) 55%, transparent) 45%, transparent 75%); /* mobile hero slides */
+  --gradient-scrim-top: linear-gradient(180deg, color-mix(in srgb, var(--color-ink) 35%, transparent), transparent);
 
   /* ── Breakpoints (media queries cannot read variables, so they are written as numbers):
         600 phone (one column, phone type) · 900 tablet (stacked layouts) · 1100 compact header ── */
