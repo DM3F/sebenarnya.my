@@ -148,7 +148,7 @@ export const socialLinks = [
 // Three lines, broken here on purpose; the footer keeps these breaks on every screen
 /* Call to action at the top of the footer (Figma 199-8549): headline, a two-line lead, two buttons */
 export const footerCta = {
-  title: 'Tidak pasti? Semak dahulu, baru kongsi.',
+  title: 'Tidak pasti? Jangan Kongsi',
   lead: ['Salurkan mesej meragukan kepada kami', 'atau semak artikel terkini.'],
   secondary: { label: 'Semak Artikel', href: '/article/' },
 };

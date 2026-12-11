@@ -2172,7 +2172,9 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   margin: 0;
   padding: var(--pad-card);
   border-radius: var(--radius-card-lg);
-  background: var(--color-muted);
+  /* Softer than the taupe band: a pale paper ground, a touch deeper at the rim, so the
+     tinted stations and their motion carry the card */
+  background: radial-gradient(ellipse at 50% 45%, var(--color-card) 0%, color-mix(in oklab, var(--color-muted) 70%, var(--color-card)) 100%);
 }
 .process-figure { max-height: 100%; }
 .process-figure__art { aspect-ratio: 640 / 420; max-height: calc(100svh - var(--header-height, var(--spacing-72)) - 2 * var(--spacing-120) - 3 * var(--gap-block)); margin-inline: auto; } /* leaves room for the pinned head */
@@ -2259,45 +2261,47 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 /* The report's path: ink draws along the trace up to the active station (generated rules) */
 .pf .iso-line.pf-seg { stroke: var(--color-foreground); stroke-width: calc(var(--border-width) * 1.5); stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--duration-slower) var(--ease-out); }
 
-/* Stations: the active one at full strength; the others recede to a paler but solid drawing,
-   so the trace never shows through them */
+/* Stations: each one has its own hue from the verdict palette, told by the story:
+   a doubtful message (amber) → AI and agency checks (blue) → verified (green) → published
+   verdict (red) → shared on (green). Before the report reaches a station it stays a pale
+   grey drawing; once reached it takes its hue on the faces and edges and its ink turns solid.
+   --pf-t is registered, so the whole palette glides there instead of snapping. */
+@property --pf-t { syntax: '<number>'; inherits: true; initial-value: 0; }
 .pf [data-st] {
-  --anatomy-hi: color-mix(in oklab, var(--color-foreground) 34%, var(--color-card));
-  --anatomy-mid: color-mix(in oklab, var(--color-foreground) 26%, var(--color-card));
-  --anatomy-lo: color-mix(in oklab, var(--color-foreground) 19%, var(--color-card));
-  --anatomy-faint: color-mix(in oklab, var(--color-foreground) 10%, var(--color-card));
-  --anatomy-shade-0: color-mix(in oklab, var(--color-foreground) 7%, var(--color-card));
-  --anatomy-shade-1: color-mix(in oklab, var(--color-foreground) 5%, var(--color-card));
-  --anatomy-shade-2: color-mix(in oklab, var(--color-foreground) 4%, var(--color-card));
-  --anatomy-shade-3: color-mix(in oklab, var(--color-foreground) 2%, var(--color-card));
-  --pf-ink: var(--anatomy-mid);
-  --pf-accent: var(--anatomy-mid);
-  --pf-v-red: var(--anatomy-lo);
-  --pf-v-blue: var(--anatomy-lo);
-  --pf-v-green: var(--anatomy-lo);
-  --pf-v-amber: var(--anatomy-lo);
-  --pf-edge: color-mix(in oklab, var(--color-foreground) 28%, var(--color-card));
-  --pf-crease: color-mix(in oklab, var(--color-foreground) 16%, var(--color-card));
+  --pf-t: 0;
+  transition: --pf-t var(--duration-slower) var(--ease-out);
+  --pf-hue: var(--color-verdict-makluman-dot);
+  --pf-tint: calc(var(--pf-t) * 1%);
+  --anatomy-paper: color-mix(in oklab, var(--pf-hue) calc(var(--pf-tint) * 4), var(--color-card));
+  --anatomy-face: var(--anatomy-paper);
+  --anatomy-top: color-mix(in oklab, var(--pf-hue) calc(var(--pf-tint) * 2), var(--color-card));
+  --anatomy-hi: color-mix(in oklab, var(--color-foreground) calc(34% + var(--pf-tint) * 52), var(--color-card));
+  --anatomy-mid: color-mix(in oklab, var(--color-foreground) calc(26% + var(--pf-tint) * 22), var(--color-card));
+  --anatomy-lo: color-mix(in oklab, var(--color-foreground) calc(19% + var(--pf-tint) * 11), var(--color-card));
+  --anatomy-faint: color-mix(in oklab, var(--color-foreground) calc(10% + var(--pf-tint) * 6), var(--color-card));
+  --anatomy-shade-0: color-mix(in oklab, var(--pf-hue) calc(var(--pf-tint) * 26), color-mix(in oklab, var(--color-foreground) 7%, var(--color-card)));
+  --anatomy-shade-1: color-mix(in oklab, var(--pf-hue) calc(var(--pf-tint) * 19), color-mix(in oklab, var(--color-foreground) 5%, var(--color-card)));
+  --anatomy-shade-2: color-mix(in oklab, var(--pf-hue) calc(var(--pf-tint) * 13), color-mix(in oklab, var(--color-foreground) 4%, var(--color-card)));
+  --anatomy-shade-3: color-mix(in oklab, var(--pf-hue) calc(var(--pf-tint) * 8), color-mix(in oklab, var(--color-foreground) 2%, var(--color-card)));
+  --pf-ink: color-mix(in oklab, var(--color-foreground) calc(26% + var(--pf-tint) * 74), var(--color-card));
+  --pf-accent: color-mix(in oklab, var(--color-accent-red) calc(var(--pf-tint) * 100), var(--anatomy-mid));
+  --pf-v-red: color-mix(in oklab, var(--color-verdict-palsu-dot) calc(var(--pf-tint) * 100), var(--anatomy-lo));
+  --pf-v-blue: color-mix(in oklab, var(--color-verdict-makluman-dot) calc(var(--pf-tint) * 100), var(--anatomy-lo));
+  --pf-v-green: color-mix(in oklab, var(--color-verdict-penjelasan-dot) calc(var(--pf-tint) * 100), var(--anatomy-lo));
+  --pf-v-amber: color-mix(in oklab, var(--color-verdict-waspada-dot) calc(var(--pf-tint) * 100), var(--anatomy-lo));
+  --pf-edge: color-mix(in oklab, var(--pf-hue) calc(var(--pf-tint) * 38), color-mix(in oklab, var(--color-foreground) calc(28% + var(--pf-tint) * 24), var(--color-card)));
+  --pf-crease: color-mix(in oklab, var(--pf-hue) calc(var(--pf-tint) * 24), color-mix(in oklab, var(--color-foreground) calc(16% + var(--pf-tint) * 8), var(--color-card)));
 }
-.pf[data-step="1"] [data-st="1"], .pf[data-step="2"] [data-st="2"], .pf[data-step="3"] [data-st="3"],
-.pf[data-step="4"] [data-st="4"], .pf[data-step="5"] [data-st="5"], .pf[data-step="6"] [data-st="6"] {
-  --anatomy-hi: color-mix(in oklab, var(--color-foreground) 86%, var(--color-card));
-  --anatomy-mid: color-mix(in oklab, var(--color-foreground) 48%, var(--color-card));
-  --anatomy-lo: color-mix(in oklab, var(--color-foreground) 30%, var(--color-card));
-  --anatomy-faint: color-mix(in oklab, var(--color-foreground) 16%, var(--color-card));
-  --anatomy-shade-0: color-mix(in oklab, var(--color-foreground) 14%, var(--color-card));
-  --anatomy-shade-1: color-mix(in oklab, var(--color-foreground) 10%, var(--color-card));
-  --anatomy-shade-2: color-mix(in oklab, var(--color-foreground) 7%, var(--color-card));
-  --anatomy-shade-3: color-mix(in oklab, var(--color-foreground) 4%, var(--color-card));
-  --pf-ink: var(--color-foreground);
-  --pf-accent: var(--color-accent-red);
-  --pf-v-red: var(--color-verdict-palsu-dot);
-  --pf-v-blue: var(--color-verdict-makluman-dot);
-  --pf-v-green: var(--color-verdict-penjelasan-dot);
-  --pf-v-amber: var(--color-verdict-waspada-dot);
-  --pf-edge: color-mix(in oklab, var(--color-foreground) 52%, var(--color-card));
-  --pf-crease: color-mix(in oklab, var(--color-foreground) 24%, var(--color-card));
-}
+.pf [data-st="1"] { --pf-hue: var(--color-verdict-waspada-dot); }
+.pf [data-st="4"], .pf [data-st="6"] { --pf-hue: var(--color-verdict-penjelasan-dot); }
+.pf [data-st="5"] { --pf-hue: var(--color-verdict-palsu-dot); }
+/* Reached stations (passed and active) */
+.pf[data-step="1"] :is([data-st="1"]),
+.pf[data-step="2"] :is([data-st="1"],[data-st="2"]),
+.pf[data-step="3"] :is([data-st="1"],[data-st="2"],[data-st="3"]),
+.pf[data-step="4"] :is([data-st="1"],[data-st="2"],[data-st="3"],[data-st="4"]),
+.pf[data-step="5"] :is([data-st="1"],[data-st="2"],[data-st="3"],[data-st="4"],[data-st="5"]),
+.pf[data-step="6"] :is([data-st="1"],[data-st="2"],[data-st="3"],[data-st="4"],[data-st="5"],[data-st="6"]) { --pf-t: 1; }
 
 /* Each station's motion plays once as it becomes active, then rests (never under reduced motion) */
 @media (prefers-reduced-motion: no-preference) {
