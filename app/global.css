@@ -831,16 +831,20 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   align-items: flex-start;
   gap: var(--gap-block) var(--footer-row-gap);
 }
+/* Always three lines, broken in the copy: each line is its own block and never wraps.
+   The box is exactly as wide as the longest line, and never wider than its column */
 .site-footer__statement {
-  max-width: 12em; /* three lines, broken as designed */
+  width: max-content;
+  min-width: 0;
+  max-width: 100%;
   margin: 0;
   font-family: var(--font-sans);
   font-size: var(--text-heading); /* 20 → 24: one step under the page's section H2 (heading-lg), so the footer never outranks content */
   line-height: var(--text-body--line-height); /* wraps to three lines: reading line height */
   font-weight: var(--font-weight-regular); /* a statement, not a heading */
   color: var(--color-foreground-inverse);
-  text-wrap: balance;
 }
+.site-footer__statement-line { display: block; white-space: nowrap; }
 
 .site-footer__links { display: flex; gap: var(--footer-row-gap); }
 .site-footer__col { display: flex; flex-direction: column; gap: var(--spacing-12); }
@@ -932,7 +936,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 /* Columns move under the statement once both no longer fit side by side */
 @media (max-width: 1100px) {
   .site-footer__top { flex-direction: column; }
-  .site-footer__statement { max-width: 18em; }
 }
 /* Phones: two link columns, smaller brand row */
 @media (max-width: 600px) {
