@@ -531,14 +531,14 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   .latest-band__panel p { translate: none; } /* the fade stays: change without movement */
 }
 
-/* Tablet: slides take the full row, award and stages share the next; phones stack all three */
+/* Tablet: slides take the full row, award and stages share the next; phones stack all three, award text first */
 @media (max-width: 1100px) {
   .latest-band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .latest-band__slider { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 16 / 9; }
 }
 @media (max-width: 600px) {
   .latest-band { grid-template-columns: minmax(0, 1fr); }
-  .latest-band__slider { aspect-ratio: 4 / 3; }
+  .latest-band__slider { grid-row: auto; aspect-ratio: 4 / 3; } /* back to source order: award, slides, stages */
 }
 @media (prefers-reduced-motion: reduce) {
   .latest-band__peek:active { scale: none; }
@@ -1510,8 +1510,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 }
 .articles-card__media > img { width: 100%; height: 100%; object-fit: cover; }
 .articles-card__media .agency-avatar { position: absolute; left: var(--spacing-16); bottom: var(--spacing-16); }
-/* Share sits over the photo's top-right corner (16px into the photo), above the card-wide link (z-index 2) */
-.articles-card .articles-card__share { position: absolute; top: var(--spacing-24); right: var(--spacing-24); z-index: 3; }
 .articles-card__body { display: flex; flex-direction: column; gap: var(--gap-group); padding-inline: var(--spacing-8); }
 /* Verdict · date · read time; the date reads at 14 */
 .articles-card__meta {

@@ -1,12 +1,10 @@
 import Link from 'next/link';
 import { Verdict } from '@/components/ui';
-import ShareButton from '@/components/ShareButton';
 import { articleStatus } from '@/data/content';
-import { withBase } from '@/lib/basePath';
 import { agencyInitials, articleHref, formatDate } from '@/lib/articles';
 
 // Fact-check card used on Artikel and on Utama › Semakan fakta terkini: photo with the agency mark,
-// share button, verdict + date, title.
+// verdict + date, title.
 
 function AgencyAvatar({ agency }) {
   return (
@@ -32,7 +30,6 @@ export default function ArticleCard({ article, headingLevel = 3 }) {
         <img src={article.image} alt={article.alt} loading="lazy" />
         <AgencyAvatar agency={article.agency} />
       </div>
-      <ShareButton compact title={article.title} href={withBase(`${articleHref(article)}/`)} className="articles-card__share" />
       <div className="articles-card__body">
         <p className="articles-card__meta">
           <Verdict type={article.status} variant="tint" label={articleStatus[article.status]?.label} />
