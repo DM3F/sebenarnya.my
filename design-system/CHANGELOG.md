@@ -9,6 +9,14 @@ How versions are numbered and released: [`docs/contributing.md`](../docs/contrib
 semibold headings, firm corners on the shadcn/ui scale and one maroon accent. No API changes
 except where marked.
 
+- **Ink is a warm near-black, not pure black.** The primitive `--color-black` (`#000000`) is
+  replaced by `--color-ink` (`#1c1917`, 17.1:1 on eggshell). `--color-foreground`,
+  `--color-primary` (and so the focus ring) and `--color-surface-media` read it.
+  **Breaking:** `--color-black` is gone; use the roles.
+- **Paper is a warm near-white, not pure white.** `--color-white` (`#ffffff`) is replaced by
+  `--color-paper` (`#fffdfb`): cards, text on ink and the inverse text tiers read it. Shadows
+  and scrims are ink at an alpha (`rgb(28 25 23 / …)`) instead of pure black.
+  **Breaking:** `--color-white` is gone; use the roles.
 - **Font: Inter replaces Manrope.** `--font-sans` reads `--font-inter` and falls back to the
   family name `Inter`. **Action:** in Next.js load it with `next/font/google`
   (`variable: '--font-inter'`); in the extension install `@fontsource/inter` (400, 500, 600)

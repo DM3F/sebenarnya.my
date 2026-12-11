@@ -22,7 +22,7 @@ export default function ArticleDetail({ article }) {
         </Link>
 
         <div className="post-tags">
-          <Verdict type={article.status} tone="single" />
+          <Verdict type={article.status} variant="tint" />
         </div>
 
         <h1 className="post-title">{article.title}</h1>

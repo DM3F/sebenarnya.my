@@ -161,15 +161,15 @@ export const footerColumns = [
     links: [
       { label: 'Artikel', href: '/article/' },
       { label: 'AIFA', href: '/aifa/' },
-      { label: 'Salur kepada kami', href: '/submit-claim/' },
+      { label: 'Salur Kepada Kami', href: '/submit-claim/' },
     ],
   },
   {
     title: 'Tentang kami',
     links: [
-      { label: 'Tentang kami', href: '/about-us/' },
-      { label: 'Berita dan galeri', href: '/about-us/#berita-galeri' },
-      { label: 'Muat turun logo', href: '/about-us/#logo' },
+      { label: 'Tentang Kami', href: '/about-us/' },
+      { label: 'Berita dan Galeri', href: '/about-us/#berita-galeri' },
+      { label: 'Logo', href: '/about-us/#logo' },
     ],
   },
 ];
