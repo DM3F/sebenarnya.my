@@ -26,6 +26,8 @@ except where marked.
 - **Red accent** (new tokens): one maroon `--color-red-deep` `#8A1813`, darker than the Palsu
   verdict red, read through `--color-accent-red` by `--color-indicator`, `--color-eyebrow` and
   `--color-assistant` (9.2:1 on eggshell); `--indicator-width` (2px).
+  - `DropdownMenu`: new optional `href` makes the trigger a link to the section's own page; the
+    menu then opens on mouse hover or keyboard focus. `current` also takes `'page'`.
   - `NavLink` / `DropdownMenu`: no fill in any state; a 2px maroon line under the label on hover
     and on the current page (medium weight).
   - `Tabs mode="tabs"`: a line of tabs on a hairline; the line shows on hover and stays under the

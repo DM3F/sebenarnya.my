@@ -27,14 +27,14 @@ const agency = {
 };
 
 /* Header navigation.
-   An item with `children` renders as a dropdown (the parent has no page of its own). */
+   An item with `children` renders as a dropdown; its own `href` is the section's page. */
 export const navLinks = [
   { label: 'Utama', href: '/' },
   { label: 'Artikel', href: '/article/' },
   {
     label: 'Tentang Kami',
+    href: '/about-us/',
     children: [
-      { label: 'Tentang kami', href: '/about-us/' },
       { label: 'Berita dan Galeri', href: '/about-us/#berita-galeri' },
       { label: 'Logo', href: '/about-us/#logo' }, // Logo section on Tentang Kami (no page of its own)
     ],
@@ -43,6 +43,10 @@ export const navLinks = [
 
 /* The header's single filled action (also listed in the compact menu on phones) */
 export const claimLink = { label: 'Salur Kepada Kami', href: '/submit-claim/' };
+
+/* Two lines above the claim button in the phone / tablet menu */
+export const menuClaimLead = 'Terima mesej yang meragukan? Salurkan kepada kami untuk disemak.';
+export const menuSocialTitle = 'Media sosial kami';
 
 /* Stories carousel (latest social media posts) */
 // Five cards, one per platform (components/Stories.js, elastic gallery).

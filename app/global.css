@@ -219,69 +219,126 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   .menu-toggle .bar { transition: none; }
 }
 
-/* Compact menu panel — only below 1100px */
-.menu-panel { display: none; padding: var(--space-inline); border-radius: var(--radius-menu); }
+/* Compact menu — below 1100px it fills the screen under the header (Figma mobile nav):
+   links, then the claim prompt and button, then the social links, on the muted band */
+.menu-panel { display: none; }
 
 @media (max-width: 1100px) {
   .nav-desktop { display: none; }
   .menu-toggle { display: inline-block; }
 
   .menu-panel {
-    position: absolute;
-    top: calc(100% + var(--spacing-8));
-    right: var(--spacing-16);
-    min-width: var(--size-menu-lg);
-    padding: var(--space-inline);
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-menu);
-    background-color: var(--color-background);
-    box-shadow: var(--shadow-float);
+    position: fixed;
+    inset: var(--header-height, 0px) 0 0; /* ds-allow: fallback before Header.js publishes the height */
+    flex-direction: column;
+    gap: var(--gap-block);
+    padding: var(--spacing-24) var(--space-page-x) var(--spacing-40);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-top: var(--border-width) solid var(--color-border);
+    background-color: var(--color-muted);
   }
+  .menu-panel.open { display: flex; }
 
-  .menu-panel.open { display: block; }
   .menu-panel ul { flex-direction: column; align-items: stretch; gap: var(--spacing-2); }
-  .menu-panel .ui-navlink { width: 100%; padding: 0 var(--space-field-x); }
-  /* Group heading reads as a sibling of Utama / Artikel (same size, weight, colour);
-     its links are the subordinate level: one step smaller and indented. */
-  .menu-panel .menu-group-label {
-    display: block;
-    padding: var(--spacing-10) var(--space-field-x);
-    font-family: var(--font-sans);
-    font-size: var(--text-label);
-    line-height: var(--text-label--line-height);
-    font-weight: var(--font-weight-regular);
+  .menu-panel .ui-navlink { width: 100%; padding: 0; justify-content: flex-start; }
+
+  /* Group: the label links to its page, the chevron at the end shows its sub-links */
+  .menu-group-row { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-8); }
+  .menu-group-row .ui-navlink { width: auto; }
+  .menu-group-toggle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--size-control);
+    height: var(--size-control);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
     color: var(--color-foreground);
+    cursor: pointer;
   }
-  .menu-panel .menu-group .ui-navlink {
+  .menu-group-toggle .ui-icon { transition: transform var(--duration-fast) var(--ease-out); }
+  .menu-group-toggle[aria-expanded='true'] .ui-icon { transform: rotate(180deg); }
+  .menu-group-toggle:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+  @media (hover: hover) and (pointer: fine) {
+    .menu-group-toggle:hover { background: var(--color-background); }
+  }
+  .menu-group ul[hidden] { display: none; }
+  .menu-panel .menu-group ul .ui-navlink {
     min-height: var(--size-control-sm);
-    padding: 0 var(--space-field-x) 0 var(--spacing-32);
-    font-size: var(--text-label-sm);
-    line-height: var(--text-label-sm--line-height);
+    padding-left: var(--spacing-24);
     color: var(--color-muted-foreground);
   }
-  .menu-panel .menu-group .ui-navlink[aria-current='page'] { color: var(--color-foreground); }
+  .menu-panel .menu-group ul .ui-navlink[aria-current='page'] { color: var(--color-foreground); }
+
   /* A vertical list: the hover / current-page line stands on the left and grows downwards */
   .menu-panel .ui-navlink::after {
-    inset: var(--spacing-8) auto var(--spacing-8) 0;
+    inset: var(--spacing-8) auto var(--spacing-8) calc(var(--spacing-12) * -1);
     width: var(--indicator-width);
     height: auto;
     transform: scaleY(0);
   }
-  .menu-panel .ui-navlink[aria-current='page']::after,
-  .menu-panel .ui-dropdown__trigger[data-current]::after,
-  .menu-panel .ui-dropdown__trigger[aria-expanded='true']::after { transform: none; }
+  .menu-panel .ui-navlink[aria-current='page']::after { transform: none; }
   @media (hover: hover) and (pointer: fine) {
     .menu-panel .ui-navlink:hover::after { transform: none; }
   }
-  .menu-panel .menu-claim { display: none; }
+
+  /* Claim prompt: two short lines, then the filled button; pushed below the links */
+  .menu-claim {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap-group);
+    margin-top: auto;
+    padding-top: var(--spacing-24);
+  }
+  .menu-claim p {
+    max-width: 32ch;
+    margin: 0;
+    font-size: var(--text-body-sm);
+    line-height: var(--text-body-sm--line-height);
+    color: var(--color-muted-foreground);
+  }
+
+  /* Social links: a hairline above, a small title, then the platforms as plain links */
+  .menu-social {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-group);
+    padding-top: var(--spacing-24);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+  .menu-social__title {
+    margin: 0;
+    font-size: var(--text-body-sm);
+    line-height: var(--text-body-sm--line-height);
+    color: var(--color-muted-foreground);
+  }
+  .menu-social ul { gap: var(--spacing-8); }
+  .menu-social a {
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    color: var(--color-foreground);
+    text-decoration: none;
+  }
+  .menu-social a:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+  @media (hover: hover) and (pointer: fine) {
+    .menu-social a:hover { text-decoration: underline; text-underline-offset: var(--spacing-4); }
+  }
 }
+
+/* The full-screen menu would sit under the floating Tanya AIFA button: hide it while the menu is open */
+:root[data-menu-open] .aifa-toggle { display: none; }
 
 @media (max-width: 600px) {
   .header .header-claim { display: none; }
   .header-inner { gap: var(--spacing-12); }
   .brand { flex: 0 1 auto; min-width: 0; }
   .header-actions { gap: var(--spacing-4); }
-  .menu-panel .menu-claim { display: block; }
 }
 
 /* Hero — centered headline, lede and search */
@@ -1478,7 +1535,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   --card-max: 462px; /* ds-allow: card width from the design */
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gap-cards);
+  gap: var(--spacing-32) var(--gap-cards); /* ds-allow: 32 between rows of article cards, per design */
   max-width: calc(3 * var(--card-max) + 2 * var(--gap-cards));
   margin: 0;
   padding: 0;
@@ -1500,12 +1557,12 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   background: var(--color-card);
 }
 /* Photo: full card width, a fixed 280 high inside the card's 8px padding; the agency mark stays inside it.
-   Its corner is the card's minus the padding and the edge, so the two curves run parallel */
+   12px corners (design) */
 .articles-card__media {
   position: relative;
   height: 280px; /* ds-allow: card photo height from the design */
   overflow: hidden;
-  border-radius: calc(var(--card-radius) - var(--spacing-8) - var(--border-width));
+  border-radius: var(--radius-card);
   background: var(--color-muted-strong);
 }
 .articles-card__media > img { width: 100%; height: 100%; object-fit: cover; }

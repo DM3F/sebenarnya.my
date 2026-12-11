@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Logo from './Logo';
-import { Button, DropdownMenu, LanguageMenu, NavLink } from '@/components/ui';
-import { claimLink, navLinks } from '@/data/content';
+import { ChevronDown } from 'lucide-react';
+import { Button, DropdownMenu, Icon, LanguageMenu, NavLink } from '@/components/ui';
+import { claimLink, menuClaimLead, menuSocialTitle, navLinks, socialLinks } from '@/data/content';
 import { withBase } from '@/lib/basePath';
 
 const languages = [
@@ -31,6 +32,21 @@ export default function Header() {
 
   // Close the compact menu after navigating
   useEffect(() => setOpen(false), [pathname]);
+
+  // The compact menu fills the screen: keep the page behind it from scrolling
+  useEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    root.style.overflow = 'hidden';
+    root.dataset.menuOpen = ''; // global.css hides the floating Tanya AIFA button meanwhile
+    return () => {
+      root.style.overflow = '';
+      delete root.dataset.menuOpen;
+    };
+  }, [open]);
+
+  // Sub-links of a group in the compact menu (e.g. Tentang Kami): shown while its section is current
+  const [expanded, setExpanded] = useState({});
 
   // Publish the sticky header's height so anchor jumps (scroll-padding-top in global.css) clear it
   const headerRef = useRef(null);
@@ -70,7 +86,8 @@ export default function Header() {
                 {link.children ? (
                   <DropdownMenu
                     label={link.label}
-                    current={link.children.some((c) => isCurrent(pathname, c.href))}
+                    href={withBase(link.href)}
+                    current={isCurrent(pathname, link.href) ? 'page' : false}
                     items={link.children.map((c) => ({
                       label: c.label,
                       href: withBase(c.href),
@@ -109,7 +126,8 @@ export default function Header() {
           </button>
         </div>
 
-        {/* Compact menu (<=1100px): dropdown children are listed flat under their group */}
+        {/* Compact menu (<=1100px): fills the screen under the header. A group's label links to its
+            page; the chevron beside it shows or hides its sub-links. */}
         {/* Any link in the compact menu closes it: the claim link opens the form without navigating,
             and same-page links (#logo) don't change the path */}
         <nav
@@ -118,33 +136,68 @@ export default function Header() {
           aria-label="Utama"
           onClick={(e) => e.target.closest('a') && setOpen(false)}
         >
-          <ul>
-            {navLinks.map((link) =>
-              link.children ? (
-                <li key={link.label} className="menu-group">
-                  <span className="menu-group-label">{link.label}</span>
-                  <ul>
+          <ul className="menu-links">
+            {navLinks.map((link) => {
+              const here = isCurrent(pathname, link.href);
+              if (!link.children) {
+                return (
+                  <li key={link.href}>
+                    <NavLink href={withBase(link.href)} current={here}>
+                      {link.label}
+                    </NavLink>
+                  </li>
+                );
+              }
+              const shown = expanded[link.label] ?? here;
+              const subId = `menu-sub-${link.label.toLowerCase().replace(/\s+/g, '-')}`;
+              return (
+                <li key={link.href} className="menu-group">
+                  <div className="menu-group-row">
+                    <NavLink href={withBase(link.href)} current={here && trim(pathname) === trim(link.href)}>
+                      {link.label}
+                    </NavLink>
+                    <button
+                      type="button"
+                      className="menu-group-toggle"
+                      aria-label={`Pautan ${link.label}`}
+                      aria-expanded={shown}
+                      aria-controls={subId}
+                      onClick={() => setExpanded((x) => ({ ...x, [link.label]: !shown }))}
+                    >
+                      <Icon icon={ChevronDown} />
+                    </button>
+                  </div>
+                  <ul id={subId} hidden={!shown}>
                     {link.children.map((c) => (
                       <li key={c.href}>
-                        <NavLink href={withBase(c.href)} current={isCurrent(pathname, c.href)}>
-                          {c.label}
-                        </NavLink>
+                        <NavLink href={withBase(c.href)}>{c.label}</NavLink>
                       </li>
                     ))}
                   </ul>
                 </li>
-              ) : (
-                <li key={link.href}>
-                  <NavLink href={withBase(link.href)} current={isCurrent(pathname, link.href)}>
-                    {link.label}
-                  </NavLink>
-                </li>
-              ),
-            )}
-            <li className="menu-claim">
-              <NavLink href={withBase(claimLink.href)}>{claimLink.label}</NavLink>
-            </li>
+              );
+            })}
           </ul>
+
+          <div className="menu-claim">
+            <p>{menuClaimLead}</p>
+            <Button href={withBase(claimLink.href)} variant="filled">
+              {claimLink.label}
+            </Button>
+          </div>
+
+          <div className="menu-social">
+            <p className="menu-social__title">{menuSocialTitle}</p>
+            <ul>
+              {socialLinks.map((s) => (
+                <li key={s.id}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </nav>
       </div>
     </header>

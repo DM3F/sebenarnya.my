@@ -10,9 +10,11 @@ import Icon from './Icon';
  * trigger as the active section. With a mouse it opens on hover and closes a beat after the
  * pointer leaves (so the gap down to the menu can be crossed); click, Enter and Space open it
  * too. Closes on Escape, outside click and blur.
+ * With `href` the trigger is itself a link to the section's page: a click goes there, and the
+ * menu opens on mouse hover or when the link gets keyboard focus (Tab then walks into it).
  * Renders plain <a> links (no framework dependency).
  */
-export default function DropdownMenu({ label, items, current = false, align = 'start', className = '' }) {
+export default function DropdownMenu({ label, items, href, current = false, align = 'start', className = '' }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
   const triggerRef = useRef(null);
@@ -58,18 +60,34 @@ export default function DropdownMenu({ label, items, current = false, align = 's
       onPointerEnter={enter}
       onPointerLeave={leave}
     >
-      <button
-        ref={triggerRef}
-        type="button"
-        className="ui-navlink ui-dropdown__trigger"
-        aria-expanded={open}
-        aria-controls={menuId}
-        data-current={current ? '' : undefined}
-        onClick={() => setOpen((o) => (hovering.current ? true : !o))}
-      >
-        {label}
-        <Icon icon={ChevronDown} className="ui-dropdown__chevron" />
-      </button>
+      {href ? (
+        <a
+          ref={triggerRef}
+          href={href}
+          className="ui-navlink ui-dropdown__trigger"
+          aria-expanded={open}
+          aria-controls={menuId}
+          aria-current={current === 'page' ? 'page' : undefined}
+          data-current={current ? '' : undefined}
+          onFocus={(e) => e.currentTarget.matches(':focus-visible') && setOpen(true)}
+        >
+          {label}
+          <Icon icon={ChevronDown} className="ui-dropdown__chevron" />
+        </a>
+      ) : (
+        <button
+          ref={triggerRef}
+          type="button"
+          className="ui-navlink ui-dropdown__trigger"
+          aria-expanded={open}
+          aria-controls={menuId}
+          data-current={current ? '' : undefined}
+          onClick={() => setOpen((o) => (hovering.current ? true : !o))}
+        >
+          {label}
+          <Icon icon={ChevronDown} className="ui-dropdown__chevron" />
+        </button>
+      )}
       <ul id={menuId} className="ui-menu ui-dropdown__menu" hidden={!open}>
         {items.map((item) => (
           <li key={item.href}>
