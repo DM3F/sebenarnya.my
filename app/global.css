@@ -1310,19 +1310,19 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 /* Left to right: the doubled list starts shifted by one set and slides back to 0 */
 @keyframes partners-scroll { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 
-/* Logo card: white, 229 × 96 with a hairline edge, logo centred at 56 high so crests read at a glance.
-   The right margin (not gap) keeps both halves equal */
+/* Logo card: white, 229 × 82, logo centred at 40 high. The right margin (not gap) keeps both halves equal */
 .partners-logo {
   display: grid;
   place-items: center;
   box-sizing: border-box;
   width: 229px;  /* ds-allow: logo card size from the design */
-  height: 96px;  /* ds-allow: logo card size, 56 artwork + 20 each side */
+  height: 82px;  /* ds-allow: logo card size from the design */
   margin-right: var(--spacing-12);
   padding: var(--spacing-20) var(--spacing-12);
-  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-field);
   background: var(--color-card);
+  /* Barely-there lift: only enough to separate the white card from the page background */
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--color-foreground) 4%, transparent);
 }
 
 .partners-logo img {
@@ -1330,7 +1330,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: var(--spacing-56); /* logo artwork height */
+  max-height: 40px; /* ds-allow: logo artwork height from the design */
 }
 
 @media (max-width: 900px) {
@@ -1349,8 +1349,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 @media (max-width: 600px) {
   .partners-inner { flex-direction: column; align-items: stretch; gap: var(--gap-group); }
   .partners-intro { width: auto; padding-right: 0; border-right: 0; }
-  .partners-logo { width: 180px; height: 80px; } /* ds-allow: smaller logo card on phones */
-  .partners-logo img { max-height: var(--spacing-40); }
+  .partners-logo { width: 180px; height: 72px; } /* ds-allow: smaller logo card on phones */
 }
 @media (prefers-reduced-motion: reduce) {
   .partners-track { animation: none; }
@@ -1484,42 +1483,43 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   list-style: none;
 }
 .articles-grid > li { display: flex; min-width: 0; }
-/* Card: taupe, a hairline edge, 12px corners; the photo sits flush at the top */
+/* Card: white, a hairline edge, 16px corners; the photo sits inset 8px with its own 8px corners */
 .articles-card {
-  --card-radius: var(--radius-card);
+  --card-radius: var(--radius-card-lg);
   position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
   gap: var(--gap-group);
   min-width: 0;
-  padding-bottom: calc(var(--spacing-20) + var(--spacing-8));
-  border: var(--border-width) solid var(--color-muted-strong);
+  padding: var(--spacing-8) var(--spacing-8) var(--spacing-32);
+  border: var(--border-width) solid var(--color-chart-grid);
   border-radius: var(--card-radius);
   background: var(--color-card);
 }
-/* Photo: 462 × 260, its top corners follow the card's (radius minus the 1px edge); the agency mark stays inside it */
+/* Photo: full card width, a fixed 280 high inside the card's 8px padding; the agency mark stays inside it.
+   Its corner is the card's minus the padding and the edge, so the two curves run parallel */
 .articles-card__media {
   position: relative;
-  aspect-ratio: 462 / 260;
+  height: 280px; /* ds-allow: card photo height from the design */
   overflow: hidden;
-  border-radius: calc(var(--card-radius) - var(--border-width)) calc(var(--card-radius) - var(--border-width)) 0 0;
+  border-radius: calc(var(--card-radius) - var(--spacing-8) - var(--border-width));
   background: var(--color-muted-strong);
 }
 .articles-card__media > img { width: 100%; height: 100%; object-fit: cover; }
 .articles-card__media .agency-avatar { position: absolute; left: var(--spacing-16); bottom: var(--spacing-16); }
-/* Share sits over the photo's top-right corner, above the card-wide link (z-index 2) */
-.articles-card .articles-card__share { position: absolute; top: var(--spacing-16); right: var(--spacing-16); z-index: 3; }
-.articles-card__body { display: flex; flex-direction: column; gap: var(--gap-group); padding-inline: var(--spacing-20); }
-/* Verdict · date · read time */
+/* Share sits over the photo's top-right corner (16px into the photo), above the card-wide link (z-index 2) */
+.articles-card .articles-card__share { position: absolute; top: var(--spacing-24); right: var(--spacing-24); z-index: 3; }
+.articles-card__body { display: flex; flex-direction: column; gap: var(--gap-group); padding-inline: var(--spacing-8); }
+/* Verdict · date · read time; the date reads at 14 */
 .articles-card__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-inline-tight);
   margin: 0;
-  font-size: var(--text-caption);
-  line-height: var(--text-caption--line-height);
+  font-size: var(--text-body-sm);
+  line-height: var(--text-body-sm--line-height);
   color: var(--color-muted-foreground);
   font-variant-numeric: tabular-nums;
 }
@@ -3130,6 +3130,8 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   line-height: var(--text-title--line-height);
   font-weight: var(--text-title--font-weight);
 }
+/* Article card titles wrap to two or three lines, so they read at body leading (1.5), per the card design */
+.articles-card__title { line-height: var(--text-body--line-height); }
 .about-news-intro,
 .latest-checks__lead,
 .logo-kit-intro,

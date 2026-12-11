@@ -31,7 +31,7 @@ export default function Collaborators() {
               const copy = i >= partners.length; // second set is only there for the loop
               return (
                 <li key={i} className="partners-logo" aria-hidden={copy || undefined}>
-                  <img src={p.logo} alt={copy ? '' : p.name} title={p.name} height="56" />
+                  <img src={p.logo} alt={copy ? '' : p.name} title={p.name} height="40" />
                 </li>
               );
             })}

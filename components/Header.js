@@ -90,12 +90,7 @@ export default function Header() {
         <div className="header-actions">
           {/* Language selector: visual only for now, no translation wired up */}
           <LanguageMenu label="Bahasa" items={languages} value={lang} onChange={setLang} />
-          {/* Home's hero already has the one filled action ("Semak"), so the claim button steps back to outline there */}
-          <Button
-            href={withBase(claimLink.href)}
-            variant={trim(pathname) === '/' ? 'outline' : 'filled'}
-            className="header-claim"
-          >
+          <Button href={withBase(claimLink.href)} variant="filled" className="header-claim">
             {claimLink.label}
           </Button>
           <button
