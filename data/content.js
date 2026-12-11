@@ -45,7 +45,7 @@ export const navLinks = [
 export const claimLink = { label: 'Salur Kepada Kami', href: '/submit-claim/' };
 
 /* Two lines above the claim button in the phone / tablet menu */
-export const menuClaimLead = 'Terima mesej yang meragukan? Salurkan kepada kami untuk disemak.';
+export const menuClaimLead = ['Terima mesej yang meragukan?', 'Salurkan kepada kami untuk disemak'];
 export const menuSocialTitle = 'Media sosial kami';
 
 /* Stories carousel (latest social media posts) */

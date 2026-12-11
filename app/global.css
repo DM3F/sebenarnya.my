@@ -330,12 +330,12 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
     margin-top: auto;
   }
   .menu-claim p {
-    max-width: 32ch;
     margin: 0;
     font-size: var(--text-body-sm);
     line-height: var(--text-body-sm--line-height);
     color: var(--color-muted-foreground);
   }
+  .menu-claim p span { display: block; } /* one line each */
 
   /* Social links: a hairline above, a small title, then the platforms as plain links */
   .menu-social {

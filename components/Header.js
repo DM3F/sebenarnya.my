@@ -196,7 +196,11 @@ export default function Header() {
           </ul>
 
           <div className="menu-claim">
-            <p>{menuClaimLead}</p>
+            <p>
+              {menuClaimLead.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </p>
             <Button href={withBase(claimLink.href)} variant="filled">
               {claimLink.label}
             </Button>
