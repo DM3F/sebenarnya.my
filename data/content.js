@@ -146,6 +146,13 @@ export const socialLinks = [
 /* Footer (components/Footer.js): statement, then these columns; the Sosial column comes from `socialLinks` */
 // The no-break space keeps "dan" with the last line, as designed
 // Three lines, broken here on purpose; the footer keeps these breaks on every screen
+/* Call to action at the top of the footer (Figma 199-8549): headline, a two-line lead, two buttons */
+export const footerCta = {
+  title: 'Tidak pasti? Semak dahulu, baru kongsi.',
+  lead: ['Salurkan mesej meragukan kepada kami', 'atau semak artikel terkini.'],
+  secondary: { label: 'Semak Artikel', href: '/article/' },
+};
+
 export const footerStatement = ['Rujukan utama anda', 'untuk semakan fakta', 'dan maklumat yang sahih'];
 
 // Legal links on the copyright line. `href: null` = page not ready: shown as text marked "akan datang"
