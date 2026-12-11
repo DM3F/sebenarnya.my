@@ -259,6 +259,7 @@ export const award = {
     'bagi kategori Media (Action Line C9) di Geneva, Switzerland pada Julai 2026.',
   ],
   strong: 'Champion Project di WSIS Prizes 2026',
+  more: 'Pengiktirafan ini mencerminkan komitmen berterusan MCMC dalam memperkukuh kepercayaan digital melalui penyampaian maklumat sahih, semakan fakta yang berwibawa serta kerjasama strategik dengan agensi kerajaan bagi membendung penyebaran maklumat palsu.',
 };
 
 // Hero: photo card with "Ikuti kami" + social icons on top, title and lead at the bottom.

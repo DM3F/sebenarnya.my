@@ -390,11 +390,11 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .latest-band__award {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start; /* top-aligned, level with the slider and the process card */
   align-items: flex-start;
   gap: var(--gap-text);
   min-width: 0;
-  padding: var(--pad-card-sm);
+  padding: calc(var(--spacing-20) + var(--border-width)); /* the process card's padding plus its edge, so both eyebrows start on the same line */
   border-radius: var(--radius-card);
   background: var(--color-muted);
   color: var(--color-foreground);
@@ -469,7 +469,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .latest-band__process {
   display: flex;
   flex-direction: column;
-  justify-content: center; /* centred in the band's height, like the award card */
+  justify-content: flex-start; /* top-aligned, like the award card, so both eyebrows sit on one line */
   align-items: flex-start;
   gap: var(--gap-text);
   min-width: 0;
