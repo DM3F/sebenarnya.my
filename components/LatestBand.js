@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Trophy } from 'lucide-react';
+import { Minus, Plus, Trophy } from 'lucide-react';
 import { Badge, Icon } from '@/components/ui';
 import { usePeek } from '@/components/usePeek';
 import { aboutProcess, award, socialLinks, stories } from '@/data/content';
@@ -160,7 +160,8 @@ export default function LatestBand() {
         <Badge variant="eyebrow">{aboutProcess.badge}</Badge>
         <h3 className="latest-band__title">{aboutProcess.title}</h3>
         {/* Accordion: one stage open at a time, the first open by default. The panel opens by
-            animating its grid row 0fr → 1fr (no measuring), the text fades in, the chevron turns. */}
+            animating its grid row 0fr → 1fr (no measuring), the text fades in. Icons as in Figma 189-4820:
+            plus on the open stage, minus on the others. */}
         <ol className="latest-band__steps">
           {aboutProcess.steps.map((s, i) => {
             const isOpen = openStep === i;
@@ -175,7 +176,7 @@ export default function LatestBand() {
                     onClick={() => setOpenStep(isOpen ? -1 : i)}
                   >
                     <span className="latest-band__step-title">{s.title}</span>
-                    <Icon icon={ChevronDown} className="latest-band__chevron" />
+                    <Icon icon={isOpen ? Plus : Minus} className="latest-band__step-icon" />
                   </button>
                 </h4>
                 <div className="latest-band__panel" id={`band-step-panel-${i}`} role="region" aria-labelledby={`band-step-${i}`} inert={!isOpen || undefined}>

@@ -572,7 +572,12 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 }
 .latest-band__process .latest-band__title { margin-top: var(--spacing-8); }
 .latest-band__steps { align-self: stretch; margin: var(--spacing-8) 0 0; padding: 0; list-style: none; }
-.latest-band__steps li { border-top: var(--border-width) solid var(--color-border); }
+.latest-band__steps li { border-top: var(--border-width) solid var(--color-border); transition: border-top-color var(--duration-fast) var(--ease-out); }
+/* The open stage, and a stage under the pointer, draw the line above it in the primary colour */
+.latest-band__steps li[data-open] { border-top-color: var(--color-primary); }
+@media (hover: hover) and (pointer: fine) {
+  .latest-band__steps li:has(.latest-band__step-head button:hover) { border-top-color: var(--color-primary); }
+}
 .latest-band__steps li:last-child { border-bottom: var(--border-width) solid var(--color-border); }
 .latest-band__step-head { margin: 0; font: inherit; }
 .latest-band__step-head button {
@@ -592,10 +597,8 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   text-align: start;
   cursor: pointer;
 }
-.latest-band__chevron { color: var(--color-muted-foreground); transition: rotate var(--duration-base) var(--ease-out), color var(--duration-fast) var(--ease-out); }
-.latest-band__steps li[data-open] .latest-band__chevron { rotate: 180deg; color: var(--color-foreground); }
+.latest-band__step-icon { width: var(--spacing-16); height: var(--spacing-16); color: var(--color-foreground); } /* 16, as in the design */
 @media (hover: hover) and (pointer: fine) {
-  .latest-band__step-head button:hover .latest-band__chevron { color: var(--color-foreground); }
   .latest-band__step-head button:hover .latest-band__step-title { text-decoration: underline; text-decoration-thickness: var(--underline-thickness); text-underline-offset: var(--underline-offset); }
 }
 .latest-band__step-head button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-sm); }
@@ -619,7 +622,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .latest-band__steps li[data-open] .latest-band__panel p { opacity: 1; translate: none; transition-duration: var(--duration-base); transition-delay: 50ms; } /* ds-allow: text follows the row open by a beat */
 @media (prefers-reduced-motion: reduce) {
   .latest-band__panel,
-  .latest-band__chevron { transition: none; }
+  .latest-band__steps li { transition: none; }
   .latest-band__panel p { translate: none; } /* the fade stays: change without movement */
 }
 
