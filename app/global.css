@@ -1198,7 +1198,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .viewership dd { margin: 0; }
 
 /* Row 1: question | statement, two equal columns */
-.viewership-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-group) var(--gap-block); align-items: start; }
+.viewership-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); gap: var(--gap-group) var(--gap-block); align-items: start; } /* ds-allow: statement column wide enough for its ink half on one line */
 .viewership-eyebrow { grid-column: 1 / -1; justify-self: start; } /* row 1: eyebrow; row 2: title and lead share one top edge */
 .viewership-title {
   max-width: 14em; /* the question breaks into two lines */
@@ -1209,16 +1209,22 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   color: var(--color-foreground);
   text-wrap: balance;
 }
-/* The statement: ink first, then the muted half; every line on one left edge */
+/* The statement opens with an indent; ink first, then the muted half */
 .viewership-lead {
-  max-width: 640px; /* ds-allow: reading measure */
   font-size: var(--text-title);
   line-height: var(--text-body--line-height);
   font-weight: var(--font-weight-regular);
   color: var(--color-foreground);
+  text-indent: var(--spacing-32);
   text-wrap: pretty;
 }
 .viewership-lead span { color: var(--color-muted-foreground); }
+/* The ink half ends its own line; the muted half starts the next one flush left (Figma).
+   Phones let the two halves run on, so no short line is left behind. */
+.viewership-lead .viewership-lead__ink { display: block; color: var(--color-foreground); }
+@media (max-width: 900px) {
+  .viewership-lead .viewership-lead__ink { display: inline; }
+}
 
 /* Row 2: About link | hairline | since line. It belongs with the cards below, so the drop above it
    (96 on desktop) is more than twice the gap below it (40): two clear groups, statement and facts. */
@@ -1327,52 +1333,11 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .count { display: inline-block; font-variant-numeric: proportional-nums; }
 .count.is-counting { min-width: var(--count-w, auto); font-variant-numeric: tabular-nums; }
 
-/* Agency logos: label block | endless ticker of white logo cards (the section rhythm sets it off) */
+/* Agency logos: an endless ticker of white logo cards (the section rhythm sets it off) */
 .partners-inner {
   display: flex;
   align-items: center;
   gap: var(--gap-cards);
-}
-
-/* Label block: title, logo stack + one line of support, divider on the right */
-.partners-intro {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-text);
-  flex: none;
-  width: 260px; /* ds-allow: label column width, not spacing */
-  padding-right: var(--spacing-12);
-  border-right: var(--border-width) solid var(--color-border);
-}
-.partners-intro__row { display: flex; align-items: center; gap: var(--gap-inline); }
-.partners-intro__text {
-  margin: 0;
-  font-size: var(--text-body);
-  line-height: var(--text-body--line-height);
-  color: var(--color-text-secondary);
-  text-wrap: balance;
-}
-.partners-stack { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
-.partners-stack li + li { margin-left: calc(-1 * var(--spacing-12)); }
-.partners-stack img {
-  display: block;
-  box-sizing: border-box;
-  width: var(--size-avatar-sm);
-  height: var(--size-avatar-sm);
-  padding: var(--spacing-4);
-  border-radius: var(--radius-full);
-  object-fit: contain;
-  background: var(--color-card);
-  box-shadow: 0 0 0 calc(2 * var(--border-width)) var(--color-card), 0 0 0 calc(3 * var(--border-width)) var(--color-border); /* white ring separates the discs; hairline lifts them off the page */
-}
-
-.partners-label {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: var(--text-title);
-  line-height: var(--text-title--line-height);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-foreground);
 }
 
 .partners-ticker {
@@ -1439,8 +1404,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   .viewership-since { padding-inline-start: var(--spacing-12); font-size: var(--text-caption); line-height: var(--text-caption--line-height); white-space: nowrap; }
 }
 @media (max-width: 600px) {
-  .partners-inner { flex-direction: column; align-items: stretch; gap: var(--gap-group); }
-  .partners-intro { width: auto; padding-right: 0; border-right: 0; }
   .partners-logo { width: 180px; height: 72px; } /* ds-allow: smaller logo card on phones */
 }
 @media (prefers-reduced-motion: reduce) {
