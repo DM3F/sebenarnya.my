@@ -2417,7 +2417,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
     padding-top: var(--gap-group);
   }
   .process-figure__art { max-height: 42svh; }
-  .process-figure { padding: var(--spacing-12); }
+  .process-figure { padding: var(--spacing-12) var(--spacing-4); } /* phones: the drawing is width-bound, so it gets nearly the full card width */
   .process-steps { padding-left: var(--gap-group); }
   .process-step { display: none; min-height: calc(var(--spacing-120) + var(--spacing-40)); } /* one height for every stage, so the bar fills the rail and the dots never jump */
   .process-step[aria-current="step"] { display: block; }
