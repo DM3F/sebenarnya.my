@@ -10,7 +10,7 @@
 :root {
   --max-width: 1600px;
   /* Website-only colour role (not in the design-system package): hairline on the dark footer, decorative */
-  --color-footer-divider: color-mix(in srgb, var(--color-foreground-inverse) 30%, transparent);
+  --color-footer-divider: color-mix(in srgb, var(--color-foreground-inverse) 50%, transparent); /* Figma 199-8549 */
   --side: var(--space-page-x); /* legacy alias: .container and About sections */
 }
 
@@ -652,11 +652,17 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   .latest-band__peek:active { scale: none; }
 }
 
-/* Footer (components/Footer.js): dark band on the design system's dark-stage surface, white text in
-   three tiers (white 21:1 · 80% white 13.1:1 · 60% white 7.4:1 on --color-surface-media) */
+/* Footer (components/Footer.js, Figma 199-8549): a dark card inset 20px from the page edges, white text in
+   three tiers (paper · 80% · 60% on --color-surface-media). A call to action opens it; the link rows
+   sit under a hairline below. */
 .site-footer {
   --footer-row-gap: calc(var(--space-section) * .6); /* 38 → 72: the design's row and column spacing */
-  padding: var(--space-section) var(--space-page-x) calc(var(--size-control-xl) + var(--spacing-48)); /* bottom clears the floating Tanya AIFA button */
+  padding: var(--spacing-20);
+  background: var(--color-background);
+}
+.site-footer__card {
+  padding: var(--spacing-56) var(--space-page-x) calc(var(--size-control-xl) + var(--spacing-48)); /* bottom clears the floating Tanya AIFA button */
+  border-radius: var(--radius-card-lg);
   background: var(--color-surface-media);
   color: var(--color-foreground-inverse);
 }
@@ -668,8 +674,47 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   margin-inline: auto;
 }
 
-/* Row 1: statement | link columns */
+/* Call to action: centred headline, a two-line lead, two buttons */
+.site-footer__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-32); /* ds-allow: text ↔ buttons, as in the design */
+  padding: var(--spacing-40) 0 calc(var(--spacing-40) * 2); /* 40 above, 80 below */
+  text-align: center;
+}
+.site-footer__cta-text { display: flex; flex-direction: column; gap: var(--gap-text); } /* title + lead: one text group */
+.site-footer__cta-title {
+  margin: 0;
+  font-size: var(--text-heading-lg);
+  line-height: var(--text-heading-lg--line-height);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-foreground-inverse);
+  text-wrap: balance;
+}
+.site-footer__cta-lead {
+  margin: 0;
+  font-size: var(--text-title);
+  line-height: var(--text-body--line-height);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-foreground-inverse);
+}
+.site-footer__cta-lead span { display: block; }
+.site-footer__cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--spacing-10); }
+/* Outline on the dark card: no fill, a light edge, paper text */
+.ui-btn.site-footer__cta-outline {
+  --btn-bg: transparent;
+  --btn-border: var(--color-chart-grid);
+  --btn-fg: var(--color-foreground-inverse);
+  --btn-bg-hover: color-mix(in srgb, var(--color-foreground-inverse) 10%, transparent);
+  --btn-fg-hover: var(--color-foreground-inverse);
+}
+.ui-btn.site-footer__cta-outline:focus-visible { outline-color: var(--focus-ring-color-inverse); }
+
+/* Row 1, under the hairline: statement | link columns */
 .site-footer__top {
+  padding-top: var(--spacing-40);
+  border-top: var(--border-width) solid var(--color-footer-divider);
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -708,6 +753,13 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   padding: 0;
   list-style: none;
 }
+/* Sosial: two short columns of three, as in the design */
+.site-footer__col--social ul {
+  display: grid;
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
+  gap: var(--spacing-12) var(--gap-group);
+}
 .site-footer__col a,
 .site-footer__legal a {
   display: inline-block;
@@ -739,6 +791,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 /* Touch screens: each link grows to the 44px target; the 12px list gap moves into its padding */
 @media (max-width: 900px) {
   .site-footer__col ul { gap: 0; }
+  .site-footer__col--social ul { gap: 0 var(--gap-group); }
   .site-footer__col a,
   .site-footer__legal a { padding-block: var(--spacing-10); }
 }
@@ -783,6 +836,9 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 }
 /* Phones: two link columns, smaller brand row */
 @media (max-width: 600px) {
+  .site-footer { padding: var(--spacing-8); }
+  .site-footer__cta { padding: var(--spacing-16) 0 var(--spacing-56); gap: var(--gap-block); }
+  .site-footer__cta-lead { font-size: var(--text-body); }
   .site-footer__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-block) var(--gap-cards); width: 100%; }
   .site-footer__col a { white-space: normal; }
   .site-footer__brand { gap: var(--spacing-12); }
