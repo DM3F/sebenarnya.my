@@ -41,15 +41,15 @@ Almost everything is warm achromatic (±97%). Chromatic colours are locked to sp
 | Strong edge | `#878179` | Input field borders and the Tanya AIFA button edge (3:1 contrast). |
 | Muted text | `#6F6A63` smoke | Meta, dates, placeholders, icons. |
 | Strong body text | `#44403B` graphite | Long paragraphs, ledes. |
-| Ink | `#000000` | Headings, labels, primary buttons. |
+| Ink | `#1C1917` | Headings, labels, primary buttons. A warm near-black; never pure `#000`. |
 | Decoration only | `#A59F97` ash | Lines and ornaments. **Never for text.** |
 
 ### Chromatic (locked)
 
 | Role | Colour | When |
 |---|---|---|
-| Primary action | Ink `#000` | One filled button per screen (e.g. "Salur Kepada Kami", "Semak"). Actions are **never red** (one exception: the Tanya AIFA orb, below). |
-| Focus / link | Ink `#000` (on dark or photos: white) | 2px focus ring (offset 2) and the field border while focused; text links = ink + underline. **No blue or violet** on focus or links. |
+| Primary action | Ink `#1C1917` | One filled button per screen (e.g. "Salur Kepada Kami", "Semak"). Actions are **never red** (one exception: the Tanya AIFA orb, below). |
+| Focus / link | Ink `#1C1917` (on dark or photos: white) | 2px focus ring (offset 2) and the field border while focused; text links = ink + underline. **No blue or violet** on focus or links. |
 | Brand | Kebenaran red `#E8302A` | The logo and identity elements (the sphere, the atmosphere). Not for buttons or ordinary errors. |
 | Accent | maroon `#8A1813` (`--color-accent-red`) | The three places listed under *Red accent* below. Nowhere else. |
 | Verdict — Palsu | dot `#E8302A`, text `#C8211C` | Verdict labels only. |
@@ -140,7 +140,7 @@ Shape language: **firm corners on the shadcn/ui scale.** Hairlines, not shadows.
 - Numbers in charts use Montserrat's tabular figures.
 
 ### Meter (progress / score / count)
-- Track: a thin rounded bar (4–8px) in `#EBE8E4`; fill: ink `#000`.
+- Track: a thin rounded bar (4–8px) in `#EBE8E4`; fill: ink `#1C1917`.
 - For a status (e.g. a check in progress) the fill may use a verdict colour — only when it carries meaning.
 - The value beside the meter: a number + a small unit; no doubled percentages.
 - Autoplay meters (e.g. carousel dots) fill linearly and stop when paused.
