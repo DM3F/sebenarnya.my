@@ -442,7 +442,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   .hero-inner { padding-top: var(--spacing-48); }
 }
 
-/* Semakan fakta terkini — components/Latest.js + FlipCard.js */
+/* Semakan fakta terkini — components/Latest.js (under an article) and LatestGrid.js (Utama) */
 .latest-checks {
   --latest-side: var(--space-page-x); /* title and controls inset; the card row bleeds past it */
   display: flex;
@@ -461,6 +461,8 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .latest-checks__head { display: flex; flex-direction: column; align-items: center; gap: var(--gap-text); max-width: var(--measure-head); margin-inline: auto; text-align: center; }
 .latest-checks__title { text-wrap: balance; }
 .latest-checks__lead { margin: 0; color: var(--color-text-secondary); text-wrap: pretty; }
+/* Under an article: the same card grid as Artikel, centred under the head */
+.latest-related .articles-grid { width: 100%; margin-inline: auto; }
 
 /* Utama (components/LatestGrid.js, Figma 113-1180): six checks in the Artikel page's grid, the band,
    six more, straight under the carousel (no visible head). Grids and band share one width
@@ -632,269 +634,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 }
 @media (prefers-reduced-motion: reduce) {
   .latest-band__peek:active { scale: none; }
-}
-
-/* Two gliding rows, opposite directions (Figma: 40px between rows at desktop) */
-.latest-checks__carousel {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-block);
-}
-
-/* Endless glide (components/Latest.js): cards move by transform on a ring, so the
-   track clips instead of scrolling. Full-bleed like the hero carousel: it runs to the
-   viewport edges; the first card starts in line with the title. Vertical padding
-   leaves room for focus rings and the flip. */
-.latest-checks__track {
-  margin: calc(-1 * var(--spacing-8)) calc(-1 * var(--latest-side));
-  padding: var(--spacing-8) var(--latest-side);
-  overflow: hidden;
-  touch-action: pan-y;
-}
-.latest-checks__rail { display: flex; gap: var(--gap-cards); }
-.latest-checks__rail > .fc { flex: 0 0 340px; will-change: transform; }
-
-/* Progress bars centred under the rows (shared bar style, see "Slide bars" below);
-   the current bar fills as its card glides off the first row. */
-.latest-checks__controls { display: flex; justify-content: center; }
-
-/* "Lihat lagi": outline pill with a foreground edge */
-
-@media (max-width: 600px) {
-  .latest-checks__rail > .fc { flex-basis: min(300px, 82vw); }
-}
-
-/* ── Flip mechanics (unchanged behaviour): both faces share one grid cell ── */
-.flip-card {
-  display: grid;
-  perspective: 1200px;
-  cursor: pointer;
-}
-
-/* Close: faster, ease-in-out (the card is handing over to another one).
-   Open: a little longer with a strong ease-out, so it answers the pointer straight away
-   and settles softly. With a mouse, the open card also lifts 4px. */
-.flip-inner {
-  position: relative;
-  display: grid;
-  transform-style: preserve-3d;
-  will-change: transform;
-  transition: transform var(--duration-slow) var(--ease-in-out-flip);
-}
-
-.flip-card.flipped .flip-inner {
-  transform: rotateY(180deg);
-  transition-duration: var(--duration-slower);
-  transition-timing-function: var(--ease-out-flip);
-}
-
-.flip-card { --ease-out-flip: var(--ease-out); --ease-in-out-flip: cubic-bezier(.65, 0, .35, 1); }
-@media (hover: hover) and (pointer: fine) {
-  .flip-card { transition: transform var(--duration-slow) var(--ease-out-flip); }
-  .flip-card.flipped { transform: translateY(-4px); }
-}
-
-.flip-face {
-  position: relative;
-  grid-area: 1 / 1;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: var(--radius-card);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  /* backface-visibility alone is not enough on iOS Safari: children with their own layer (the
-     absolute + z-index verdict/title block, the agency avatar, the flip button) ignore it and show
-     through the other face, mirrored. So the face turned away is also hidden outright, switched
-     when the card is edge-on (90°), so there is nothing to cut: closing uses a symmetric curve, so
-     90° is at half its duration; opening uses the strong ease-out, which passes 90° at 13% of its
-     duration (solved from the curve: 79ms of 600). */
-  transition: visibility 0s linear calc(var(--duration-slow) / 2);
-}
-.flip-card.flipped .flip-face { transition-delay: calc(var(--duration-slower) * .13); }
-.flip-card:not(.flipped) .fc-back,
-.flip-card.flipped .fc-front { visibility: hidden; }
-
-/* Invisible button over the whole front, for keyboard users */
-.flip-toggle {
-  position: absolute;
-  z-index: 3;
-  inset: 0;
-  padding: 0;
-  border: 0;
-  border-radius: inherit;
-  background: none;
-  cursor: pointer;
-}
-.flip-toggle:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
-
-@media (prefers-reduced-motion: reduce) {
-  .flip-inner, .flip-card.flipped .flip-inner, .flip-card, .flip-face, .flip-card.flipped .flip-face { transition: none; }
-  .flip-card.flipped { transform: none; }
-}
-
-/* ── FactCheckCard: 340 × 480 ── */
-.fc { --dot: var(--color-verdict-makluman-dot); --verdict: var(--color-verdict-makluman); }
-.fc--palsu    { --dot: var(--color-verdict-palsu-dot);    --verdict: var(--color-verdict-palsu); }
-.fc--makluman { --dot: var(--color-verdict-makluman-dot); --verdict: var(--color-verdict-makluman); }
-.fc--penjelasan { --dot: var(--color-verdict-penjelasan-dot);    --verdict: var(--color-verdict-penjelasan); }
-.fc--waspada  { --dot: var(--color-verdict-waspada-dot);  --verdict: var(--color-verdict-waspada); }
-
-.fc, .fc *, .fc *::before, .fc *::after { box-sizing: border-box; }
-/* Both faces are exactly 480 tall, so the card never changes height when it flips */
-.fc .flip-face { height: 480px; }
-
-/* Front */
-.fc-front { background: var(--color-surface-media); color: var(--color-foreground-inverse); }
-.fc-photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--duration-slower) var(--ease-out);
-}
-/* Scrims: a strong one at the bottom under the verdict + title (white text stays
-   readable on any photo, 1.4.3), a light one at the top behind the agency logo */
-.fc-front::before,
-.fc-front::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; }
-.fc-front::before { top: 0; height: 120px; background: var(--gradient-scrim-top); }
-.fc-front::after { bottom: 0; height: 300px; background: var(--gradient-scrim-bottom); }
-
-/* Verdict pill + title sit at the bottom of the card */
-.fc-front-body {
-  position: absolute;
-  z-index: 1;
-  bottom: var(--pad-card-sm);
-  left: var(--pad-card-sm);
-  right: var(--pad-card-sm);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--gap-text);
-}
-
-.fc-title {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-weight: var(--font-weight-heading);
-  color: var(--color-foreground-inverse);
-  text-wrap: pretty;
-}
-
-.fc-avatar {
-  display: grid;
-  place-items: center;
-  width: var(--size-avatar);
-  height: var(--size-avatar);
-  flex-shrink: 0;
-  border-radius: var(--radius-full);
-  background: var(--color-card);
-}
-.fc-avatar img { width: calc(100% - 2 * var(--avatar-inset)); height: calc(100% - 2 * var(--avatar-inset)); border-radius: var(--radius-full); object-fit: cover; }
-/* Agency logo: top right */
-.fc-front .fc-avatar { position: absolute; z-index: 1; top: var(--spacing-24); right: var(--spacing-24); }
-.fc-initials {
-  font-family: var(--font-sans);
-  font-size: var(--text-caption);
-  line-height: var(--text-caption--line-height);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-foreground);
-}
-.fc-avatar--sm { width: var(--size-avatar-sm); height: var(--size-avatar-sm); box-shadow: 0 0 0 var(--border-width) var(--color-hairline-strong); outline: var(--border-width) solid transparent; } /* forced-colors drops the shadow but draws the transparent outline; outline takes no space */
-
-@media (hover: hover) and (pointer: fine) {
-  .fc:hover .fc-photo { transform: scale(1.03); }
-}
-
-/* Back */
-.fc-back .fc-verdict { --verdict-agency: var(--color-muted-foreground); } /* "· MCMC" reads as meta */
-.fc-back {
-  justify-content: space-between;
-  padding: var(--spacing-24);
-  border: var(--border-width) solid var(--color-border);
-  background: var(--color-muted);
-  color: var(--color-foreground);
-  transform: rotateY(180deg);
-}
-
-.fc-back-body { display: flex; flex-direction: column; gap: var(--gap-group); min-height: 0; }
-
-.fc-back-head { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-inline); }
-
-.fc-back-title {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-weight: var(--font-weight-heading);
-  text-wrap: pretty;
-}
-
-/* Summary is clamped; the full check is one tap away on "Baca semakan" */
-.fc-summary {
-  display: -webkit-box;
-  margin: 0;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-  font-family: var(--font-sans);
-  font-size: var(--text-body);
-  line-height: var(--text-body--line-height);
-  color: var(--color-text-secondary);
-}
-
-.fc-meta {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-6);
-  padding-top: var(--spacing-12);
-  border-top: var(--border-width) solid var(--color-border);
-  font-family: var(--font-sans);
-  font-size: var(--text-eyebrow);
-  line-height: var(--text-eyebrow--line-height);
-  color: var(--color-muted-foreground);
-  font-weight: var(--font-weight-medium);
-}
-
-.fc-read {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-12);
-  height: var(--size-control-lg); /* lg control */
-  padding: var(--spacing-6) var(--spacing-6) var(--spacing-6) var(--space-control-x);
-  border-radius: var(--radius-control);
-  background: var(--color-primary);
-  color: var(--color-primary-foreground);
-  font-family: var(--font-sans);
-  font-size: var(--text-label);
-  line-height: var(--text-label--line-height);
-  font-weight: var(--font-weight-medium);
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color var(--duration-fast) var(--ease-out), scale var(--duration-fast) var(--ease-out);
-}
-.fc-read:active { scale: var(--press-scale); }
-.fc-read:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
-/* A square tile inset 6px in the lg control, with the badge corner */
-.fc-read-icon {
-  display: grid;
-  place-items: center;
-  width: calc(var(--size-control-lg) - 2 * var(--spacing-6));
-  height: calc(var(--size-control-lg) - 2 * var(--spacing-6));
-  flex-shrink: 0;
-  border-radius: var(--radius-badge);
-  background: var(--color-card);
-  color: var(--color-foreground);
-  transition: translate var(--duration-fast) var(--ease-emphasized);
-}
-@media (hover: hover) and (pointer: fine) {
-  .fc-read:hover { background: var(--color-primary-hover); }
-  .fc-read:hover .fc-read-icon { translate: 2px -2px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fc-photo, .fc-read, .fc-read-icon { transition: none; }
 }
 
 /* Footer (components/Footer.js): dark band on the design system's dark-stage surface, white text in
@@ -1136,32 +875,22 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .hero-carousel .dots button.on.run i { animation: hero-carousel-fill 6s linear forwards; }
 .hero-carousel .paused .dots button.on i { animation: none; transform: scaleX(1); }
 
-/* Slide bars: the one indicator for every slider (Utama carousel, "Dakwaan palsu lain", and the
+/* Slide bars: the one indicator for every slider (Utama carousel and the
    award slider's light-on-photo variant). One 4px track per slide; the current one fills as it plays.
    Each button is a full 44px hit area; the track is ::before, the fill is <i> (scale only: compositor). */
-.hero-carousel .dots,
-.latest-checks__dots { display: flex; gap: var(--spacing-6); width: min(calc(var(--spacing-56) * 6), 100%); margin: 0; padding: 0; }
-.hero-carousel .dots button,
-.latest-checks__dots button { position: relative; flex: 1; height: var(--size-hit-area); padding: 0; border: 0; background: none; cursor: pointer; }
+.hero-carousel .dots{ display: flex; gap: var(--spacing-6); width: min(calc(var(--spacing-56) * 6), 100%); margin: 0; padding: 0; }
+.hero-carousel .dots button { position: relative; flex: 1; height: var(--size-hit-area); padding: 0; border: 0; background: none; cursor: pointer; }
 .hero-carousel .dots button::before,
-.latest-checks__dots button::before,
-.hero-carousel .dots button i,
-.latest-checks__dots button i { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - var(--spacing-2)); height: var(--spacing-4); border-radius: var(--radius-full); }
-.hero-carousel .dots button::before,
-.latest-checks__dots button::before { background: var(--color-muted-strong); transition: background-color var(--duration-fast) var(--ease-out); } /* subtle track so the ink fill reads */
-.hero-carousel .dots button i,
-.latest-checks__dots button i { background: var(--color-foreground); transform-origin: left; transform: scaleX(0); }
+.hero-carousel .dots button i { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - var(--spacing-2)); height: var(--spacing-4); border-radius: var(--radius-full); }
+.hero-carousel .dots button::before { background: var(--color-muted-strong); transition: background-color var(--duration-fast) var(--ease-out); } /* subtle track so the ink fill reads */
+.hero-carousel .dots button i { background: var(--color-foreground); transform-origin: left; transform: scaleX(0); }
 @media (hover: hover) and (pointer: fine) {
-  .hero-carousel .dots button:hover::before,
-  .latest-checks__dots button:hover::before { background: var(--color-border); }
+  .hero-carousel .dots button:hover::before { background: var(--color-border); }
 }
-.hero-carousel .dots button:focus-visible,
-.latest-checks__dots button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 0; border-radius: var(--radius-sm); }
+.hero-carousel .dots button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 0; border-radius: var(--radius-sm); }
 @media (forced-colors: active) {
-  .hero-carousel .dots button::before,
-  .latest-checks__dots button::before { background: GrayText; }
-  .hero-carousel .dots button i,
-  .latest-checks__dots button i { background: CanvasText; }
+  .hero-carousel .dots button::before { background: GrayText; }
+  .hero-carousel .dots button i { background: CanvasText; }
 }
 
 @keyframes hero-carousel-fill { to { transform: scaleX(1); } }
@@ -3172,8 +2901,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   line-height: var(--text-heading-lg--line-height);
   font-weight: var(--text-heading-lg--font-weight); /* same weight as the hero H1 */
 }
-.fc-title,
-.fc-back-title,
 .articles-card__title,
 .claim-heading h2,
 .claim-done h3,
