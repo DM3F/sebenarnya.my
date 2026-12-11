@@ -1497,10 +1497,10 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   border-radius: var(--card-radius);
   background: var(--color-card);
 }
-/* Photo: 446 × 260 inside the card's 8px padding; the agency mark stays inside it */
+/* Photo: full card width, a fixed 300 high inside the card's 8px padding; the agency mark stays inside it */
 .articles-card__media {
   position: relative;
-  aspect-ratio: 446 / 260;
+  height: 300px; /* ds-allow: card photo height from the design */
   overflow: hidden;
   border-radius: var(--radius-8);
   background: var(--color-muted-strong);
