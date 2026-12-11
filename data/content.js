@@ -141,7 +141,8 @@ export const socialLinks = [
 
 /* Footer (components/Footer.js): statement, then these columns; the Sosial column comes from `socialLinks` */
 // The no-break space keeps "dan" with the last line, as designed
-export const footerStatement = 'Rujukan utama anda untuk semakan fakta dan\u00a0maklumat yang sahih';
+// Three lines, broken here on purpose; the footer keeps these breaks on every screen
+export const footerStatement = ['Rujukan utama anda', 'untuk semakan fakta', 'dan maklumat yang sahih'];
 
 // Legal links on the copyright line. `href: null` = page not ready: shown as text marked "akan datang"
 // (not clickable); add the URL and it becomes a link.

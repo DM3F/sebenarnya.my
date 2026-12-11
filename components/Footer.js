@@ -18,7 +18,11 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="site-footer__inner">
         <div className="site-footer__top">
-          <p className="site-footer__statement">{footerStatement}</p>
+          <p className="site-footer__statement">
+            {footerStatement.map((line) => (
+              <span key={line} className="site-footer__statement-line">{line}</span>
+            ))}
+          </p>
 
           <nav className="site-footer__links" aria-label="Pautan kaki">
             {columns.map((column) => (
