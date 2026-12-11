@@ -19,7 +19,7 @@ export default function Viewership() {
         <Badge variant="eyebrow" className="viewership-eyebrow">{eyebrow}</Badge>
         <h2 className="viewership-title" id="viewership-title">{title}</h2>
         <p className="viewership-lead">
-          {lead.strong} <span>{lead.muted}</span>
+          <span className="viewership-lead__ink">{lead.strong}</span> <span>{lead.muted}</span>
         </p>
       </div>
 

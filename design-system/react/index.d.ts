@@ -104,7 +104,10 @@ export declare function NavLink(props: AnchorHTMLAttributes<HTMLAnchorElement> &
 export interface DropdownMenuProps {
   label: ReactNode;
   items: { label: ReactNode; href: string; current?: boolean }[];
-  current?: boolean;
+  /** Makes the trigger a link to the section's own page (menu opens on hover / keyboard focus). */
+  href?: string;
+  /** true marks the section; 'page' also sets aria-current on a linked trigger. */
+  current?: boolean | 'page';
   align?: 'start' | 'end';
   className?: string;
 }

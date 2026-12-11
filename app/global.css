@@ -219,69 +219,159 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   .menu-toggle .bar { transition: none; }
 }
 
-/* Compact menu panel — only below 1100px */
-.menu-panel { display: none; padding: var(--space-inline); border-radius: var(--radius-menu); }
+/* Compact menu — below 1100px a full-height drawer from the right edge over a scrim (Figma mobile nav):
+   close button, links, then the claim prompt and button, then the social links, on the muted band */
+.menu-panel { display: none; }
 
 @media (max-width: 1100px) {
   .nav-desktop { display: none; }
   .menu-toggle { display: inline-block; }
 
+  .menu-scrim {
+    position: fixed;
+    inset: 0;
+    background: var(--color-scrim);
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+  @starting-style { .menu-scrim { opacity: 0; } }
   .menu-panel {
-    position: absolute;
-    top: calc(100% + var(--spacing-8));
-    right: var(--spacing-16);
-    min-width: var(--size-menu-lg);
-    padding: var(--space-inline);
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-menu);
-    background-color: var(--color-background);
-    box-shadow: var(--shadow-float);
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(calc(100% - var(--spacing-64)), 400px); /* ds-allow: drawer width cap on tablets */
+    flex-direction: column;
+    gap: var(--gap-block);
+    padding: var(--spacing-16) var(--space-page-x) var(--spacing-40);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background-color: var(--color-muted);
+    box-shadow: var(--shadow-overlay);
   }
-
-  .menu-panel.open { display: block; }
-  .menu-panel ul { flex-direction: column; align-items: stretch; gap: var(--spacing-2); }
-  .menu-panel .ui-navlink { width: 100%; padding: 0 var(--space-field-x); }
-  /* Group heading reads as a sibling of Utama / Artikel (same size, weight, colour);
-     its links are the subordinate level: one step smaller and indented. */
-  .menu-panel .menu-group-label {
-    display: block;
-    padding: var(--spacing-10) var(--space-field-x);
-    font-family: var(--font-sans);
-    font-size: var(--text-label);
-    line-height: var(--text-label--line-height);
-    font-weight: var(--font-weight-regular);
+  .menu-panel.open { display: flex; }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-panel { transition: translate var(--duration-base) var(--ease-out); }
+    @starting-style { .menu-panel.open { translate: 100% 0; } }
+  }
+  /* Close button at the top, then a hairline over the links */
+  .menu-panel__head {
+    display: flex;
+    justify-content: flex-end;
+    padding-bottom: var(--spacing-16);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .menu-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--size-control);
+    height: var(--size-control);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: var(--color-background);
     color: var(--color-foreground);
+    cursor: pointer;
   }
-  .menu-panel .menu-group .ui-navlink {
+  .menu-close:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+
+  .menu-panel ul { flex-direction: column; align-items: stretch; gap: var(--spacing-2); }
+  .menu-panel .ui-navlink { width: 100%; padding: 0; justify-content: flex-start; }
+
+  /* Group: the label links to its page, the chevron at the end shows its sub-links */
+  .menu-group-row { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-8); }
+  .menu-group-row .ui-navlink { width: auto; }
+  .menu-group-toggle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--size-control);
+    height: var(--size-control);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--color-foreground);
+    cursor: pointer;
+  }
+  .menu-group-toggle .ui-icon { transition: transform var(--duration-fast) var(--ease-out); }
+  .menu-group-toggle[aria-expanded='true'] .ui-icon { transform: rotate(180deg); }
+  .menu-group-toggle:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+  @media (hover: hover) and (pointer: fine) {
+    .menu-group-toggle:hover { background: var(--color-background); }
+  }
+  .menu-group ul[hidden] { display: none; }
+  .menu-panel .menu-group ul .ui-navlink {
     min-height: var(--size-control-sm);
-    padding: 0 var(--space-field-x) 0 var(--spacing-32);
-    font-size: var(--text-label-sm);
-    line-height: var(--text-label-sm--line-height);
+    padding-left: var(--spacing-24);
     color: var(--color-muted-foreground);
   }
-  .menu-panel .menu-group .ui-navlink[aria-current='page'] { color: var(--color-foreground); }
+  .menu-panel .menu-group ul .ui-navlink[aria-current='page'] { color: var(--color-foreground); }
+
   /* A vertical list: the hover / current-page line stands on the left and grows downwards */
   .menu-panel .ui-navlink::after {
-    inset: var(--spacing-8) auto var(--spacing-8) 0;
+    inset: var(--spacing-8) auto var(--spacing-8) calc(var(--spacing-12) * -1);
     width: var(--indicator-width);
     height: auto;
     transform: scaleY(0);
   }
-  .menu-panel .ui-navlink[aria-current='page']::after,
-  .menu-panel .ui-dropdown__trigger[data-current]::after,
-  .menu-panel .ui-dropdown__trigger[aria-expanded='true']::after { transform: none; }
+  .menu-panel .ui-navlink[aria-current='page']::after { transform: none; }
   @media (hover: hover) and (pointer: fine) {
     .menu-panel .ui-navlink:hover::after { transform: none; }
   }
-  .menu-panel .menu-claim { display: none; }
+
+  /* Claim prompt: two short lines, then the filled button; pushed below the links */
+  .menu-claim {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap-group);
+    margin-top: auto;
+  }
+  .menu-claim p {
+    margin: 0;
+    font-size: var(--text-body-sm);
+    line-height: var(--text-body-sm--line-height);
+    color: var(--color-muted-foreground);
+  }
+  .menu-claim p span { display: block; } /* one line each */
+
+  /* Social links: a hairline above, a small title, then the platforms as plain links */
+  .menu-social {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-group);
+    padding-top: var(--spacing-24);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+  .menu-social__title {
+    margin: 0;
+    font-size: var(--text-body-sm);
+    line-height: var(--text-body-sm--line-height);
+    color: var(--color-muted-foreground);
+  }
+  .menu-social ul { gap: var(--spacing-8); }
+  .menu-social a {
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    color: var(--color-foreground);
+    text-decoration: none;
+  }
+  .menu-social a:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+  @media (hover: hover) and (pointer: fine) {
+    .menu-social a:hover { text-decoration: underline; text-underline-offset: var(--spacing-4); }
+  }
 }
+
+/* The full-screen menu would sit under the floating Tanya AIFA button: hide it while the menu is open */
+:root[data-menu-open] .aifa-toggle { display: none; }
 
 @media (max-width: 600px) {
   .header .header-claim { display: none; }
   .header-inner { gap: var(--spacing-12); }
   .brand { flex: 0 1 auto; min-width: 0; }
   .header-actions { gap: var(--spacing-4); }
-  .menu-panel .menu-claim { display: block; }
 }
 
 /* Hero — centered headline, lede and search */
@@ -1108,7 +1198,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .viewership dd { margin: 0; }
 
 /* Row 1: question | statement, two equal columns */
-.viewership-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-group) var(--gap-block); align-items: start; }
+.viewership-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); gap: var(--gap-group) var(--gap-block); align-items: start; } /* ds-allow: statement column wide enough for its ink half on one line */
 .viewership-eyebrow { grid-column: 1 / -1; justify-self: start; } /* row 1: eyebrow; row 2: title and lead share one top edge */
 .viewership-title {
   max-width: 14em; /* the question breaks into two lines */
@@ -1119,16 +1209,22 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   color: var(--color-foreground);
   text-wrap: balance;
 }
-/* The statement: ink first, then the muted half; every line on one left edge */
+/* The statement opens with an indent; ink first, then the muted half */
 .viewership-lead {
-  max-width: 640px; /* ds-allow: reading measure */
   font-size: var(--text-title);
   line-height: var(--text-body--line-height);
   font-weight: var(--font-weight-regular);
   color: var(--color-foreground);
+  text-indent: var(--spacing-32);
   text-wrap: pretty;
 }
 .viewership-lead span { color: var(--color-muted-foreground); }
+/* The ink half ends its own line; the muted half starts the next one flush left (Figma).
+   Phones let the two halves run on, so no short line is left behind. */
+.viewership-lead .viewership-lead__ink { display: block; color: var(--color-foreground); }
+@media (max-width: 900px) {
+  .viewership-lead .viewership-lead__ink { display: inline; }
+}
 
 /* Row 2: About link | hairline | since line. It belongs with the cards below, so the drop above it
    (96 on desktop) is more than twice the gap below it (40): two clear groups, statement and facts. */
@@ -1237,52 +1333,11 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .count { display: inline-block; font-variant-numeric: proportional-nums; }
 .count.is-counting { min-width: var(--count-w, auto); font-variant-numeric: tabular-nums; }
 
-/* Agency logos: label block | endless ticker of white logo cards (the section rhythm sets it off) */
+/* Agency logos: an endless ticker of white logo cards (the section rhythm sets it off) */
 .partners-inner {
   display: flex;
   align-items: center;
   gap: var(--gap-cards);
-}
-
-/* Label block: title, logo stack + one line of support, divider on the right */
-.partners-intro {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-text);
-  flex: none;
-  width: 260px; /* ds-allow: label column width, not spacing */
-  padding-right: var(--spacing-12);
-  border-right: var(--border-width) solid var(--color-border);
-}
-.partners-intro__row { display: flex; align-items: center; gap: var(--gap-inline); }
-.partners-intro__text {
-  margin: 0;
-  font-size: var(--text-body);
-  line-height: var(--text-body--line-height);
-  color: var(--color-text-secondary);
-  text-wrap: balance;
-}
-.partners-stack { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
-.partners-stack li + li { margin-left: calc(-1 * var(--spacing-12)); }
-.partners-stack img {
-  display: block;
-  box-sizing: border-box;
-  width: var(--size-avatar-sm);
-  height: var(--size-avatar-sm);
-  padding: var(--spacing-4);
-  border-radius: var(--radius-full);
-  object-fit: contain;
-  background: var(--color-card);
-  box-shadow: 0 0 0 calc(2 * var(--border-width)) var(--color-card), 0 0 0 calc(3 * var(--border-width)) var(--color-border); /* white ring separates the discs; hairline lifts them off the page */
-}
-
-.partners-label {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: var(--text-title);
-  line-height: var(--text-title--line-height);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-foreground);
 }
 
 .partners-ticker {
@@ -1349,8 +1404,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   .viewership-since { padding-inline-start: var(--spacing-12); font-size: var(--text-caption); line-height: var(--text-caption--line-height); white-space: nowrap; }
 }
 @media (max-width: 600px) {
-  .partners-inner { flex-direction: column; align-items: stretch; gap: var(--gap-group); }
-  .partners-intro { width: auto; padding-right: 0; border-right: 0; }
   .partners-logo { width: 180px; height: 72px; } /* ds-allow: smaller logo card on phones */
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1478,7 +1531,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   --card-max: 462px; /* ds-allow: card width from the design */
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gap-cards);
+  gap: var(--spacing-32) var(--gap-cards); /* ds-allow: 32 between rows of article cards, per design */
   max-width: calc(3 * var(--card-max) + 2 * var(--gap-cards));
   margin: 0;
   padding: 0;
@@ -1500,12 +1553,12 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   background: var(--color-card);
 }
 /* Photo: full card width, a fixed 280 high inside the card's 8px padding; the agency mark stays inside it.
-   Its corner is the card's minus the padding and the edge, so the two curves run parallel */
+   12px corners (design) */
 .articles-card__media {
   position: relative;
   height: 280px; /* ds-allow: card photo height from the design */
   overflow: hidden;
-  border-radius: calc(var(--card-radius) - var(--spacing-8) - var(--border-width));
+  border-radius: var(--radius-card);
   background: var(--color-muted-strong);
 }
 .articles-card__media > img { width: 100%; height: 100%; object-fit: cover; }
