@@ -386,7 +386,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 }
 .latest-band__title { margin: 0; font-size: var(--text-title); line-height: var(--text-title--line-height); font-weight: var(--text-title--font-weight); text-wrap: balance; }
 
-/* Award: the one ink surface in the band */
+/* Award: a muted panel with no edge; text in the regular tiers, eyebrow in its default maroon */
 .latest-band__award {
   display: flex;
   flex-direction: column;
@@ -396,13 +396,12 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   min-width: 0;
   padding: var(--pad-card-sm);
   border-radius: var(--radius-card);
-  background: var(--color-primary);
-  color: var(--color-primary-foreground);
+  background: var(--color-muted);
+  color: var(--color-foreground);
 }
 .latest-band__award .latest-band__title { margin-top: var(--spacing-8); }
-.latest-band__award-eyebrow.ui-badge { --badge-fg: var(--color-muted-foreground-inverse); } /* hairline + text in the dimmed inverse tier (7:1) */
-.latest-band__award-text { margin: 0; font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: var(--color-muted-foreground-inverse); text-wrap: pretty; }
-.latest-band__award-text strong { font-weight: var(--font-weight-medium); color: var(--color-foreground-inverse); }
+.latest-band__award-text { margin: 0; font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: var(--color-muted-foreground); text-wrap: pretty; }
+.latest-band__award-text strong { font-weight: var(--font-weight-medium); color: var(--color-foreground); }
 
 /* Slides: a scroll-snap track, one slide per view, bars at the foot */
 .latest-band__slider { position: relative; min-width: 0; overflow: hidden; border-radius: var(--radius-card); background: var(--color-muted-strong); } /* desktop: stretches to the band row, which the process accordion sets */
