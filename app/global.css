@@ -3130,8 +3130,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   line-height: var(--text-title--line-height);
   font-weight: var(--text-title--font-weight);
 }
-/* Article card titles wrap to two or three lines, so they read at body leading (1.5), per the card design */
-.articles-card__title { line-height: var(--text-body--line-height); }
 .about-news-intro,
 .latest-checks__lead,
 .logo-kit-intro,
