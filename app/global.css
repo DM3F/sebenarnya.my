@@ -391,8 +391,8 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   color: var(--color-text-secondary);
   text-wrap: balance;
 }
-.hero-subtitle > span { display: block; }
-@media (max-width: 600px) { .hero-subtitle > span { display: inline; } }
+/* Each phrase starts its own line at every width; on phones the second one wraps, balanced */
+.hero-subtitle > span { display: block; text-wrap: balance; }
 
 /* Each <span> is one line on wide screens */
 .hero-title { margin: 0; }
