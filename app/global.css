@@ -76,7 +76,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
    fluid. Each section carries half of it above and below, so two neighbours add up to one full
    step (not two). Heroes keep their own frame; the carousel hangs straight under the hero. */
 .main--roomy { --section-pad: calc(var(--space-section) / 2); row-gap: 0; padding-bottom: 0; }
-.main.main--roomy > :where(:not(.about-hero, .about-handoff, .about-handoff__layer, .hero)) { padding-block: var(--section-pad); }
+.main.main--roomy > :where(:not(.about-stage, .about-hero, .about-handoff, .about-handoff__layer, .hero)) { padding-block: var(--section-pad); }
 .main.main--roomy > .hero-carousel { padding-top: 0; } /* one group with the hero above it */
 
 .container {
@@ -2057,6 +2057,9 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
    a fixed layer whose clip-path window and image transform are set per frame. Off without JS and
    under reduced motion (the photo just sits in its card). */
 .about-handoff { display: none; }
+/* The hero stays under the header while the photo card scrolls up over it (the stage ends with the card) */
+.about-stage:has(.about-handoff[data-on]) .about-hero { position: sticky; top: var(--header-height, var(--spacing-72)); }
+.about-stage:has(.about-handoff[data-on]) .about-hero-text { will-change: transform; }
 .about-handoff[data-on] {
   display: block;
   height: calc(100svh - var(--header-height, var(--spacing-72)));
