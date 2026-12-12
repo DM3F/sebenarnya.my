@@ -30,10 +30,14 @@ function StatValue({ text }) {
 // Tentang Kami: Hero, Visi dan Misi, Peranan, Bagaimana kami menyemak fakta,
 // Berita dan Galeri, Logo
 export default function AboutUs() {
+  const handoff = useHandoff();
   return (
     <>
-      <Hero />
-      <Intro />
+      <div className="about-stage">
+        <Hero refs={handoff.refs} />
+        <HandoffCard handoff={handoff} />
+      </div>
+      <Intro handoff={handoff} />
       <Roles />
       <Process />
       <NewsGallery />
@@ -43,15 +47,15 @@ export default function AboutUs() {
 }
 
 // Hero: photo card, social links on top, the title alone at the bottom (two lines on desktop)
-function Hero() {
+function Hero({ refs }) {
   const links = hero.social.map((id) => socialLinks.find((l) => l.id === id)).filter(Boolean);
 
   return (
     <section className="about-hero" aria-labelledby="about-hero-title">
-      <div className="about-hero-card">
+      <div className="about-hero-card" ref={refs.hero}>
         <img className="about-hero-bg" src={hero.image} alt="" fetchPriority="high" />
 
-        <div className="about-hero-follow">
+        <div className="about-hero-follow" ref={refs.follow}>
           <p>{hero.follow}</p>
           <ul>
             {links.map((l) => (
@@ -88,7 +92,7 @@ function Hero() {
           </article>
         </div>
 
-        <div className="about-hero-text">
+        <div className="about-hero-text" ref={refs.title}>
           <h1 id="about-hero-title">{hero.title}</h1>
         </div>
       </div>
@@ -96,7 +100,9 @@ function Hero() {
   );
 }
 
-// Hand-off from the hero to Intro (the reference: "image hand-off"). Under the hero sits a
+// Hand-off from the hero to Intro (the reference: "image hand-off"). The hero stays pinned under the
+// header while a full-screen photo card rises over it from below; the photo is uncovered from the
+// bottom up and the hero's bottom edge (with its title) follows the card. Under the hero sits that
 // full-screen photo card (.about-handoff, an empty block in the flow). The photo itself lives on one
 // fixed layer with a rounded window cut into it: scrolling only moves the window's edges, from that
 // card to the empty middle card of Intro (the landing spot, measured live, so it lands right at any
@@ -107,7 +113,7 @@ const smooth = (p) => p * p * (3 - 2 * p);
 const lerp = (a, b, t) => a + (b - a) * t;
 
 function useHandoff() {
-  const refs = { spacer: useRef(null), card: useRef(null), section: useRef(null), slot: useRef(null), layer: useRef(null), img: useRef(null), pill: useRef(null) };
+  const refs = { hero: useRef(null), follow: useRef(null), title: useRef(null), spacer: useRef(null), card: useRef(null), section: useRef(null), slot: useRef(null), layer: useRef(null), img: useRef(null), pill: useRef(null) };
   const [on, setOn] = useState(false);
 
   useEffect(() => {
@@ -116,7 +122,7 @@ function useHandoff() {
 
   useEffect(() => {
     if (!on) return;
-    const { spacer, card, section, slot, layer, img, pill } = Object.fromEntries(Object.entries(refs).map(([k, r]) => [k, r.current]));
+    const { hero, follow, title, spacer, card, section, slot, layer, img, pill } = Object.fromEntries(Object.entries(refs).map(([k, r]) => [k, r.current]));
     if (!spacer || !card || !section || !slot || !layer || !img) return;
     const root = document.documentElement;
     let frame = 0;
@@ -136,8 +142,16 @@ function useHandoff() {
       const toSlot = t.top - s.top;                       // layout distance, spacer top → slot top
       const target = head + Math.max(0, (vh - head - t.height) / 2);
       const p = (head - s.top) / Math.max(1, head + toSlot - target);
+      // The photo's full-screen rect, pinned under the header (where the shrink starts)
+      const full = { x: c.left, y: head + (c.top - s.top), w: c.width, h: c.height };
       let r;
-      if (p <= 0) r = { x: c.left, y: c.top, w: c.width, h: c.height };
+      let cover = null;
+      if (p <= 0) {
+        // Reveal: the card rises over the pinned hero. Its window is the card's live rect, but the
+        // photo stays put at the full-screen rect, so it is uncovered from the bottom up.
+        r = { x: c.left, y: c.top, w: c.width, h: Math.max(0, Math.min(c.bottom, vh) - c.top) };
+        cover = full;
+      }
       else if (p >= 1) r = { x: t.left, y: t.top, w: t.width, h: t.height };
       else {
         const e = smooth(p);
@@ -152,11 +166,25 @@ function useHandoff() {
       // Photo: cover the window, centred on it
       const nw = img.naturalWidth || 1;
       const nh = img.naturalHeight || 1;
-      const k = Math.max(r.w / nw, r.h / nh);
+      const f = cover || r;
+      const k = Math.max(f.w / nw, f.h / nh);
       img.style.width = `${nw}px`;
       img.style.height = `${nh}px`;
-      img.style.transform = `translate(${r.x + r.w / 2 - (nw * k) / 2}px, ${r.y + r.h / 2 - (nh * k) / 2}px) scale(${k})`;
-      if (pill) pill.style.transform = `translate(${r.x + r.w / 2 - pill.offsetWidth / 2}px, ${r.y + r.h / 2 - pill.offsetHeight / 2}px)`;
+      img.style.transform = `translate(${f.x + f.w / 2 - (nw * k) / 2}px, ${f.y + f.h / 2 - (nh * k) / 2}px) scale(${k})`;
+      if (pill) pill.style.transform = `translate(${f.x + f.w / 2 - pill.offsetWidth / 2}px, ${f.y + f.h / 2 - pill.offsetHeight / 2}px)`;
+      // Hero (sticky under the header): its bottom edge follows the rising card, one gutter above it.
+      // The title rides that edge up until it meets the social links, then is cut off with the rest.
+      if (hero) {
+        const hr = hero.getBoundingClientRect();
+        const gap = parseFloat(getComputedStyle(hero.parentElement).paddingBottom) || 0; // the hero's own bottom gutter
+        const cut = Math.max(0, Math.min(hr.height, hr.bottom - (c.top - gap)));
+        hero.style.clipPath = cut > 0 ? `inset(0 0 ${cut}px 0 round ${radius})` : '';
+        hero.style.visibility = cut >= hr.height ? 'hidden' : '';
+        if (title && follow) {
+          const room = Math.max(0, title.offsetTop - (follow.offsetTop + follow.offsetHeight) - follow.offsetHeight / 2);
+          title.style.transform = cut > 0 ? `translateY(${-Math.min(cut, room)}px)` : '';
+        }
+      }
       // Copy waits until the photo has nearly landed
       const now = p > 0.85;
       if (now !== landed) {
@@ -177,6 +205,7 @@ function useHandoff() {
     });
     seen.observe(spacer);
     seen.observe(section);
+    if (hero) seen.observe(hero);
     return () => {
       seen.disconnect();
       cancelAnimationFrame(frame);
@@ -187,21 +216,29 @@ function useHandoff() {
 }
 
 // About: label + lead, three cards (Visi, partners photo, Misi), facts in numbers
-function Intro() {
-  const { refs, on } = useHandoff();
+// The full-screen photo card under the hero (an empty spacer in the flow) and the fixed layer that
+// draws the photo through its moving window
+function HandoffCard({ handoff: { refs, on } }) {
+  const photo = withBase(intro.pillImage);
+  return (
+    <>
+      <div className="about-handoff" ref={refs.spacer} data-on={on || undefined} aria-hidden="true">
+        <div className="about-handoff__card" ref={refs.card} />
+      </div>
+      {on && (
+        <div className="about-handoff__layer" ref={refs.layer} aria-hidden="true">
+          <img ref={refs.img} src={photo} alt="" />
+          <span ref={refs.pill} className="about-intro__pill">{intro.pill}</span>
+        </div>
+      )}
+    </>
+  );
+}
+
+function Intro({ handoff: { refs, on } }) {
   const photo = withBase(intro.pillImage);
 
   return (
-    <>
-    <div className="about-handoff" ref={refs.spacer} data-on={on || undefined} aria-hidden="true">
-      <div className="about-handoff__card" ref={refs.card} />
-    </div>
-    {on && (
-      <div className="about-handoff__layer" ref={refs.layer} aria-hidden="true">
-        <img ref={refs.img} src={photo} alt="" />
-        <span ref={refs.pill} className="about-intro__pill">{intro.pill}</span>
-      </div>
-    )}
     <section className="about-intro" ref={refs.section} data-handoff={on || undefined} aria-labelledby="about-intro-title">
       <div className="about-intro__head">
         <h2 className="about-intro__label" id="about-intro-title">
@@ -240,7 +277,6 @@ function Intro() {
         </dl>
       </div>
     </section>
-    </>
   );
 }
 
