@@ -530,10 +530,10 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .latest-band__bars button { position: relative; display: block; width: 100%; height: var(--size-hit-area); padding: 0; border: 0; background: none; cursor: pointer; }
 .latest-band__bars button::before,
 .latest-band__bars button::after { content: ""; position: absolute; left: 0; bottom: 0; height: var(--spacing-4); }
-.latest-band__bars button::before { right: 0; background: color-mix(in srgb, var(--color-foreground-inverse) 40%, transparent); transition: background-color var(--duration-fast) var(--ease-out); }
-.latest-band__bars button::after { right: 0; scale: 0 1; transform-origin: left; background: var(--color-foreground-inverse); } /* fill grows by scale: compositor only */
+.latest-band__bars button::before { right: 0; background: var(--color-muted-strong); transition: background-color var(--duration-fast) var(--ease-out); }
+.latest-band__bars button::after { right: 0; scale: 0 1; transform-origin: left; background: var(--color-foreground); } /* ink on stone, as the process figure's line */ /* fill grows by scale: compositor only */
 @media (hover: hover) and (pointer: fine) {
-  .latest-band__bars button:hover::before { background: color-mix(in srgb, var(--color-foreground-inverse) 65%, transparent); }
+  .latest-band__bars button:hover::before { background: var(--color-border-strong); }
 }
 .latest-band__bars button:is([aria-current], [data-past])::after { scale: 1 1; }
 @media (prefers-reduced-motion: no-preference) {
@@ -843,6 +843,8 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
    shows its text; the neighbours peek in as images only. */
 .hero-carousel {
   --w: min(960px, calc(100vw - 2 * var(--spacing-64)));
+  --slide-h: min(480px, calc(var(--w) / 2));
+  position: relative; /* the progress line sits on the centre slide's bottom edge */
   color: var(--color-foreground);
 }
 
@@ -872,7 +874,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   top: 0;
   left: 50%;
   width: var(--w);
-  height: min(480px, calc(var(--w) / 2));
+  height: var(--slide-h);
   color: var(--color-foreground-inverse);
   text-align: left;
   cursor: pointer;
@@ -929,24 +931,38 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 }
 /* CTA: light pill on media ("Baca semakan") */
 
-/* Progress bars under the carousel (shared bar style, see "Slide bars" below) */
-.hero-carousel .gctl { display: flex; justify-content: center; margin-top: var(--gap-inline); }
+/* Progress: one 4px line glued inside the centre slide's bottom edge, clipped by its corners (like the
+   process figure on Tentang Kami). The control strip is the centre slide's width, one hit area tall,
+   laid over the gallery's bottom. */
+.hero-carousel .gctl {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--slide-h) - var(--size-hit-area));
+  left: 50%;
+  width: var(--w);
+  height: var(--size-hit-area);
+  overflow: hidden;
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  translate: -50% 0;
+}
 .hero-carousel .dots button.on.run i { animation: hero-carousel-fill 6s linear forwards; }
 .hero-carousel .paused .dots button.on i { animation: none; transform: scaleX(1); }
 
-/* Slide bars: the one indicator for every slider (Utama carousel and the
-   award slider's light-on-photo variant). One 4px track per slide; the current one fills as it plays.
-   Each button is a full 44px hit area; the track is ::before, the fill is <i> (scale only: compositor). */
-.hero-carousel .dots{ display: flex; gap: var(--spacing-6); width: min(calc(var(--spacing-56) * 6), 100%); margin: 0; padding: 0; }
-.hero-carousel .dots button { position: relative; flex: 1; height: var(--size-hit-area); padding: 0; border: 0; background: none; cursor: pointer; }
+/* One segment per slide, meeting with no gap: passed slides stay full, the current one fills as it
+   plays, so the line grows across the set. Each segment is its slide's button (the full strip height);
+   the track is ::before, the fill is <i> (scale only: compositor). Same colours as the process figure's
+   line: ink on stone, so it reads against the photo and the page below alike. */
+.hero-carousel .dots { display: flex; gap: 0; width: 100%; height: 100%; margin: 0; padding: 0; }
+.hero-carousel .dots button { position: relative; flex: 1; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
 .hero-carousel .dots button::before,
-.hero-carousel .dots button i { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - var(--spacing-2)); height: var(--spacing-4); border-radius: var(--radius-full); }
-.hero-carousel .dots button::before { background: var(--color-muted-strong); transition: background-color var(--duration-fast) var(--ease-out); } /* subtle track so the ink fill reads */
+.hero-carousel .dots button i { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--spacing-4); }
+.hero-carousel .dots button::before { background: var(--color-muted-strong); transition: background-color var(--duration-fast) var(--ease-out); }
 .hero-carousel .dots button i { background: var(--color-foreground); transform-origin: left; transform: scaleX(0); }
+.hero-carousel .dots button[data-past] i { transform: scaleX(1); }
 @media (hover: hover) and (pointer: fine) {
-  .hero-carousel .dots button:hover::before { background: var(--color-border); }
+  .hero-carousel .dots button:hover::before { background: var(--color-border-strong); }
 }
-.hero-carousel .dots button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 0; border-radius: var(--radius-sm); }
+.hero-carousel .dots button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color-inverse); outline-offset: calc(-1 * var(--focus-ring-width)); } /* inset: the strip clips its edges */
 @media (forced-colors: active) {
   .hero-carousel .dots button::before { background: GrayText; }
   .hero-carousel .dots button i { background: CanvasText; }
@@ -962,7 +978,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 /* Phones: portrait card, text on the image at the bottom, inside the card */
 @media (max-width: 600px) {
   .hero-carousel { --w: calc(100vw - 2 * var(--spacing-16)); }
-  .hero-carousel .slide { height: min(520px, calc(var(--w) * 1.25)); }
+  .hero-carousel { --slide-h: min(520px, calc(var(--w) * 1.25)); }
   .hero-carousel .slide.hs.wd img { left: 0; width: 100%; }
   .hero-carousel .curve::after,
   .hero-carousel .slide.hs.wd .curve::after { background: var(--gradient-scrim-bottom-short); }

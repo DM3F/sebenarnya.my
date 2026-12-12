@@ -308,6 +308,7 @@ export default function Carousel() {
               aria-label={`Slaid ${i + 1}: ${s.title} ${s.titleEm}`}
               aria-selected={i === index}
               className={i === index ? 'on run' : undefined}
+              data-past={i < index || undefined}
               onClick={() => go(i)}
             >
               <i key={i === index ? tick : undefined} />
