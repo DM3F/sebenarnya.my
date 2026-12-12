@@ -37,7 +37,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: var(--font-weight-heading);
   line-height: var(--text-heading--line-height);
 }
-h1 { font-weight: var(--text-display--font-weight); } /* the page H1 keeps the heavier weight */
+h1 { font-weight: var(--text-display--font-weight); } /* the page H1: medium (500), like every heading */
 
 a {
   text-decoration: none;

@@ -1249,9 +1249,13 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .articles-hero__title { width: auto; margin: 0; font-size: var(--text-display); line-height: var(--text-display--line-height); font-weight: var(--text-display--font-weight); text-wrap: balance; }
 .articles-hero__title > span { display: block; }
 .articles-hero__lead {
-  flex: 1 1 0;
-  min-width: min(100%, 540px); /* ds-allow: lead column floor from the design */
-  max-width: 620px; /* ds-allow: lead measure from the design */
+  flex: 0 1 auto;
+  /* Three lines on desktop: one fixed measure (min = max). 620 breaks it into four; 680 holds three at
+     every desktop width, beside the title from 1440 up and under it below that. Phones: the full width. */
+  --lead-measure: 680px; /* ds-allow: three-line measure for the 20px lead */
+  width: min(100%, var(--lead-measure));
+  min-width: min(100%, var(--lead-measure));
+  max-width: var(--lead-measure);
   margin: 0;
   font-size: var(--text-lead);
   line-height: var(--text-lead--line-height);

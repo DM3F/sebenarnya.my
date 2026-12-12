@@ -103,8 +103,8 @@
   /* ── Font weight — every headline (Display & Heading) is medium ───────── */
   --font-weight-light: 300;    /* supporting text under a regular label (accordion panels) */
   --font-weight-regular: 400;  /* body, lead */
-  --font-weight-medium: 500;   /* headings below the H1; labels: buttons, nav, chips; small text */
-  --font-weight-semibold: 600; /* the page H1, statistics, verdict words */
+  --font-weight-medium: 500;   /* every title and heading, the page H1 included; labels: buttons, nav, chips; small text */
+  --font-weight-semibold: 600; /* statistics and verdict words only (no title or heading) */
   --font-weight-heading: var(--font-weight-medium); /* every heading below the H1: section H2, panel H3, card titles */
   --font-weight-display: var(--font-weight-semibold); /* stat numbers */
 
@@ -211,7 +211,7 @@
      Body, label and small roles stay fixed: reading text should not shrink. */
   --text-display: clamp(var(--text-32), 25.37px + 1.768vw, var(--text-48));  /* page H1 only · 32→48 */
   --text-display--line-height: var(--leading-heading);
-  --text-display--font-weight: var(--font-weight-semibold);
+  --text-display--font-weight: var(--font-weight-medium); /* 500, like every heading: 600 only for stats and verdict words */
 
   --text-heading-lg: clamp(var(--text-28), 24.69px + 0.884vw, var(--text-36)); /* section H2 · 28→36 */
   --text-heading-lg--line-height: var(--leading-heading);
