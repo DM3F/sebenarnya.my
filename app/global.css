@@ -2381,7 +2381,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   color: var(--color-text-secondary);
   text-wrap: pretty;
 }
-.process-dots { display: none; }
+.process-figure__progress { display: none; }
 /* Short screens: number and title on one line, so all six stages fit under the pinned head */
 @media (max-height: 820px) {
   .process-step { padding-block: var(--spacing-4); }
@@ -2421,13 +2421,13 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   .pf[data-step="6"] .pf-cam { --cam-x: 98; --cam-y: 196; --cam-s: 3.8; }
   .process-steps { padding-left: 0; }
   .process-steps::before, .process-step::before { display: none; } /* no rail on phones: the dots carry the progress */
-  .process-step { display: none; min-height: calc(var(--spacing-120) + var(--spacing-40)); } /* one height for every stage, so the bar fills the rail and the dots never jump */
+  .process-step { display: none; min-height: calc(var(--spacing-120) + var(--spacing-40)); } /* one height for every stage, so the text below never jumps */
   .process-step[aria-current="step"] { display: block; }
   .process-step__text { grid-template-rows: 1fr; }
-  .process-dots { display: flex; gap: var(--spacing-16); /* ds-allow: keeps the 24px dot hit areas from overlapping */ margin: 0; padding: 0; list-style: none; }
-  .process-dots button { position: relative; width: var(--size-dot); height: var(--size-dot); padding: 0; border: 0; border-radius: var(--radius-full); background: var(--color-border-strong); cursor: pointer; }
-  .process-dots button::before { content: ''; position: absolute; inset: calc((var(--size-dot) - var(--size-hit-area)) / 2) calc(-1 * var(--spacing-8)); } /* 24 × 44; the 16px gap is split so neighbours never overlap */
-  .process-dots button[aria-current="step"] { width: calc(4 * var(--size-dot)); background: var(--color-foreground); }
+  /* Progress through the six stages: a line glued to the card's bottom edge, clipped by its corners.
+     Only scale changes (set from the scroll in AboutUs.js); Lenis already eases the scroll. */
+  .process-figure__progress { display: block; position: absolute; inset: auto 0 0; height: var(--spacing-4); background: var(--color-muted-strong); }
+  .process-figure__bar { height: 100%; background: var(--color-foreground); transform-origin: 0 50%; scale: 0 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   /* No travel: the trace and stations change at once */

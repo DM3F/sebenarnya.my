@@ -13,10 +13,8 @@ except where marked.
   replaced by `--color-ink` (`#1c1917`, 17.1:1 on eggshell). `--color-foreground`,
   `--color-primary` (and so the focus ring) and `--color-surface-media` read it.
   **Breaking:** `--color-black` is gone; use the roles.
-- **Paper is a warm near-white, not pure white.** `--color-white` (`#ffffff`) is replaced by
-  `--color-paper` (`#fffdfb`): cards, text on ink and the inverse text tiers read it. Shadows
-  and scrims are ink at an alpha (`rgb(28 25 23 / …)`) instead of pure black.
-  **Breaking:** `--color-white` is gone; use the roles.
+- **Shadows and scrims are ink at an alpha** (`rgb(28 25 23 / …)`) instead of pure black.
+  `--color-white` stays `#ffffff` (the warm `--color-paper` near-white was tried and reverted).
 - **No raw colour values outside the palette.** Every shadow, scrim and hairline is
   `color-mix()` of `--color-ink` (the folder front of `--color-grey-25`), so changing a palette
   value reaches all of them. The unused `--color-grey-41` is removed.
