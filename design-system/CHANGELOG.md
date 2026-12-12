@@ -9,6 +9,9 @@ How versions are numbered and released: [`docs/contributing.md`](../docs/contrib
 semibold headings, firm corners on the shadcn/ui scale and one maroon accent. No API changes
 except where marked.
 
+- **Utama: one lead story and a compact list** instead of twelve identical cards (`components/LatestGrid.js`,
+  `.latest-lead`, `.latest-row`); the Viewership stat cards drop their `/01–/03` numbers. Utama is
+  1,180px shorter on desktop and 4,300px shorter on phones.
 - **Nav and tab indicator is ink.** `--color-indicator` reads `--color-foreground` (was the maroon
   accent), following `docs/brand.md` T2: red means Palsu and the brand only. The maroon accent stays
   on the Tanya AIFA orb. The website no longer uses `Badge variant="eyebrow"` (the variant stays).

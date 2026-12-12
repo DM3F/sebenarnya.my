@@ -454,6 +454,78 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
    so every edge lines up; hairlines set the band off from the cards above and below. */
 .latest-grid__body { display: flex; flex-direction: column; gap: var(--gap-block); max-width: calc(3 * 462px + 2 * var(--gap-cards)); } /* ds-allow: three 462px cards, the Artikel grid's width */
 
+/* Head: the section title on the left, "Semua artikel" on the right, on one baseline */
+.latest-grid__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--gap-group); }
+.latest-grid__all {
+  flex: none;
+  color: var(--color-foreground);
+  text-decoration: underline;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
+}
+/* One lead story (7 parts) beside a compact list (5 parts); one column from 900 */
+.latest-grid__news { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-block) calc(2 * var(--gap-cards)); align-items: start; }
+.latest-lead,
+.latest-row { position: relative; border-radius: var(--radius-card); }
+.latest-lead:has(.card-link:focus-visible),
+.latest-row:has(.card-link:focus-visible) { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+.latest-lead { display: flex; flex-direction: column; gap: var(--gap-text); }
+.latest-lead__media { aspect-ratio: 3 / 2; margin-bottom: var(--gap-text); overflow: hidden; border-radius: var(--radius-card); background: var(--color-muted-strong); }
+.latest-lead__media img,
+.latest-row__media img { width: 100%; height: 100%; object-fit: cover; }
+.latest-lead__title { margin: 0; font-size: var(--text-heading); line-height: var(--text-heading--line-height); font-weight: var(--font-weight-heading); text-wrap: balance; }
+.latest-lead__title,
+.latest-row__title { color: var(--color-foreground); }
+/* The finding's first lines, then the story continues on its page */
+.latest-lead__text {
+  display: -webkit-box;
+  margin: 0;
+  max-width: var(--measure-text);
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+/* Verdict, then source and date in one muted run */
+.latest-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-inline-tight) var(--gap-inline);
+  margin: 0;
+  font-size: var(--text-body-sm);
+  line-height: var(--text-body-sm--line-height);
+  color: var(--color-muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.latest-list { display: flex; flex-direction: column; gap: var(--gap-cards); margin: 0; padding: 0; list-style: none; }
+.latest-row { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: var(--gap-group); align-items: start; } /* ds-allow: row thumbnail width */
+.latest-row__media { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-media); background: var(--color-muted-strong); }
+.latest-row__body { display: flex; flex-direction: column; gap: var(--gap-text); }
+.latest-row__title { margin: 0; font-size: var(--text-body); line-height: var(--text-body--line-height); font-weight: var(--font-weight-heading); text-wrap: pretty; }
+/* Hover: the title underlines and the photo eases in; a press settles the story */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .latest-lead__media img,
+  .latest-row__media img { transition: transform var(--duration-slow) var(--ease-out); }
+  .latest-lead:hover .latest-lead__media img,
+  .latest-row:hover .latest-row__media img { transform: scale(1.03); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .latest-lead:hover .latest-lead__title,
+  .latest-row:hover .latest-row__title { text-decoration: underline; text-decoration-thickness: var(--underline-thickness); text-underline-offset: var(--underline-offset); }
+}
+.latest-lead,
+.latest-row { transition: scale var(--duration-fast) var(--ease-out); }
+.latest-lead:active,
+.latest-row:active { scale: var(--press-scale); }
+@media (prefers-reduced-motion: reduce) { .latest-lead:active, .latest-row:active { scale: none; } }
+@media (max-width: 900px) {
+  .latest-grid__news { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .latest-row { grid-template-columns: 96px minmax(0, 1fr); } /* ds-allow: row thumbnail width on phones */
+}
+
 .latest-band {
   display: grid;
   grid-template-columns: minmax(0, 260fr) minmax(0, 656fr) minmax(0, 284fr); /* ds-allow: column ratio from the design */
@@ -476,7 +548,6 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   background: var(--color-muted);
   color: var(--color-foreground);
 }
-.latest-band__award .latest-band__title { margin-top: var(--spacing-8); }
 .latest-band__award-text { margin: 0; font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: var(--color-muted-foreground); text-wrap: pretty; }
 .latest-band__award-text strong { font-weight: var(--font-weight-medium); color: var(--color-foreground); }
 
@@ -1056,7 +1127,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .viewership-stat {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end; /* the number and its caption sit at the foot of the card */
   gap: var(--gap-block);
   min-height: 240px; /* ds-allow: card height from the design */
   position: relative;
@@ -1088,12 +1159,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   .viewership-stat { transition: none; }
   .viewership-stat:hover { translate: none; } /* the shadow still fades in: depth without movement */
 }
-.viewership-stat__index {
-  font-size: var(--text-title);
-  line-height: var(--text-title--line-height);
-  color: var(--color-muted-foreground);
-  font-variant-numeric: tabular-nums;
-}
 .viewership-stat__body { display: flex; flex-direction: column; gap: var(--spacing-8); }
 /* Photo card: white text over an even 40% ink layer (as in the design), plus a soft halo on the glyphs */
 .viewership-stat--image { border-color: transparent; color: var(--color-primary-foreground); }
@@ -1105,7 +1170,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   border-radius: inherit;
   background: color-mix(in srgb, var(--color-foreground) 40%, transparent);
 }
-.viewership-stats .viewership-stat--image .viewership-stat__index,
 .viewership-stats .viewership-stat--image dt,
 .viewership-stats .viewership-stat--image dd { color: inherit; } /* must outrank .viewership-stats dt / dd below */
 .viewership-stat--image dt,

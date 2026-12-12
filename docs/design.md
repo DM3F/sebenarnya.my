@@ -32,9 +32,8 @@ Direction (Dec 2026): **minimalist, calm and friendly.** The style serves the tw
 Keywords: *white space · the answer first · one meaning per colour · a neighbour who knows*.
 
 **Where the site does not match this yet** (Dec 2026 review; design work, not decided here):
-- Utama shows 12 identical cards with no lead story; on phones that is one very long column.
-- The statistics and the Peranan list carry `/01 /02 /03` although they are not a sequence. (Eyebrow badges: removed, decision 14.)
-- The statistics differ between Utama and Tentang Kami (one source of numbers needed).
+- ~~Utama shows 12 identical cards with no lead story.~~ Done: one lead story and five compact rows (decision 15).
+- The Peranan list on Tentang Kami carries `/01 /02 /03` although it is not a sequence. (Eyebrow badges and the statistics' numbers: removed, decisions 14 and 15.)
 - The Tanya AIFA button covers card titles at 1440px and the footer under the claim modal.
 - No skip link, no share preview image (`og:image`), and one generic page description.
 
@@ -248,6 +247,7 @@ Decisions (21 Nov 2026 onwards):
 | 12 | Red accent | ~~Superseded by 14.~~ One maroon `#8A1813`, darker than the Palsu red so it never competes with it: a 2px line under nav links and tabs (hover and current), section eyebrows, the Tanya AIFA orb. No hover fill on nav. Never near verdicts. The CMS sidebar is excluded (another product). | ✅ Dec 2026. Pending stakeholder (MCMC) review before release. |
 
 | 13 | Direction | **Minimalist, calm and friendly** (Apple.com, Airbnb), serving the brand values and design principles in `brand.md` (Kepastian Menenangkan → Tenang, Celik Bersama → Mesra). Replaces "authoritative but human" and the Reuters / AP newsroom reference. | ✅ Dec 2026 (this document). |
+| 15 | Utama hierarchy | "Semakan fakta terkini" has a visible head with "Semua artikel"; **one lead story** (large photo, verdict, source and date, title, first three lines) beside **five compact rows** (thumbnail, verdict and date, title); checks already in the carousel are skipped; the second block of six is gone (older checks live on Artikel). The statistics lose `/01 /02 /03`. | ✅ Dec 2026. |
 | 14 | Red accent and eyebrows | Supersedes 12. Nav and tab indicator is **ink**; **no section eyebrows** on the website (`Badge variant="eyebrow"` stays in the library); the **Tanya AIFA orb stays maroon** as a brand element. Red = Palsu + brand (`brand.md` T2). | ✅ Dec 2026. |
 
 For every new decision, update together: `design-system/tokens.css`, `design-system-rules.md` and this file.

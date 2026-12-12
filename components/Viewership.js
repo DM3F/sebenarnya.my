@@ -9,7 +9,7 @@ import { imgUrl } from '@/lib/img';
 // Utama › "Mengapa Sebenarnya.my" (Figma 45-9801).
 // Row 1: question on the leading side, the statement on the trailing side (ink, then muted).
 // Row 2: the About link, a hairline and the "since" line.
-// Row 3: three stat cards, numbered /01–/03; the last one sits on a photo. Numbers count up.
+// Row 3: three stat cards; the last one sits on a photo. Numbers count up.
 export default function Viewership() {
   const { title, lead, since, cta, stats } = viewership;
 
@@ -33,13 +33,12 @@ export default function Viewership() {
       </div>
 
       <dl className="viewership-stats">
-        {stats.map((s, i) => (
+        {stats.map((s) => (
           <div
             key={s.text}
             className={s.image ? 'viewership-stat viewership-stat--image' : 'viewership-stat'}
             style={s.image ? { backgroundImage: `url(${imgUrl(withBase(s.image), 800)})` } : undefined}
           >
-            <span className="viewership-stat__index" aria-hidden="true">/{String(i + 1).padStart(2, '0')}</span>
             <div className="viewership-stat__body">
               <dt>
                 <CountUp value={s.value} sep={s.sep} />
