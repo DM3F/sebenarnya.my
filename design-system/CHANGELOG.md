@@ -13,7 +13,7 @@ except where marked.
   WebP sizes and `lib/imageManifest.json`; `lib/img.js` turns a path into `src` + `srcset` +
   `width`/`height`. Base: `:where(img[width][height]) { height: auto }` so the attributes reserve
   space without fixing the height. Originals over 2400px were shrunk, `license.png` became a JPEG,
-  and both AIFA videos were re-encoded (9 MB → 2 and 4 MB). Utama 11.8 → 3.7 MB, Tentang Kami
+  and both AIFA videos were re-encoded (9 MB → 1 and 4 MB; the hero loop is 640px, 25 fps, no audio). Utama 11.8 → 3.7 MB, Tentang Kami
   13.5 → 4.8 MB, Artikel 8.9 → 3.4 MB after a full scroll (uncompressed); Tentang Kami mobile CLS
   0.174 → 0 (the handoff spacer now holds its place from the first paint).
 - **Every title and heading is medium (500), the page H1 included.** `--text-display--font-weight`
