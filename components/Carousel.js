@@ -6,6 +6,7 @@ import { articleHref, getArticle } from '@/lib/articles';
 import { withBase } from '@/lib/basePath';
 import { ArrowRight, Pause, Play } from 'lucide-react';
 import { Button, IconButton, Verdict } from '@/components/ui';
+import { img } from '@/lib/img';
 
 // Each slide points at an article; it links to that article and falls back to its image.
 // `eyebrow` is "Verdict | Agency" (e.g. "Palsu | KPDN"); the verdict sets the dot colour.
@@ -284,7 +285,7 @@ export default function Carousel() {
               >
                 <div className="curve">
                   <img
-                    src={s.image}
+                    {...img(s.image, '(max-width: 900px) 100vw, 75vw')}
                     alt=""
                     draggable={false}
                     fetchPriority={i === START ? 'high' : undefined}

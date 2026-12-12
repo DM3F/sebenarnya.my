@@ -4,6 +4,7 @@ import { Badge, Button } from '@/components/ui';
 import { viewership } from '@/data/content';
 import { withBase } from '@/lib/basePath';
 import CountUp from '@/components/CountUp';
+import { imgUrl } from '@/lib/img';
 
 // Utama › "Mengapa Sebenarnya.my" (Figma 45-9801).
 // Row 1: question on the leading side, the statement on the trailing side (ink, then muted).
@@ -37,7 +38,7 @@ export default function Viewership() {
           <div
             key={s.text}
             className={s.image ? 'viewership-stat viewership-stat--image' : 'viewership-stat'}
-            style={s.image ? { backgroundImage: `url(${withBase(s.image)})` } : undefined}
+            style={s.image ? { backgroundImage: `url(${imgUrl(withBase(s.image), 800)})` } : undefined}
           >
             <span className="viewership-stat__index" aria-hidden="true">/{String(i + 1).padStart(2, '0')}</span>
             <div className="viewership-stat__body">

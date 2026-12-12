@@ -10,3 +10,6 @@ out/
 # Design system package build output (npm run build:ds)
 design-system/dist/
 design-system/*.tgz
+
+# Responsive WebP sizes (npm run images; made on predev/prebuild)
+public/_img/

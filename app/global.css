@@ -2095,15 +2095,17 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
    into Intro's middle card as you scroll. The spacer only holds the place in the flow; the photo is on
    a fixed layer whose clip-path window and image transform are set per frame. Off without JS and
    under reduced motion (the photo just sits in its card). */
-.about-handoff { display: none; }
-/* The hero stays under the header while the photo card scrolls up over it (the stage ends with the card) */
-.about-stage:has(.about-handoff[data-on]) .about-hero { position: sticky; top: var(--header-height, var(--spacing-72)); }
-.about-stage:has(.about-handoff[data-on]) .about-hero-text { will-change: transform; }
-.about-handoff[data-on] {
-  display: block;
+.about-handoff {
+  display: none;
   height: calc(100svh - var(--header-height, var(--spacing-72)));
   padding: 0 var(--spacing-20) var(--spacing-12); /* same gutters as the hero card above it */
 }
+/* Hold the spacer's place from the first paint (not after hydration), so the page below doesn't jump (CLS) */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) { .about-handoff { display: block; } }
+/* The hero stays under the header while the photo card scrolls up over it (the stage ends with the card) */
+.about-stage:has(.about-handoff[data-on]) .about-hero { position: sticky; top: var(--header-height, var(--spacing-72)); }
+.about-stage:has(.about-handoff[data-on]) .about-hero-text { will-change: transform; }
+.about-handoff[data-on] { display: block; }
 .about-handoff__card { height: 100%; border-radius: var(--radius-card-lg); }
 .about-handoff__layer {
   position: fixed;
@@ -2787,7 +2789,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 
 @media (max-width: 600px) {
   .about-hero { padding: var(--spacing-8) var(--spacing-12); }
-  .about-handoff[data-on] { padding: 0 var(--spacing-12) var(--spacing-8); }
+  .about-handoff { padding: 0 var(--spacing-12) var(--spacing-8); }
   .about-hero-card { min-height: 520px; }
   .marquee { --card-h: 220px; --marquee-duration: 63s; }
 }

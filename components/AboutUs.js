@@ -13,6 +13,7 @@ import { PROCESS_STEP_CSS, PROCESS_SVG } from '@/components/process-figure/figur
 // along the trace to the next one (app/global.css › .pf-cam). Desktop leaves it untransformed.
 const PROCESS_ART = PROCESS_SVG.replace(/(<svg[^>]*>)/, '$1<g class="pf-cam">').replace(/<\/svg>\s*$/, '</g></svg>');
 import { aboutHero as hero, aboutIntro as intro, aboutNews, aboutProcess as process, aboutRoles as roles, socialLinks } from '@/data/content';
+import { img, imgUrl } from '@/lib/img';
 
 // "275 juta+" → <CountUp 275/> juta+ ; "1,016" keeps its thousands separator
 function StatValue({ text }) {
@@ -53,7 +54,7 @@ function Hero({ refs }) {
   return (
     <section className="about-hero" aria-labelledby="about-hero-title">
       <div className="about-hero-card" ref={refs.hero}>
-        <img className="about-hero-bg" src={hero.image} alt="" fetchPriority="high" />
+        <img className="about-hero-bg" {...img(hero.image, '100vw')} alt="" fetchPriority="high" />
 
         <div className="about-hero-follow" ref={refs.follow}>
           <p>{hero.follow}</p>
@@ -80,9 +81,9 @@ function Hero({ refs }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Tonton video AIFA di Instagram (tab baharu)"
-              style={{ backgroundImage: `url(${hero.aifa.poster})` }} /* reduced motion hides the video and shows this */
+              style={{ backgroundImage: `url(${imgUrl(hero.aifa.poster, 480)})` }} /* reduced motion hides the video and shows this */
             >
-              <video src={hero.aifa.video} poster={hero.aifa.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
+              <video src={hero.aifa.video} poster={imgUrl(hero.aifa.poster, 480)} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
             </a>
             <p>{hero.aifa.caption}</p>
           </article>
@@ -227,7 +228,7 @@ function HandoffCard({ handoff: { refs, on } }) {
       </div>
       {on && (
         <div className="about-handoff__layer" ref={refs.layer} aria-hidden="true">
-          <img ref={refs.img} src={photo} alt="" />
+          <img ref={refs.img} {...img(photo, '(max-width: 900px) 100vw, 50vw')} alt="" />
           <span ref={refs.pill} className="about-intro__pill">{intro.pill}</span>
         </div>
       )}
@@ -255,7 +256,7 @@ function Intro({ handoff: { refs, on } }) {
           <p className="about-intro__card-text">{intro.vision.text}</p>
         </div>
 
-        <div className="about-intro__card about-intro__card--pill" ref={refs.slot} style={{ backgroundImage: `url(${photo})` }}>
+        <div className="about-intro__card about-intro__card--pill" ref={refs.slot} style={{ backgroundImage: `url(${imgUrl(photo, 1200)})` }}>
           <span className="about-intro__pill">{intro.pill}</span>
         </div>
 
@@ -401,7 +402,7 @@ function Roles() {
             >
               <span className="role__num" aria-hidden="true">/{String(i + 1).padStart(2, '0')}</span>
               <span className="role__media" aria-hidden={!isOpen || undefined}>
-                <img src={c.image} alt={c.alt} loading="lazy" draggable="false" />
+                <img {...img(c.image, '(max-width: 900px) 100vw, 400px')} alt={c.alt} loading="lazy" draggable="false" />
               </span>
               <h3 className="role__title">
                 <button
@@ -466,7 +467,7 @@ function NewsMarquee({ rows }) {
                         tabIndex={copy === 1 ? -1 : undefined}
                         onClick={() => open(n)}
                       >
-                        <img src={n.image} alt={copy === 0 ? n.alt : ''} loading="lazy" draggable="false" />
+                        <img {...img(n.image, '(max-width: 600px) 80vw, 640px')} alt={copy === 0 ? n.alt : ''} loading="lazy" draggable="false" />
                         <span className="marquee-card__body">
                           <Badge className="marquee-card__tag" size={n.title ? undefined : 'sm'}>{n.tag}</Badge>
                           {n.title && <span className="marquee-card__title">{n.title}</span>}
@@ -489,7 +490,7 @@ function NewsMarquee({ rows }) {
         onClose={onClose}
         onClick={(e) => e.target === e.currentTarget && dialogRef.current.close()}
       >
-        {selected && <img src={selected.image} alt={selected.alt} />}
+        {selected && <img {...img(selected.image, '100vw')} alt={selected.alt} />}
         <IconButton variant="media" icon={X} label="Tutup foto" className="gallery-dialog__close" onClick={() => dialogRef.current.close()} />
       </dialog>
     </div>

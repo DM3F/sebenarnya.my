@@ -224,6 +224,13 @@ Easing `--ease-out` by default. Ambient loops
 (the logo folder) carry `ds-allow`. **One entrance per page, on load only**
 (`components/PageEnter.js`, 100ms between chunks); nothing reveals on scroll.
 
+**Images and video:** put the original photo in `public/images/` (any size; `npm run images
+-- --source` shrinks anything over 2400px). Render it with `img(src, sizes)` from `lib/img.js`,
+never a bare `src`: it adds a WebP `srcset` from `public/_img/` (made by `scripts/images.mjs` on
+predev/prebuild, not committed) plus `width`/`height` so the layout never jumps. CSS backgrounds
+and video posters use `imgUrl(src, width)`. Background and muted loop videos have no audio track
+and are at most 720px wide. Budget: under 2 MB for a page's first view (`docs/brand.md` T6).
+
 **Borders:** `--border-width` 1px for cards, panels, menus, fields and dividers ·
 `--border-width-hairline` .5px for small pills and chips. Edge colour
 `--color-border`; a divider inside a surface `--color-muted-strong`.

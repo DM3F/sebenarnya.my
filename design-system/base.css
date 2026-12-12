@@ -47,6 +47,7 @@ a {
 b, strong { font-weight: var(--font-weight-medium); }
 small { font-size: 80%; }
 img { border-style: none; }
+:where(img[width][height]) { height: auto; } /* width/height attrs reserve space (no CLS) without fixing the height; any class rule wins */
 
 /* Form controls take the system font, not the browser's UI font */
 button,

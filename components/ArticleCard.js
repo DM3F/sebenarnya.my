@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Verdict } from '@/components/ui';
 import { articleStatus } from '@/data/content';
 import { agencyInitials, articleHref, formatDate } from '@/lib/articles';
+import { img } from '@/lib/img';
 
 // Fact-check card used on Artikel and on Utama › Semakan fakta terkini: photo with the agency mark,
 // verdict + date, title.
@@ -27,7 +28,7 @@ export default function ArticleCard({ article, headingLevel = 3 }) {
   return (
     <article className="articles-card">
       <div className="articles-card__media">
-        <img src={article.image} alt={article.alt} loading="lazy" />
+        <img {...img(article.image, '(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px')} alt={article.alt} loading="lazy" />
         <AgencyAvatar agency={article.agency} />
       </div>
       <div className="articles-card__body">

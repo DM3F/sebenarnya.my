@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Calendar, X } from 'lucide-react';
 import { Button, Icon, IconButton } from '@/components/ui';
 import { socialLinks, stories } from '@/data/content';
+import { img, imgUrl } from '@/lib/img';
 
 const platforms = Object.fromEntries(socialLinks.map((p) => [p.id, p]));
 
@@ -85,7 +86,7 @@ export function usePeek() {
 
             <div className={`peek-modal__media${story.embed && !story.video ? ' peek-modal__media--embed' : ''}`}>
               {story.video ? (
-                <video src={story.video} poster={story.image} controls playsInline autoPlay muted preload="metadata">
+                <video src={story.video} poster={imgUrl(story.image, 800)} controls playsInline autoPlay muted preload="metadata">
                   <track kind="captions" />
                 </video>
               ) : story.embed ? (
@@ -97,7 +98,7 @@ export function usePeek() {
                   referrerPolicy="strict-origin-when-cross-origin"
                 />
               ) : (
-                <img src={story.image} alt={story.alt} />
+                <img {...img(story.image, '(max-width: 600px) 100vw, 420px')} alt={story.alt} />
               )}
             </div>
 

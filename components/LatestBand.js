@@ -5,6 +5,7 @@ import { Pause, Play, Plus, Trophy } from 'lucide-react';
 import { Badge, Icon, IconButton } from '@/components/ui';
 import { usePeek } from '@/components/usePeek';
 import { aboutProcess, award, socialLinks, stories } from '@/data/content';
+import { img, imgUrl } from '@/lib/img';
 
 const platforms = Object.fromEntries(socialLinks.map((p) => [p.id, p]));
 const INTERVAL = 6000; // ms on a photo slide while auto-playing (the bar's fill time)
@@ -97,13 +98,13 @@ export default function LatestBand() {
 
   const media = (s, i) => {
     if (s.video) {
-      return <video ref={(el) => { videoRefs.current[i] = el; }} src={s.video} poster={s.image} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />;
+      return <video ref={(el) => { videoRefs.current[i] = el; }} src={s.video} poster={imgUrl(s.image, 800)} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />;
     }
     if (s.embed && live(i)) {
       const src = s.platform.id === 'tiktok' ? `${s.embed}&autoplay=${reduce ? 0 : 1}&mute=1` : s.embed;
       return <iframe src={src} title={`${s.platform.label}: ${s.label}`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" />;
     }
-    return <img src={s.image} alt={s.story === undefined ? s.alt : ''} loading="lazy" />;
+    return <img {...img(s.image, '(max-width: 900px) 100vw, 50vw')} alt={s.story === undefined ? s.alt : ''} loading="lazy" />;
   };
 
 

@@ -188,7 +188,7 @@ export const footerColumns = [
 export const heroSlides = [
   {
     slug: 'pembaharuan-lesen-memandu-dalam-talian',
-    image: withBase('/images/carousel/license.png'),
+    image: withBase('/images/carousel/license.jpg'),
     position: '72% 50%',
     eyebrow: 'Makluman | JPJ',
     title: 'Perbaharui lesen',

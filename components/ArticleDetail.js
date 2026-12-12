@@ -4,6 +4,7 @@ import { agencyParts, formatDate } from '@/lib/articles';
 import { ArrowLeft } from 'lucide-react';
 import { Icon } from '@/components/ui';
 import { Verdict } from '@/components/ui';
+import { img } from '@/lib/img';
 
 /**
  * Article detail.
@@ -37,7 +38,7 @@ export default function ArticleDetail({ article }) {
           <ShareButton title={article.title} />
         </div>
 
-        <img className="post-image" src={article.image} alt={article.alt} width="1100" height="550" fetchPriority="high" />
+        <img className="post-image" {...img(article.image, '(max-width: 1140px) 100vw, 1100px')} alt={article.alt} width="1100" height="550" fetchPriority="high" />
       </header>
 
       <div className="post-body">
