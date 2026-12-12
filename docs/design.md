@@ -3,25 +3,40 @@
 Taste and visual language. This document answers **"what should it feel like"**; the technical numbers (tokens, component sizes) are in [`design-system-rules.md`](design-system-rules.md) and `design-system/tokens.css`. When this document disagrees with the code, **the code is right**. Doc map: [`README.md`](README.md). The brand values and design principles this look serves are in [`brand.md`](brand.md); when the two disagree, `brand.md` wins.
 
 Taste references (the *look* only; no layouts, content or code are copied):
-- **shadcn/ui** for shape and tidiness: small, firm corners, hairline borders, quiet controls.
-- **Reuters / AP Fact Check** for editorial firmness: a newsroom voice, semibold headings, a deep red mark that says "this is where you are".
+- **Apple.com and Airbnb** for minimalism: a lot of white space, one message per screen, as few elements as possible, navigation that needs no explaining.
+- **shadcn/ui** for component shape: small, firm corners, hairline borders, quiet controls.
 
-Direction (Dec 2026): **authoritative but human.** A hoax-checking portal must read as serious first; warmth comes from the paper-and-ink palette and real photos, not from round shapes.
+Direction (Dec 2026): **minimalist, calm and friendly.** The style serves the two design principles in [`brand.md`](brand.md): **Tenang** (the answer is sure and easy to find) and **Mesra** (it speaks like a neighbour who knows, never like a circular).
 
 ---
 
 ## 1. Identity
 
-**The product:** Malaysia's official fact-check portal. People arrive unsure — they have just received a viral message — and leave with a clear answer: *Palsu, Makluman or Benar* (false, notice, true), with the official source.
+**The product:** Malaysia's official fact-check portal. People arrive unsure, usually on a phone, often worried: they have just received a viral message. They leave with a clear answer (*Palsu, Penjelasan, Waspada or Makluman*), the official source, and words they can forward to their family.
 
-**The feel:** calm, firm, editorial. Like a newsroom's fact-check desk printed on warm cream paper, not a government dashboard and not noisy social media. The interface steps back so that **the claim, the verdict and the official source** do the talking.
+**The style: minimalist.** Simplicity and efficiency: a clean page with as few elements as possible, an experience that is intuitive and easy to navigate, and no visual excess. On every screen the interface steps back so that **the claim, the verdict and the official source** do the talking. If an element does not help someone get the answer or pass it on, it goes.
 
-- **Calm, not cold.** Warm white (eggshell), ink black, stone greys. No corporate blue, no rainbow gradients.
-- **Confident without shouting.** Medium (500) for the H1 and every heading, never bold 700; size, not weight, carries the hierarchy. Certainty comes from clarity and firm structure.
-- **Colour = meaning.** Colour appears only when it carries information (a verdict), identity (the logo, the sphere) or orientation (the red accent: "you are here", "this section is"). Everything else is achromatic.
-- **Human.** Real photos, everyday Malay, a warm palette. Official but not bureaucratic. Corners are firm, on the shadcn/ui scale (8–16px); only true circles and the Tanya AIFA button are round.
+**What minimal means here**, principle by principle:
 
-Keywords: *warm paper · ink · newsroom authority · one spark of colour*.
+| Tenang (calm, sure) | Mesra (friendly, guiding) |
+|---|---|
+| **The answer first.** The verdict and its source are on the first screen; explanation and lessons come after. | **Everyday Malay.** Short sentences, no ministry jargon, no capitals or exclamation marks to raise the alarm. |
+| **White space is the main material.** Space, not lines, boxes or labels, builds the structure. One idea per section. | **Never judge.** Copy, empty states and errors guide to the next step; nobody is made to feel foolish for having believed a hoax. |
+| **One meaning per colour.** Near-white canvas, ink text, grey for structure. Colour appears only when it means something: a verdict or the brand. | **Easy to pass on.** Every answer is short enough to forward and has a share action and a proper preview image. |
+| **Quiet, confident type.** One family (Inter), every heading medium 500; size and space carry the hierarchy, never bold. | **Real people.** Photos of ordinary Malaysians and real situations, not generic stock or illustrations. |
+| **Still by default.** One motion moment per page at most; everything else stays put. | **Clear steps.** One primary action per screen, labelled with a verb that says what happens. |
+| **Fast is calm.** Under 2 MB for the first view: waiting adds to the worry. | **Human corners.** Firm 8–16px corners on the shadcn/ui scale; only true circles and the Tanya AIFA button are round. |
+
+**We are not** (from `brand.md`): tabloid or alarmist, bureaucratic, or judgemental. And, for a minimalist site, not **template chrome** either: no eyebrow label above every heading, no `/01 /02` numbering on things that are not a sequence, no middle-dot meta strings, no arrow glyphs on every link, no identical card grids where one lead item would say more.
+
+Keywords: *white space · the answer first · one meaning per colour · a neighbour who knows*.
+
+**Where the site does not match this yet** (Dec 2026 review; design work, not decided here):
+- Utama shows 12 identical cards with no lead story; on phones that is one very long column.
+- Section eyebrow badges sit above most headings, and the statistics carry `/01 /02 /03`.
+- The statistics differ between Utama and Tentang Kami (one source of numbers needed).
+- The Tanya AIFA button covers card titles at 1440px and the footer under the claim modal.
+- No skip link, no share preview image (`og:image`), and one generic page description.
 
 ---
 
@@ -59,6 +74,8 @@ Almost everything is warm achromatic (±97%). Chromatic colours are locked to sp
 
 ### Red accent
 
+> **Open (Dec 2026):** `brand.md` rule T2 keeps red for *Palsu* and the brand only, and the minimalist direction drops template eyebrows. Whether the maroon line, the eyebrow badges and the AIFA orb below stay is not decided yet; until it is, they stay as built.
+
 The logo is black, white and red, so red is the one accent. It **orients** the reader; it never decorates and is never pressed (except the AIFA orb). It appears in exactly three places:
 
 1. **Current place** — a 2px maroon line (`--color-indicator`) under a nav link or tab. It shows on hover (a preview) and stays on the current page or selected tab. No fill behind the label. In the vertical mobile menu the line sits on the left. The CMS sidebar is a separate product and keeps its muted fill, no red line.
@@ -91,7 +108,8 @@ Rules:
 | Heading | 20 → 24 fluid / 1.2 | 500 | Feature titles / subheadings inside a section, large card titles, pop-up titles. |
 | Title | 18 → 20 fluid / 1.2 | 500 | Card titles. |
 | Numbers (statistics) | 36 → 48 fluid / 1.2 | **600** | Every statistic. Units (juta+, ribu, jam) at 0.42em. Tabular figures. |
-| Lead | 16 / 1.5 | 400 | The intro paragraph under a heading. Same size as Body; set apart by graphite colour (not ink) and space. |
+| Lead | 20 / 1.5 | 400 | The one paragraph right under a page's H1 (`--text-lead`): the Utama hero subtitle, the Artikel hero lead, every article subtitle. The same on every page. |
+| Intro | 16 / 1.5 | 400 | The intro paragraph under a section heading. Same size as Body; set apart by graphite colour (not ink) and space. |
 | Article | 16 → 18 fluid / 1.5 | 400 | Body text in the article reading column only. |
 | Body | 16 / 1.5 | 400 | Body text (`body` = 16). Graphite. Line length at most ±68 characters. |
 | Label (buttons, nav, chips) | 16 / 1.5 (small: 14) | 500 | Sentence case. |
@@ -137,7 +155,7 @@ Shape language: **firm corners on the shadcn/ui scale.** Hairlines, not shadows.
 - Monochrome by default: ink or graphite lines and bars on the canvas, `#EBE8E4` hairline grid, 13–14px smoke labels.
 - Only one series may be coloured — and its colour must mean something (e.g. a verdict). Everything else is grey.
 - No 3D, no gradient fills, no colourful legends. Labelling the line or bar directly beats a legend.
-- Numbers in charts use Montserrat's tabular figures.
+- Numbers in charts use Inter's tabular figures.
 
 ### Meter (progress / score / count)
 - Track: a thin rounded bar (4–8px) in `#EBE8E4`; fill: ink `#1C1917`.
@@ -171,12 +189,12 @@ Shape language: **firm corners on the shadcn/ui scale.** Hairlines, not shadows.
 
 **Spacious — low density, high confidence.**
 
-- White space is the main material. Sections are 48 → 72px apart (fluid, phone → desktop), about 2× the heading → content gap (24 → 40), the same step between every pair; page gutter 96px on desktop.
+- White space is the main material. Every section has the same padding above and below, `--space-section-y` (32 → 56, fluid phone → desktop), so sections sit 64 → 112px apart; page gutter 96px on desktop.
 - One idea per section: one heading, one row of content, one action. Never stack three grids on one screen.
 - Inside a tight group (8–16px), the space between groups is at least 2× larger. Space builds the structure, not lines.
 - Small text (13–14px) may be dense; headings and big numbers need room to breathe.
 - Cards in a grid: 3–4 per row on desktop, always the same height. No rows of 6 mini cards.
-- **Spacing by relationship, not by number:** inside a text group 8, between groups inside a card 16, between cards 16 → 24, section heading → content 24 → 40, between sections 48 → 72.
+- **Spacing by relationship, not by number:** inside a text group 8, between groups inside a card 16, between cards 32 (24 on phones), section heading → content 24 → 40, between sections 64 → 112.
 - **Card size decides padding + radius together:** small 16/12, regular 24/12 (default), large 32→24/16 (feature, modal). A gap inside a card is never larger than the card's padding. Full table: `docs/design-system-rules.md` › Spacing & radius roles.
 - When in doubt: remove one element, don't shrink everything.
 - **Four breakpoints only:** 1280 · 1100 · 900 · 600. Paragraph reading width at most 68ch; centred section heads 720px.
@@ -201,7 +219,7 @@ Scale 1–3 (1 = low, 3 = high).
 | Do | Don't |
 |---|---|
 | Let photos, verdicts and the red accent be the only colour | Red buttons, coloured section backgrounds, gradients on cards |
-| Headings, statistics and verdicts at 600 | Bold 700 to "grab attention" |
+| Headings at 500; only statistics and verdict words at 600 | Bold 700 to "grab attention" |
 | Large statistics on the canvas | Bold numbers in coloured boxes |
 | 8px corners for every action | Pills (except Tanya AIFA), or square buttons mixed with rounded ones |
 | A maroon line for "you are here" (and on hover) | Red near a verdict, a grey fill behind a nav link |
@@ -219,7 +237,7 @@ Decisions (21 Nov 2026 onwards):
 | # | Topic | Decision | Implementation status |
 |---|---|---|---|
 | 1 | Font family | ~~Manrope only.~~ ~~Montserrat only.~~ **Inter only** (Dec 2026, decision 9). | ✅ Done. |
-| 2 | Display weight | ~~Every heading 500.~~ **Every heading 600** (Dec 2026, decision 10); body and lead 400. | ✅ Done. |
+| 2 | Display weight | ~~Every heading 500.~~ ~~Every heading 600 (decision 10).~~ **Every heading 500, the page H1 included** (Dec 2026, reverted); body and lead 400. | ✅ Done. |
 | 3 | Large numbers | ~~400.~~ **600** for every statistic (`--font-weight-display`). | ✅ Done. |
 | 4 | Tanya AIFA | **A white pill with a maroon orb** — the one pill and the one red control (decision 12). | ✅ Closed Dec 2026. |
 | 5 | Charts & meters | The § 4 guidelines are the starting point when needed (e.g. the CMS dashboard). | ✅ Done: `Stat`, `Meter`, `BarList`, `BarChart` (monochrome). |
@@ -227,8 +245,10 @@ Decisions (21 Nov 2026 onwards):
 | 7 | Touch target in compact density | 24px (WCAG 2.2 AA 2.5.8) in `data-density="compact"`, because 44px targets overlap 40px table rows. Compact is only for mouse-first desktop tools (the CMS); the website and anything used on a phone keep 44px. | ✅ Decided 26 Nov 2026. |
 | 8 | Warning colour | No warning colour (yellow/amber) for system status (the Waspada amber is a verdict colour only). `Alert` is default · success · destructive only; a warning is written in clear words in a default `Alert`. Add a colour only if a real need appears, as a new token. | ✅ Decided 26 Nov 2026. |
 | 9 | Font family | **Inter** for all text, through `next/font` (website, CMS) or `@fontsource/inter` (extension). Weights 400 · 500 · 600 only. Chosen over Montserrat and a Montserrat + Inter mix after a side-by-side comparison: denser, fits mobile controls, tabular figures. | ✅ Dec 2026. |
-| 10 | Weights | 600 headings, statistics, verdict words · 500 labels, nav, chips, eyebrows · 400 body and lead. | ✅ Dec 2026. |
+| 10 | Weights | ~~600 headings.~~ 500 every heading, labels, nav, chips · 600 statistics and verdict words only · 400 body, lead and eyebrows. | ✅ Dec 2026 (headings back to 500). |
 | 11 | Shape | The shadcn/ui scale: control, field, badge, verdict, menu and media 8 (shadcn `rounded-md`) · card 12 · large card and modal 16 · menu item and checkbox 4. Small parts went from 6 to 8 in Dec 2026 so the steps read 16 → 12 → 8. Circles (switch knob included) stay round. Density unchanged. | ✅ Dec 2026. |
 | 12 | Red accent | One maroon `#8A1813`, darker than the Palsu red so it never competes with it: a 2px line under nav links and tabs (hover and current), section eyebrows, the Tanya AIFA orb. No hover fill on nav. Never near verdicts. The CMS sidebar is excluded (another product). | ✅ Dec 2026. Pending stakeholder (MCMC) review before release. |
+
+| 13 | Direction | **Minimalist, calm and friendly** (Apple.com, Airbnb), serving the brand values and design principles in `brand.md` (Kepastian Menenangkan → Tenang, Celik Bersama → Mesra). Replaces "authoritative but human" and the Reuters / AP newsroom reference. | ✅ Dec 2026 (this document). Open: the maroon accent and the eyebrow badges (§ 2, Red accent). |
 
 For every new decision, update together: `design-system/tokens.css`, `design-system-rules.md` and this file.
