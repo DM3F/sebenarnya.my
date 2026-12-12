@@ -524,6 +524,17 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 }
 @media (max-width: 600px) {
   .latest-row { grid-template-columns: 96px minmax(0, 1fr); } /* ds-allow: row thumbnail width on phones */
+  /* Phones: every story title holds two lines at most, then an ellipsis (the full title is on the
+     article page and in the link's accessible name) */
+  .latest-lead__title,
+  .latest-row__title,
+  .articles-card__title {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    text-wrap: wrap;
+  }
 }
 
 .latest-band {

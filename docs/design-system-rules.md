@@ -4,8 +4,8 @@ Rules for anyone (people or coding agents) writing UI in this repo. Taste and
 visual direction live in [`design.md`](design.md); the doc map and how to use the
 system in other products (CMS dashboard, browser extension) is in
 [`README.md`](README.md). This file is the technical spec: it says **how to write
-the code** so the system stays easy to update. Website page notes and history are
-in [`website-changelog.md`](website-changelog.md) (not a spec).
+the code** so the system stays easy to update. The brand values and design principles
+every rule serves are in [`brand.md`](brand.md).
 
 **Source of truth:** the code (`design-system/tokens.css`, `design-system/base.css`, `design-system/ui.css`, `design-system/react/`)
 and these docs. The Paper file is no longer a reference — its canvas does not
@@ -224,6 +224,10 @@ Easing `--ease-out` by default. Ambient loops
 (the logo folder) carry `ds-allow`. **One entrance per page, on load only**
 (`components/PageEnter.js`, 100ms between chunks); nothing reveals on scroll.
 
+**Story titles on phones:** at ≤600px every story title (Utama lead and rows, article cards)
+holds **two lines at most**, then an ellipsis (`-webkit-line-clamp: 2`). The full title stays in the
+link text, so screen readers and the article page show all of it. Desktop titles are not clamped.
+
 **Images and video:** put the original photo in `public/images/` (any size; `npm run images
 -- --source` shrinks anything over 2400px). Render it with `img(src, sizes)` from `lib/img.js`,
 never a bare `src`: it adds a WebP `srcset` from `public/_img/` (made by `scripts/images.mjs` on
@@ -321,4 +325,4 @@ design needs a new look, add a variant in `ui.css` first.
 2. Need a new look? Add a variant (knob reassignment) in `ui.css`.
 3. Need a new value? Add a semantic token in `tokens.css` (and a primitive only if the raw value is new).
 4. Run `npm run lint:ds` and `npm run build`.
-5. Update this file (and `README.md` if the file layout changed) when the API changes. Website-only notes go in `website-changelog.md`.
+5. Update this file (and `README.md` if the file layout changed) when the API changes. History lives in git and `design-system/CHANGELOG.md`.

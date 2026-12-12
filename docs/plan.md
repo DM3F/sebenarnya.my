@@ -1,19 +1,35 @@
 # Sebenarnya.my — Design System Plan
 
-The design system's work checklist. Update this file **in the same commit** whenever an item is done (website page notes: `docs/website-changelog.md`).
+The design system's work checklist and the open design work. Update this file **in the same commit** whenever an item is done. History before Dec 2026 is in git and `design-system/CHANGELOG.md`.
 
-> **Source of truth:** the code in this repo (`design-system/tokens.css`, `design-system/ui.css`, `design-system/react/`) together with [`design.md`](design.md) and [`design-system-rules.md`](design-system-rules.md). The Paper file `sebenarnya.my` is **no longer a reference**: its canvas does not match the current design. Never copy values or layouts from Paper.
-- Full spec: [`design-system-rules.md`](design-system-rules.md) · doc map: [`README.md`](README.md) · website history: [`website-changelog.md`](website-changelog.md) · how to ask for or make a change: [`contributing.md`](contributing.md).
-- Branches: every change reaches `main` through a pull request. The early website work happened on `endahbyu`.
-- Scope: the Sebenarnya.my website (Next.js 16, plain CSS). Since 25 Nov 2026 the design system also serves the **CMS dashboard** and the **browser extension**: see *Handover to other products* below and [`README.md`](README.md).
+> **Source of truth:** the code in this repo (`design-system/tokens.css`, `design-system/ui.css`, `design-system/react/`) together with [`brand.md`](brand.md) (why), [`design.md`](design.md) (look and feel) and [`design-system-rules.md`](design-system-rules.md) (how to build). When they disagree: `brand.md` > `design.md` > this file. The Paper file `sebenarnya.my` is **no longer a reference**.
+- Doc map: [`README.md`](README.md) · how to ask for or make a change: [`contributing.md`](contributing.md).
+- Workflow (Dec 2026): design work is committed straight to `main` and deployed to GitHub Pages; the dev team takes it over from there.
+- Scope: the Sebenarnya.my website (Next.js 16, plain CSS). The design system also serves the **CMS dashboard** and the **browser extension**: see *Handover to other products* below.
 
-**Standing rules**
-- Components use **semantic tokens only** (`--color-background`, `--color-foreground`, `--color-muted*`, `--color-border*`, `--color-primary*`, `--color-ring`, `--color-verdict-*`…) plus the type roles, spacing roles and shape roles. Never palette primitives.
-- Font: **Inter only** (content, headings, navigation and UI controls; Manrope until Nov 2026, Montserrat briefly in Dec 2026). Every heading, statistic and verdict word **600**; labels, nav, chips and eyebrows **500**; body and lead **400**. Nothing above 600. See [`design.md`](design.md).
-- Kebenaran red is not an action colour (buttons, links). It is the one accent, one maroon `#8A1813` in three places only: the 2px line under nav and tabs (hover and current), section eyebrows and the Tanya AIFA orb (design.md § 2).
-- Icons: **Lucide** only, through `design-system/react/Icon.js` (1.75px stroke with `absoluteStrokeWidth`, currentColor, `aria-hidden`). Brand logos (Facebook, TikTok…) stay as brand SVGs.
-- Every interactive label (button, nav, tab, chip, dropdown, CTA, footer link) = **16 / 24 Medium**.
+**Standing rules** (details in the documents above)
+- Style: **minimalist, calm and friendly** (Apple.com, Airbnb), serving the principles **Tenang** and **Mesra** and the 12 rules in `brand.md`.
+- Components use **semantic tokens only** plus the type, spacing and shape roles. Never palette primitives.
+- Font: **Inter only**. Every heading, the page H1 included, **500**; statistics and verdict words **600**; body, lead and eyebrows **400**. Nothing above 600. The lead under a page H1 is 20px (`--text-lead`) on every page.
+- Red means **Palsu and the brand** only (logo, footer, the Tanya AIFA orb). The nav and tab indicator is ink; no section eyebrows on the website.
+- Icons: **Lucide** only, through `design-system/react/Icon.js`. Brand logos (Facebook, TikTok…) stay as brand SVGs.
+- Images through `img()` / `imgUrl()` from `lib/img.js` (responsive WebP); under 2 MB for a page's first view.
+- On phones, story titles hold **two lines at most**, then an ellipsis.
 - **px** only in tokens and components (no `rem`): the website sets `html { font-size: 62.5% }`.
+
+## Next: open design work (Dec 2026)
+
+From the UI review of Dec 2026 (`design.md` § 1, *Where the site does not match this yet*):
+
+- [ ] **Signature moment, "Cop Verdict":** the verdict shown as a stamp, once, on the article page and the hero.
+- [ ] **Tanya AIFA overlap:** the floating button covers card titles at 1440px and the footer under the claim modal.
+- [ ] **Share preview image (`og:image`)** per page and per article, plus one description per page.
+- [ ] **Skip link** as the first focusable element.
+- [ ] **Peranan list (Tentang Kami):** drop `/01–/04`, it is not a sequence.
+- [ ] **Touch targets under 24px** on phones (1–2 per page).
+- [ ] **Release `0.2.0`** of the package after MCMC review (see `design-system/CHANGELOG.md`).
+
+Done in Dec 2026: `brand.md` (values and principles) · `design.md` minimalist direction (decision 13) · red = Palsu + brand, no eyebrows (14) · Utama lead story and compact list (15) · image pipeline (Utama 11.8 MB → 1.4 MB first view, Tentang Kami CLS 0.174 → 0) · headings 500 · 20px lead.
 
 Legend: `[x]` done & pushed · `[~]` partly · `[ ]` not yet · `[?]` needs the owner's decision
 
@@ -117,13 +133,13 @@ Legend: `[x]` done & pushed · `[~]` partly · `[ ]` not yet · `[?]` needs the 
 
 | Check | Web |
 |---|:-:|
-| Font: Inter only; every heading 600 | [x] |
+| Font: Inter only; every heading 500 | [x] |
 | Interactive labels 16/24 Medium | [ ] |
 | Verdict: the same 3 colours + dot everywhere | [ ] |
 | Button / chip / input / badge / menu / media 8px; card 12px; modal 16px; only AIFA is a pill | [x] |
 | 2px `--color-ring` focus visible on every control | [x] |
 | Lucide icons 1.75px, colour follows the text | [ ] |
-| Red only for brand, errors and the three accent places; never near a verdict | [x] |
+| Red only for Palsu, the brand and the AIFA orb; never near a verdict | [x] |
 | `prefers-reduced-motion` stops motion | [x] |
 | Mobile 375 not clipped | [x] 390 |
 
@@ -150,7 +166,7 @@ The agreed order. Gaps per product: [`README.md`](README.md) › Known gaps.
 - Dark mode is **not needed** for now.
 - The extension's UI surface (popup / side panel / content script) is not known yet. The design system focuses on UI/UX design and tokens; a scoped mode (Shadow DOM) only if the extension turns out to use a content script.
 
-- [x] 1. Tidy the docs: contradictions in `design.md` fixed (violet focus → ink, 44 height → control scale, type table follows `tokens.css`, headings 500), `design-system-handoff.md` → `website-changelog.md` (website history, not a spec), product-neutral `README.md`.
+- [x] 1. Tidy the docs: contradictions in `design.md` fixed (violet focus → ink, 44 height → control scale, type table follows `tokens.css`, headings 500), `design-system-handoff.md` → `website-changelog.md` (removed Dec 2026; history is in git), product-neutral `README.md`.
 - [x] 2. Style guide page `/design-system`: every token and component rendered from the real code (noindex, not linked from the nav).
 - [x] 3a. `design-system/base.css`: element defaults (body, headings, links, form controls) moved out of `global.css`, so `tokens.css` + `base.css` + `ui.css` stand alone. Verified: 0 computed-style differences across 5,683 elements (4 pages).
 - [x] 3b. Shape roles: pill controls in `global.css` (9) and `.ui-lang__trigger` now use `--radius-control`; badges (`.ui-badge`, `.ui-verdict` + 4 photo pills) use the new `--radius-badge`; `--radius-full` only for circles; `--radius-media` derives from `--radius-card` − 8. One line in `tokens.css` now reshapes every control, badge or card. Verified: 0 computed-style differences on the website.
