@@ -76,7 +76,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
    fluid. Each section carries half of it above and below, so two neighbours add up to one full
    step (not two). Heroes keep their own frame; the carousel hangs straight under the hero. */
 .main--roomy { --section-pad: calc(var(--space-section) / 2); row-gap: 0; padding-bottom: 0; }
-.main.main--roomy > :where(:not(.about-hero, .hero)) { padding-block: var(--section-pad); }
+.main.main--roomy > :where(:not(.about-hero, .about-handoff, .about-handoff__layer, .hero)) { padding-block: var(--section-pad); }
 .main.main--roomy > .hero-carousel { padding-top: 0; } /* one group with the hero above it */
 
 .container {
@@ -2029,6 +2029,40 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 
 /* About intro: label + lead, three cards, facts in numbers --------------- */
 .about-intro { display: flex; flex-direction: column; gap: var(--gap-block); padding: 0 var(--side); }
+
+/* Hand-off (AboutUs.js › useHandoff): a full-screen photo card under the hero whose window shrinks
+   into Intro's middle card as you scroll. The spacer only holds the place in the flow; the photo is on
+   a fixed layer whose clip-path window and image transform are set per frame. Off without JS and
+   under reduced motion (the photo just sits in its card). */
+.about-handoff { display: none; }
+.about-handoff[data-on] {
+  display: block;
+  height: calc(100svh - var(--header-height, var(--spacing-72)));
+  padding: 0 var(--spacing-20) var(--spacing-12); /* same gutters as the hero card above it */
+}
+.about-handoff__card { height: 100%; border-radius: var(--radius-card-lg); }
+.about-handoff__layer {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-sticky) - 1); /* above the page, under the sticky header */
+  visibility: hidden;
+  overflow: hidden;
+  pointer-events: none;
+}
+.about-handoff__layer img { position: absolute; top: 0; left: 0; max-width: none; transform-origin: 0 0; }
+.about-handoff__layer .about-intro__pill { position: absolute; top: 0; left: 0; white-space: nowrap; }
+/* The landing spot is empty while the layer draws the photo over it */
+.about-intro[data-handoff] .about-intro__card--pill { background: none !important; } /* ds-allow: overrides the inline photo; the layer paints the photo here */
+.about-intro[data-handoff] .about-intro__card--pill .about-intro__pill { visibility: hidden; }
+/* The copy around the landing spot rises in once the photo has nearly arrived, tucks away on the way back */
+.about-intro[data-handoff] :is(.about-intro__head, .about-intro__card--vision, .about-intro__card--mission) {
+  opacity: 0;
+  transform: translateY(var(--spacing-24));
+  transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slow) var(--ease-out), translate var(--duration-base) var(--ease-out);
+}
+.about-intro[data-handoff] .about-intro__card--vision { transition-delay: 60ms, 60ms, 0ms; } /* ds-allow: stagger */
+.about-intro[data-handoff] .about-intro__card--mission { transition-delay: 120ms, 120ms, 0ms; } /* ds-allow: stagger */
+.about-intro[data-handoff][data-landed] :is(.about-intro__head, .about-intro__card--vision, .about-intro__card--mission) { opacity: 1; transform: none; }
 .about-intro__head { display: flex; justify-content: space-between; align-items: start; gap: var(--gap-block); }
 .about-intro__label {
   /* holds the eyebrow badge (Badge variant="eyebrow"); h2 for the outline */
@@ -2689,6 +2723,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 
 @media (max-width: 600px) {
   .about-hero { padding: var(--spacing-8) var(--spacing-12); }
+  .about-handoff[data-on] { padding: 0 var(--spacing-12) var(--spacing-8); }
   .about-hero-card { min-height: 520px; }
   .marquee { --card-h: 220px; --marquee-duration: 63s; }
 }
