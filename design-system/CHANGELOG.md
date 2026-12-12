@@ -9,6 +9,11 @@ How versions are numbered and released: [`docs/contributing.md`](../docs/contrib
 semibold headings, firm corners on the shadcn/ui scale and one maroon accent. No API changes
 except where marked.
 
+- **New type role `--text-lead` (20px, regular).** The one paragraph right under a page's H1:
+  the Utama hero subtitle, the Artikel hero lead and every `.post-subtitle`. Body stays 16.
+- **Section padding is one token, `--space-section-y` (32 → 56 fluid).** Every section has the
+  same padding above and below, and `--space-section` is now `2 × --space-section-y` (64 → 112;
+  was 48 → 72), for more white space between sections.
 - **Ink is a warm near-black, not pure black.** The primitive `--color-black` (`#000000`) is
   replaced by `--color-ink` (`#1c1917`, 17.1:1 on eggshell). `--color-foreground`,
   `--color-primary` (and so the focus ring) and `--color-surface-media` read it.

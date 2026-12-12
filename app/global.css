@@ -72,10 +72,9 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
    content's width: wide tracks (carousels, logo ticker) scroll inside instead of widening the page */
 .main > * { box-sizing: border-box; width: 100%; min-width: 0; }
 
-/* Section rhythm (design.md §5): every section sits one --space-section from the next, 48 → 72
-   fluid. Each section carries half of it above and below, so two neighbours add up to one full
-   step (not two). Heroes keep their own frame; the carousel hangs straight under the hero. */
-.main--roomy { --section-pad: calc(var(--space-section) / 2); row-gap: 0; padding-bottom: 0; }
+/* Section rhythm (design.md §5): every section has the same padding above and below,
+   --space-section-y (32 → 56 fluid), so two neighbours sit one --space-section (64 → 112) apart. Heroes keep their own frame; the carousel hangs straight under the hero. */
+.main--roomy { --section-pad: var(--space-section-y); row-gap: 0; padding-bottom: 0; }
 .main.main--roomy > :where(:not(.about-stage, .about-hero, .about-handoff, .about-handoff__layer, .hero)) { padding-block: var(--section-pad); }
 .main.main--roomy > .hero-carousel { padding-top: 0; } /* one group with the hero above it */
 
@@ -365,14 +364,14 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   background-color: var(--color-background);
 }
 
-.hero-inner { padding-top: var(--spacing-96); }
+.hero-inner { padding-top: var(--spacing-120); } /* the brand wants air: 120 above the H1, 96 under the chips */
 
 .hero-content {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--gap-block);
-  margin-bottom: var(--gap-block);
+  margin-bottom: var(--spacing-96);
   text-align: center;
 }
 
@@ -382,13 +381,13 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   align-items: center;
   gap: var(--spacing-12); /* H1 + subtitle read as one block; the search sits a full --gap-block below */
 }
-/* Subtitle under the H1: intro role (20 → 24), regular weight in graphite, so it ranks below the
-   display H1 without competing; two lines on wide screens, balanced wrapping below */
+/* Subtitle under the H1: the lead role (20), regular weight in graphite, the same as every page's
+   hero lead; two lines on wide screens, balanced wrapping below */
 .hero-subtitle {
   margin: 0;
-  font-size: var(--text-intro);
-  line-height: var(--text-intro--line-height); /* two short lines: heading leading, not paragraph leading */
-  font-weight: var(--font-weight-regular);
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  font-weight: var(--text-lead--font-weight);
   color: var(--color-text-secondary);
   text-wrap: balance;
 }
@@ -424,7 +423,8 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .hero-popular { justify-content: center; }
 
 @media (max-width: 600px) {
-  .hero-inner { padding-top: var(--spacing-48); }
+  .hero-inner { padding-top: var(--spacing-72); }
+  .hero-content { margin-bottom: var(--spacing-56); }
 }
 
 /* Semakan fakta terkini — components/Latest.js (under an article) and LatestGrid.js (Utama) */
@@ -477,7 +477,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   color: var(--color-foreground);
 }
 .latest-band__award .latest-band__title { margin-top: var(--spacing-8); }
-.latest-band__award-text { margin: 0; font-size: var(--text-body); line-height: var(--text-body--line-height); color: var(--color-muted-foreground); text-wrap: pretty; }
+.latest-band__award-text { margin: 0; font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: var(--color-muted-foreground); text-wrap: pretty; }
 .latest-band__award-text strong { font-weight: var(--font-weight-medium); color: var(--color-foreground); }
 
 /* Slides: a scroll-snap track, one slide per view, bars at the foot */
@@ -596,9 +596,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   transition: rotate var(--duration-base) var(--ease-out);
 }
 .latest-band__steps li[data-open] .latest-band__step-icon path:last-child { rotate: none; }
-@media (hover: hover) and (pointer: fine) {
-  .latest-band__step-head button:hover .latest-band__step-title { text-decoration: underline; text-decoration-thickness: var(--underline-thickness); text-underline-offset: var(--underline-offset); }
-}
 .latest-band__step-head button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-sm); }
 
 /* Panel: the row grows 0fr → 1fr (height without measuring), then the text fades and settles */
@@ -1237,27 +1234,45 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   display: flex;
   flex-direction: column;
   gap: var(--gap-block);
-  padding: var(--space-page-top) var(--articles-side) 0;
+  padding-inline: var(--articles-side);
+}
+
+/* Hero (Figma 212-10922): title on the left, lead on the right, lots of air around both */
+.articles-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-block);
+  padding-block: var(--spacing-64);
+}
+.articles-hero__title { width: auto; margin: 0; font-size: var(--text-display); line-height: var(--text-display--line-height); font-weight: var(--text-display--font-weight); text-wrap: balance; }
+.articles-hero__title > span { display: block; }
+.articles-hero__lead {
+  flex: 1 1 0;
+  min-width: min(100%, 540px); /* ds-allow: lead column floor from the design */
+  max-width: 620px; /* ds-allow: lead measure from the design */
+  margin: 0;
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  font-weight: var(--text-lead--font-weight);
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
 }
 
 /* Filters ----------------------------------------------------------------- */
 .articles-filters { display: flex; flex-direction: column; gap: var(--gap-group); }
 
+/* Category chips on the left; keyword, count, date and sort on the right */
 .articles-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: var(--gap-group);
 }
-
-/* Grows to fill the row but stops at the Figma width (822px), so on wide screens the
-   filters and count sit right after it instead of the field stretching edge to edge */
-.articles-search {
-  --articles-search-max: 822px; /* ds-allow: Figma "Search" container width */
-  flex: 1 1 360px;
-  min-width: 0;
-  max-width: var(--articles-search-max);
-}
+.articles-toolbar .articles-chips { flex: 1 1 320px; min-width: 0; }
+.articles-toolbar__side { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-group); }
 
 /* Native <select> styled as a pill, with a Lucide chevron on top */
 .articles-select { flex: none; }
@@ -1332,20 +1347,30 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
    40 above/below, so the photos get the width.
    Each cell draws its right and bottom line; the wrapper clips the outer edge so lines only sit
    between cells. Outer cell padding is pulled back so text lines up with the page gutter. */
-.articles-results { overflow: hidden; }
+.articles-results { overflow: hidden; padding-bottom: var(--spacing-4); } /* room for the pagination focus ring */
 .articles-grid {
-  /* Figma 109-709: three equal columns, --gap-cards (16 → 24) between rows and columns; a card is at most 462 wide
-     (photo 462 × 260), so the row stops growing past three of them */
+  /* Figma 212-10922: three equal columns, 32 between rows and columns (white space); a card is at most 462 wide,
+     so the row stops growing past three of them */
   --card-max: 462px; /* ds-allow: card width from the design */
+  --articles-gap: var(--spacing-32);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--spacing-32) var(--gap-cards); /* ds-allow: 32 between rows of article cards, per design */
-  max-width: calc(3 * var(--card-max) + 2 * var(--gap-cards));
+  gap: var(--articles-gap);
+  max-width: calc(3 * var(--card-max) + 2 * var(--articles-gap));
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .articles-grid > li { display: flex; min-width: 0; }
+/* A new page of results rises in, card by card (a quarter of --duration-fast apart, capped so the last row is not kept waiting) */
+@media (prefers-reduced-motion: no-preference) {
+  .articles-results .articles-grid > li { animation: articles-card-in var(--duration-slow) var(--ease-out) both; animation-delay: calc(min(var(--i, 0), 8) * var(--duration-fast) / 4); } /* 37.5ms apart */
+}
+@keyframes articles-card-in { from { opacity: 0; transform: translateY(var(--spacing-12)); } }
+
+/* Pagination under the grid: centred; the current page is the maroon accent (Figma) */
+.articles-pagination { display: flex; justify-content: center; margin-top: var(--gap-block); }
+.articles-pagination .ui-btn[aria-current='page'] { --btn-bg: var(--color-accent-red); --btn-border: var(--color-accent-red); color: var(--color-foreground-inverse); }
 /* Card: white, a hairline edge, 16px corners; the photo sits inset 8px with its own 8px corners */
 .articles-card {
   --card-radius: var(--radius-card-lg);
@@ -1394,8 +1419,12 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   text-wrap: pretty;
 }
 
+/* Card feedback: the edge darkens and the photo eases in on hover; a press settles the whole card */
+.articles-card { transition: border-color var(--duration-fast) var(--ease-out), scale var(--duration-fast) var(--ease-out); }
+.articles-card:active { scale: var(--press-scale); }
 @media (hover: hover) and (pointer: fine) {
   .articles-card__media > img { transition: transform var(--duration-slow) var(--ease-out); }
+  .articles-card:hover { border-color: var(--color-border); }
   .articles-card:hover .articles-card__media > img { transform: scale(1.03); }
 }
 
@@ -1420,14 +1449,20 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   .articles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* two per row: each card keeps ≥ 280 wide down to 600 */
 }
 @media (max-width: 900px) {
-  .articles-count { flex-basis: 100%; margin-left: 0; }
+  .articles-hero { padding-block: var(--spacing-40); }
+}
+@media (max-width: 600px) {
+  .articles-grid { --articles-gap: var(--spacing-24); }
+  .articles-pagination .ui-pagination__list { flex-wrap: nowrap; }
+  .articles-pagination .ui-btn:not([aria-current]):not([aria-label^='Halaman']) { padding-inline: var(--spacing-8); } /* Sebelum / Seterusnya fit one line at 360 */
 }
 @media (max-width: 600px) {
   .articles-grid { grid-template-columns: minmax(0, 1fr); } /* one card per row; it never gets narrower than the phone */
   .articles-select { flex: none; } /* natural width; wraps to its own line when two don't fit */
 }
 @media (prefers-reduced-motion: reduce) {
-   .articles-card__media > img { transition: none; }
+  .articles-card__media > img { transition: none; }
+  .articles-card:active { scale: none; }
 }
 
 /* ==========================================================================
@@ -3050,7 +3085,12 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .about-news-intro,
 .latest-checks__lead,
 .logo-kit-intro,
-.post-subtitle,
+/* The line right under a page's H1 is the lead role (20), on every page: Utama, Artikel, an article, Lapor */
+.post-subtitle {
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  font-weight: var(--text-lead--font-weight);
+}
 .post-lead {
   font-size: var(--text-body);
   line-height: var(--text-body--line-height);

@@ -229,6 +229,10 @@
   --text-intro--line-height: var(--leading-heading);
   --text-intro--font-weight: var(--font-weight-medium);
 
+  --text-lead: var(--text-20);                                               /* the one paragraph under a page's H1 (hero lead), every page · fixed 20 */
+  --text-lead--line-height: var(--leading-body);
+  --text-lead--font-weight: var(--font-weight-regular);
+
   --text-article: clamp(var(--text-16), 15.17px + 0.221vw, var(--text-18)); /* article reading column ONLY · 16→18 */
   --text-article--line-height: var(--leading-body);
   --text-body: var(--text-16);                                                /* EVERY paragraph, lead and summary, all screens */
@@ -321,7 +325,8 @@
   --space-inline-tight: var(--spacing-6);
   --space-stack: var(--spacing-8);              /* label↔field, field↔hint */
   --space-page-x: var(--spacing-96);            /* page gutter (design.md §5: 96 desktop) */
-  --space-section: clamp(var(--spacing-48), 38.06px + 2.652vw, var(--spacing-72)); /* between page sections · 48 at 375 → 72 at 1280 (≈2× --gap-block) */
+  --space-section-y: clamp(var(--spacing-32), 22.06px + 2.652vw, var(--spacing-56)); /* top and bottom padding of EVERY page section · 32 at 375 → 56 at 1280 */
+  --space-section: calc(2 * var(--space-section-y)); /* between page sections = two paddings meeting · 64 → 112 */
   --space-page-top: var(--spacing-40);          /* header → first block on pages without a hero */
   --space-nav-gap: var(--spacing-8);            /* between header nav items / header actions */
   --space-segment: var(--spacing-2);            /* inside segmented controls */
@@ -424,6 +429,7 @@
   --space-control-x-lg: var(--spacing-20);
   --gap-cards: var(--spacing-16);
   --gap-block: var(--spacing-24);
+  --space-section-y: var(--spacing-20);
   --space-section: var(--spacing-40);
   --pad-card-sm: var(--spacing-12);
   --pad-card: var(--spacing-16);
