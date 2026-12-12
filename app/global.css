@@ -477,7 +477,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   color: var(--color-foreground);
 }
 .latest-band__award .latest-band__title { margin-top: var(--spacing-8); }
-.latest-band__award-text { margin: 0; font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: var(--color-muted-foreground); text-wrap: pretty; }
+.latest-band__award-text { margin: 0; font-size: var(--text-body); line-height: var(--text-body--line-height); color: var(--color-muted-foreground); text-wrap: pretty; }
 .latest-band__award-text strong { font-weight: var(--font-weight-medium); color: var(--color-foreground); }
 
 /* Slides: a scroll-snap track, one slide per view, bars at the foot */
@@ -519,28 +519,30 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .latest-band__peek:active { scale: var(--press-scale); }
 .latest-band__peek:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
 
-/* Bars: one per slide, on a soft shade so they read on any photo. Hit area 24 tall, bar 4.
-   The active bar fills over --slide-ms while auto-playing (its animationend advances the slide);
-   paused, the fill holds; stopped or reduced motion, the active bar is simply full. */
+/* Progress: one 4px line glued to the slider's bottom edge, clipped by its corners (like the process
+   figure on Tentang Kami). Each slide owns a segment that is also its button (hit area 24 tall); the
+   segments meet with no gap, so passed slides + the filling one read as one line growing.
+   The active segment fills over --slide-ms while auto-playing (its animationend advances the slide);
+   paused, the fill holds; stopped or reduced motion, the active segment is simply full. */
 .latest-band__slider::after { content: ""; position: absolute; inset: auto 0 0; height: var(--spacing-96); background: linear-gradient(to top, color-mix(in srgb, var(--color-primary) 55%, transparent), transparent); pointer-events: none; }
-.latest-band__bars { position: absolute; z-index: 1; left: var(--spacing-16); right: var(--spacing-16); bottom: 0; display: flex; gap: var(--spacing-6); margin: 0; padding: 0; list-style: none; }
+.latest-band__bars { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; display: flex; gap: 0; margin: 0; padding: 0; list-style: none; }
 .latest-band__bars li { flex: 1; }
 .latest-band__bars button { position: relative; display: block; width: 100%; height: var(--size-hit-area); padding: 0; border: 0; background: none; cursor: pointer; }
 .latest-band__bars button::before,
-.latest-band__bars button::after { content: ""; position: absolute; left: 0; top: calc(50% - var(--spacing-2)); height: var(--spacing-4); border-radius: var(--radius-full); }
+.latest-band__bars button::after { content: ""; position: absolute; left: 0; bottom: 0; height: var(--spacing-4); }
 .latest-band__bars button::before { right: 0; background: color-mix(in srgb, var(--color-foreground-inverse) 40%, transparent); transition: background-color var(--duration-fast) var(--ease-out); }
 .latest-band__bars button::after { right: 0; scale: 0 1; transform-origin: left; background: var(--color-foreground-inverse); } /* fill grows by scale: compositor only */
 @media (hover: hover) and (pointer: fine) {
   .latest-band__bars button:hover::before { background: color-mix(in srgb, var(--color-foreground-inverse) 65%, transparent); }
 }
-.latest-band__bars button[aria-current]::after { scale: 1 1; }
+.latest-band__bars button:is([aria-current], [data-past])::after { scale: 1 1; }
 @media (prefers-reduced-motion: no-preference) {
   .latest-band__slider:not([data-play='off']) .latest-band__bars button[aria-current]::after { animation: latest-band-fill var(--slide-ms) linear both; }
   .latest-band__slider[data-play='paused'] .latest-band__bars button[aria-current]::after { animation-play-state: paused; }
 }
 @keyframes latest-band-fill { from { scale: 0 1; } to { scale: 1 1; } }
 .latest-band__caption { z-index: 1; }
-.latest-band__bars button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 0; border-radius: var(--radius-sm); }
+.latest-band__bars button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color-inverse); outline-offset: calc(-1 * var(--focus-ring-width)); } /* inset: the slider clips its bottom edge */
 
 /* Six stages, each a link to that stage on Tentang Kami */
 .latest-band__process {
@@ -577,8 +579,8 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   background: none;
   color: var(--color-foreground);
   font: inherit;
-  font-size: var(--text-body-sm);
-  line-height: var(--text-body-sm--line-height);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
   text-align: start;
   cursor: pointer;
 }

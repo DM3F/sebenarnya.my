@@ -164,6 +164,7 @@ export default function LatestBand() {
                 type="button"
                 aria-label={`Slaid ${i + 1}: ${s.story === undefined ? s.label : `${s.platform.label}, ${s.label}`}`}
                 aria-current={i === index || undefined}
+                data-past={i < index || undefined}
                 onClick={() => { setStopped(true); go(i); }}
                 onAnimationEnd={i === index ? next : undefined}
               />
