@@ -10,4 +10,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Design system
 
-Before writing UI, read `docs/design-system-rules.md` (token tiers, components, lint rules). Run `npm run lint:ds` before committing.
+Before writing UI, read `docs/brand.md` (brand values, design principles, 12 binding rules) and `docs/design-system-rules.md` (token tiers, components, lint rules). Run `npm run lint:ds` before committing.

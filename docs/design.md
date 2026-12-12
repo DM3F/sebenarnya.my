@@ -1,6 +1,6 @@
 # DESIGN.md — Sebenarnya.my
 
-Taste and visual language. This document answers **"what should it feel like"**; the technical numbers (tokens, component sizes) are in [`design-system-rules.md`](design-system-rules.md) and `design-system/tokens.css`. When this document disagrees with the code, **the code is right**. Doc map: [`README.md`](README.md).
+Taste and visual language. This document answers **"what should it feel like"**; the technical numbers (tokens, component sizes) are in [`design-system-rules.md`](design-system-rules.md) and `design-system/tokens.css`. When this document disagrees with the code, **the code is right**. Doc map: [`README.md`](README.md). The brand values and design principles this look serves are in [`brand.md`](brand.md); when the two disagree, `brand.md` wins.
 
 Taste references (the *look* only; no layouts, content or code are copied):
 - **shadcn/ui** for shape and tidiness: small, firm corners, hairline borders, quiet controls.
