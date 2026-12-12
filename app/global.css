@@ -1004,7 +1004,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 
 /* Row 1: question | statement, two equal columns */
 .viewership-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); gap: var(--gap-group) var(--gap-block); align-items: start; } /* ds-allow: statement column wide enough for its ink half on one line */
-.viewership-eyebrow { grid-column: 1 / -1; justify-self: start; } /* row 1: eyebrow; row 2: title and lead share one top edge */
 .viewership-title {
   max-width: 14em; /* the question breaks into two lines */
   margin: 0;
@@ -2130,15 +2129,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .about-intro[data-handoff] .about-intro__card--mission { transition-delay: 120ms, 120ms, 0ms; } /* ds-allow: stagger */
 .about-intro[data-handoff][data-landed] :is(.about-intro__head, .about-intro__card--vision, .about-intro__card--mission) { opacity: 1; transform: none; }
 .about-intro__head { display: flex; justify-content: space-between; align-items: start; gap: var(--gap-block); }
-.about-intro__label {
-  /* holds the eyebrow badge (Badge variant="eyebrow"); h2 for the outline */
-  display: flex;
-  flex: none;
-  width: auto; /* h2 defaults to full width elsewhere */
-  margin: 0;
-  font-size: inherit;
-  color: var(--color-foreground);
-}
 /* Lead (Figma 51-14568): 20/30 regular. Name in ink, the first sentence graphite, the second muted (smoke 5.3:1) */
 .about-intro__lead {
   flex: 0 1 1114px; /* ds-allow: lead measure from the design */
@@ -2547,7 +2537,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   gap: var(--gap-block);
   padding: 0 var(--side);
 }
-.roles-eyebrow { grid-column: 1 / -1; justify-self: start; }
 .about-roles .roles-title { grid-column: 1; align-self: start; width: auto; margin: 0; text-wrap: balance; }
 .roles-list { grid-column: 2; margin: 0; padding: 0; list-style: none; }
 

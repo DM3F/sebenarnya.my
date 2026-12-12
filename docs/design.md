@@ -33,7 +33,7 @@ Keywords: *white space · the answer first · one meaning per colour · a neighb
 
 **Where the site does not match this yet** (Dec 2026 review; design work, not decided here):
 - Utama shows 12 identical cards with no lead story; on phones that is one very long column.
-- Section eyebrow badges sit above most headings, and the statistics carry `/01 /02 /03`.
+- The statistics and the Peranan list carry `/01 /02 /03` although they are not a sequence. (Eyebrow badges: removed, decision 14.)
 - The statistics differ between Utama and Tentang Kami (one source of numbers needed).
 - The Tanya AIFA button covers card titles at 1440px and the footer under the claim modal.
 - No skip link, no share preview image (`og:image`), and one generic page description.
@@ -66,7 +66,7 @@ Almost everything is warm achromatic (±97%). Chromatic colours are locked to sp
 | Primary action | Ink `#1C1917` | One filled button per screen (e.g. "Salur Kepada Kami", "Semak"). Actions are **never red** (one exception: the Tanya AIFA orb, below). |
 | Focus / link | Ink `#1C1917` (on dark or photos: white) | 2px focus ring (offset 2) and the field border while focused; text links = ink + underline. **No blue or violet** on focus or links. |
 | Brand | Kebenaran red `#E8302A` | The logo and identity elements (the sphere, the atmosphere). Not for buttons or ordinary errors. |
-| Accent | maroon `#8A1813` (`--color-accent-red`) | The three places listed under *Red accent* below. Nowhere else. |
+| Accent | maroon `#8A1813` (`--color-accent-red`) | The Tanya AIFA orb only (see *Red accent* below). |
 | Verdict — Palsu | dot `#E8302A`, text `#C8211C` | Verdict labels only. |
 | Verdict — Makluman | dot `#3A46F5`, text `#2F5FD0` | Verdict labels only. |
 | Verdict — Penjelasan | dot `#1FA463`, text `#137A49` | Verdict labels only. |
@@ -74,17 +74,15 @@ Almost everything is warm achromatic (±97%). Chromatic colours are locked to sp
 
 ### Red accent
 
-> **Open (Dec 2026):** `brand.md` rule T2 keeps red for *Palsu* and the brand only, and the minimalist direction drops template eyebrows. Whether the maroon line, the eyebrow badges and the AIFA orb below stay is not decided yet; until it is, they stay as built.
+Decided Dec 2026 (decision 14), following `brand.md` rule T2: red keeps **one meaning**, *Palsu* plus the brand. So:
 
-The logo is black, white and red, so red is the one accent. It **orients** the reader; it never decorates and is never pressed (except the AIFA orb). It appears in exactly three places:
-
-1. **Current place** — a 2px maroon line (`--color-indicator`) under a nav link or tab. It shows on hover (a preview) and stays on the current page or selected tab. No fill behind the label. In the vertical mobile menu the line sits on the left. The CMS sidebar is a separate product and keeps its muted fill, no red line.
-2. **Section eyebrows** — the label above a section heading (`Badge variant="eyebrow"`) in maroon text (`--color-eyebrow`, 9.2:1 on eggshell) with a soft edge. On an ink card the eyebrow switches to the inverse tier.
-3. **The Tanya AIFA orb** — the circle that holds the chat icon, maroon (`--color-assistant`), white icon 9.5:1.
+1. **Current place** — a 2px **ink** line (`--color-indicator` = foreground) under a nav link or tab. It shows on hover (a preview) and stays on the current page or selected tab. No fill behind the label. In the vertical mobile menu the line sits on the left. The CMS sidebar is a separate product and keeps its muted fill.
+2. **No section eyebrows on the website.** The section heading names the section; a label above it is template chrome. `Badge variant="eyebrow"` stays in the library for other products but is not used on the website.
+3. **The Tanya AIFA orb** stays maroon (`--color-assistant`, white icon 9.5:1): AIFA is part of the brand, so it falls under T2's brand exception. It is the only maroon left on the website and the only red control.
 
 Rules:
-- **One accent colour:** maroon `#8A1813` for the line, the eyebrow and the orb. It is much darker than the Palsu verdict red (dot `#E8302A`, text `#C8211C`), so an accent never reads as a verdict.
-- **Never near a verdict:** no red accent inside fact-check cards, beside a verdict or on the hero H1. Palsu is told apart by its shape (dot + WORD); an accent nearby would blur that.
+- **Maroon `#8A1813` is the AIFA orb only** on the website. It is much darker than the Palsu verdict red (dot `#E8302A`, text `#C8211C`), so it never reads as a verdict.
+- **Never near a verdict:** nothing red inside fact-check cards, beside a verdict or on the hero H1 except the verdict itself. Palsu is told apart by its shape (dot + WORD).
 - Focus stays ink. Errors stay `--color-destructive` (always with an icon and words).
 
 **Taste rules:**
@@ -115,7 +113,7 @@ Rules:
 | Label (buttons, nav, chips) | 16 / 1.5 (small: 14) | 500 | Sentence case. |
 | Small / meta | 14 / 1.5 · caption 12 / 1.5 | 400–500 | Dates, meta, small labels. Smoke. |
 | Eyebrow | 13 / 1.5 | 400 (verdict 600) | UPPERCASE, tracking +0.04em (the only tracking that is not 0): verdicts, eyebrows, footer headings. |
-| Eyebrow badge | 13 / 1.5 | 400 | Natural case, maroon text, soft edge (35% of the text colour), no fill: the section label above a heading (`Badge variant="eyebrow"`). |
+| Eyebrow badge | 13 / 1.5 | 400 | Library only (`Badge variant="eyebrow"`); **not used on the website** since Dec 2026 (decision 14). |
 
 The role tokens live in `design-system/tokens.css` (`--text-display`, `--text-heading-lg` = Section, `--text-heading`, `--text-title`, `--text-intro`, `--text-article` (article body only, 16 → 18), `--text-body` (16, Lead included), `--text-stat` = Numbers … + `--line-height`). Large sizes are **fluid** with `clamp()` between 375px and 1280px, so each size is one smooth range (e.g. Display 32 → 48) with no media queries. The "Type roles" block at the end of `app/global.css` maps each website class to its role. Full table: `docs/design-system-rules.md` › Type roles.
 
@@ -172,9 +170,9 @@ Shape language: **firm corners on the shadcn/ui scale.** Hairlines, not shadows.
 - Press: scale 0.97 (`--press-scale`). Hover: a slightly lighter tone. Focus: 2px ink ring, offset 2px (white on photos and dark). No blue or violet.
 
 ### Other controls
-- Tabs (switching views): a row of labels on a hairline; the selected tab is ink with the 2px red line under it.
+- Tabs (switching views): a row of labels on a hairline; the selected tab is ink with the 2px ink line under it.
 - Segmented control (settings, `mode="toggle"`): a canvas container with a thin border; the selected item "lifts" to white with a fine border — no colour.
-- Nav: no fill on the current page; ink label one weight heavier + the 2px red line under it. Sidebar: the same, with the line on the left.
+- Nav: no fill on the current page; ink label one weight heavier + the 2px ink line under it. Sidebar: the same, with the line on the left.
 - Search: large, 8px corners, a soft edge (`--color-border`) and a light lift (`--shadow-search`) so the page's main task stands out; icon on the left, filled button on the right, 4px inside the field. Toolbar searches (md, sm) keep the field edge and no shadow.
 - Chip: taupe, 8px corners, the same height as a button (scale `sm` · `md` · `lg`); selected = ink.
 
@@ -222,7 +220,7 @@ Scale 1–3 (1 = low, 3 = high).
 | Headings at 500; only statistics and verdict words at 600 | Bold 700 to "grab attention" |
 | Large statistics on the canvas | Bold numbers in coloured boxes |
 | 8px corners for every action | Pills (except Tanya AIFA), or square buttons mixed with rounded ones |
-| A maroon line for "you are here" (and on hover) | Red near a verdict, a grey fill behind a nav link |
+| An ink line for "you are here" (and on hover) | Red anywhere but Palsu, the brand and the AIFA orb; a grey fill behind a nav link |
 | Elevation through tone (eggshell → taupe → stone) | Layered shadows on every card |
 | One filled button per screen | Three black buttons side by side |
 | White space as the separator | A divider line between every block |
@@ -247,8 +245,9 @@ Decisions (21 Nov 2026 onwards):
 | 9 | Font family | **Inter** for all text, through `next/font` (website, CMS) or `@fontsource/inter` (extension). Weights 400 · 500 · 600 only. Chosen over Montserrat and a Montserrat + Inter mix after a side-by-side comparison: denser, fits mobile controls, tabular figures. | ✅ Dec 2026. |
 | 10 | Weights | ~~600 headings.~~ 500 every heading, labels, nav, chips · 600 statistics and verdict words only · 400 body, lead and eyebrows. | ✅ Dec 2026 (headings back to 500). |
 | 11 | Shape | The shadcn/ui scale: control, field, badge, verdict, menu and media 8 (shadcn `rounded-md`) · card 12 · large card and modal 16 · menu item and checkbox 4. Small parts went from 6 to 8 in Dec 2026 so the steps read 16 → 12 → 8. Circles (switch knob included) stay round. Density unchanged. | ✅ Dec 2026. |
-| 12 | Red accent | One maroon `#8A1813`, darker than the Palsu red so it never competes with it: a 2px line under nav links and tabs (hover and current), section eyebrows, the Tanya AIFA orb. No hover fill on nav. Never near verdicts. The CMS sidebar is excluded (another product). | ✅ Dec 2026. Pending stakeholder (MCMC) review before release. |
+| 12 | Red accent | ~~Superseded by 14.~~ One maroon `#8A1813`, darker than the Palsu red so it never competes with it: a 2px line under nav links and tabs (hover and current), section eyebrows, the Tanya AIFA orb. No hover fill on nav. Never near verdicts. The CMS sidebar is excluded (another product). | ✅ Dec 2026. Pending stakeholder (MCMC) review before release. |
 
-| 13 | Direction | **Minimalist, calm and friendly** (Apple.com, Airbnb), serving the brand values and design principles in `brand.md` (Kepastian Menenangkan → Tenang, Celik Bersama → Mesra). Replaces "authoritative but human" and the Reuters / AP newsroom reference. | ✅ Dec 2026 (this document). Open: the maroon accent and the eyebrow badges (§ 2, Red accent). |
+| 13 | Direction | **Minimalist, calm and friendly** (Apple.com, Airbnb), serving the brand values and design principles in `brand.md` (Kepastian Menenangkan → Tenang, Celik Bersama → Mesra). Replaces "authoritative but human" and the Reuters / AP newsroom reference. | ✅ Dec 2026 (this document). |
+| 14 | Red accent and eyebrows | Supersedes 12. Nav and tab indicator is **ink**; **no section eyebrows** on the website (`Badge variant="eyebrow"` stays in the library); the **Tanya AIFA orb stays maroon** as a brand element. Red = Palsu + brand (`brand.md` T2). | ✅ Dec 2026. |
 
 For every new decision, update together: `design-system/tokens.css`, `design-system-rules.md` and this file.

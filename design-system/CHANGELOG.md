@@ -9,6 +9,9 @@ How versions are numbered and released: [`docs/contributing.md`](../docs/contrib
 semibold headings, firm corners on the shadcn/ui scale and one maroon accent. No API changes
 except where marked.
 
+- **Nav and tab indicator is ink.** `--color-indicator` reads `--color-foreground` (was the maroon
+  accent), following `docs/brand.md` T2: red means Palsu and the brand only. The maroon accent stays
+  on the Tanya AIFA orb. The website no longer uses `Badge variant="eyebrow"` (the variant stays).
 - **Images ship as responsive WebP.** `scripts/images.mjs` (predev/prebuild) writes 480/800/1200/1600
   WebP sizes and `lib/imageManifest.json`; `lib/img.js` turns a path into `src` + `srcset` +
   `width`/`height`. Base: `:where(img[width][height]) { height: auto }` so the attributes reserve

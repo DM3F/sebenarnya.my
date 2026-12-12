@@ -73,7 +73,7 @@
   /* The red accent (design.md § 2): marks and labels, never a button or a field. One deep red,
      clearly darker than the Palsu verdict red (ΔE 25 from its text), so an accent never reads as a verdict. */
   --color-accent-red: var(--color-red-deep);
-  --color-indicator: var(--color-accent-red);      /* 2px line under a nav link or tab: hover and current page */
+  --color-indicator: var(--color-foreground);      /* 2px ink line under a nav link or tab: hover and current page (no colour: brand.md T2) */
   --color-eyebrow: var(--color-accent-red);        /* section eyebrow text and its edge (9.2:1) */
   --color-assistant: var(--color-accent-red);      /* the Tanya AIFA orb (white icon on it: 9.5:1) */
   --color-brand-spark: var(--color-blue);          /* decorative spark */

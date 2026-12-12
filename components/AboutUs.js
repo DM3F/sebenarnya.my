@@ -242,9 +242,7 @@ function Intro({ handoff: { refs, on } }) {
   return (
     <section className="about-intro" ref={refs.section} data-handoff={on || undefined} aria-labelledby="about-intro-title">
       <div className="about-intro__head">
-        <h2 className="about-intro__label" id="about-intro-title">
-          <Badge variant="eyebrow">{intro.label}</Badge>
-        </h2>
+        <h2 className="ui-sr-only" id="about-intro-title">{intro.label}</h2>
         <p className="about-intro__lead">
           <strong>{intro.lead.strong}</strong> {intro.lead.text} <span>{intro.lead.muted}</span>
         </p>
@@ -341,7 +339,6 @@ function Process() {
         {/* Desktop pins the head with the panel so the title stays in view; phones pin the panel only */}
         <div className="process-pin">
           <div className="about-process__head">
-            <Badge variant="eyebrow">{process.badge}</Badge>
             <h2 className="about-title" id="about-process-title">{process.title}</h2>
             <p className="about-process__lead">{process.lead}</p>
           </div>
@@ -387,7 +384,6 @@ function Roles() {
 
   return (
     <section className="about-roles" aria-labelledby="about-roles-title">
-      <Badge variant="eyebrow" className="roles-eyebrow">{roles.badge}</Badge>
       <h2 className="about-title roles-title" id="about-roles-title">{roles.title}</h2>
 
       <ol className="roles-list">

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, Plus, Trophy } from 'lucide-react';
-import { Badge, Icon, IconButton } from '@/components/ui';
+import { Icon, IconButton } from '@/components/ui';
 import { usePeek } from '@/components/usePeek';
 import { aboutProcess, award, socialLinks, stories } from '@/data/content';
 import { img, imgUrl } from '@/lib/img';
@@ -111,7 +111,6 @@ export default function LatestBand() {
   return (
     <div className="latest-band" ref={rootRef}>
       <article className="latest-band__award">
-        <Badge variant="eyebrow" icon={Trophy} className="latest-band__award-eyebrow">{award.eyebrow}</Badge>
         <h3 className="latest-band__title">{award.title}</h3>
         <p className="latest-band__award-text">
           {award.text[0]} <strong>{award.strong}</strong> {award.text[1]}
@@ -186,7 +185,6 @@ export default function LatestBand() {
       </section>
 
       <article className="latest-band__process">
-        <Badge variant="eyebrow">{aboutProcess.badge}</Badge>
         <h3 className="latest-band__title">{aboutProcess.title}</h3>
         {/* Accordion: one stage open at a time, the first open by default. The panel opens by
             animating its grid row 0fr → 1fr (no measuring), the text fades in. Icons as in Figma 189-4820:

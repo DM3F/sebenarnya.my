@@ -1,6 +1,6 @@
 'use client';
 
-import { Badge, Button } from '@/components/ui';
+import { Button } from '@/components/ui';
 import { viewership } from '@/data/content';
 import { withBase } from '@/lib/basePath';
 import CountUp from '@/components/CountUp';
@@ -11,13 +11,12 @@ import { imgUrl } from '@/lib/img';
 // Row 2: the About link, a hairline and the "since" line.
 // Row 3: three stat cards, numbered /01–/03; the last one sits on a photo. Numbers count up.
 export default function Viewership() {
-  const { eyebrow, title, lead, since, cta, stats } = viewership;
+  const { title, lead, since, cta, stats } = viewership;
 
   return (
     <section className="viewership container" aria-labelledby="viewership-title">
-      {/* Eyebrow across the top; the question and the statement start on the same line */}
+      {/* The question and the statement start on the same line */}
       <div className="viewership-head">
-        <Badge variant="eyebrow" className="viewership-eyebrow">{eyebrow}</Badge>
         <h2 className="viewership-title" id="viewership-title">{title}</h2>
         <p className="viewership-lead">
           <span className="viewership-lead__ink">{lead.strong}</span> <span>{lead.muted}</span>

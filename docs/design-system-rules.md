@@ -266,12 +266,12 @@ Import from `@sebenarnya/design-system` in other products, `@/components/ui` in 
 | Icon-only action | `IconButton` | `label` is required (becomes `aria-label`). Default variant outline. |
 | Suggestion / filter | `Chip`, `ChipRow` | `size`: sm · md (default) · lg. `pressed` makes it a toggle (`aria-pressed`). `dot="palsu"` adds a verdict dot. |
 | Static label | `Badge` | variant muted · outline · media · eyebrow; size sm (20) · md (24, default) · lg (32). Not clickable. |
-| Section eyebrow (label above a section heading) | `Badge variant="eyebrow"` | 13px regular, maroon text (`--color-eyebrow`), no fill, soft 1px edge (35% of the text colour); the one eyebrow style on every page. On a dark card set `--badge-fg` to an inverse tier. Never above or beside a verdict. |
+| Section eyebrow (label above a section heading) | `Badge variant="eyebrow"` | 13px regular, maroon text (`--color-eyebrow`), no fill, soft 1px edge (35% of the text colour); for other products only: **not used on the website** (design.md decision 14). On a dark card set `--badge-fg` to an inverse tier. Never above or beside a verdict. |
 | Verdict | `Verdict` | Always dot + word (+ agency). variant pill (lg badge 32) · overlay (on photos, 24) · tint (24) · plain (inherits colour). tone default · single. |
-| Tabs / segmented / language | `Tabs` | `mode="tabs"` (tablist, arrow keys): labels on a hairline; the red indicator shows under a tab on hover and stays under the selected one. `mode="toggle"` (aria-pressed): segmented, selected lifts to white. |
+| Tabs / segmented / language | `Tabs` | `mode="tabs"` (tablist, arrow keys): labels on a hairline; the ink indicator shows under a tab on hover and stays under the selected one. `mode="toggle"` (aria-pressed): segmented, selected lifts to white. |
 | Search | `SearchField` | size lg (default, xl 48 → 56 + "Semak"): soft `--color-border` edge + `--shadow-search`, submit 4px inside. md (44 → 48) · sm (40 → 44): field edge, no shadow. `buttonLabel={null}` for live filtering. |
 | Form | `Field` + `Input` / `Textarea` / `Select` | Field wires id, `aria-invalid`, `aria-describedby`. `pill` for toolbar fields. `size` sm · md (default) · lg on Input and Select. |
-| Navigation | `NavLink`, `DropdownMenu` | `current` sets `aria-current="page"`: medium weight + the 2px red indicator (`--color-indicator`) under the label. Hover shows the same line; no fill in any state. In a vertical list (mobile menu) the line moves to the left. |
+| Navigation | `NavLink`, `DropdownMenu` | `current` sets `aria-current="page"`: medium weight + the 2px ink indicator (`--color-indicator`) under the label. Hover shows the same line; no fill in any state. In a vertical list (mobile menu) the line moves to the left. |
 | Icon | `Icon` | 1.75px stroke, `currentColor`, `aria-hidden`. |
 
 **Dashboard components** (CMS, extension, tools). Native elements, no Radix; API mirrors shadcn/ui.
