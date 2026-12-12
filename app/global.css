@@ -76,7 +76,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
    fluid. Each section carries half of it above and below, so two neighbours add up to one full
    step (not two). Heroes keep their own frame; the carousel hangs straight under the hero. */
 .main--roomy { --section-pad: calc(var(--space-section) / 2); row-gap: 0; padding-bottom: 0; }
-.main.main--roomy > :where(:not(.about-hero, .hero)) { padding-block: var(--section-pad); }
+.main.main--roomy > :where(:not(.about-hero, .about-handoff, .about-handoff__layer, .hero)) { padding-block: var(--section-pad); }
 .main.main--roomy > .hero-carousel { padding-top: 0; } /* one group with the hero above it */
 
 .container {
@@ -477,7 +477,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   color: var(--color-foreground);
 }
 .latest-band__award .latest-band__title { margin-top: var(--spacing-8); }
-.latest-band__award-text { margin: 0; font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: var(--color-muted-foreground); text-wrap: pretty; }
+.latest-band__award-text { margin: 0; font-size: var(--text-body); line-height: var(--text-body--line-height); color: var(--color-muted-foreground); text-wrap: pretty; }
 .latest-band__award-text strong { font-weight: var(--font-weight-medium); color: var(--color-foreground); }
 
 /* Slides: a scroll-snap track, one slide per view, bars at the foot */
@@ -491,7 +491,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .latest-band__caption {
   position: absolute;
   left: var(--spacing-16);
-  bottom: calc(var(--spacing-16) + var(--spacing-24));
+  bottom: calc(var(--size-hit-area) + var(--spacing-4)); /* clear of the progress line's hit area */
   display: flex;
   align-items: center;
   gap: var(--gap-inline);
@@ -519,28 +519,31 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .latest-band__peek:active { scale: var(--press-scale); }
 .latest-band__peek:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
 
-/* Bars: one per slide, on a soft shade so they read on any photo. Hit area 24 tall, bar 4.
-   The active bar fills over --slide-ms while auto-playing (its animationend advances the slide);
-   paused, the fill holds; stopped or reduced motion, the active bar is simply full. */
+/* Progress: one 4px line glued to the slider's bottom edge, clipped by its corners (like the process
+   figure on Tentang Kami). Each slide owns a segment that is also its button (hit area 24 tall); the
+   segments meet with no gap, so passed slides + the filling one read as one line growing.
+   The active segment fills over --slide-ms while auto-playing (its animationend advances the slide);
+   paused, the fill holds; stopped or reduced motion, the active segment is simply full. */
 .latest-band__slider::after { content: ""; position: absolute; inset: auto 0 0; height: var(--spacing-96); background: linear-gradient(to top, color-mix(in srgb, var(--color-primary) 55%, transparent), transparent); pointer-events: none; }
-.latest-band__bars { position: absolute; z-index: 1; left: var(--spacing-16); right: var(--spacing-16); bottom: 0; display: flex; gap: var(--spacing-6); margin: 0; padding: 0; list-style: none; }
+.latest-band__bars { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; display: flex; gap: 0; margin: 0; padding: 0; list-style: none; }
 .latest-band__bars li { flex: 1; }
-.latest-band__bars button { position: relative; display: block; width: 100%; height: var(--size-hit-area); padding: 0; border: 0; background: none; cursor: pointer; }
+.latest-band__bars button { position: relative; isolation: isolate; display: block; width: 100%; height: var(--size-hit-area); padding: 0; border: 0; background: none; cursor: pointer; }
 .latest-band__bars button::before,
-.latest-band__bars button::after { content: ""; position: absolute; left: 0; top: calc(50% - var(--spacing-2)); height: var(--spacing-4); border-radius: var(--radius-full); }
-.latest-band__bars button::before { right: 0; background: color-mix(in srgb, var(--color-foreground-inverse) 40%, transparent); transition: background-color var(--duration-fast) var(--ease-out); }
-.latest-band__bars button::after { right: 0; scale: 0 1; transform-origin: left; background: var(--color-foreground-inverse); } /* fill grows by scale: compositor only */
+.latest-band__bars button::after { content: ""; position: absolute; z-index: -1; left: 0; bottom: 0; height: var(--spacing-4); } /* under the focus ring */
+.latest-band__bars button::before { right: 0; background: var(--color-muted-strong); transition: background-color var(--duration-fast) var(--ease-out); }
+.latest-band__bars button::after { right: 0; scale: 0 1; transform-origin: left; background: var(--color-foreground); } /* ink on stone, as the process figure's line */ /* fill grows by scale: compositor only */
 @media (hover: hover) and (pointer: fine) {
-  .latest-band__bars button:hover::before { background: color-mix(in srgb, var(--color-foreground-inverse) 65%, transparent); }
+  .latest-band__bars button:hover::before { background: var(--color-border-strong); }
 }
-.latest-band__bars button[aria-current]::after { scale: 1 1; }
+.latest-band__bars button:is([aria-current], [data-past])::after { scale: 1 1; }
 @media (prefers-reduced-motion: no-preference) {
   .latest-band__slider:not([data-play='off']) .latest-band__bars button[aria-current]::after { animation: latest-band-fill var(--slide-ms) linear both; }
   .latest-band__slider[data-play='paused'] .latest-band__bars button[aria-current]::after { animation-play-state: paused; }
 }
 @keyframes latest-band-fill { from { scale: 0 1; } to { scale: 1 1; } }
 .latest-band__caption { z-index: 1; }
-.latest-band__bars button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 0; border-radius: var(--radius-sm); }
+.latest-band__bars button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color-inverse); outline-offset: calc(-1 * var(--focus-ring-width)); box-shadow: inset 0 0 0 calc(2 * var(--focus-ring-width)) var(--focus-ring-color); } /* inset (the slider clips its edge), two-tone: white over ink reads on any photo */
+.latest-band__slider .latest-band__pause { position: absolute; z-index: 2; top: var(--spacing-12); right: var(--spacing-12); }
 
 /* Six stages, each a link to that stage on Tentang Kami */
 .latest-band__process {
@@ -577,8 +580,8 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   background: none;
   color: var(--color-foreground);
   font: inherit;
-  font-size: var(--text-body-sm);
-  line-height: var(--text-body-sm--line-height);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
   text-align: start;
   cursor: pointer;
 }
@@ -841,6 +844,8 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
    shows its text; the neighbours peek in as images only. */
 .hero-carousel {
   --w: min(960px, calc(100vw - 2 * var(--spacing-64)));
+  --slide-h: min(480px, calc(var(--w) / 2));
+  position: relative; /* the progress line sits on the centre slide's bottom edge */
   color: var(--color-foreground);
 }
 
@@ -870,7 +875,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   top: 0;
   left: 50%;
   width: var(--w);
-  height: min(480px, calc(var(--w) / 2));
+  height: var(--slide-h);
   color: var(--color-foreground-inverse);
   text-align: left;
   cursor: pointer;
@@ -927,24 +932,41 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 }
 /* CTA: light pill on media ("Baca semakan") */
 
-/* Progress bars under the carousel (shared bar style, see "Slide bars" below) */
-.hero-carousel .gctl { display: flex; justify-content: center; margin-top: var(--gap-inline); }
+/* Progress: one 4px line glued inside the centre slide's bottom edge, clipped by its corners (like the
+   process figure on Tentang Kami). The control strip is the centre slide's width, one hit area tall,
+   laid over the gallery's bottom. */
+.hero-carousel .gctl {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--slide-h) - var(--size-hit-area));
+  left: 50%;
+  width: var(--w);
+  height: var(--size-hit-area);
+  overflow: hidden;
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  translate: -50% 0;
+}
 .hero-carousel .dots button.on.run i { animation: hero-carousel-fill 6s linear forwards; }
 .hero-carousel .paused .dots button.on i { animation: none; transform: scaleX(1); }
+.hero-carousel .hold .dots button.on i { animation-play-state: paused; } /* hover, focus or the pause button: the fill holds with the timer */
+/* Pause / play: top-right corner of the centre slide */
+.hero-carousel .gpause { position: absolute; z-index: 3; top: var(--spacing-16); right: calc(50% - var(--w) / 2 + var(--spacing-16)); }
 
-/* Slide bars: the one indicator for every slider (Utama carousel and the
-   award slider's light-on-photo variant). One 4px track per slide; the current one fills as it plays.
-   Each button is a full 44px hit area; the track is ::before, the fill is <i> (scale only: compositor). */
-.hero-carousel .dots{ display: flex; gap: var(--spacing-6); width: min(calc(var(--spacing-56) * 6), 100%); margin: 0; padding: 0; }
-.hero-carousel .dots button { position: relative; flex: 1; height: var(--size-hit-area); padding: 0; border: 0; background: none; cursor: pointer; }
+/* One segment per slide, meeting with no gap: passed slides stay full, the current one fills as it
+   plays, so the line grows across the set. Each segment is its slide's button (the full strip height);
+   the track is ::before, the fill is <i> (scale only: compositor). Same colours as the process figure's
+   line: ink on stone, so it reads against the photo and the page below alike. */
+.hero-carousel .dots { display: flex; gap: 0; width: 100%; height: 100%; margin: 0; padding: 0; }
+.hero-carousel .dots button { position: relative; isolation: isolate; flex: 1; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
 .hero-carousel .dots button::before,
-.hero-carousel .dots button i { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - var(--spacing-2)); height: var(--spacing-4); border-radius: var(--radius-full); }
-.hero-carousel .dots button::before { background: var(--color-muted-strong); transition: background-color var(--duration-fast) var(--ease-out); } /* subtle track so the ink fill reads */
+.hero-carousel .dots button i { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: var(--spacing-4); } /* under the focus ring */
+.hero-carousel .dots button::before { background: var(--color-muted-strong); transition: background-color var(--duration-fast) var(--ease-out); }
 .hero-carousel .dots button i { background: var(--color-foreground); transform-origin: left; transform: scaleX(0); }
+.hero-carousel .dots button[data-past] i { transform: scaleX(1); }
 @media (hover: hover) and (pointer: fine) {
-  .hero-carousel .dots button:hover::before { background: var(--color-border); }
+  .hero-carousel .dots button:hover::before { background: var(--color-border-strong); }
 }
-.hero-carousel .dots button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 0; border-radius: var(--radius-sm); }
+.hero-carousel .dots button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color-inverse); outline-offset: calc(-1 * var(--focus-ring-width)); box-shadow: inset 0 0 0 calc(2 * var(--focus-ring-width)) var(--focus-ring-color); } /* inset (the strip clips its edges), two-tone: white over ink reads on any photo */
 @media (forced-colors: active) {
   .hero-carousel .dots button::before { background: GrayText; }
   .hero-carousel .dots button i { background: CanvasText; }
@@ -960,11 +982,11 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 /* Phones: portrait card, text on the image at the bottom, inside the card */
 @media (max-width: 600px) {
   .hero-carousel { --w: calc(100vw - 2 * var(--spacing-16)); }
-  .hero-carousel .slide { height: min(520px, calc(var(--w) * 1.25)); }
+  .hero-carousel { --slide-h: min(520px, calc(var(--w) * 1.25)); }
   .hero-carousel .slide.hs.wd img { left: 0; width: 100%; }
   .hero-carousel .curve::after,
   .hero-carousel .slide.hs.wd .curve::after { background: var(--gradient-scrim-bottom-short); }
-  .hero-carousel .ct { left: var(--spacing-20); right: var(--spacing-20); top: auto; bottom: var(--spacing-20); width: auto; transform: none; gap: var(--spacing-12); }
+  .hero-carousel .ct { left: var(--spacing-20); right: var(--spacing-20); top: auto; bottom: calc(var(--size-hit-area) + var(--spacing-4)); width: auto; transform: none; gap: var(--spacing-12); } /* the CTA clears the progress line's hit area */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2029,6 +2051,40 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 
 /* About intro: label + lead, three cards, facts in numbers --------------- */
 .about-intro { display: flex; flex-direction: column; gap: var(--gap-block); padding: 0 var(--side); }
+
+/* Hand-off (AboutUs.js › useHandoff): a full-screen photo card under the hero whose window shrinks
+   into Intro's middle card as you scroll. The spacer only holds the place in the flow; the photo is on
+   a fixed layer whose clip-path window and image transform are set per frame. Off without JS and
+   under reduced motion (the photo just sits in its card). */
+.about-handoff { display: none; }
+.about-handoff[data-on] {
+  display: block;
+  height: calc(100svh - var(--header-height, var(--spacing-72)));
+  padding: 0 var(--spacing-20) var(--spacing-12); /* same gutters as the hero card above it */
+}
+.about-handoff__card { height: 100%; border-radius: var(--radius-card-lg); }
+.about-handoff__layer {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-sticky) - 1); /* above the page, under the sticky header */
+  visibility: hidden;
+  overflow: hidden;
+  pointer-events: none;
+}
+.about-handoff__layer img { position: absolute; top: 0; left: 0; max-width: none; transform-origin: 0 0; }
+.about-handoff__layer .about-intro__pill { position: absolute; top: 0; left: 0; white-space: nowrap; }
+/* The landing spot is empty while the layer draws the photo over it */
+.about-intro[data-handoff] .about-intro__card--pill { background: none !important; } /* ds-allow: overrides the inline photo; the layer paints the photo here */
+.about-intro[data-handoff] .about-intro__card--pill .about-intro__pill { visibility: hidden; }
+/* The copy around the landing spot rises in once the photo has nearly arrived, tucks away on the way back */
+.about-intro[data-handoff] :is(.about-intro__head, .about-intro__card--vision, .about-intro__card--mission) {
+  opacity: 0;
+  transform: translateY(var(--spacing-24));
+  transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slow) var(--ease-out), translate var(--duration-base) var(--ease-out);
+}
+.about-intro[data-handoff] .about-intro__card--vision { transition-delay: 60ms, 60ms, 0ms; } /* ds-allow: stagger */
+.about-intro[data-handoff] .about-intro__card--mission { transition-delay: 120ms, 120ms, 0ms; } /* ds-allow: stagger */
+.about-intro[data-handoff][data-landed] :is(.about-intro__head, .about-intro__card--vision, .about-intro__card--mission) { opacity: 1; transform: none; }
 .about-intro__head { display: flex; justify-content: space-between; align-items: start; gap: var(--gap-block); }
 .about-intro__label {
   /* holds the eyebrow badge (Badge variant="eyebrow"); h2 for the outline */
@@ -2689,6 +2745,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 
 @media (max-width: 600px) {
   .about-hero { padding: var(--spacing-8) var(--spacing-12); }
+  .about-handoff[data-on] { padding: 0 var(--spacing-12) var(--spacing-8); }
   .about-hero-card { min-height: 520px; }
   .marquee { --card-h: 220px; --marquee-duration: 63s; }
 }

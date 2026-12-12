@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Plus, Trophy } from 'lucide-react';
-import { Badge, Icon } from '@/components/ui';
+import { Pause, Play, Plus, Trophy } from 'lucide-react';
+import { Badge, Icon, IconButton } from '@/components/ui';
 import { usePeek } from '@/components/usePeek';
 import { aboutProcess, award, socialLinks, stories } from '@/data/content';
 
@@ -24,6 +24,7 @@ export default function LatestBand() {
   const [index, setIndex] = useState(0);
   const [held, setHeld] = useState(false); // hover / focus inside
   const [stopped, setStopped] = useState(false); // someone picked a slide: stop for good
+  const [userPaused, setUserPaused] = useState(false); // the pause button (WCAG 2.2.2)
   const [inView, setInView] = useState(false);
   const [reduce, setReduce] = useState(false);
   const [openStep, setOpenStep] = useState(0); // process accordion: first stage open
@@ -119,7 +120,7 @@ export default function LatestBand() {
 
       <section
         className="latest-band__slider"
-        data-play={stopped ? 'off' : held || !inView ? 'paused' : 'on'}
+        data-play={stopped ? 'off' : held || userPaused || !inView ? 'paused' : 'on'}
         style={{ '--slide-ms': `${slides[index]?.video || slides[index]?.embed ? MEDIA_INTERVAL : INTERVAL}ms` }}
         aria-roledescription="karusel"
         aria-label="Pengiktirafan dan media sosial"
@@ -157,6 +158,16 @@ export default function LatestBand() {
             </li>
           ))}
         </ul>
+        {!reduce && !stopped && (
+          <IconButton
+            variant="media"
+            size="icon-sm"
+            className="latest-band__pause"
+            icon={userPaused ? Play : Pause}
+            label={userPaused ? 'Mainkan slaid' : 'Jeda slaid'}
+            onClick={() => setUserPaused((v) => !v)}
+          />
+        )}
         <ol className="latest-band__bars" aria-label="Pilih slaid">
           {slides.map((s, i) => (
             <li key={s.key}>
@@ -164,6 +175,7 @@ export default function LatestBand() {
                 type="button"
                 aria-label={`Slaid ${i + 1}: ${s.story === undefined ? s.label : `${s.platform.label}, ${s.label}`}`}
                 aria-current={i === index || undefined}
+                data-past={i < index || undefined}
                 onClick={() => { setStopped(true); go(i); }}
                 onAnimationEnd={i === index ? next : undefined}
               />

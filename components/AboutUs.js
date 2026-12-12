@@ -96,10 +96,113 @@ function Hero() {
   );
 }
 
+// Hand-off from the hero to Intro (the reference: "image hand-off"). Under the hero sits a
+// full-screen photo card (.about-handoff, an empty block in the flow). The photo itself lives on one
+// fixed layer with a rounded window cut into it: scrolling only moves the window's edges, from that
+// card to the empty middle card of Intro (the landing spot, measured live, so it lands right at any
+// width). The photo under the window scales on its own (cover, centred), so the building never
+// squeezes. The copy around the landing spot rises in as the photo arrives and tucks away on the way
+// back up. Reduced motion or no JS: no hand-off, the photo simply sits in its card.
+const smooth = (p) => p * p * (3 - 2 * p);
+const lerp = (a, b, t) => a + (b - a) * t;
+
+function useHandoff() {
+  const refs = { spacer: useRef(null), card: useRef(null), section: useRef(null), slot: useRef(null), layer: useRef(null), img: useRef(null), pill: useRef(null) };
+  const [on, setOn] = useState(false);
+
+  useEffect(() => {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setOn(true);
+  }, []);
+
+  useEffect(() => {
+    if (!on) return;
+    const { spacer, card, section, slot, layer, img, pill } = Object.fromEntries(Object.entries(refs).map(([k, r]) => [k, r.current]));
+    if (!spacer || !card || !section || !slot || !layer || !img) return;
+    const root = document.documentElement;
+    let frame = 0;
+    let landed = null;
+    const near = new Set();
+
+    const paint = () => {
+      frame = requestAnimationFrame(paint);
+      const vw = layer.clientWidth;
+      const vh = layer.clientHeight;
+      const head = parseFloat(getComputedStyle(root).getPropertyValue('--header-height')) || 0;
+      const s = spacer.getBoundingClientRect();
+      const c = card.getBoundingClientRect();
+      const t = slot.getBoundingClientRect();
+      // p = 0 when the photo card fills the screen under the header; 1 when the landing spot sits
+      // in the middle of the screen. Both come from the live layout.
+      const toSlot = t.top - s.top;                       // layout distance, spacer top → slot top
+      const target = head + Math.max(0, (vh - head - t.height) / 2);
+      const p = (head - s.top) / Math.max(1, head + toSlot - target);
+      let r;
+      if (p <= 0) r = { x: c.left, y: c.top, w: c.width, h: c.height };
+      else if (p >= 1) r = { x: t.left, y: t.top, w: t.width, h: t.height };
+      else {
+        const e = smooth(p);
+        const fy = head + (c.top - s.top);              // the card's rect at p = 0 (pinned under the header)
+        // Aim at where the spot will be on landing (its column, at `target`), not where it is now:
+        // on phones it is still far below, and chasing it would drag the photo off the screen
+        r = { x: lerp(c.left, t.left, e), y: lerp(fy, target, e), w: lerp(c.width, t.width, e), h: lerp(c.height, t.height, e) };
+      }
+      const radius = getComputedStyle(slot).borderTopLeftRadius;
+      layer.style.clipPath = `inset(${r.y}px ${vw - r.x - r.w}px ${vh - r.y - r.h}px ${r.x}px round ${radius})`;
+      layer.style.visibility = r.y > vh || r.y + r.h < 0 ? 'hidden' : 'visible';
+      // Photo: cover the window, centred on it
+      const nw = img.naturalWidth || 1;
+      const nh = img.naturalHeight || 1;
+      const k = Math.max(r.w / nw, r.h / nh);
+      img.style.width = `${nw}px`;
+      img.style.height = `${nh}px`;
+      img.style.transform = `translate(${r.x + r.w / 2 - (nw * k) / 2}px, ${r.y + r.h / 2 - (nh * k) / 2}px) scale(${k})`;
+      if (pill) pill.style.transform = `translate(${r.x + r.w / 2 - pill.offsetWidth / 2}px, ${r.y + r.h / 2 - pill.offsetHeight / 2}px)`;
+      // Copy waits until the photo has nearly landed
+      const now = p > 0.85;
+      if (now !== landed) {
+        landed = now;
+        section.toggleAttribute('data-landed', now);
+      }
+    };
+
+    // Only run while the hand-off is anywhere near the screen
+    const seen = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? near.add(e.target) : near.delete(e.target)));
+      if (near.size && !frame) frame = requestAnimationFrame(paint);
+      if (!near.size && frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        layer.style.visibility = 'hidden';
+      }
+    });
+    seen.observe(spacer);
+    seen.observe(section);
+    return () => {
+      seen.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [on]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  return { refs, on };
+}
+
 // About: label + lead, three cards (Visi, partners photo, Misi), facts in numbers
 function Intro() {
+  const { refs, on } = useHandoff();
+  const photo = withBase(intro.pillImage);
+
   return (
-    <section className="about-intro" aria-labelledby="about-intro-title">
+    <>
+    <div className="about-handoff" ref={refs.spacer} data-on={on || undefined} aria-hidden="true">
+      <div className="about-handoff__card" ref={refs.card} />
+    </div>
+    {on && (
+      <div className="about-handoff__layer" ref={refs.layer} aria-hidden="true">
+        <img ref={refs.img} src={photo} alt="" />
+        <span ref={refs.pill} className="about-intro__pill">{intro.pill}</span>
+      </div>
+    )}
+    <section className="about-intro" ref={refs.section} data-handoff={on || undefined} aria-labelledby="about-intro-title">
       <div className="about-intro__head">
         <h2 className="about-intro__label" id="about-intro-title">
           <Badge variant="eyebrow">{intro.label}</Badge>
@@ -115,7 +218,7 @@ function Intro() {
           <p className="about-intro__card-text">{intro.vision.text}</p>
         </div>
 
-        <div className="about-intro__card about-intro__card--pill" style={{ backgroundImage: `url(${withBase(intro.pillImage)})` }}>
+        <div className="about-intro__card about-intro__card--pill" ref={refs.slot} style={{ backgroundImage: `url(${photo})` }}>
           <span className="about-intro__pill">{intro.pill}</span>
         </div>
 
@@ -137,6 +240,7 @@ function Intro() {
         </dl>
       </div>
     </section>
+    </>
   );
 }
 
@@ -218,7 +322,7 @@ function Process() {
               {process.steps.map((s, i) => (
                 <li key={s.title} className="process-step" aria-current={step === i + 1 ? 'step' : undefined}>
                   <button type="button" className="process-step__button" onClick={() => go(i + 1)}>
-                    <span className="process-step__title">{s.title}</span>
+                    <span className="process-step__title"><span className="sr-only">Peringkat {i + 1} daripada {n}: </span>{s.title}</span>
                   </button>
                   <div className="process-step__text">
                     <p>{s.text}</p>
