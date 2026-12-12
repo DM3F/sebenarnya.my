@@ -5,6 +5,7 @@ import { Plus, X } from 'lucide-react';
 import { Badge, Icon, IconButton } from '@/components/ui';
 import LogoKit from '@/components/LogoKit';
 import CountUp from '@/components/CountUp';
+import { scrollPage } from '@/components/SmoothScroll';
 import { withBase } from '@/lib/basePath';
 import { PROCESS_STEP_CSS, PROCESS_SVG } from '@/components/process-figure/figure';
 
@@ -180,8 +181,7 @@ function Process() {
     const track = trackRef.current;
     const top = window.scrollY + track.getBoundingClientRect().top;
     const travel = track.offsetHeight - window.innerHeight;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: top + (travel * (i - 0.5)) / n, behavior: reduce ? 'auto' : 'smooth' });
+    scrollPage(top + (travel * (i - 0.5)) / n); // Lenis eases it, or jumps under reduced motion
   };
 
   // Utama links each stage here as #proses-N: open on that stage once the page has laid out

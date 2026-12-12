@@ -27,8 +27,26 @@ html {
   /* Fallback ≈ header row (control + 16 above/below) for the browser's own jump before hydration */
   scroll-padding-top: var(--header-height, calc(var(--size-control) + 2 * var(--spacing-16)));
 }
-/* Smooth anchor jumps only when motion is welcome; reduced motion jumps straight there */
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* Smooth anchor jumps only when motion is welcome; reduced motion jumps straight there.
+   Once Lenis runs (html.lenis, components/SmoothScroll.js) it does the easing itself. */
+@media (prefers-reduced-motion: no-preference) { html:not(.lenis) { scroll-behavior: smooth; } }
+
+/* Scroll progress: a 2px line glued to the window's top edge, above the sticky header.
+   Only scale moves (set per frame in SmoothScroll.js), so it never repaints. */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-dropdown);
+  height: var(--spacing-2);
+  pointer-events: none;
+}
+.scroll-progress__bar {
+  height: 100%;
+  background: var(--color-foreground);
+  transform-origin: 0 50%;
+  scale: 0 1;
+}
+html[data-menu-open] .scroll-progress { display: none; }
 
 h1, h2, h3, h4, h5, h6 { width: 100%; }
 
@@ -219,60 +237,26 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   .menu-toggle .bar { transition: none; }
 }
 
-/* Compact menu — below 1100px a full-height drawer from the right edge over a scrim (Figma mobile nav):
-   close button, links, then the claim prompt and button, then the social links, on the muted band */
+/* Compact menu — below 1100px it fills the screen under the header (Figma mobile nav):
+   links, then the claim prompt and button, then the social links, on the muted band */
 .menu-panel { display: none; }
 
 @media (max-width: 1100px) {
   .nav-desktop { display: none; }
   .menu-toggle { display: inline-block; }
 
-  .menu-scrim {
-    position: fixed;
-    inset: 0;
-    background: var(--color-scrim);
-    transition: opacity var(--duration-base) var(--ease-out);
-  }
-  @starting-style { .menu-scrim { opacity: 0; } }
   .menu-panel {
     position: fixed;
-    inset: 0 0 0 auto;
-    width: min(calc(100% - var(--spacing-64)), 400px); /* ds-allow: drawer width cap on tablets */
+    inset: var(--header-height, 0px) 0 0; /* ds-allow: fallback before Header.js publishes the height */
     flex-direction: column;
     gap: var(--gap-block);
-    padding: var(--spacing-16) var(--space-page-x) var(--spacing-40);
+    padding: var(--spacing-24) var(--space-page-x) var(--spacing-40);
     overflow-y: auto;
     overscroll-behavior: contain;
+    border-top: var(--border-width) solid var(--color-border);
     background-color: var(--color-muted);
-    box-shadow: var(--shadow-overlay);
   }
   .menu-panel.open { display: flex; }
-  @media (prefers-reduced-motion: no-preference) {
-    .menu-panel { transition: translate var(--duration-base) var(--ease-out); }
-    @starting-style { .menu-panel.open { translate: 100% 0; } }
-  }
-  /* Close button at the top, then a hairline over the links */
-  .menu-panel__head {
-    display: flex;
-    justify-content: flex-end;
-    padding-bottom: var(--spacing-16);
-    border-bottom: var(--border-width) solid var(--color-border);
-  }
-  .menu-close {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: var(--size-control);
-    height: var(--size-control);
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: var(--radius-control);
-    background: var(--color-background);
-    color: var(--color-foreground);
-    cursor: pointer;
-  }
-  .menu-close:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
 
   .menu-panel ul { flex-direction: column; align-items: stretch; gap: var(--spacing-2); }
   .menu-panel .ui-navlink { width: 100%; padding: 0; justify-content: flex-start; }
@@ -328,6 +312,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
     align-items: flex-start;
     gap: var(--gap-group);
     margin-top: auto;
+    padding-top: var(--spacing-24);
   }
   .menu-claim p {
     margin: 0;
@@ -2418,22 +2403,22 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   }
   .process-figure__art { aspect-ratio: 1; max-height: 46svh; } /* square stage: the zoomed camera fills it, the viewBox is centred in it */
   .process-figure { padding: 0; overflow: hidden; }
-  /* Phones: a camera frames only the active station (its own motion plays large) and pans
-     along the trace to the next one, so the neighbours peek in at the edges and the line
-     visibly carries the report across. Centres are the stations' boxes in viewBox units. */
+  /* Phones: a camera fills the stage with the active station alone (its motion plays large) and
+     pans + zooms along the trace to the next one, so the line visibly carries the report across.
+     Centre = the station's box in viewBox units; scale = the box plus a small margin fills the stage. */
   .pf .pf-cam {
-    --cam-s: 2.1;
+    --cam-s: 3.4;
     transform-box: view-box;
     transform-origin: 0 0;
     transform: translate(320px, 210px) scale(var(--cam-s)) translate(calc(var(--cam-x) * -1px), calc(var(--cam-y) * -1px)); /* ds-allow: SVG user units (viewBox 640 × 420), not CSS layout px */
     transition: transform var(--duration-slower) var(--ease-in-out);
   }
-  .pf[data-step="1"] .pf-cam { --cam-x: 258; --cam-y: 103; }
-  .pf[data-step="2"] .pf-cam { --cam-x: 411; --cam-y: 183; }
-  .pf[data-step="3"] .pf-cam { --cam-x: 551; --cam-y: 271; }
-  .pf[data-step="4"] .pf-cam { --cam-x: 380; --cam-y: 351; }
-  .pf[data-step="5"] .pf-cam { --cam-x: 247; --cam-y: 258; }
-  .pf[data-step="6"] .pf-cam { --cam-x: 98; --cam-y: 196; }
+  .pf[data-step="1"] .pf-cam { --cam-x: 258; --cam-y: 104; --cam-s: 3.5; }
+  .pf[data-step="2"] .pf-cam { --cam-x: 411; --cam-y: 184; --cam-s: 3.5; }
+  .pf[data-step="3"] .pf-cam { --cam-x: 551; --cam-y: 271; --cam-s: 3.15; }
+  .pf[data-step="4"] .pf-cam { --cam-x: 380; --cam-y: 351; --cam-s: 3.8; }
+  .pf[data-step="5"] .pf-cam { --cam-x: 247; --cam-y: 259; --cam-s: 3.0; }
+  .pf[data-step="6"] .pf-cam { --cam-x: 98; --cam-y: 196; --cam-s: 3.8; }
   .process-steps { padding-left: 0; }
   .process-steps::before, .process-step::before { display: none; } /* no rail on phones: the dots carry the progress */
   .process-step { display: none; min-height: calc(var(--spacing-120) + var(--spacing-40)); } /* one height for every stage, so the bar fills the rail and the dots never jump */
