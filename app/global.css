@@ -477,7 +477,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   color: var(--color-foreground);
 }
 .latest-band__award .latest-band__title { margin-top: var(--spacing-8); }
-.latest-band__award-text { margin: 0; font-size: var(--text-body); line-height: var(--text-body--line-height); color: var(--color-muted-foreground); text-wrap: pretty; }
+.latest-band__award-text { margin: 0; font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: var(--color-muted-foreground); text-wrap: pretty; }
 .latest-band__award-text strong { font-weight: var(--font-weight-medium); color: var(--color-foreground); }
 
 /* Slides: a scroll-snap track, one slide per view, bars at the foot */
@@ -596,9 +596,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   transition: rotate var(--duration-base) var(--ease-out);
 }
 .latest-band__steps li[data-open] .latest-band__step-icon path:last-child { rotate: none; }
-@media (hover: hover) and (pointer: fine) {
-  .latest-band__step-head button:hover .latest-band__step-title { text-decoration: underline; text-decoration-thickness: var(--underline-thickness); text-underline-offset: var(--underline-offset); }
-}
 .latest-band__step-head button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-sm); }
 
 /* Panel: the row grows 0fr → 1fr (height without measuring), then the text fades and settles */
