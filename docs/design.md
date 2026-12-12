@@ -17,7 +17,7 @@ Direction (Dec 2026): **authoritative but human.** A hoax-checking portal must r
 **The feel:** calm, firm, editorial. Like a newsroom's fact-check desk printed on warm cream paper, not a government dashboard and not noisy social media. The interface steps back so that **the claim, the verdict and the official source** do the talking.
 
 - **Calm, not cold.** Warm white (eggshell), ink black, stone greys. No corporate blue, no rainbow gradients.
-- **Confident without shouting.** A semibold (600) H1 over medium (500) headings, never bold 700. Certainty comes from clarity and firm structure.
+- **Confident without shouting.** Medium (500) for the H1 and every heading, never bold 700; size, not weight, carries the hierarchy. Certainty comes from clarity and firm structure.
 - **Colour = meaning.** Colour appears only when it carries information (a verdict), identity (the logo, the sphere) or orientation (the red accent: "you are here", "this section is"). Everything else is achromatic.
 - **Human.** Real photos, everyday Malay, a warm palette. Official but not bureaucratic. Corners are firm, on the shadcn/ui scale (8–16px); only true circles and the Tanya AIFA button are round.
 
@@ -86,8 +86,8 @@ Rules:
 
 | Role | Size (375 → 1280px) / line height | Weight | Used for |
 |---|---|---|---|
-| Display | 32 → 48 fluid / 1.2 | **600** | Page H1 only (hero, article detail, About us). **48px is the largest size on the site.** |
-| Section | 28 → 36 fluid / 1.2 | 500 | Section H2, carousel slide titles and the WSIS banner. Lighter than Display: only the H1 is 600. |
+| Display | 32 → 48 fluid / 1.2 | 500 | Page H1 only (hero, article detail, About us). **48px is the largest size on the site.** |
+| Section | 28 → 36 fluid / 1.2 | 500 | Section H2, carousel slide titles and the WSIS banner. Same weight as Display: every heading is 500. |
 | Heading | 20 → 24 fluid / 1.2 | 500 | Feature titles / subheadings inside a section, large card titles, pop-up titles. |
 | Title | 18 → 20 fluid / 1.2 | 500 | Card titles. |
 | Numbers (statistics) | 36 → 48 fluid / 1.2 | **600** | Every statistic. Units (juta+, ribu, jam) at 0.42em. Tabular figures. |
@@ -101,7 +101,7 @@ Rules:
 
 The role tokens live in `design-system/tokens.css` (`--text-display`, `--text-heading-lg` = Section, `--text-heading`, `--text-title`, `--text-intro`, `--text-article` (article body only, 16 → 18), `--text-body` (16, Lead included), `--text-stat` = Numbers … + `--line-height`). Large sizes are **fluid** with `clamp()` between 375px and 1280px, so each size is one smooth range (e.g. Display 32 → 48) with no media queries. The "Type roles" block at the end of `app/global.css` maps each website class to its role. Full table: `docs/design-system-rules.md` › Type roles.
 
-**Font weight:** four steps. **600** for the page H1 (Display), statistics and verdict words; **500** for every other heading (section H2 → card title, `--font-weight-heading`) and labels (buttons, nav, chips); **400** for body, lead and eyebrows; **300** (`--font-weight-light`) only for supporting text under a 400 label (the Proses semakan accordion panel).
+**Font weight:** four steps. **600** for statistics and verdict words only; **500** for every heading, the page H1 included (Display → card title, `--font-weight-heading`) and labels (buttons, nav, chips); **400** for body, lead and eyebrows; **300** (`--font-weight-light`) only for supporting text under a 400 label (the Proses semakan accordion panel).
 
 **Line height & tracking:** every heading 1.2, all other text 1.5. Tracking 0 everywhere (Inter is spaced well as drawn), except small UPPERCASE labels (+0.04em).
 
@@ -190,7 +190,7 @@ Scale 1–3 (1 = low, 3 = high).
 
 | Dial | Value | Meaning |
 |---|---|---|
-| **ENERGY** | **1** | Calm. Achromatic, firm semibold headings, one spark of colour. No busy illustrations, no stickers, no emoji. Energy comes only from photos and verdicts. |
+| **ENERGY** | **1** | Calm. Achromatic, firm medium headings, one spark of colour. No busy illustrations, no stickers, no emoji. Energy comes only from photos and verdicts. |
 | **RHYTHM** | **2** | Orderly but not dull. A consistent grid, broken by one large element per section (a lead card, a big number, a full-bleed carousel). Heading left / content right repeats as a motif. |
 | **MOTION** | **2** | Moves with purpose. Carousels and card rows glide slowly (autoplay, stopping on hover or focus), cards flip, photos zoom subtly. Strong ease-out, 150–600ms. **One entrance per page, on load only** (`components/PageEnter.js`): the page head enters in sequence, 100ms apart (the hero H1 rises line by line from a 600ms mask; lede, search, article title: opacity + 4px blur + 12px rise, 300ms). Nothing reveals on scroll: sections below the first screen are already there, so no content is hidden and there are no scroll listeners. A page change is a 250ms crossfade only (the most frequent action). Menus and modals have one style each (menu 150ms, modal 250ms in and out). Exception: the logo folder pop-in (its own choreography). No parallax, and `prefers-reduced-motion` stops all autoplay motion. |
 

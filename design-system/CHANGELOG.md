@@ -9,6 +9,8 @@ How versions are numbered and released: [`docs/contributing.md`](../docs/contrib
 semibold headings, firm corners on the shadcn/ui scale and one maroon accent. No API changes
 except where marked.
 
+- **Every title and heading is medium (500), the page H1 included.** `--text-display--font-weight`
+  reads `--font-weight-medium`; 600 is left to stat numbers and verdict words.
 - **New type role `--text-lead` (20px, regular).** The one paragraph right under a page's H1:
   the Utama hero subtitle, the Artikel hero lead and every `.post-subtitle`. Body stays 16.
 - **Section padding is one token, `--space-section-y` (32 → 56 fluid).** Every section has the
