@@ -322,7 +322,7 @@ function Process() {
               {process.steps.map((s, i) => (
                 <li key={s.title} className="process-step" aria-current={step === i + 1 ? 'step' : undefined}>
                   <button type="button" className="process-step__button" onClick={() => go(i + 1)}>
-                    <span className="process-step__title">{s.title}</span>
+                    <span className="process-step__title"><span className="sr-only">Peringkat {i + 1} daripada {n}: </span>{s.title}</span>
                   </button>
                   <div className="process-step__text">
                     <p>{s.text}</p>

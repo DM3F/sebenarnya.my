@@ -4,8 +4,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { heroSlides } from '@/data/content';
 import { articleHref, getArticle } from '@/lib/articles';
 import { withBase } from '@/lib/basePath';
-import { ArrowRight } from 'lucide-react';
-import { Button, Verdict } from '@/components/ui';
+import { ArrowRight, Pause, Play } from 'lucide-react';
+import { Button, IconButton, Verdict } from '@/components/ui';
 
 // Each slide points at an article; it links to that article and falls back to its image.
 // `eyebrow` is "Verdict | Agency" (e.g. "Palsu | KPDN"); the verdict sets the dot colour.
@@ -45,7 +45,11 @@ export default function Carousel() {
   const st = useRef({ pos: START, target: START, raf: 0, last: 0, drag: null, w: 0, h: 0, vw: 0, gap: 20, idx: START, reduce: false });
   const [index, setIndex] = useState(START);
   const [tick, setTick] = useState(0); // bumps on every move so the timer and dot fill restart
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(true); // false under reduced motion: nothing moves on its own
+  const [held, setHeld] = useState(false); // pointer or keyboard focus inside: hold the slide
+  const [userPaused, setUserPaused] = useState(false); // the pause button
+  const run = playing && !held && !userPaused;
+  const left = useRef(DELAY); // ms left on the current slide, so a hold resumes where it stopped
 
   // Lay every slide out around the current position
   const layout = useCallback(() => {
@@ -133,12 +137,18 @@ export default function Carousel() {
     };
   }, [layout]);
 
-  // Autoplay
+  // Autoplay. A new slide starts a full interval; a hold (hover, focus, pause button) keeps what
+  // was left so the timer and the fill line pick up together (WCAG 2.2.2).
+  useEffect(() => { left.current = DELAY; }, [index, tick]);
   useEffect(() => {
-    if (!playing) return;
-    const t = setTimeout(() => step(1), DELAY);
-    return () => clearTimeout(t);
-  }, [playing, index, tick, step]);
+    if (!run) return;
+    const started = performance.now();
+    const t = setTimeout(() => step(1), left.current);
+    return () => {
+      clearTimeout(t);
+      left.current = Math.max(0, left.current - (performance.now() - started));
+    };
+  }, [run, index, tick, step]);
 
   // Drag / swipe with momentum, trackpad two-finger swipe, arrow keys
   useEffect(() => {
@@ -246,7 +256,15 @@ export default function Carousel() {
   }, [animate, go, step]);
 
   return (
-    <section className="hero-carousel" aria-roledescription="carousel" aria-labelledby="hero-carousel-title">
+    <section
+      className="hero-carousel"
+      aria-roledescription="carousel"
+      aria-labelledby="hero-carousel-title"
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setHeld(true)}
+      onPointerLeave={() => setHeld(false)}
+      onFocus={() => setHeld(true)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setHeld(false)}
+    >
       {/* Outline: H1 (hero) → this H2 → slide H3s, so screen readers don't skip a level */}
       <h2 className="sr-only" id="hero-carousel-title">Semakan fakta pilihan</h2>
       <div className="gal" ref={galRef} tabIndex={0} aria-live={playing ? 'off' : 'polite'}>
@@ -298,15 +316,24 @@ export default function Carousel() {
         </div>
       </div>
 
-      <div className={`gctl${playing ? '' : ' paused'}`}>
-        <div className="dots" role="tablist" aria-label="Pilih slaid">
+      {playing && (
+        <IconButton
+          variant="media"
+          size="icon-sm"
+          className="gpause"
+          icon={userPaused ? Play : Pause}
+          label={userPaused ? 'Mainkan slaid' : 'Jeda slaid'}
+          onClick={() => setUserPaused((v) => !v)}
+        />
+      )}
+      <div className={`gctl${!playing ? ' paused' : run ? '' : ' hold'}`}>
+        <div className="dots" role="group" aria-label="Pilih slaid">
           {slides.map((s, i) => (
             <button
               key={s.href}
               type="button"
-              role="tab"
               aria-label={`Slaid ${i + 1}: ${s.title} ${s.titleEm}`}
-              aria-selected={i === index}
+              aria-current={i === index || undefined}
               className={i === index ? 'on run' : undefined}
               data-past={i < index || undefined}
               onClick={() => go(i)}
