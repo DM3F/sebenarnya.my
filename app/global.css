@@ -2396,10 +2396,10 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
     position: sticky;
     top: var(--header-height, var(--spacing-72));
     grid-template-columns: minmax(0, 1fr);
-    align-content: start;
+    align-content: center; /* figure + text sit in the middle of the pinned screen, no empty band below */
     gap: var(--gap-group);
     height: calc(100svh - var(--header-height, var(--spacing-72)));
-    padding-top: var(--gap-group);
+    padding-block: var(--gap-group);
   }
   .process-figure__art { aspect-ratio: 1; max-height: 46svh; } /* square stage: the zoomed camera fills it, the viewBox is centred in it */
   .process-figure { padding: 0; overflow: hidden; }
