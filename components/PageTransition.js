@@ -8,6 +8,7 @@ import { useEffect, useRef } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { BASE_PATH } from '@/lib/basePath';
 import { CLAIM_HREF } from '@/components/ClaimForm';
+import { scrollPage } from '@/components/SmoothScroll';
 
 const stripBase = (path) =>
   BASE_PATH && path.startsWith(BASE_PATH) ? path.slice(BASE_PATH.length) || '/' : path;
@@ -24,7 +25,7 @@ export default function PageTransition() {
     // Instant on purpose: the view transition already animates the page change.
     const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
-    else window.scrollTo({ top: 0, behavior: 'instant' });
+    else scrollPage(0, { immediate: true });
     finish.current();
     finish.current = null;
   }, [pathname]);

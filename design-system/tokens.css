@@ -23,7 +23,7 @@
   /* ══ 1. PRIMITIVE ═══════════════════════════════════════════════════════ */
 
   /* ── Palette (do not use in components) ───────────────────────────────── */
-  --color-paper: #fffdfb;     /* paper: warm near-white (never pure #fff) — cards, text on ink */
+  --color-white: #ffffff;
   --color-grey-99: #fdfcfc;   /* eggshell */
   --color-grey-95: #f5f3f1;   /* warm taupe */
   --color-grey-91: #ebe8e4;   /* stone */
@@ -45,7 +45,7 @@
   /* ══ 2. SEMANTIC — colour ═══════════════════════════════════════════════ */
   --color-background: var(--color-grey-99);        /* page canvas, controls */
   --color-foreground: var(--color-ink);          /* primary text */
-  --color-card: var(--color-paper);                /* raised surface */
+  --color-card: var(--color-white);                /* raised surface */
   --color-muted: var(--color-grey-95);             /* bands, hover, active nav */
   --color-muted-strong: var(--color-grey-91);      /* inset, dividers, disabled fill */
   --color-text-secondary: var(--color-grey-25);    /* strong body text */
@@ -54,10 +54,10 @@
   --color-border-strong: var(--color-grey-50);     /* field border, outline button */
   --color-primary: var(--color-ink);             /* primary action fill */
   --color-primary-hover: var(--color-grey-25);
-  --color-primary-foreground: var(--color-paper);
-  --color-foreground-inverse: var(--color-paper);  /* text on dark/media */
-  --color-text-secondary-inverse: color-mix(in srgb, var(--color-paper) 80%, transparent);  /* body text on dark: graphite's twin · ≈7.3:1 on graphite */
-  --color-muted-foreground-inverse: color-mix(in srgb, var(--color-paper) 60%, transparent); /* dimmed text on dark: smoke's twin · ≈7:1 on black */
+  --color-primary-foreground: var(--color-white);
+  --color-foreground-inverse: var(--color-white);  /* text on dark/media */
+  --color-text-secondary-inverse: color-mix(in srgb, var(--color-white) 80%, transparent);  /* body text on dark: graphite's twin · ≈7.3:1 on graphite */
+  --color-muted-foreground-inverse: color-mix(in srgb, var(--color-white) 60%, transparent); /* dimmed text on dark: smoke's twin · ≈7:1 on black */
   --color-surface-inverse: var(--color-grey-25);  /* dark card on a light page (graphite) */
   --color-ring: var(--color-foreground);           /* focus: ink ring (on dark/photo surfaces --focus-ring-color-inverse) */
   --color-link: var(--color-foreground);           /* links are ink + underline, like every other text */

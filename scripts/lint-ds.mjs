@@ -63,8 +63,8 @@ const rules = [
   {
     id: 'palette-primitive',
     why: 'Palette primitive used directly; use a semantic token (--color-foreground, --color-border…).',
-    test: (l, p) => !isTokens(p) && /var\(--color-(grey-\d+|red|red-dark|blue|azure|orange|orange-dark|green|green-dark|paper|ink)\)/.test(code(l)),
-    allow: (l) => /--color-(paper|ink)\)/.test(l) && /token|alias/.test(l),
+    test: (l, p) => !isTokens(p) && /var\(--color-(grey-\d+|red|red-dark|blue|azure|orange|orange-dark|green|green-dark|white|ink)\)/.test(code(l)),
+    allow: (l) => /--color-(white|ink)\)/.test(l) && /token|alias/.test(l),
   },
   {
     id: 'icon-library',

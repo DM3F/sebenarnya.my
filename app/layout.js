@@ -7,6 +7,7 @@ import { Inter } from 'next/font/google';
 import Chatbot from '@/components/Chatbot';
 import PageTransition from '@/components/PageTransition';
 import ClaimForm from '@/components/ClaimForm';
+import SmoothScroll from '@/components/SmoothScroll';
 import { withBase } from '@/lib/basePath';
 
 // Inter (variable font; we use 300, 400, 500, 600) is the only family: content, headings and UI controls.
@@ -44,6 +45,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="ms" className={inter.variable}>
       <body>
+        {/* Lenis smooth scrolling + the scroll progress line on the top edge */}
+        <SmoothScroll />
         {children}
         {/* Page transition between routes (animation in global.css) */}
         <PageTransition />

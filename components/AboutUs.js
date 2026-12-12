@@ -5,6 +5,7 @@ import { Plus, X } from 'lucide-react';
 import { Badge, Icon, IconButton } from '@/components/ui';
 import LogoKit from '@/components/LogoKit';
 import CountUp from '@/components/CountUp';
+import { scrollPage } from '@/components/SmoothScroll';
 import { withBase } from '@/lib/basePath';
 import { PROCESS_STEP_CSS, PROCESS_SVG } from '@/components/process-figure/figure';
 
@@ -143,10 +144,11 @@ function Intro() {
 // (tools/process-figure/build.mjs): six objects on one circuit trace, one per stage.
 // On the right the six stages; the active one is in ink with a red bar and its text open. The
 // scroll track is six steps long: scrolling through it moves the active stage, the trace draws to
-// that object and its motion plays once. A stage (or a dot on phones) scrolls straight to it.
+// that object and its motion plays once. A stage scrolls straight to it; on phones a line on the card's bottom edge shows how far through.
 // Everything reads without JS: the first stage is active and all texts are in the DOM.
 function Process() {
   const trackRef = useRef(null);
+  const barRef = useRef(null);
   const [step, setStep] = useState(1);
   const n = process.steps.length;
 
@@ -160,6 +162,7 @@ function Process() {
       const travel = Math.max(1, box.height - window.innerHeight);
       const p = Math.min(0.9999, Math.max(0, -box.top / travel));
       setStep(Math.floor(p * n) + 1);
+      barRef.current?.style.setProperty('scale', `${p} 1`);
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
     // loops run only while the panel is on screen
@@ -180,8 +183,7 @@ function Process() {
     const track = trackRef.current;
     const top = window.scrollY + track.getBoundingClientRect().top;
     const travel = track.offsetHeight - window.innerHeight;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: top + (travel * (i - 0.5)) / n, behavior: reduce ? 'auto' : 'smooth' });
+    scrollPage(top + (travel * (i - 0.5)) / n); // Lenis eases it, or jumps under reduced motion
   };
 
   // Utama links each stage here as #proses-N: open on that stage once the page has laid out
@@ -207,6 +209,8 @@ function Process() {
           <figure className="process-figure">
             <style dangerouslySetInnerHTML={{ __html: PROCESS_STEP_CSS }} />
             <div className="process-figure__art pf" data-step={step} dangerouslySetInnerHTML={{ __html: PROCESS_ART }} />
+            {/* Phones: how far through the six stages, on the card's bottom edge (global.css) */}
+            <div className="process-figure__progress" aria-hidden="true"><div ref={barRef} className="process-figure__bar" /></div>
           </figure>
 
           <div className="process-side">
@@ -219,13 +223,6 @@ function Process() {
                   <div className="process-step__text">
                     <p>{s.text}</p>
                   </div>
-                </li>
-              ))}
-            </ol>
-            <ol className="process-dots" aria-label="Peringkat semakan">
-              {process.steps.map((s, i) => (
-                <li key={s.title}>
-                  <button type="button" aria-label={`Peringkat ${i + 1}: ${s.title}`} aria-current={step === i + 1 ? 'step' : undefined} onClick={() => go(i + 1)} />
                 </li>
               ))}
             </ol>
