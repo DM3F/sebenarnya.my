@@ -1446,9 +1446,8 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 }
 @keyframes articles-card-in { from { opacity: 0; transform: translateY(var(--spacing-12)); } }
 
-/* Pagination under the grid: centred; the current page is the maroon accent (Figma) */
+/* Pagination under the grid: centred; the current page keeps the library's outlined state (no red: brand.md T2) */
 .articles-pagination { display: flex; justify-content: center; margin-top: var(--gap-block); }
-.articles-pagination .ui-btn[aria-current='page'] { --btn-bg: var(--color-accent-red); --btn-border: var(--color-accent-red); color: var(--color-foreground-inverse); }
 /* Card: white, a hairline edge, 16px corners; the photo sits inset 8px with its own 8px corners */
 .articles-card {
   --card-radius: var(--radius-card-lg);
@@ -3113,7 +3112,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   padding: var(--space-section) var(--space-page-x) 0;
   text-align: center;
 }
-.page-notice__eyebrow { align-self: center; margin: 0 0 var(--gap-group); }
 .page-notice__actions {
   display: flex;
   flex-wrap: wrap;

@@ -29,6 +29,28 @@ From the UI review of Dec 2026 (`design.md` § 1, *Where the site does not match
 - [ ] **Touch targets under 24px** on phones (1–2 per page).
 - [ ] **Release `0.2.0`** of the package after MCMC review (see `design-system/CHANGELOG.md`).
 
+### UI library clean-up (audit of 13 Dec 2026), handoff for the dev team
+
+No old library files or tokens are left; every CSS variable in use is defined. What remains:
+
+**A. Use library components instead of raw library classes (no visual change)**
+- [ ] `components/ClaimForm.js`: the 4 fields write `<input className="ui-input">`, `<textarea className="ui-textarea">` and their own `ui-input-wrap`. Use `<Field>`, `<Input icon>` and `<Textarea>`; they already cover every case.
+- [ ] `components/Chatbot.js`: the question field writes `<input className="ui-input ui-input--pill">`. Use `<Input pill>`.
+- [ ] `components/ui/index.js` only re-exports `design-system/react` (24 imports of `@/components/ui`). Switch them to the package import when the website installs `@sebenarnya/design-system`, then delete the shim.
+
+**B. Patterns built more than once: one library component each (design decision first, then build)**
+- [ ] **Accordion** (none in the library; 4 copies): process steps and Peranan in `AboutUs.js`, the process in `LatestBand.js`, the mobile menu groups in `Header.js`. One `Accordion` with one open/close motion and one icon swap.
+- [ ] **Action menu** (3 copies of the open / Escape / outside-click logic): `DropdownMenu` and `LanguageMenu` in the library, and `ShareButton.js`, which borrows `ui-dropdown__item`. `DropdownMenu` only holds nav links, so add a menu for actions (Kongsi, Salin pautan) and let all three share one popup base.
+- [ ] **Slider** (2 copies): hero `Carousel.js` (`.dots`) and `LatestBand.js` (`.latest-band__bars`). One slide indicator and one slide logic.
+- [ ] **Story card** (3 shapes): `ArticleCard` and the lead and row in `LatestGrid.js` repeat the verdict + date meta and the whole-card link. One `StoryCard` with `card` · `lead` · `row` variants.
+
+**C. Variants the website adds from outside (contributing.md: never restyle a component). Move into the library**
+- [ ] Outline button on a dark surface: `.ui-btn.site-footer__cta-outline` (footer).
+- [ ] Chip whose text wraps: `.aifa-suggest .ui-chip` (Tanya AIFA suggestions).
+- [ ] Compact pagination at 360px: the `.articles-pagination` overrides at ≤600px.
+
+Fixed in the same audit: the current page in the Artikel pagination is no longer red (brand.md T2); it uses the library's outlined state. The 404 page no longer has an eyebrow badge (decision 14).
+
 Done in Dec 2026: `brand.md` (values and principles) · `design.md` minimalist direction (decision 13) · red = Palsu + brand, no eyebrows (14) · Utama lead story and compact list (15) · image pipeline (Utama 11.8 MB → 1.4 MB first view, Tentang Kami CLS 0.174 → 0) · headings 500 · 20px lead.
 
 Legend: `[x]` done & pushed · `[~]` partly · `[ ]` not yet · `[?]` needs the owner's decision
