@@ -9,6 +9,14 @@ How versions are numbered and released: [`docs/contributing.md`](../docs/contrib
 semibold headings, firm corners on the shadcn/ui scale and one maroon accent. No API changes
 except where marked.
 
+- **Compact `Pagination`** (Figma 263:1093): muted square tiles, current page filled in ink (never
+  red), icon-only prev/next that render only when a page exists that way, and a phone list of first ·
+  current · last. Few pages show in full.
+- **New components:** `Accordion` (plus = closed, minus = open; single or multiple; `size="lg"`),
+  `ActionMenu` (a button that opens a list of actions, with arrow keys and a done state),
+  `SlideProgress` (one segment per slide, filling over time, with a pause button), `StoryCard`
+  (`card` · `lead` · `row`) and the `usePopover` hook they share. Not used by site pages yet.
+
 - **Story titles clamp to two lines on phones** (≤600px: Utama lead and rows, article cards).
 - **Utama: one lead story and a compact list** instead of twelve identical cards (`components/LatestGrid.js`,
   `.latest-lead`, `.latest-row`); the Viewership stat cards drop their `/01–/03` numbers. Utama is

@@ -31,3 +31,8 @@ export {
 } from './AppShell';
 export { Dialog, ConfirmDialog, ConfirmDialogHost, confirmDialog } from './Dialog';
 export { Meter, BarList, BarChart, Stat, Sparkline } from './Chart';
+export { default as Accordion } from './Accordion';
+export { default as ActionMenu } from './ActionMenu';
+export { default as SlideProgress } from './SlideProgress';
+export { default as StoryCard } from './StoryCard';
+export { default as usePopover } from './usePopover';

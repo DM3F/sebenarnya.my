@@ -10,6 +10,7 @@ import {
 } from '@/components/ui';
 import { withBase } from '@/lib/basePath';
 import DesignSystemDashboard from '@/components/DesignSystemDashboard';
+import UiLibraryProposals from '@/components/UiLibraryProposals';
 
 /* Living style guide: every swatch, specimen and component below is drawn with the real
    tokens (design-system/tokens.css), styles (design-system/ui.css) and components (design-system/react/). Values in
@@ -22,6 +23,7 @@ const SECTIONS = [
   ['bentuk', 'Bentuk & kesan'],
   ['ikon', 'Ikon'],
   ['komponen', 'Komponen'],
+  ['baharu', 'Komponen baharu'],
   ['dashboard', 'Komponen dashboard'],
   ['gerakan', 'Gerakan'],
   ['susun-atur', 'Susun atur'],
@@ -789,9 +791,9 @@ export default function DesignSystemGuide({ tokens }) {
     <>
       <section className="dsg-section dsg-intro" aria-labelledby="dsg-title">
         <p className="dsg-intro__eyebrow">Rujukan dalaman</p>
-        <h1 className="dsg-intro__title" id="dsg-title">Design system</h1>
+        <h1 className="dsg-intro__title" id="dsg-title">UI library</h1>
         <p className="dsg-intro__lead">
-          Satu sistem untuk laman web, CMS dashboard dan browser extension. Semua di halaman ini dirender
+          Satu UI library untuk laman web, CMS dashboard dan browser extension (belum design system). Semua di halaman ini dirender
           daripada kod sebenar: <code className="dsg-code">design-system/tokens.css</code>, <code className="dsg-code">design-system/ui.css</code> dan{' '}
           <code className="dsg-code">design-system/react/</code>. Jika dokumen bercanggah dengan halaman ini, halaman ini yang betul.
           Peraturan penuh: <code className="dsg-code">docs/design-system-rules.md</code>.
@@ -810,6 +812,7 @@ export default function DesignSystemGuide({ tokens }) {
       <Shape tokens={tokens} />
       <Icons />
       <Components vw={vw} />
+      <UiLibraryProposals />
       <DesignSystemDashboard />
       <Motion tokens={tokens} />
       <Layout tokens={tokens} vw={vw} />

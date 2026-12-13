@@ -1446,7 +1446,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 }
 @keyframes articles-card-in { from { opacity: 0; transform: translateY(var(--spacing-12)); } }
 
-/* Pagination under the grid: centred; the current page keeps the library's outlined state (no red: brand.md T2) */
+/* Pagination under the grid: centred; the library draws the compact tiles (current page in ink, never red) */
 .articles-pagination { display: flex; justify-content: center; margin-top: var(--gap-block); }
 /* Card: white, a hairline edge, 16px corners; the photo sits inset 8px with its own 8px corners */
 .articles-card {
@@ -1530,8 +1530,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 }
 @media (max-width: 600px) {
   .articles-grid { --articles-gap: var(--spacing-24); }
-  .articles-pagination .ui-pagination__list { flex-wrap: nowrap; }
-  .articles-pagination .ui-btn:not([aria-current]):not([aria-label^='Halaman']) { padding-inline: var(--spacing-8); } /* Sebelum / Seterusnya fit one line at 360 */
 }
 @media (max-width: 600px) {
   .articles-grid { grid-template-columns: minmax(0, 1fr); } /* one card per row; it never gets narrower than the phone */

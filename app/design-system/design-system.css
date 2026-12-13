@@ -357,3 +357,8 @@
 @media (max-width: 900px) {
   .dsg-chart-row { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Komponen baharu: stages that hold a full-width component (accordion, story, slide progress) */
+.dsg-demo__stage--block { display: block; }
+.dsg-story-rows { display: flex; flex-direction: column; gap: var(--gap-cards); margin: 0; padding: 0; list-style: none; }
+.dsg-slide-demo__now { margin: 0 0 var(--gap-text); font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: inherit; }

@@ -38,18 +38,20 @@ No old library files or tokens are left; every CSS variable in use is defined. W
 - [ ] `components/Chatbot.js`: the question field writes `<input className="ui-input ui-input--pill">`. Use `<Input pill>`.
 - [ ] `components/ui/index.js` only re-exports `design-system/react` (24 imports of `@/components/ui`). Switch them to the package import when the website installs `@sebenarnya/design-system`, then delete the shim.
 
-**B. Patterns built more than once: one library component each (design decision first, then build)**
-- [ ] **Accordion** (none in the library; 4 copies): process steps and Peranan in `AboutUs.js`, the process in `LatestBand.js`, the mobile menu groups in `Header.js`. One `Accordion` with one open/close motion and one icon swap.
-- [ ] **Action menu** (3 copies of the open / Escape / outside-click logic): `DropdownMenu` and `LanguageMenu` in the library, and `ShareButton.js`, which borrows `ui-dropdown__item`. `DropdownMenu` only holds nav links, so add a menu for actions (Kongsi, Salin pautan) and let all three share one popup base.
-- [ ] **Slider** (2 copies): hero `Carousel.js` (`.dots`) and `LatestBand.js` (`.latest-band__bars`). One slide indicator and one slide logic.
-- [ ] **Story card** (3 shapes): `ArticleCard` and the lead and row in `LatestGrid.js` repeat the verdict + date meta and the whole-card link. One `StoryCard` with `card` · `lead` · `row` variants.
+**B. Patterns built more than once: one library component each**
+
+Status: designed and built in the library (review on `/design-system#baharu`). The site pages still use their own copies; move each one over after the design review.
+- [ ] **Accordion** → `Accordion` (built; migrate pages) (none in the library; 4 copies): process steps and Peranan in `AboutUs.js`, the process in `LatestBand.js`, the mobile menu groups in `Header.js`. One `Accordion` with one open/close motion and one icon swap.
+- [ ] **Action menu** → `ActionMenu` + `usePopover` (built; migrate pages) (3 copies of the open / Escape / outside-click logic): `DropdownMenu` and `LanguageMenu` in the library, and `ShareButton.js`, which borrows `ui-dropdown__item`. `DropdownMenu` only holds nav links, so add a menu for actions (Kongsi, Salin pautan) and let all three share one popup base.
+- [ ] **Slider** → `SlideProgress` (built; migrate pages) (2 copies): hero `Carousel.js` (`.dots`) and `LatestBand.js` (`.latest-band__bars`). One slide indicator and one slide logic.
+- [ ] **Story card** → `StoryCard` (built; migrate pages) (3 shapes): `ArticleCard` and the lead and row in `LatestGrid.js` repeat the verdict + date meta and the whole-card link. One `StoryCard` with `card` · `lead` · `row` variants.
 
 **C. Variants the website adds from outside (contributing.md: never restyle a component). Move into the library**
 - [ ] Outline button on a dark surface: `.ui-btn.site-footer__cta-outline` (footer).
 - [ ] Chip whose text wraps: `.aifa-suggest .ui-chip` (Tanya AIFA suggestions).
-- [ ] Compact pagination at 360px: the `.articles-pagination` overrides at ≤600px.
+- [x] Compact pagination: now in the library `Pagination` (Figma 263:1093): muted square tiles, current page in ink, arrows only when there is a page to go to, phones show first · current · last. The `.articles-pagination` overrides are gone.
 
-Fixed in the same audit: the current page in the Artikel pagination is no longer red (brand.md T2); it uses the library's outlined state. The 404 page no longer has an eyebrow badge (decision 14).
+Fixed in the same audit: the current page in the Artikel pagination is no longer red (brand.md T2); it is drawn in ink by the compact `Pagination`. The 404 page no longer has an eyebrow badge (decision 14).
 
 Done in Dec 2026: `brand.md` (values and principles) · `design.md` minimalist direction (decision 13) · red = Palsu + brand, no eyebrows (14) · Utama lead story and compact list (15) · image pipeline (Utama 11.8 MB → 1.4 MB first view, Tentang Kami CLS 0.174 → 0) · headings 500 · 20px lead.
 

@@ -5,8 +5,8 @@ import { readTokens } from '@/lib/designTokens';
 import './design-system.css';
 
 export const metadata = {
-  title: 'Design system | Sebenarnya.my',
-  description: 'Rujukan visual design system Sebenarnya.my: token, tipografi dan komponen, dirender daripada kod sebenar.',
+  title: 'UI library | Sebenarnya.my',
+  description: 'Rujukan visual UI library Sebenarnya.my: token, tipografi dan komponen, dirender daripada kod sebenar.',
   // Internal reference page: never in search results, not linked from the nav
   robots: { index: false, follow: false },
 };
