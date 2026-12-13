@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Copy, Link as LinkIcon, Share } from 'lucide-react';
+import { Copy, Share } from 'lucide-react';
 import { Accordion, ActionMenu, Pagination, SlideProgress, StoryCard } from '@/components/ui';
 import { aboutProcess, articleStatus, articles } from '@/data/content';
 import { agencyParts, articleHref, formatDate } from '@/lib/articles';
@@ -95,17 +95,6 @@ function ShareDemo() {
           },
         ]}
       />
-      <ActionMenu
-        label="Kongsi artikel"
-        icon={LinkIcon}
-        iconOnly
-        variant="secondary"
-        align="start"
-        items={[
-          { label: 'WhatsApp', href: `https://wa.me/?text=${enc}`, external: true },
-          { label: 'Salin pautan', icon: Copy, onSelect: () => navigator.clipboard?.writeText(url) },
-        ]}
-      />
     </Demo>
   );
 }
@@ -173,7 +162,7 @@ export default function UiLibraryProposals() {
       <Group
         title="ActionMenu"
         note="Butang yang membuka senarai aksi (bukan pautan navigasi). Permukaan menu yang sama dengan DropdownMenu; anak panah atas/bawah, Home/End dan Escape. Satu asas buka/tutup: usePopover."
-        replaces="menu Kongsi buatan sendiri (ShareButton) dan logik buka/tutup yang berulang dalam DropdownMenu dan LanguageMenu"
+        replaces="logik buka/tutup yang berulang dalam DropdownMenu dan LanguageMenu. Butang Kongsi kekal ShareButton lama sehingga reka bentuknya siap"
       >
         <div className="dsg-demos"><ShareDemo /></div>
       </Group>
