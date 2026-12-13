@@ -8,6 +8,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-## Design system
+## UI library
+
+This project uses a **UI library** (`design-system/`: tokens, CSS, React components), not yet a design system. Call it a UI library in docs and handoff notes.
 
 Before writing UI, read `docs/brand.md` (brand values, design principles, 12 binding rules) and `docs/design-system-rules.md` (token tiers, components, lint rules). Run `npm run lint:ds` before committing.

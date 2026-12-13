@@ -1,4 +1,4 @@
-# Adopting the design system in the CMS (Next.js · TypeScript · plain CSS)
+# Adopting the UI library in the CMS (Next.js · TypeScript · plain CSS)
 
 For developers and AI coding agents. Follow the steps in order; each ends in something
 you can check. The result: the CMS looks and behaves like one product with the website,
@@ -9,7 +9,7 @@ and `sebenarnya-lint-ds` keeps it that way.
 - **Need a component, token or animation that does not exist?** Follow
   [`contributing.md`](contributing.md); never install another UI library or restyle a component.
 
-- The design system is a package. **Never copy its files into the CMS and never edit them.**
+- The UI library is a package. **Never copy its files into the CMS and never edit them.**
   A change belongs in `DM3F/sebenarnya.my` (`design-system/`); the CMS installs the new version.
 - **Use the components; do not rebuild them.** No shadcn/ui install, no Radix, no Tailwind,
   no other icon set, no other font. The components already follow shadcn/ui's API.
@@ -202,7 +202,7 @@ on the same line.
 
 ## 6. Updating
 
-When the design system releases a new version, change the version in the install URL
+When the UI library releases a new version, change the version in the install URL
 (`ds-vX.Y.Z/sebenarnya-design-system-X.Y.Z.tgz`), run `npm install`, then `npm run lint:ds`
 and look at a few screens. Never patch the package locally.
 
@@ -212,7 +212,7 @@ and look at a few screens. Never patch the package locally.
 
 Paste this into the agent working in the CMS repo:
 
-> Apply the Sebenarnya design system to this CMS by following
+> Apply the Sebenarnya UI library to this CMS by following
 > https://github.com/DM3F/sebenarnya.my/blob/main/docs/adopting-cms.md step by step.
 > Install `@sebenarnya/design-system` from the release URL in step 1. Use only its components,
 > tokens and Lucide icons: do not install shadcn/ui, Radix or Tailwind, do not copy or edit
@@ -222,4 +222,4 @@ Paste this into the agent working in the CMS repo:
 > `node_modules/@sebenarnya/design-system/react/index.d.ts` and
 > https://github.com/DM3F/sebenarnya.my/blob/main/docs/design-system-rules.md.
 > Finish only when `npm run lint:ds` prints "Design system: clean." and `npm run build` passes.
-> List anything the design system could not cover instead of inventing a style for it.
+> List anything the UI library could not cover instead of inventing a style for it.

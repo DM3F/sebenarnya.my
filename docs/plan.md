@@ -1,11 +1,11 @@
-# Sebenarnya.my — Design System Plan
+# Sebenarnya.my — UI Library Plan
 
-The design system's work checklist and the open design work. Update this file **in the same commit** whenever an item is done. History before Dec 2026 is in git and `design-system/CHANGELOG.md`.
+The UI library's work checklist and the open design work. Update this file **in the same commit** whenever an item is done. History before Dec 2026 is in git and `design-system/CHANGELOG.md`.
 
 > **Source of truth:** the code in this repo (`design-system/tokens.css`, `design-system/ui.css`, `design-system/react/`) together with [`brand.md`](brand.md) (why), [`design.md`](design.md) (look and feel) and [`design-system-rules.md`](design-system-rules.md) (how to build). When they disagree: `brand.md` > `design.md` > this file. The Paper file `sebenarnya.my` is **no longer a reference**.
 - Doc map: [`README.md`](README.md) · how to ask for or make a change: [`contributing.md`](contributing.md).
 - Workflow (Dec 2026): design work is committed straight to `main` and deployed to GitHub Pages; the dev team takes it over from there.
-- Scope: the Sebenarnya.my website (Next.js 16, plain CSS). The design system also serves the **CMS dashboard** and the **browser extension**: see *Handover to other products* below.
+- Scope: the Sebenarnya.my website (Next.js 16, plain CSS). The UI library also serves the **CMS dashboard** and the **browser extension**: see *Handover to other products* below.
 
 **Standing rules** (details in the documents above)
 - Style: **minimalist, calm and friendly** (Apple.com, Airbnb), serving the principles **Tenang** and **Mesra** and the 12 rules in `brand.md`.
@@ -161,10 +161,10 @@ The agreed order. Gaps per product: [`README.md`](README.md) › Known gaps.
 | CMS dashboard | Next.js | TypeScript | Plain CSS | Not used yet |
 | Browser extension | React | TypeScript | Tailwind CSS 3.4 | Not used yet |
 
-- All repos are **separate** (website, CMS, extension), so the design system is a versioned package that each repo installs.
+- All repos are **separate** (website, CMS, extension), so the UI library is a versioned package that each repo installs.
 - No product has a component library yet: `design-system/react/` is the standard; shadcn/ui is a reference for API and accessibility only (translated into plain CSS + our tokens).
 - Dark mode is **not needed** for now.
-- The extension's UI surface (popup / side panel / content script) is not known yet. The design system focuses on UI/UX design and tokens; a scoped mode (Shadow DOM) only if the extension turns out to use a content script.
+- The extension's UI surface (popup / side panel / content script) is not known yet. The UI library focuses on UI/UX design and tokens; a scoped mode (Shadow DOM) only if the extension turns out to use a content script.
 
 - [x] 1. Tidy the docs: contradictions in `design.md` fixed (violet focus → ink, 44 height → control scale, type table follows `tokens.css`, headings 500), `design-system-handoff.md` → `website-changelog.md` (removed Dec 2026; history is in git), product-neutral `README.md`.
 - [x] 2. Style guide page `/design-system`: every token and component rendered from the real code (noindex, not linked from the nav).

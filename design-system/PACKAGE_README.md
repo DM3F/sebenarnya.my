@@ -1,10 +1,10 @@
 # @sebenarnya/design-system
 
-The Sebenarnya.my design system: tokens, base and component CSS, React components (with
+The Sebenarnya.my UI library: tokens, base and component CSS, React components (with
 TypeScript types), a Tailwind CSS 3.4 preset and a lint that keeps a product on-system.
 
 Built from [`DM3F/sebenarnya.my`](https://github.com/DM3F/sebenarnya.my) (`design-system/`).
-Do not edit these files in your product; change the design system there and install the
+Do not edit these files in your product; change the UI library there and install the
 new version.
 
 ## Install

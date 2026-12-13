@@ -1,6 +1,6 @@
 # Sebenarnya.my
 
-The website of Sebenarnya.my, Malaysia's official fact-check portal (MCMC), and the design system it shares with the CMS dashboard and the browser extension.
+The website of Sebenarnya.my, Malaysia's official fact-check portal (MCMC), and the UI library it shares with the CMS dashboard and the browser extension.
 
 Live: <https://dm3f.github.io/sebenarnya.my/>
 
@@ -34,7 +34,7 @@ Every push to `main` deploys to GitHub Pages (`.github/workflows/deploy.yml`).
 | [`docs/brand.md`](docs/brand.md) | **Why:** audience, brand values, design principles (Tenang, Mesra) and the 12 binding rules. Read first. |
 | [`docs/design.md`](docs/design.md) | **Look and feel:** minimalist direction, palette meaning, type, components, density, motion, decisions. |
 | [`docs/design-system-rules.md`](docs/design-system-rules.md) | **How to build:** tokens, type roles, spacing, components, images, accessibility, lint rules. |
-| [`docs/README.md`](docs/README.md) | Doc map and how the CMS and the extension use the design system. |
+| [`docs/README.md`](docs/README.md) | Doc map and how the CMS and the extension use the UI library. |
 | [`docs/plan.md`](docs/plan.md) | Open design work and the roadmap. |
 | `/design-system` (on the running site) | Every token and component rendered from the real code. |
 

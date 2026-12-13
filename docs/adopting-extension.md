@@ -1,7 +1,7 @@
-# Adopting the design system in the browser extension (React · TypeScript · Tailwind CSS 3.4)
+# Adopting the UI library in the browser extension (React · TypeScript · Tailwind CSS 3.4)
 
 For developers and AI coding agents. The extension keeps Tailwind; a preset makes every
-Tailwind class read the design system's tokens, so the extension follows the website and the
+Tailwind class read the UI library's tokens, so the extension follows the website and the
 CMS when a token changes.
 
 **Ground rules (read first)**
@@ -9,7 +9,7 @@ CMS when a token changes.
 - **Need a component, token or animation that does not exist?** Follow
   [`contributing.md`](contributing.md); never install another UI library or restyle a component.
 
-- The design system is a package. **Never copy or edit its files**; install new versions.
+- The UI library is a package. **Never copy or edit its files**; install new versions.
 - **Only preset classes.** The preset replaces Tailwind's colours, type sizes, spacing, radius,
   weights and breakpoints, so `bg-red-500`, `text-sm`, `rounded-lg`, `font-bold` do not exist.
   Never use arbitrary values with raw colours or lengths (`bg-[#fff]`, `p-[13px]`): lint rejects them.
@@ -46,7 +46,7 @@ module.exports = {
 ```
 
 No `theme.extend` with colours or sizes of your own: a value the extension needs belongs in
-the design system's `tokens.css`.
+the UI library's `tokens.css`.
 
 ## 3. CSS entry
 
@@ -117,20 +117,20 @@ with raw colours or lengths, other icon libraries and other fonts.
 
 ## Not covered yet
 
-If the extension injects UI **into other websites** (a content script), the design system's
+If the extension injects UI **into other websites** (a content script), the UI library's
 global rules would mix with the host page. That needs a scoped mode (Shadow DOM, fixed sizes)
-which does not exist yet: ask the design system owner before building it. Popup, side panel
+which does not exist yet: ask the UI library owner before building it. Popup, side panel
 and options pages are fine as they are.
 
 ---
 
 ## Prompt for an AI coding agent
 
-> Apply the Sebenarnya design system to this browser extension by following
+> Apply the Sebenarnya UI library to this browser extension by following
 > https://github.com/DM3F/sebenarnya.my/blob/main/docs/adopting-extension.md step by step.
 > Keep Tailwind CSS 3.4 and use the `@sebenarnya/design-system/tailwind-preset` preset; use only
 > preset classes (no default Tailwind colours or sizes, no arbitrary values with colours or px,
 > no `theme.extend`). Use the package's React components for buttons, dialogs, forms and tables,
 > Lucide icons through `<Icon>`, and Inter from `@fontsource/inter`. Do not copy or edit the
 > package's files. Finish only when `npm run lint:ds` prints "Design system: clean." and the
-> extension builds. List anything the design system could not cover instead of inventing a style.
+> extension builds. List anything the UI library could not cover instead of inventing a style.

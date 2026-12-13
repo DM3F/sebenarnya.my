@@ -2,7 +2,7 @@
 
 <!-- One or two sentences. Link the issue if there is one. -->
 
-## Design system checklist
+## UI library checklist
 
 <!-- Only if this pull request touches design-system/, the design docs or scripts/lint-ds.mjs. Delete otherwise. -->
 

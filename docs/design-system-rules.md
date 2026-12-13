@@ -1,4 +1,4 @@
-# Design system rules — Sebenarnya.my
+# UI library rules — Sebenarnya.my
 
 Rules for anyone (people or coding agents) writing UI in this repo. Taste and
 visual direction live in [`design.md`](design.md); the doc map and how to use the

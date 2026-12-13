@@ -1,6 +1,6 @@
-# Contributing to the design system
+# Contributing to the UI library
 
-How the website, the CMS and the extension ask for something the design system does not
+How the website, the CMS and the extension ask for something the UI library does not
 have yet: a component, a variant, a token, an animation, a library. Kept short on purpose,
 so asking is faster than working around it.
 
@@ -11,7 +11,7 @@ owner's review (`.github/CODEOWNERS`).
 
 ## The one rule
 
-**A product never changes the design system from inside its own repo.** No editing files in
+**A product never changes the UI library from inside its own repo.** No editing files in
 `node_modules/@sebenarnya/design-system`, no CSS that restyles a component, no colours or sizes
 of its own, no UI library installed on the side (shadcn/ui, Radix, MUI, Chakra, another icon
 set). `sebenarnya-lint-ds` in CI catches most of this; review catches the rest.
@@ -24,12 +24,12 @@ set). `sebenarnya-lint-ds` in CI catches most of this; review catches the rest.
    **in that product**, composed from design-system components and tokens only. Lint must pass.
    Give it a plain name and keep it in one folder, so it is easy to move later.
 3. **A second product needs it too**, or it needs a **new token** or a **new variant** of a
-   design-system component: it moves into the design system. Open a
-   [design system request](../.github/ISSUE_TEMPLATE/design-system-request.yml), or a pull
+   design-system component: it moves into the UI library. Open a
+   [UI library request](../.github/ISSUE_TEMPLATE/design-system-request.yml), or a pull
    request to `design-system/` if you already built it in step 2.
 
 This is the **"used twice" rule**: build locally first, promote on the second use. Nothing waits
-for the design system the first time.
+for the UI library the first time.
 
 ## Review time
 
@@ -41,14 +41,14 @@ and you are blocked, build it in your product (path 2) with a comment
 
 | You want | Do |
 |---|---|
-| A shadcn/ui component we lack (Combobox, DatePicker, Calendar…) | **Do not `npx shadcn add` in a product.** Ask for it (path 3). The owner ports it the way the current components were built: shadcn's API and accessibility as reference, our tokens and native elements underneath. If it truly needs Radix, that is decided once, in the design system. |
+| A shadcn/ui component we lack (Combobox, DatePicker, Calendar…) | **Do not `npx shadcn add` in a product.** Ask for it (path 3). The owner ports it the way the current components were built: shadcn's API and accessibility as reference, our tokens and native elements underneath. If it truly needs Radix, that is decided once, in the UI library. |
 | An animation | With the motion tokens (`--duration-*`, `--ease-*`, `design.md` § 6 MOTION): go ahead, and honour `prefers-reduced-motion`. A new kind of motion (page transitions in the CMS, a motion library such as Framer Motion): ask first, so the three products move alike. |
 | A colour, size, radius or shadow that is not a token | Ask for a **semantic token** (path 3): name it by role (`--color-warning`), never by value. Lint rejects the raw value meanwhile. |
 | A different look for an existing component | Ask for a **variant** (path 3). A product class may position a component (margin, grid, width); it never restyles it. |
 | An icon | Any [Lucide](https://lucide.dev/icons) icon, through `<Icon>`. No request needed. |
 | A one-off exception (a third-party widget, a print style) | `/* ds-allow: <reason> */` on the same line, and say why in the pull request. |
 
-## Changing the design system (owner, or anyone in a pull request)
+## Changing the UI library (owner, or anyone in a pull request)
 
 In `DM3F/sebenarnya.my`:
 

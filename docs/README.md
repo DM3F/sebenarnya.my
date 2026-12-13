@@ -1,8 +1,10 @@
-# Sebenarnya Design System
+# Sebenarnya UI Library
 
-One design system for every Sebenarnya product: the public website (this repo),
+One UI library for every Sebenarnya product: the public website (this repo),
 the CMS dashboard and the browser extension. Same tokens, same components, same
 rules, so the three products look and behave like one.
+
+> **Term:** this is a **UI library** (tokens, CSS and React components), not yet a design system. The folder `design-system/`, the package `@sebenarnya/design-system`, the `/design-system` page, the release workflow and the `lint:ds` output keep their old names; only the docs use the new term.
 
 **Visual reference:** the `/design-system` page of the website (`npm run dev`, then
 open <http://localhost:3000/design-system/>). It renders every token and every
@@ -30,7 +32,7 @@ code wins and the document gets fixed.
 | [`brand.md`](brand.md) | You need the *why*: audience, brand values, design principles and the 12 rules that follow. Read first. | English (values in BM) |
 | [`design.md`](design.md) | You need the *feel*: identity, palette meaning, type voice, density, motion dials, do/don't. | English |
 | [`design-system-rules.md`](design-system-rules.md) | You write UI code: token tiers, type roles, control scale, spacing roles, components, lint rules, accessibility. **The technical spec.** | English |
-| [`contributing.md`](contributing.md) | You need something the design system lacks (component, token, animation, shadcn), or you change and release it. | English |
+| [`contributing.md`](contributing.md) | You need something the UI library lacks (component, token, animation, shadcn), or you change and release it. | English |
 | [`plan.md`](plan.md) | You want the open decisions and the roadmap. | English |
 
 ## Products
@@ -47,7 +49,7 @@ accessibility, translated into plain CSS with our tokens. No dark mode for now.
 
 ## Using it in another product
 
-The design system is an installable package, **`@sebenarnya/design-system`**, built from
+The UI library is an installable package, **`@sebenarnya/design-system`**, built from
 `design-system/` in this repo and published as a GitHub Release asset:
 
 ```bash
@@ -69,7 +71,7 @@ fresh project:
 
 ### Releasing a new version
 
-1. Change the design system here; check `/design-system`, `npm run lint:ds`, `npm run build`.
+1. Change the UI library here; check `/design-system`, `npm run lint:ds`, `npm run build`.
 2. Bump `"version"` in `design-system/package.json` (semver: a removed or renamed token or prop is a major).
 3. Merge to `main`, then on GitHub: **Actions → Release design system package → Run workflow**
    (branch `main`). It creates the tag `ds-v<version>`, lints, builds (`npm run build:ds`) and
