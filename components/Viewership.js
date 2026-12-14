@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '@/components/ui';
+import { Button } from '@sebenarnya/design-system';
 import { viewership } from '@/data/content';
 import { withBase } from '@/lib/basePath';
 import CountUp from '@/components/CountUp';

@@ -5,7 +5,7 @@ import { heroSlides } from '@/data/content';
 import { articleHref, getArticle } from '@/lib/articles';
 import { withBase } from '@/lib/basePath';
 import { ArrowRight, Pause, Play } from 'lucide-react';
-import { Button, IconButton, Verdict } from '@/components/ui';
+import { Button, IconButton, Verdict } from '@sebenarnya/design-system';
 import { img } from '@/lib/img';
 
 // Each slide points at an article; it links to that article and falls back to its image.

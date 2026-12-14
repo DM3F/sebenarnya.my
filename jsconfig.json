@@ -1,7 +1,12 @@
 {
   "compilerOptions": {
     "paths": {
-      "@/*": ["./*"]
+      "@/*": [
+        "./*"
+      ],
+      "@sebenarnya/design-system": [
+        "./design-system/react/index.js"
+      ]
     }
   }
 }

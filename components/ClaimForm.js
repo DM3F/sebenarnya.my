@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { stripBase, withBase } from '@/lib/basePath';
 import { Check, CloudUpload, Flag, Link, X } from 'lucide-react';
-import { Icon } from '@/components/ui';
-import { Button, IconButton } from '@/components/ui';
+import { Button, Field, Icon, IconButton, Input, Textarea } from '@sebenarnya/design-system';
 
 // "Lapor berita tular" form, shown as a pop-up on every page.
 // Any link pointing to CLAIM_HREF (header nav, footer, AIFA chatbot) opens it instead of navigating.
@@ -149,29 +148,11 @@ export default function ClaimForm() {
     pressedOnBackdrop.current = false;
   };
 
+  // One required text field; Field wires the label, aria-invalid and the error message
   const field = (name, label, props = {}) => (
-    <div className="ui-field claim-field">
-      <label htmlFor={`claim-${name}`} className="ui-label">
-        {label}
-        <span className="ui-label__required" aria-hidden="true"> *</span>
-      </label>
-      <input
-        className="ui-input"
-        id={`claim-${name}`}
-        name={name}
-        value={values[name]}
-        onChange={update}
-        aria-required="true"
-        aria-invalid={errors[name] ? 'true' : undefined}
-        aria-describedby={errors[name] ? `claim-${name}-error` : undefined}
-        {...props}
-      />
-      {errors[name] && (
-        <p className="ui-field__error" id={`claim-${name}-error`}>
-          {errors[name]}
-        </p>
-      )}
-    </div>
+    <Field label={label} required error={errors[name]} className="claim-field">
+      <Input id={`claim-${name}`} name={name} value={values[name]} onChange={update} {...props} />
+    </Field>
   );
 
   return (
@@ -212,32 +193,7 @@ export default function ClaimForm() {
               {field('name', 'Nama', { type: 'text', placeholder: 'Nama penuh anda', autoComplete: 'name', maxLength: 120 })}
               {field('email', 'E-mel', { type: 'email', placeholder: 'nama@contoh.com', autoComplete: 'email', inputMode: 'email', maxLength: 160 })}
               {field('subject', 'Subjek', { type: 'text', placeholder: 'Contoh: Jadual bayaran STR Fasa 4', maxLength: 160 })}
-              <div className="ui-field claim-field">
-                <label htmlFor="claim-source" className="ui-label">
-                  Sumber / URL<span className="ui-label__required" aria-hidden="true"> *</span>
-                </label>
-                <span className="ui-input-wrap">
-                  <Icon icon={Link} />
-                  <input
-                    className="ui-input"
-                    id="claim-source"
-                    name="source"
-                    type="text"
-                    value={values.source}
-                    onChange={update}
-                    placeholder="https:// atau nama kumpulan WhatsApp"
-                    maxLength={500}
-                    aria-required="true"
-                    aria-invalid={errors.source ? 'true' : undefined}
-                    aria-describedby={errors.source ? 'claim-source-error' : undefined}
-                  />
-                </span>
-                {errors.source && (
-                  <p className="ui-field__error" id="claim-source-error">
-                    {errors.source}
-                  </p>
-                )}
-              </div>
+              {field('source', 'Sumber / URL', { type: 'text', icon: Link, placeholder: 'https:// atau nama kumpulan WhatsApp', maxLength: 500 })}
             </div>
 
             <div className="ui-field claim-field">
@@ -292,12 +248,8 @@ export default function ClaimForm() {
               )}
             </div>
 
-            <div className="ui-field claim-field">
-              <label htmlFor="claim-message" className="ui-label">
-                Mesej<span className="ui-label__required" aria-hidden="true"> *</span>
-              </label>
-              <textarea
-                className="ui-textarea"
+            <Field label="Mesej" required error={errors.message} className="claim-field">
+              <Textarea
                 id="claim-message"
                 name="message"
                 rows={4}
@@ -305,16 +257,8 @@ export default function ClaimForm() {
                 onChange={update}
                 placeholder="Terangkan apa yang anda terima dan mengapa anda ragu-ragu."
                 maxLength={3000}
-                aria-required="true"
-                aria-invalid={errors.message ? 'true' : undefined}
-                aria-describedby={errors.message ? 'claim-message-error' : undefined}
               />
-              {errors.message && (
-                <p className="ui-field__error" id="claim-message-error">
-                  {errors.message}
-                </p>
-              )}
-            </div>
+            </Field>
 
             <details className="claim-more">
               <summary>Saluran aduan lain</summary>

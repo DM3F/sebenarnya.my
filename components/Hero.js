@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Chip, ChipRow, SearchField } from '@/components/ui';
+import { Chip, ChipRow, SearchField } from '@sebenarnya/design-system';
 import { keywords, searchArticles } from '@/lib/searchArticles';
 
 // Popular searches under the search bar; each one returns at least one fact-check

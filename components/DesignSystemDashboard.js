@@ -10,7 +10,7 @@ import {
   AppShell, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarItem, SidebarFooter, SidebarTrigger,
   Topbar, PageHeader, PageContent, Dialog, ConfirmDialog, ConfirmDialogHost, confirmDialog, Field, Input,
   Stat, BarChart, BarList, Meter,
-} from '@/components/ui';
+} from '@sebenarnya/design-system';
 
 /* Dashboard components on the /design-system page: one demo per component, then the same
    CMS panel in default and compact density so the difference is visible side by side.

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Verdict } from '@/components/ui';
+import { Verdict } from '@sebenarnya/design-system';
 import { articleStatus } from '@/data/content';
 import { agencyInitials, articleHref, formatDate } from '@/lib/articles';
 import { img } from '@/lib/img';

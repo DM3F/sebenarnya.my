@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Plus, X } from 'lucide-react';
-import { Badge, Icon, IconButton } from '@/components/ui';
+import { Badge, Icon, IconButton } from '@sebenarnya/design-system';
 import LogoKit from '@/components/LogoKit';
 import CountUp from '@/components/CountUp';
 import { scrollPage } from '@/components/SmoothScroll';

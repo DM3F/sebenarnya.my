@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, Plus, Trophy } from 'lucide-react';
-import { Icon, IconButton } from '@/components/ui';
+import { Icon, IconButton } from '@sebenarnya/design-system';
 import { usePeek } from '@/components/usePeek';
 import { aboutProcess, award, socialLinks, stories } from '@/data/content';
 import { img, imgUrl } from '@/lib/img';

@@ -262,7 +262,7 @@ Run it before every commit; it exits 1 on failure.
 
 ## 3. Components — use these, don't rebuild them
 
-Import from `@sebenarnya/design-system` in other products, `@/components/ui` in this website (it re-exports `design-system/react`). API mirrors shadcn/ui (variant + size props).
+Import from `@sebenarnya/design-system` everywhere. In this website the name points at `design-system/react` through `jsconfig.json` paths, so the same import works once the package is installed. API mirrors shadcn/ui (variant + size props).
 
 | Need | Component | Notes |
 |---|---|---|

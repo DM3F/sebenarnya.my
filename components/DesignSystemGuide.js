@@ -7,7 +7,7 @@ import {
 import {
   Badge, Button, ButtonGroup, Chip, ChipRow, DropdownMenu, Field, Icon, IconButton, Input, LanguageMenu, NavLink,
   SearchField, Select, Tabs, Textarea, Verdict,
-} from '@/components/ui';
+} from '@sebenarnya/design-system';
 import { withBase } from '@/lib/basePath';
 import DesignSystemDashboard from '@/components/DesignSystemDashboard';
 import UiLibraryProposals from '@/components/UiLibraryProposals';
@@ -468,7 +468,7 @@ function Components({ vw }) {
   const openModal = () => { dialog.current?.showModal(); dialog.current?.focus(); };
 
   return (
-    <Section id="komponen" title="Komponen" lead="Import daripada @/components/ui. API ikut shadcn/ui (variant + size). Kelas halaman boleh meletakkan komponen, tetapi tidak menukar rupanya.">
+    <Section id="komponen" title="Komponen" lead="Import daripada @sebenarnya/design-system. API ikut shadcn/ui (variant + size). Kelas halaman boleh meletakkan komponen, tetapi tidak menukar rupanya.">
       <Group title="Button" note="Satu butang filled per pandangan. Aksi tidak pernah merah (kecuali bulatan Tanya AIFA).">
         <div className="dsg-demos">
           {['filled', 'outline', 'secondary', 'ghost', 'link'].map((v) => (

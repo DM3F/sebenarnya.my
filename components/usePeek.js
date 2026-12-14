@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Calendar, X } from 'lucide-react';
-import { Button, Icon, IconButton } from '@/components/ui';
+import { Button, Icon, IconButton } from '@sebenarnya/design-system';
 import { socialLinks, stories } from '@/data/content';
 import { img, imgUrl } from '@/lib/img';
 

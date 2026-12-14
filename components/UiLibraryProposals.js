@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Copy, Share } from 'lucide-react';
-import { Accordion, ActionMenu, Pagination, SlideProgress, StoryCard } from '@/components/ui';
+import { Accordion, ActionMenu, Pagination, SlideProgress, StoryCard } from '@sebenarnya/design-system';
 import { aboutProcess, articleStatus, articles } from '@/data/content';
 import { agencyParts, articleHref, formatDate } from '@/lib/articles';
 import { withBase } from '@/lib/basePath';

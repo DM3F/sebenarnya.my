@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { Button, Chip, IconButton, Input, Pagination, Select } from '@/components/ui';
+import { Button, Chip, IconButton, Input, Pagination, Select } from '@sebenarnya/design-system';
 import { articles, articleStatus } from '@/data/content';
 import { matchesQuery } from '@/lib/searchArticles';
 import ArticleCard from '@/components/ArticleCard';

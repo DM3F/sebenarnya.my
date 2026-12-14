@@ -34,9 +34,10 @@ From the UI review of Dec 2026 (`design.md` § 1, *Where the site does not match
 No old library files or tokens are left; every CSS variable in use is defined. What remains:
 
 **A. Use library components instead of raw library classes (no visual change)**
-- [ ] `components/ClaimForm.js`: the 4 fields write `<input className="ui-input">`, `<textarea className="ui-textarea">` and their own `ui-input-wrap`. Use `<Field>`, `<Input icon>` and `<Textarea>`; they already cover every case.
-- [ ] `components/Chatbot.js`: the question field writes `<input className="ui-input ui-input--pill">`. Use `<Input pill>`.
-- [ ] `components/ui/index.js` only re-exports `design-system/react` (24 imports of `@/components/ui`). Switch them to the package import when the website installs `@sebenarnya/design-system`, then delete the shim.
+- [x] `components/ClaimForm.js`: the 4 fields write `<input className="ui-input">`, `<textarea className="ui-textarea">` and their own `ui-input-wrap`. Use `<Field>`, `<Input icon>` and `<Textarea>`; they already cover every case.
+- [x] `components/Chatbot.js`: the question field writes `<input className="ui-input ui-input--pill">`. Use `<Input pill>`.
+- [x] The `components/ui` shim is gone: every import is `@sebenarnya/design-system`, which `jsconfig.json` maps to `design-system/react` (no change needed once the package is installed).
+- [ ] The screenshot upload in `ClaimForm.js` still uses `ui-field` / `ui-label` classes and a `<label class="ui-btn">` as its file picker: the library has no file drop component yet (design first).
 
 **B. Patterns built more than once: one library component each**
 

@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui';
+import { Button } from '@sebenarnya/design-system';
 import { claimLink, footerColumns, footerCta, footerLegal, footerStatement, socialLinks } from '@/data/content';
 import { withBase } from '@/lib/basePath';
 

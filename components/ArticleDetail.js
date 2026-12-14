@@ -2,8 +2,8 @@ import Link from 'next/link';
 import ShareButton from './ShareButton';
 import { agencyParts, formatDate } from '@/lib/articles';
 import { ArrowLeft } from 'lucide-react';
-import { Icon } from '@/components/ui';
-import { Verdict } from '@/components/ui';
+import { Icon } from '@sebenarnya/design-system';
+import { Verdict } from '@sebenarnya/design-system';
 import { img } from '@/lib/img';
 
 /**

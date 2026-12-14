@@ -1,6 +1,6 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { Button } from '@/components/ui';
+import { Button } from '@sebenarnya/design-system';
 import { CLAIM_HREF } from '@/components/ClaimForm';
 import { withBase } from '@/lib/basePath';
 

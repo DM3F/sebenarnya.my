@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Logo from './Logo';
 import { ChevronDown } from 'lucide-react';
-import { Button, DropdownMenu, Icon, LanguageMenu, NavLink } from '@/components/ui';
+import { Button, DropdownMenu, Icon, LanguageMenu, NavLink } from '@sebenarnya/design-system';
 import { claimLink, menuClaimLead, menuSocialTitle, navLinks, socialLinks } from '@/data/content';
 import { withBase } from '@/lib/basePath';
 

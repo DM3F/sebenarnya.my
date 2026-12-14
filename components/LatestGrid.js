@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import LatestBand from '@/components/LatestBand';
-import { Verdict } from '@/components/ui';
+import { Verdict } from '@sebenarnya/design-system';
 import { articleStatus, articles, heroSlides } from '@/data/content';
 import { agencyParts, articleHref, formatDate } from '@/lib/articles';
 import { img } from '@/lib/img';

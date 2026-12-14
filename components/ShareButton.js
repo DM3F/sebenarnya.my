@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Check, Share } from 'lucide-react';
-import { Icon } from '@/components/ui';
-import { Button, IconButton } from '@/components/ui';
+import { Icon } from '@sebenarnya/design-system';
+import { Button, IconButton } from '@sebenarnya/design-system';
 
 // Share links; {url} and {text} are filled in when the menu opens
 const TARGETS = [

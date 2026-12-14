@@ -6,8 +6,7 @@ import { rankArticles } from '@/lib/searchArticles';
 import { articleHref, formatDate } from '@/lib/articles';
 import { withBase } from '@/lib/basePath';
 import { ArrowRight, MessageSquareText, X } from 'lucide-react';
-import { Icon } from '@/components/ui';
-import { Chip, IconButton, Verdict } from '@/components/ui';
+import { Chip, Icon, IconButton, Input, Verdict } from '@sebenarnya/design-system';
 
 // AIFA chatbot: a floating assistant on every page.
 // Rule-based for now — it answers by searching the site's published fact-checks.
@@ -197,9 +196,9 @@ export default function Chatbot() {
         )}
 
         <form className="aifa-form" onSubmit={onSubmit}>
-          <input
+          <Input
             ref={inputRef}
-            className="ui-input ui-input--pill"
+            pill
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
