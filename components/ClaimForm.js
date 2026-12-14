@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { stripBase, withBase } from '@/lib/basePath';
-import { Check, CloudUpload, Flag, Link, X } from 'lucide-react';
-import { Button, Field, Icon, IconButton, Input, Textarea } from '@sebenarnya/design-system';
+import { Check, Flag, Link, X } from 'lucide-react';
+import { Button, Field, FileDrop, Icon, IconButton, Input, Textarea } from '@sebenarnya/design-system';
 
 // "Lapor berita tular" form, shown as a pop-up on every page.
 // Any link pointing to CLAIM_HREF (header nav, footer, AIFA chatbot) opens it instead of navigating.
@@ -34,10 +34,6 @@ function checkFile(file) {
   return '';
 }
 
-function formatSize(bytes) {
-  return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
-}
-
 // Placeholder for the real submission. Swap with e.g. fetch('/api/claims', { method: 'POST', body: formData }).
 function sendReport(_report) {
   return new Promise((resolve) => setTimeout(resolve, 900));
@@ -45,13 +41,11 @@ function sendReport(_report) {
 
 export default function ClaimForm() {
   const dialogRef = useRef(null);
-  const fileInputRef = useRef(null);
   const pressedOnBackdrop = useRef(false);
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [file, setFile] = useState(null);
   const [fileError, setFileError] = useState('');
-  const [dragging, setDragging] = useState(false);
   const [status, setStatus] = useState('idle'); // idle | sending | sent
 
   const reset = () => {
@@ -118,13 +112,6 @@ export default function ClaimForm() {
   const removeFile = () => {
     setFile(null);
     setFileError('');
-    if (fileInputRef.current) fileInputRef.current.value = '';
-  };
-
-  const onDrop = (e) => {
-    e.preventDefault();
-    setDragging(false);
-    pickFile(e.dataTransfer.files?.[0]);
   };
 
   const onSubmit = async (e) => {
@@ -196,57 +183,16 @@ export default function ClaimForm() {
               {field('source', 'Sumber / URL', { type: 'text', icon: Link, placeholder: 'https:// atau nama kumpulan WhatsApp', maxLength: 500 })}
             </div>
 
-            <div className="ui-field claim-field">
-              <span className="ui-label" id="claim-file-label">Tangkapan skrin</span>
-              <p className="ui-field__hint" id="claim-file-hint">
-                Seret tangkapan skrin mesej atau hantaran yang tular ke sini (pilihan).
-              </p>
-
-              {file ? (
-                <div className="claim-file">
-                  <span className="claim-file-icon" aria-hidden="true">
-                    {file.type === 'application/pdf' ? 'PDF' : 'IMG'}
-                  </span>
-                  <div className="claim-file-meta">
-                    <strong>{file.name}</strong>
-                    <span>{formatSize(file.size)}</span>
-                  </div>
-                  <Button variant="outline" size="sm" onClick={removeFile} aria-label={`Buang fail ${file.name}`}>
-                    Buang
-                  </Button>
-                </div>
-              ) : (
-                <div
-                  className={dragging ? 'claim-drop dragging' : 'claim-drop'}
-                  onDragOver={(e) => {
-                    e.preventDefault();
-                    setDragging(true);
-                  }}
-                  onDragLeave={() => setDragging(false)}
-                  onDrop={onDrop}
-                >
-                  <Icon icon={CloudUpload} size="display" />
-                  <strong>Pilih fail atau seret ke sini.</strong>
-                  <span>jpg, png, pdf · maksimum 10MB</span>
-                  <label className="ui-btn ui-btn--outline ui-btn--sm claim-pick">
-                    Pilih fail
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept=".jpg,.jpeg,.png,.pdf"
-                      aria-labelledby="claim-file-label"
-                      aria-describedby={fileError ? 'claim-file-error' : 'claim-file-hint'}
-                      onChange={(e) => pickFile(e.target.files?.[0])}
-                    />
-                  </label>
-                </div>
-              )}
-              {fileError && (
-                <p className="ui-field__error" id="claim-file-error" role="alert">
-                  {fileError}
-                </p>
-              )}
-            </div>
+            <Field
+              label="Tangkapan skrin"
+              group
+              hint="Seret tangkapan skrin mesej atau hantaran yang tular ke sini (pilihan)."
+              error={fileError}
+              errorLive
+              className="claim-field"
+            >
+              <FileDrop file={file} onFile={pickFile} onRemove={removeFile} accept=".jpg,.jpeg,.png,.pdf" formats="jpg, png, pdf · maksimum 10MB" />
+            </Field>
 
             <Field label="Mesej" required error={errors.message} className="claim-field">
               <Textarea

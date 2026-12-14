@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Copy, Share } from 'lucide-react';
-import { Accordion, ActionMenu, Pagination, SlideProgress, StoryCard } from '@sebenarnya/design-system';
+import { Accordion, ActionMenu, Button, Chip, Field, FileDrop, Pagination, SlideProgress, StoryCard } from '@sebenarnya/design-system';
 import { aboutProcess, articleStatus, articles } from '@/data/content';
 import { agencyParts, articleHref, formatDate } from '@/lib/articles';
 import { withBase } from '@/lib/basePath';
@@ -95,6 +95,17 @@ function ShareDemo() {
           },
         ]}
       />
+    </Demo>
+  );
+}
+
+function FileDropDemo() {
+  const [file, setFile] = useState(null);
+  return (
+    <Demo code='<Field group> + <FileDrop file onFile onRemove accept formats>' block>
+      <Field label="Tangkapan skrin" group hint="Seret fail ke sini (pilihan).">
+        <FileDrop file={file} onFile={(f) => f && setFile(f)} onRemove={() => setFile(null)} accept=".jpg,.jpeg,.png,.pdf" formats="jpg, png, pdf · maksimum 10MB" />
+      </Field>
     </Demo>
   );
 }
@@ -201,6 +212,22 @@ export default function UiLibraryProposals() {
                 <li key={a.slug}><StoryCard variant="row" {...story(a, '160px')} /></li>
               ))}
             </ol>
+          </Demo>
+        </div>
+      </Group>
+      <Group
+        title="Dipindah dari halaman ke library"
+        note="Rupa tidak berubah (screenshot sama piksel demi piksel). Sebelum ini ditulis di global.css di luar komponen."
+        replaces="kotak muat naik borang Lapor (claim-drop), butang outline footer gelap (site-footer__cta-outline), chip cadangan AIFA yang berbalut"
+      >
+        <div className="dsg-demos">
+          <FileDropDemo />
+          <Demo code='<Button variant="outline-inverse">' dark>
+            <Button variant="media">Salur Kepada Kami</Button>
+            <Button variant="outline-inverse">Semak Artikel</Button>
+          </Demo>
+          <Demo code="<Chip wrap>" block>
+            <Chip wrap>Adakah mesej tentang bantuan tunai melalui WhatsApp itu benar atau palsu?</Chip>
           </Demo>
         </div>
       </Group>

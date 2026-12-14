@@ -36,3 +36,4 @@ export { default as ActionMenu } from './ActionMenu';
 export { default as SlideProgress } from './SlideProgress';
 export { default as StoryCard } from './StoryCard';
 export { default as usePopover } from './usePopover';
+export { default as FileDrop } from './FileDrop';

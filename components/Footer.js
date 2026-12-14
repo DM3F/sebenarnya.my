@@ -30,7 +30,7 @@ export default function Footer() {
           </div>
           <div className="site-footer__cta-actions">
             <Button href={withBase(claimLink.href)} variant="media">{claimLink.label}</Button>
-            <Button href={withBase(footerCta.secondary.href)} variant="outline" className="site-footer__cta-outline">
+            <Button href={withBase(footerCta.secondary.href)} variant="outline-inverse">
               {footerCta.secondary.label}
             </Button>
           </div>

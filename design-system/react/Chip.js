@@ -4,9 +4,10 @@
  *   pressed: makes it a toggle (aria-pressed); selected = ink fill
  *   dot:     verdict key (palsu | penjelasan | waspada | makluman) for a filter dot
  *   size:    sm · md (default) · lg — same heights as Button
+ *   wrap:    long text wraps onto more lines (suggested questions); the chip grows taller
  */
-export default function Chip({ href, pressed, dot, size = 'md', className = '', children, ...props }) {
-  const cls = ['ui-chip', size !== 'md' && size !== 'default' && `ui-chip--${size}`, dot && `ui-chip--${dot}`, className]
+export default function Chip({ href, pressed, dot, size = 'md', wrap = false, className = '', children, ...props }) {
+  const cls = ['ui-chip', size !== 'md' && size !== 'default' && `ui-chip--${size}`, dot && `ui-chip--${dot}`, wrap && 'ui-chip--wrap', className]
     .filter(Boolean)
     .join(' ');
   const content = (

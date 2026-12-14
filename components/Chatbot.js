@@ -188,7 +188,7 @@ export default function Chatbot() {
         {messages.length === 1 && (
           <div className="aifa-suggest">
             {SUGGESTIONS.map((s) => (
-              <Chip key={s} onClick={() => send(s)}>
+              <Chip key={s} wrap onClick={() => send(s)}>
                 {s}
               </Chip>
             ))}

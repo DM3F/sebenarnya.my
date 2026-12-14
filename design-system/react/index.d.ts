@@ -24,7 +24,7 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 export declare function Icon(props: IconProps): ReactElement;
 
 /* ── Actions ──────────────────────────────────────────────────────────── */
-export type ButtonVariant = 'filled' | 'outline' | 'secondary' | 'ghost' | 'quiet' | 'media' | 'link';
+export type ButtonVariant = 'filled' | 'outline' | 'secondary' | 'ghost' | 'quiet' | 'media' | 'outline-inverse' | 'link';
 export type ButtonSize = 'sm' | 'md' | 'default' | 'lg' | 'icon-sm' | 'icon' | 'icon-lg';
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement> & AnchorHTMLAttributes<HTMLAnchorElement>, 'type'> {
   /** filled (default, one per view) · outline · secondary · ghost (underlined) · quiet (toolbars, rows) · media (on photos) · link */
@@ -59,6 +59,8 @@ export interface ChipProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Verdict dot for a verdict filter. */
   dot?: VerdictType;
   size?: 'sm' | 'md' | 'lg';
+  /** Long text wraps onto more lines; the chip grows taller. */
+  wrap?: boolean;
 }
 /** Taupe chip for suggestions and filters. */
 export declare function Chip(props: ChipProps): ReactElement;
@@ -169,6 +171,10 @@ export interface FieldProps {
   hint?: ReactNode;
   error?: ReactNode;
   hideLabel?: boolean;
+  /** The child is a composite (FileDrop): the label is linked by id (aria-labelledby). */
+  group?: boolean;
+  /** Announce the error at once (role="alert"), for errors that appear while typing or picking. */
+  errorLive?: boolean;
   className?: string;
   /** Exactly one control (Input, Textarea, Select): Field wires id, aria-invalid, aria-describedby. */
   children: ReactElement;
@@ -404,3 +410,20 @@ export interface StatProps {
 }
 export declare function Stat(props: StatProps): ReactElement;
 export declare function Sparkline(props: { data: number[]; className?: string }): ReactElement;
+
+export interface FileDropProps {
+  file?: File | null;
+  /** Called with the picked or dropped file; check type and size here. */
+  onFile?: (file: File | undefined) => void;
+  onRemove?: () => void;
+  accept?: string;
+  title?: ReactNode;
+  /** e.g. "jpg, png, pdf · maksimum 10MB" */
+  formats?: ReactNode;
+  pickLabel?: string;
+  removeLabel?: string;
+  icon?: ComponentType<any>;
+  className?: string;
+}
+/** One file: a dashed zone to pick or drop, then a row with type, name, size and remove. */
+export declare function FileDrop(props: FileDropProps): ReactElement;

@@ -128,6 +128,14 @@
 .ui-btn--quiet { --btn-bg: transparent; } /* toolbars, pagination, row actions: no fill, no underline, tinted on hover (shadcn's ghost) */
 .ui-btn--media { --btn-bg: var(--color-background); } /* on photos and dark panels */
 .ui-btn--media:focus-visible { outline-color: var(--focus-ring-color-inverse); } /* an ink ring would vanish on the photo / dark panel around it */
+.ui-btn--outline-inverse { /* outline on a dark panel: no fill, a light edge, paper text */
+  --btn-bg: transparent;
+  --btn-border: var(--color-chart-grid);
+  --btn-fg: var(--color-foreground-inverse);
+  --btn-bg-hover: color-mix(in srgb, var(--color-foreground-inverse) 10%, transparent);
+  --btn-fg-hover: var(--color-foreground-inverse);
+}
+.ui-btn--outline-inverse:focus-visible { outline-color: var(--focus-ring-color-inverse); }
 .ui-btn--link {
   --btn-height: auto;
   --btn-px: 0;
@@ -232,6 +240,7 @@
 .ui-chip--penjelasan { --chip-dot: var(--color-verdict-penjelasan-dot); }
 .ui-chip--waspada   { --chip-dot: var(--color-verdict-waspada-dot); }
 
+.ui-chip--wrap { max-width: 100%; height: auto; min-height: var(--size-control); white-space: normal; text-align: start; } /* long suggestions wrap; the chip grows */
 .ui-chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-inline); }
 .ui-chip-row__label {
   font-family: var(--font-sans);
@@ -1777,3 +1786,48 @@ a.ui-barlist__label:hover { text-decoration: underline; text-decoration-thicknes
   .ui-story--row { grid-template-columns: 96px minmax(0, 1fr); } /* ds-allow: row thumbnail on phones */
   .ui-story__title { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-wrap: wrap; }
 }
+
+/* ── File drop ─────────────────────────────────────────────────────────── */
+/* One file: a dashed zone (pick or drop), then a row with type tile, name, size and remove */
+.ui-file-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-text);
+  padding: var(--pad-card) var(--pad-card-sm);
+  text-align: center;
+  color: var(--color-muted-foreground);
+  border: var(--border-width) dashed var(--color-border);
+  border-radius: var(--radius-media);
+  background: var(--color-muted);
+  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+}
+.ui-file-drop.is-dragging { border-color: var(--color-foreground); background: var(--color-muted-strong); }
+.ui-file-drop strong { font-size: var(--text-label-sm); font-weight: var(--font-weight-medium); color: var(--color-foreground); }
+.ui-file-drop span { font-size: var(--text-body-sm); }
+.ui-file-drop__pick { margin-top: var(--gap-group); }
+.ui-file-drop__pick:focus-within { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+.ui-file-drop__pick input { position: absolute; inset: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; } /* ds-allow: visually hidden file input (1px) */
+.ui-file {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-inline);
+  padding: var(--pad-card-sm);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-media);
+}
+.ui-file__type {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--size-control);
+  height: var(--size-control);
+  border-radius: var(--radius-field);
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-muted-foreground);
+  background: var(--color-muted);
+}
+.ui-file__meta { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.ui-file__meta strong { overflow: hidden; font-size: var(--text-label-sm); font-weight: var(--font-weight-medium); white-space: nowrap; text-overflow: ellipsis; }
+.ui-file__meta span { font-size: var(--text-body-sm); color: var(--color-muted-foreground); }

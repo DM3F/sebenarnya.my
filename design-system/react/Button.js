@@ -8,9 +8,10 @@ const renderIcon = (icon, className) =>
 /**
  * Button — the press control (8px corners), API modelled on shadcn/ui.
  *
- *   variant: filled (default) · outline · secondary · ghost · quiet · media · link
+ *   variant: filled (default) · outline · secondary · ghost · quiet · media · outline-inverse · link
  *            `quiet` = no fill, no underline, tinted on hover: toolbars, pagination, row actions.
  *            `media` = canvas button for photos and dark panels.
+ *            `outline-inverse` = outline for dark panels: no fill, light edge, paper text.
  *   size:    sm · md (default) · lg · icon-sm · icon · icon-lg — fluid heights from the control
  *            scale in tokens.css: sm 32→36 · md 40→44 · lg 44→48 (phone → desktop).
  *            Anything under 44px keeps a 44px touch target.

@@ -768,16 +768,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 }
 .site-footer__cta-lead span { display: block; }
 .site-footer__cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--spacing-10); }
-/* Outline on the dark card: no fill, a light edge, paper text */
-.ui-btn.site-footer__cta-outline {
-  --btn-bg: transparent;
-  --btn-border: var(--color-chart-grid);
-  --btn-fg: var(--color-foreground-inverse);
-  --btn-bg-hover: color-mix(in srgb, var(--color-foreground-inverse) 10%, transparent);
-  --btn-fg-hover: var(--color-foreground-inverse);
-}
-.ui-btn.site-footer__cta-outline:focus-visible { outline-color: var(--focus-ring-color-inverse); }
-
 /* Row 1, under the hairline: statement | link columns */
 .site-footer__top {
   padding-top: var(--spacing-40);
@@ -1816,7 +1806,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 
 .aifa-suggest { display: flex; flex-wrap: wrap; gap: var(--gap-inline); padding: var(--spacing-12) var(--pad-card-sm) 0; background: var(--color-background); }
 /* Suggestions can be long ("Bagaimana hendak menyalurkan dakwaan?"): wrap inside the panel instead of overflowing */
-.aifa-suggest .ui-chip { max-width: 100%; height: auto; min-height: var(--size-control); white-space: normal; text-align: start; }
 
 .aifa-form {
   display: flex;
@@ -1916,66 +1905,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   grid-template-columns: 1fr 1fr;
   gap: var(--gap-group);
 }
-
-/* Screenshot upload */
-.claim-drop {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--gap-text);
-  padding: var(--pad-card) var(--pad-card-sm);
-  text-align: center;
-  color: var(--color-muted-foreground);
-  border: var(--border-width) dashed var(--color-border);
-  border-radius: var(--radius-media);
-  background: var(--color-muted);
-  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
-}
-
-.claim-drop.dragging { border-color: var(--color-foreground); background: var(--color-muted-strong); }
-.claim-drop strong { font-size: var(--text-label-sm); font-weight: var(--font-weight-medium); color: var(--color-foreground); }
-.claim-drop span { font-size: var(--text-body-sm); }
-
-.claim-field .claim-pick { margin-top: var(--gap-group); }
-
-.claim-field .claim-pick:focus-within { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
-
-.claim-field .claim-pick input {
-  position: absolute;
-  inset: 0;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  border: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.claim-file {
-  display: flex;
-  align-items: center;
-  gap: var(--gap-inline);
-  padding: var(--pad-card-sm);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-media);
-}
-
-.claim-file-icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: var(--size-control); /* md tile, same size as .claim-icon */
-  height: var(--size-control);
-  border-radius: var(--radius-field);
-  font-size: var(--text-caption);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-muted-foreground);
-  background: var(--color-muted);
-}
-
-.claim-file-meta { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-.claim-file-meta strong { overflow: hidden; font-size: var(--text-label-sm); font-weight: var(--font-weight-medium); white-space: nowrap; text-overflow: ellipsis; }
-.claim-file-meta span { font-size: var(--text-body-sm); color: var(--color-muted-foreground); }
 
 /* Other channels + privacy note */
 .claim-more {

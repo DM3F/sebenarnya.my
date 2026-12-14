@@ -37,7 +37,7 @@ No old library files or tokens are left; every CSS variable in use is defined. W
 - [x] `components/ClaimForm.js`: the 4 fields write `<input className="ui-input">`, `<textarea className="ui-textarea">` and their own `ui-input-wrap`. Use `<Field>`, `<Input icon>` and `<Textarea>`; they already cover every case.
 - [x] `components/Chatbot.js`: the question field writes `<input className="ui-input ui-input--pill">`. Use `<Input pill>`.
 - [x] The `components/ui` shim is gone: every import is `@sebenarnya/design-system`, which `jsconfig.json` maps to `design-system/react` (no change needed once the package is installed).
-- [ ] The screenshot upload in `ClaimForm.js` still uses `ui-field` / `ui-label` classes and a `<label class="ui-btn">` as its file picker: the library has no file drop component yet (design first).
+- [x] The screenshot upload in `ClaimForm.js` now uses `<Field group errorLive>` + the new library `FileDrop` (same look; `.claim-drop` / `.claim-file` CSS moved into `ui.css` as `.ui-file-drop` / `.ui-file`).
 
 **B. Patterns built more than once: one library component each**
 
@@ -48,8 +48,8 @@ Status: designed and built in the library (review on `/design-system#baharu`). T
 - [ ] **Story card** → `StoryCard` (built; migrate pages) (3 shapes): `ArticleCard` and the lead and row in `LatestGrid.js` repeat the verdict + date meta and the whole-card link. One `StoryCard` with `card` · `lead` · `row` variants.
 
 **C. Variants the website adds from outside (contributing.md: never restyle a component). Move into the library**
-- [ ] Outline button on a dark surface: `.ui-btn.site-footer__cta-outline` (footer).
-- [ ] Chip whose text wraps: `.aifa-suggest .ui-chip` (Tanya AIFA suggestions).
+- [x] Outline button on a dark surface → `Button variant="outline-inverse"` (footer CTA).
+- [x] Chip whose text wraps → `Chip wrap` (Tanya AIFA suggestions).
 - [x] Compact pagination: now in the library `Pagination` (Figma 263:1093): muted square tiles, current page in ink, arrows only when there is a page to go to, phones show first · current · last. The `.articles-pagination` overrides are gone.
 
 Fixed in the same audit: the current page in the Artikel pagination is no longer red (brand.md T2); it is drawn in ink by the compact `Pagination`. The 404 page no longer has an eyebrow badge (decision 14).

@@ -16,6 +16,9 @@ except where marked.
   `ActionMenu` (a button that opens a list of actions, with arrow keys and a done state),
   `SlideProgress` (one segment per slide, filling over time, with a pause button), `StoryCard`
   (`card` · `lead` · `row`) and the `usePopover` hook they share. Not used by site pages yet.
+- **`FileDrop`** (pick or drop one file, then a row with type, name, size and remove), **`Field group`**
+  (label by id for a composite child) and **`Field errorLive`** (`role="alert"`), **`Button variant="outline-inverse"`**
+  (outline on dark panels) and **`Chip wrap`** (long text wraps). Moved in from website CSS; same look.
 
 - **Story titles clamp to two lines on phones** (≤600px: Utama lead and rows, article cards).
 - **Utama: one lead story and a compact list** instead of twelve identical cards (`components/LatestGrid.js`,
