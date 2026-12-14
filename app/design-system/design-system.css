@@ -362,3 +362,6 @@
 .dsg-demo__stage--block { display: block; }
 .dsg-story-rows { display: flex; flex-direction: column; gap: var(--gap-cards); margin: 0; padding: 0; list-style: none; }
 .dsg-slide-demo__now { margin: 0 0 var(--gap-text); font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: inherit; }
+/* SlideProgress edge demo: a stand-in photo with the line glued to its bottom edge */
+.dsg-slide-edge { position: relative; display: flex; align-items: flex-end; aspect-ratio: 16 / 5; overflow: hidden; border-radius: var(--radius-card); background: var(--color-muted-strong); }
+.dsg-slide-edge .ui-slide-progress { flex: 1; }

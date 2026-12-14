@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId } from 'react';
 import { ChevronDown } from 'lucide-react';
 import Icon from './Icon';
+import usePopover from './usePopover';
 
 /**
  * LanguageMenu — a control showing the language code (BM / EN) that opens a short list of codes.
@@ -11,28 +12,10 @@ import Icon from './Icon';
  * Closes on Escape (focus returns to the trigger), outside click, blur and selection.
  */
 export default function LanguageMenu({ items, value, onChange, label = 'Bahasa', groupLabel, align = 'end', className = '' }) {
-  const [open, setOpen] = useState(false);
-  const rootRef = useRef(null);
-  const triggerRef = useRef(null);
+  const { open, setOpen, rootRef, triggerRef, rootProps } = usePopover();
   const menuId = useId();
   const current = items.find((i) => i.value === value) ?? items[0];
 
-  useEffect(() => {
-    if (!open) return;
-    const onPointer = (e) => !rootRef.current?.contains(e.target) && setOpen(false);
-    const onKey = (e) => {
-      if (e.key === 'Escape') {
-        setOpen(false);
-        triggerRef.current?.focus();
-      }
-    };
-    document.addEventListener('pointerdown', onPointer);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('pointerdown', onPointer);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [open]);
 
   const pick = (v) => {
     onChange?.(v);
@@ -44,7 +27,7 @@ export default function LanguageMenu({ items, value, onChange, label = 'Bahasa',
     <div
       ref={rootRef}
       className={`ui-lang ui-lang--${align} ${className}`.trim()}
-      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
+      {...rootProps}
     >
       <button
         ref={triggerRef}

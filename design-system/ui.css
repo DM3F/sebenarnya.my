@@ -1642,8 +1642,10 @@ a.ui-barlist__label:hover { text-decoration: underline; text-decoration-thicknes
 }
 
 /* ── Accordion ──────────────────────────────────────────────────────────────
-   Hairline between items; the open item's line (and the one under a mouse) turns ink.
-   Plus = closed, minus = open: the upright bar turns a quarter and lies on the cross bar.
+   Figma 189-4820 (Utama › Proses Semakan). Hairline between items; the open item's line (and the
+   one under a mouse) turns ink. Plus = open, minus = closed: one Plus whose upright bar lies down on
+   the cross bar when closed and swings up a quarter turn as the item opens (a transition, so a quick
+   hover across items retargets mid-way instead of restarting).
    ------------------------------------------------------------------------- */
 .ui-accordion { margin: 0; padding: 0; list-style: none; }
 .ui-accordion__item { border-top: var(--border-width) solid var(--color-border); transition: border-top-color var(--duration-fast) var(--ease-out); }
@@ -1660,44 +1662,47 @@ a.ui-barlist__label:hover { text-decoration: underline; text-decoration-thicknes
   gap: var(--gap-group);
   width: 100%;
   min-height: var(--size-control);
-  padding: var(--spacing-12) 0; /* ds-allow: row rhythm */
+  padding: var(--spacing-8) 0;
   border: 0;
   background: none;
   color: var(--color-foreground);
-  font-family: var(--font-sans);
-  font-size: var(--text-label);
-  line-height: var(--text-label--line-height);
-  font-weight: var(--text-label--font-weight);
+  font: inherit;
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
   text-align: start;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.ui-accordion--lg .ui-accordion__trigger { font-size: var(--text-title); line-height: var(--text-title--line-height); padding-block: var(--spacing-16); } /* ds-allow: row rhythm */
+.ui-accordion--lg .ui-accordion__trigger { font-size: var(--text-title); line-height: var(--text-title--line-height); font-weight: var(--text-title--font-weight); padding-block: var(--spacing-16); } /* ds-allow: row rhythm */
 .ui-accordion__trigger:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-sm); }
 .ui-accordion__icon { color: var(--color-foreground); }
-.ui-accordion__icon path:last-child { transform-box: fill-box; transform-origin: center; transition: rotate var(--duration-base) var(--ease-out); }
-.ui-accordion__item[data-open] .ui-accordion__icon path:last-child { rotate: 90deg; }
+.ui-accordion__icon path:last-child { transform-box: fill-box; transform-origin: center; rotate: 90deg; transition: rotate var(--duration-base) var(--ease-out); }
+.ui-accordion__item[data-open] .ui-accordion__icon path:last-child { rotate: none; }
+/* Panel: the row grows 0fr → 1fr (height without measuring), then the text fades and settles */
 .ui-accordion__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--duration-base) var(--ease-out); }
 .ui-accordion__item[data-open] .ui-accordion__panel { grid-template-rows: 1fr; }
 .ui-accordion__inner { overflow: hidden; }
 .ui-accordion__content {
-  padding: 0 var(--spacing-32) var(--spacing-16) 0; /* ds-allow: text clears the icon column */
-  color: var(--color-text-secondary);
+  padding: 0 var(--spacing-32) var(--spacing-12) 0; /* ds-allow: text clears the icon column */
+  color: var(--color-muted-foreground);
   font-size: var(--text-body-sm);
   line-height: var(--text-body-sm--line-height);
+  font-weight: var(--font-weight-light);
   text-wrap: pretty;
   opacity: 0;
   translate: 0 calc(-1 * var(--spacing-4));
   transition: opacity var(--duration-fast) var(--ease-out), translate var(--duration-fast) var(--ease-out);
 }
-.ui-accordion--lg .ui-accordion__content { font-size: var(--text-body); line-height: var(--text-body--line-height); }
-.ui-accordion__content > :first-child { margin-top: 0; }
-.ui-accordion__content > :last-child { margin-bottom: 0; }
-.ui-accordion__item[data-open] .ui-accordion__content { opacity: 1; translate: none; transition-duration: var(--duration-base); }
+.ui-accordion--lg .ui-accordion__content { padding-bottom: var(--spacing-16); color: var(--color-text-secondary); font-size: var(--text-body); line-height: var(--text-body--line-height); font-weight: inherit; }
+.ui-accordion__content > * { margin: 0; }
+.ui-accordion__content > * + * { margin-top: var(--gap-text); }
+.ui-accordion__item[data-open] .ui-accordion__content { opacity: 1; translate: none; transition-duration: var(--duration-base); transition-delay: 50ms; } /* ds-allow: text follows the row open by a beat */
 @media (prefers-reduced-motion: reduce) {
-  .ui-accordion__item, .ui-accordion__panel, .ui-accordion__content { transition: none; translate: none; }
-  .ui-accordion__icon path:last-child { transition: opacity var(--duration-fast) var(--ease-out); }
-  .ui-accordion__item[data-open] .ui-accordion__icon path:last-child { rotate: none; opacity: 0; }
+  .ui-accordion__item, .ui-accordion__panel { transition: none; }
+  .ui-accordion__content { translate: none; } /* the fade stays: change without movement */
+  /* No turn: the upright bar fades in and out instead */
+  .ui-accordion__icon path:last-child { rotate: none; opacity: 0; transition: opacity var(--duration-fast) var(--ease-out); }
+  .ui-accordion__item[data-open] .ui-accordion__icon path:last-child { opacity: 1; }
 }
 
 /* ── Action menu — the menu surface above, with a leading icon per action ── */
@@ -1721,11 +1726,19 @@ a.ui-barlist__label:hover { text-decoration: underline; text-decoration-thicknes
   .ui-slide-progress__segment:hover::before { background: var(--color-border-strong); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ui-slide-progress[data-play='on'] .ui-slide-progress__segment[aria-current]::after { animation: ui-slide-fill var(--slide-ms) linear both; }
+  .ui-slide-progress:is([data-play='on'], [data-play='paused']) .ui-slide-progress__segment[aria-current]::after { animation: ui-slide-fill var(--slide-ms) linear both; }
+  .ui-slide-progress[data-play='paused'] .ui-slide-progress__segment[aria-current]::after { animation-play-state: paused; } /* hover, focus or the pause button: the fill holds */
 }
 @keyframes ui-slide-fill { from { scale: 0 1; } to { scale: 1 1; } }
 .ui-slide-progress__segment:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: calc(-1 * var(--focus-ring-width)); border-radius: var(--radius-sm); }
 .ui-slide-progress--inverse .ui-slide-progress__segment:focus-visible { outline-color: var(--focus-ring-color-inverse); }
+/* edge: glued to a media edge (hero slide, WSIS band). The segments meet with no gap and sit on the
+   bottom, so passed slides and the filling one read as one line growing; the media's corners clip it.
+   Two-tone ring (white over ink) so focus reads on any photo. */
+.ui-slide-progress--edge .ui-slide-progress__list { gap: 0; }
+.ui-slide-progress--edge .ui-slide-progress__segment::before,
+.ui-slide-progress--edge .ui-slide-progress__segment::after { inset: auto 0 0; border-radius: 0; }
+.ui-slide-progress--edge .ui-slide-progress__segment:focus-visible { outline-color: var(--focus-ring-color-inverse); border-radius: 0; box-shadow: inset 0 0 0 calc(2 * var(--focus-ring-width)) var(--focus-ring-color); }
 @media (forced-colors: active) {
   .ui-slide-progress__segment::before { background: GrayText; }
   .ui-slide-progress__segment::after { background: CanvasText; }
@@ -1762,11 +1775,22 @@ a.ui-barlist__label:hover { text-decoration: underline; text-decoration-thicknes
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
 }
-/* card: framed, photo inside an 8px inset */
-.ui-story--card { gap: var(--gap-group); padding: var(--spacing-8) var(--spacing-8) var(--spacing-24); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-card-lg); background: var(--color-card); }
-.ui-story--card .ui-story__media { aspect-ratio: 3 / 2; }
+/* card: framed (Figma 212-10922), a 280-high photo inside an 8px inset; fills its grid cell */
+.ui-story--card {
+  flex: 1;
+  gap: var(--gap-group);
+  padding: var(--spacing-8) var(--spacing-8) var(--spacing-32);
+  border: var(--border-width) solid var(--color-chart-grid);
+  border-radius: var(--radius-card-lg);
+  background: var(--color-card);
+  transition: border-color var(--duration-fast) var(--ease-out), scale var(--duration-fast) var(--ease-out);
+}
+.ui-story--card .ui-story__media { height: 280px; } /* ds-allow: card photo height from the design */
 .ui-story--card .ui-story__body { gap: var(--gap-group); padding-inline: var(--spacing-8); }
-.ui-story--card .ui-story__title { font-size: var(--text-title); line-height: var(--text-title--line-height); }
+.ui-story--card .ui-story__meta { gap: var(--space-inline-tight); }
+.ui-story--card .ui-story__meta .ui-verdict { margin-right: var(--space-inline-tight); }
+.ui-story--card .ui-story__meta > span { white-space: nowrap; }
+.ui-story--card .ui-story__title { font-size: var(--text-title); line-height: var(--text-title--line-height); font-weight: var(--text-title--font-weight); }
 /* lead: big photo, heading-size title, summary */
 .ui-story--lead .ui-story__media { aspect-ratio: 3 / 2; margin-bottom: var(--gap-text); }
 .ui-story--lead .ui-story__title { font-size: var(--text-heading); line-height: var(--text-heading--line-height); text-wrap: balance; }
@@ -1774,7 +1798,7 @@ a.ui-barlist__label:hover { text-decoration: underline; text-decoration-thicknes
 .ui-story--row { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: var(--gap-group); align-items: start; } /* ds-allow: row thumbnail width */
 .ui-story--row .ui-story__media { aspect-ratio: 4 / 3; border-radius: var(--radius-media); }
 @media (hover: hover) and (pointer: fine) {
-  .ui-story--card:hover { border-color: var(--color-border-strong); }
+  .ui-story--card:hover { border-color: var(--color-border); }
   .ui-story:hover .ui-story__title { text-decoration: underline; text-decoration-thickness: var(--underline-thickness); text-underline-offset: var(--underline-offset); }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

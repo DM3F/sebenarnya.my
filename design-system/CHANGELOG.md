@@ -12,10 +12,16 @@ except where marked.
 - **Compact `Pagination`** (Figma 263:1093): muted square tiles, current page filled in ink (never
   red), icon-only prev/next that render only when a page exists that way, and a phone list of first ·
   current · last. Few pages show in full.
-- **New components:** `Accordion` (plus = closed, minus = open; single or multiple; `size="lg"`),
+- **New components:** `Accordion` (Figma 189-4820: plus on the open item, minus on the others; single or
+  multiple; `size="lg"`; `openOnHover` waits 120ms and ignores rows shifting under a still cursor),
   `ActionMenu` (a button that opens a list of actions, with arrow keys and a done state),
-  `SlideProgress` (one segment per slide, filling over time, with a pause button), `StoryCard`
-  (`card` · `lead` · `row`) and the `usePopover` hook they share. Not used by site pages yet.
+  `SlideProgress` (one segment per slide, filling over time; `variant="edge"` glues one growing line to a
+  media edge; `paused`, `restartKey`), `StoryCard` (`card` · `lead` · `row`; `card` matches Figma 212-10922)
+  and the `usePopover` hook they share. `DropdownMenu` and `LanguageMenu` now use `usePopover` (no
+  behaviour change). Types in `index.d.ts`.
+- **Site pages use them:** Artikel, Utama and "terkait" cards → `StoryCard`; the hero carousel and the WSIS
+  band → `SlideProgress variant="edge"`; the band's process → `Accordion`. Same look (pixel-identical);
+  the website CSS for them is gone.
 - **`FileDrop`** (pick or drop one file, then a row with type, name, size and remove), **`Field group`**
   (label by id for a composite child) and **`Field errorLive`** (`role="alert"`), **`Button variant="outline-inverse"`**
   (outline on dark panels) and **`Chip wrap`** (long text wraps). Moved in from website CSS; same look.

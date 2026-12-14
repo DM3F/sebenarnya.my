@@ -427,3 +427,106 @@ export interface FileDropProps {
 }
 /** One file: a dashed zone to pick or drop, then a row with type, name, size and remove. */
 export declare function FileDrop(props: FileDropProps): ReactElement;
+
+export interface AccordionItem { title: ReactNode; content: ReactNode; id?: string | number }
+export interface AccordionProps {
+  items: AccordionItem[];
+  type?: 'single' | 'multiple';
+  /** Controlled: index (single) or indices (multiple); -1 / [] = all closed. */
+  value?: number | number[];
+  onValueChange?: (value: number | number[]) => void;
+  defaultValue?: number | number[];
+  /** md: body size, a short list in a card · lg: title size, a page's main steps. */
+  size?: 'md' | 'lg';
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+  /** With a mouse, resting on an item opens it (after 120ms). */
+  openOnHover?: boolean;
+  className?: string;
+}
+/** Sections opened by their heading (WAI-ARIA accordion). Figma 189-4820. */
+export declare function Accordion(props: AccordionProps): ReactElement;
+
+export interface ActionMenuItem {
+  label: string;
+  icon?: IconComponent;
+  href?: string;
+  external?: boolean;
+  onSelect?: () => void;
+  keepOpen?: boolean;
+  /** Short confirmation shown in place of the label, with a check. */
+  done?: string;
+}
+export interface ActionMenuProps {
+  label: string;
+  icon?: IconComponent;
+  items: ActionMenuItem[];
+  variant?: ButtonVariant;
+  size?: string;
+  iconOnly?: boolean;
+  align?: 'start' | 'end';
+  className?: string;
+}
+/** A button that opens a short list of actions (WAI-ARIA menu button). */
+export declare function ActionMenu(props: ActionMenuProps): ReactElement;
+
+export interface SlideProgressProps {
+  count: number;
+  index: number;
+  onSelect?: (index: number) => void;
+  /** Accessible name per slide. */
+  labels?: string[];
+  /** Fill time of the current segment, ms (default 6000). */
+  duration?: number;
+  /** false: nothing moves (reduced motion, stopped); the current segment shows full. */
+  playing?: boolean;
+  /** The fill holds where it is (hover, focus, the pause button). */
+  paused?: boolean;
+  /** Change it to start the current fill again on the same slide. */
+  restartKey?: string | number;
+  /** The current fill finished. */
+  onEnd?: (event: AnimationEvent) => void;
+  /** Shows a pause / play button beside the segments. */
+  onTogglePlay?: () => void;
+  tone?: 'default' | 'inverse';
+  /** floating: pill segments apart · edge: glued to a media edge, one growing line. */
+  variant?: 'floating' | 'edge';
+  label?: string;
+  className?: string;
+}
+/** The segmented progress line under an auto-advancing slider; each segment jumps to its slide. */
+export declare function SlideProgress(props: SlideProgressProps): ReactElement;
+
+export interface StoryCardProps {
+  variant?: 'card' | 'lead' | 'row';
+  href: string;
+  title: ReactNode;
+  /** <img> props: src, srcSet, sizes, width, height. */
+  image?: Record<string, unknown>;
+  alt?: string;
+  verdict?: { type: string; label?: string };
+  /** ISO date. */
+  date?: string;
+  dateLabel?: string;
+  /** Shown before the date ("KPM, 29 Okt 2026"). */
+  source?: string;
+  /** lead only: the first lines of the finding. */
+  summary?: ReactNode;
+  /** A node over the photo (e.g. the agency avatar). */
+  mediaExtra?: ReactNode;
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+  /** The link component, e.g. next/link (default <a>). */
+  linkAs?: ComponentType<any> | string;
+  className?: string;
+}
+/** One fact-check story; the title link covers the whole story. */
+export declare function StoryCard(props: StoryCardProps): ReactElement;
+
+/** Open/close behaviour shared by every pop-up list: Escape, outside press, focus leaving. */
+export declare function usePopover(options?: { onClose?: () => void }): {
+  open: boolean;
+  setOpen: (next: boolean | ((prev: boolean) => boolean)) => void;
+  toggle: () => void;
+  rootRef: { current: HTMLElement | null };
+  triggerRef: { current: HTMLElement | null };
+  rootProps: { onBlur: (e: FocusEvent) => void };
+};

@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Pause, Play, Plus, Trophy } from 'lucide-react';
-import { Icon, IconButton } from '@sebenarnya/design-system';
+import { Pause, Play, Trophy } from 'lucide-react';
+import { Accordion, Icon, IconButton, SlideProgress } from '@sebenarnya/design-system';
 import { usePeek } from '@/components/usePeek';
 import { aboutProcess, award, socialLinks, stories } from '@/data/content';
 import { img, imgUrl } from '@/lib/img';
@@ -28,23 +28,6 @@ export default function LatestBand() {
   const [userPaused, setUserPaused] = useState(false); // the pause button (WCAG 2.2.2)
   const [inView, setInView] = useState(false);
   const [reduce, setReduce] = useState(false);
-  const [openStep, setOpenStep] = useState(0); // process accordion: first stage open
-  // With a mouse, resting on a stage opens it (after a beat, so sweeping past doesn't flick
-  // through every stage); it stays open until another stage opens. Only a real pointer move counts:
-  // when a stage opens the rows shift under a still cursor, and that must not open the next one.
-  const hoverTimer = useRef(0);
-  const lastPointer = useRef(null);
-  const hoverStep = (e, i) => {
-    if (e.pointerType !== 'mouse') return;
-    const p = lastPointer.current;
-    lastPointer.current = { x: e.screenX, y: e.screenY };
-    if (p && p.x === e.screenX && p.y === e.screenY) return; // the page moved, not the mouse
-    if (openStep === i) return;
-    clearTimeout(hoverTimer.current);
-    hoverTimer.current = setTimeout(() => setOpenStep(i), 120);
-  };
-  const leaveStep = () => clearTimeout(hoverTimer.current);
-  useEffect(() => () => clearTimeout(hoverTimer.current), []);
   const videoRefs = useRef([]);
 
   const slides = [
@@ -83,7 +66,7 @@ export default function LatestBand() {
 
   // Auto-play is the active bar's fill animation (CSS): when it ends, the next slide comes in.
   // Hover, focus or off screen pause the fill where it is; picking a slide stops it for good.
-  const next = (e) => { if (e.animationName === 'latest-band-fill') go((index + 1) % n); };
+  const next = (e) => { if (e.animationName === 'ui-slide-fill') go((index + 1) % n); };
 
   // Only the slide in view plays: its video runs muted on a loop, its post embed is mounted
   // (and dropped again when the slide leaves, so nothing keeps playing off screen).
@@ -120,8 +103,6 @@ export default function LatestBand() {
 
       <section
         className="latest-band__slider"
-        data-play={stopped ? 'off' : held || userPaused || !inView ? 'paused' : 'on'}
-        style={{ '--slide-ms': `${slides[index]?.video || slides[index]?.embed ? MEDIA_INTERVAL : INTERVAL}ms` }}
         aria-roledescription="karusel"
         aria-label="Pengiktirafan dan media sosial"
         onPointerEnter={(e) => e.pointerType === 'mouse' && setHeld(true)}
@@ -168,54 +149,29 @@ export default function LatestBand() {
             onClick={() => setUserPaused((v) => !v)}
           />
         )}
-        <ol className="latest-band__bars" aria-label="Pilih slaid">
-          {slides.map((s, i) => (
-            <li key={s.key}>
-              <button
-                type="button"
-                aria-label={`Slaid ${i + 1}: ${s.story === undefined ? s.label : `${s.platform.label}, ${s.label}`}`}
-                aria-current={i === index || undefined}
-                data-past={i < index || undefined}
-                onClick={() => { setStopped(true); go(i); }}
-                onAnimationEnd={i === index ? next : undefined}
-              />
-            </li>
-          ))}
-        </ol>
+        <SlideProgress
+          variant="edge"
+          className="latest-band__bars"
+          count={n}
+          index={index}
+          onSelect={(i) => { setStopped(true); go(i); }}
+          labels={slides.map((s, i) => `Slaid ${i + 1}: ${s.story === undefined ? s.label : `${s.platform.label}, ${s.label}`}`)}
+          duration={slides[index]?.video || slides[index]?.embed ? MEDIA_INTERVAL : INTERVAL}
+          playing={!stopped}
+          paused={held || userPaused || !inView}
+          onEnd={next}
+        />
       </section>
 
       <article className="latest-band__process">
         <h3 className="latest-band__title">{aboutProcess.title}</h3>
-        {/* Accordion: one stage open at a time, the first open by default. The panel opens by
-            animating its grid row 0fr → 1fr (no measuring), the text fades in. Icons as in Figma 189-4820:
-            plus on the open stage, minus on the others: one Plus whose upright bar grows in as the
-            icon turns a quarter, so the two states morph rather than swap. */}
-        <ol className="latest-band__steps">
-          {aboutProcess.steps.map((s, i) => {
-            const isOpen = openStep === i;
-            return (
-              <li key={s.title} data-open={isOpen || undefined} onPointerMove={(e) => hoverStep(e, i)} onPointerLeave={leaveStep}>
-                <h4 className="latest-band__step-head">
-                  <button
-                    type="button"
-                    id={`band-step-${i}`}
-                    aria-expanded={isOpen}
-                    aria-controls={`band-step-panel-${i}`}
-                    onClick={() => setOpenStep(isOpen ? -1 : i)}
-                  >
-                    <span className="latest-band__step-title">{s.title}</span>
-                    <Icon icon={Plus} className="latest-band__step-icon" />
-                  </button>
-                </h4>
-                <div className="latest-band__panel" id={`band-step-panel-${i}`} role="region" aria-labelledby={`band-step-${i}`} inert={!isOpen || undefined}>
-                  <div className="latest-band__panel-inner">
-                    <p>{s.text}</p>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+        {/* One stage open at a time, the first open by default; with a mouse, resting on a stage opens it */}
+        <Accordion
+          className="latest-band__steps"
+          headingLevel={4}
+          openOnHover
+          items={aboutProcess.steps.map((s) => ({ title: s.title, content: s.text }))}
+        />
       </article>
 
       {dialog}

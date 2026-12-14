@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import { ChevronDown } from 'lucide-react';
 import Icon from './Icon';
+import usePopover from './usePopover';
 
 /**
  * DropdownMenu — nav-style disclosure: a nav-link trigger with a chevron that opens
@@ -15,9 +16,7 @@ import Icon from './Icon';
  * Renders plain <a> links (no framework dependency).
  */
 export default function DropdownMenu({ label, items, href, current = false, align = 'start', className = '' }) {
-  const [open, setOpen] = useState(false);
-  const rootRef = useRef(null);
-  const triggerRef = useRef(null);
+  const { open, setOpen, rootRef, triggerRef, rootProps } = usePopover();
   const menuId = useId();
   const hovering = useRef(false); // opened by a mouse hover: a click then keeps it open
   const leaveTimer = useRef(0);
@@ -35,28 +34,12 @@ export default function DropdownMenu({ label, items, href, current = false, alig
   };
   useEffect(() => () => clearTimeout(leaveTimer.current), []);
 
-  useEffect(() => {
-    if (!open) return;
-    const onPointer = (e) => !rootRef.current?.contains(e.target) && setOpen(false);
-    const onKey = (e) => {
-      if (e.key === 'Escape') {
-        setOpen(false);
-        triggerRef.current?.focus();
-      }
-    };
-    document.addEventListener('pointerdown', onPointer);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('pointerdown', onPointer);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [open]);
 
   return (
     <div
       ref={rootRef}
       className={`ui-dropdown ui-dropdown--${align} ${className}`.trim()}
-      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
+      {...rootProps}
       onPointerEnter={enter}
       onPointerLeave={leave}
     >

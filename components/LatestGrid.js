@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import LatestBand from '@/components/LatestBand';
-import { Verdict } from '@sebenarnya/design-system';
+import { StoryCard } from '@sebenarnya/design-system';
 import { articleStatus, articles, heroSlides } from '@/data/content';
 import { agencyParts, articleHref, formatDate } from '@/lib/articles';
 import { img } from '@/lib/img';
@@ -43,48 +43,33 @@ export default function LatestGrid() {
   );
 }
 
-function Meta({ article, source }) {
-  return (
-    <p className="latest-meta">
-      <Verdict type={article.status} variant="tint" label={articleStatus[article.status]?.label} />
-      <span>
-        {source && <>{agencyParts(article.agency.name).short}, </>}
-        <time dateTime={article.date}>{formatDate(article.date)}</time>
-      </span>
-    </p>
-  );
+function story(article) {
+  return {
+    href: articleHref(article),
+    linkAs: Link,
+    title: article.title,
+    alt: article.alt,
+    verdict: { type: article.status, label: articleStatus[article.status]?.label },
+    date: article.date,
+    dateLabel: formatDate(article.date),
+  };
 }
 
 // The newest check: a large photo, then verdict, source and date, the title and the first lines
-// of the finding. The title link covers the whole story.
+// of the finding.
 function LeadStory({ article }) {
   return (
-    <article className="latest-lead">
-      <div className="latest-lead__media">
-        <img {...img(article.image, '(max-width: 900px) 100vw, 60vw')} alt={article.alt} loading="lazy" />
-      </div>
-      <Meta article={article} source />
-      <h3 className="latest-lead__title">
-        <Link href={articleHref(article)} className="card-link">{article.title}</Link>
-      </h3>
-      <p className="latest-lead__text">{article.lead}</p>
-    </article>
+    <StoryCard
+      variant="lead"
+      {...story(article)}
+      image={img(article.image, '(max-width: 900px) 100vw, 60vw')}
+      source={agencyParts(article.agency.name).short}
+      summary={article.lead}
+    />
   );
 }
 
 // A compact row: a small photo, verdict and date, the title.
 function Row({ article }) {
-  return (
-    <article className="latest-row">
-      <div className="latest-row__media">
-        <img {...img(article.image, '160px')} alt="" loading="lazy" />
-      </div>
-      <div className="latest-row__body">
-        <Meta article={article} />
-        <h3 className="latest-row__title">
-          <Link href={articleHref(article)} className="card-link">{article.title}</Link>
-        </h3>
-      </div>
-    </article>
-  );
+  return <StoryCard variant="row" {...story(article)} image={img(article.image, '160px')} />;
 }

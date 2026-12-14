@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Verdict } from '@sebenarnya/design-system';
+import { StoryCard } from '@sebenarnya/design-system';
 import { articleStatus } from '@/data/content';
 import { agencyInitials, articleHref, formatDate } from '@/lib/articles';
 import { img } from '@/lib/img';
@@ -21,25 +21,21 @@ function AgencyAvatar({ agency }) {
   );
 }
 
-// The title link stretches over the whole card, so the card is one click target.
-// `headingLevel` follows the page outline (h3 under a section h2 by default).
+// The library StoryCard (card): the title link covers the whole card. `headingLevel` follows the
+// page outline (h3 under a section h2 by default).
 export default function ArticleCard({ article, headingLevel = 3 }) {
-  const Heading = `h${headingLevel}`;
   return (
-    <article className="articles-card">
-      <div className="articles-card__media">
-        <img {...img(article.image, '(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px')} alt={article.alt} loading="lazy" />
-        <AgencyAvatar agency={article.agency} />
-      </div>
-      <div className="articles-card__body">
-        <p className="articles-card__meta">
-          <Verdict type={article.status} variant="tint" label={articleStatus[article.status]?.label} />
-          <time dateTime={article.date} className="articles-card__when">{formatDate(article.date)}</time>
-        </p>
-        <Heading className="articles-card__title">
-          <Link href={articleHref(article)} className="card-link">{article.title}</Link>
-        </Heading>
-      </div>
-    </article>
+    <StoryCard
+      href={articleHref(article)}
+      linkAs={Link}
+      title={article.title}
+      image={img(article.image, '(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px')}
+      alt={article.alt}
+      verdict={{ type: article.status, label: articleStatus[article.status]?.label }}
+      date={article.date}
+      dateLabel={formatDate(article.date)}
+      mediaExtra={<AgencyAvatar agency={article.agency} />}
+      headingLevel={headingLevel}
+    />
   );
 }

@@ -5,7 +5,7 @@ import { heroSlides } from '@/data/content';
 import { articleHref, getArticle } from '@/lib/articles';
 import { withBase } from '@/lib/basePath';
 import { ArrowRight, Pause, Play } from 'lucide-react';
-import { Button, IconButton, Verdict } from '@sebenarnya/design-system';
+import { Button, IconButton, SlideProgress, Verdict } from '@sebenarnya/design-system';
 import { img } from '@/lib/img';
 
 // Each slide points at an article; it links to that article and falls back to its image.
@@ -27,7 +27,7 @@ const slides = heroSlides.map((s) => {
 
 const COUNT = slides.length;
 const HALF = Math.floor(COUNT / 2);
-const DELAY = 6000; // autoplay interval, matches the dot fill animation in global.css
+const DELAY = 6000; // autoplay interval, also the progress line's fill time
 const START = Math.min(2, COUNT - 1); // open on the 3rd slide
 const TAU = 0.11; // seconds; exponential ease toward the target (interruptible, no fixed duration)
 
@@ -327,22 +327,18 @@ export default function Carousel() {
           onClick={() => setUserPaused((v) => !v)}
         />
       )}
-      <div className={`gctl${!playing ? ' paused' : run ? '' : ' hold'}`}>
-        <div className="dots" role="group" aria-label="Pilih slaid">
-          {slides.map((s, i) => (
-            <button
-              key={s.href}
-              type="button"
-              aria-label={`Slaid ${i + 1}: ${s.title} ${s.titleEm}`}
-              aria-current={i === index || undefined}
-              className={i === index ? 'on run' : undefined}
-              data-past={i < index || undefined}
-              onClick={() => go(i)}
-            >
-              <i key={i === index ? tick : undefined} />
-            </button>
-          ))}
-        </div>
+      <div className="gctl">
+        <SlideProgress
+          variant="edge"
+          count={COUNT}
+          index={index}
+          onSelect={go}
+          labels={slides.map((s, i) => `Slaid ${i + 1}: ${s.title} ${s.titleEm}`)}
+          duration={DELAY}
+          playing={playing}
+          paused={!run}
+          restartKey={tick}
+        />
       </div>
     </section>
   );

@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 /**
- * usePopover — the open/close behaviour every pop-up list shares (ActionMenu today; DropdownMenu,
- * LanguageMenu and Kongsi are to move onto it). It closes on Escape (focus returns to the trigger),
+ * usePopover — the open/close behaviour every pop-up list shares (ActionMenu, DropdownMenu,
+ * LanguageMenu; Kongsi moves onto it when its new design lands). It closes on Escape (focus returns to the trigger),
  * on a pointer press outside, and when focus leaves the root.
  *   const { open, setOpen, toggle, rootRef, triggerRef, rootProps } = usePopover();
  *   <div ref={rootRef} {...rootProps}> <button ref={triggerRef} onClick={toggle}> … </div>

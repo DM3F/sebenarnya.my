@@ -465,76 +465,9 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 }
 /* One lead story (7 parts) beside a compact list (5 parts); one column from 900 */
 .latest-grid__news { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-block) calc(2 * var(--gap-cards)); align-items: start; }
-.latest-lead,
-.latest-row { position: relative; border-radius: var(--radius-card); }
-.latest-lead:has(.card-link:focus-visible),
-.latest-row:has(.card-link:focus-visible) { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
-.latest-lead { display: flex; flex-direction: column; gap: var(--gap-text); }
-.latest-lead__media { aspect-ratio: 3 / 2; margin-bottom: var(--gap-text); overflow: hidden; border-radius: var(--radius-card); background: var(--color-muted-strong); }
-.latest-lead__media img,
-.latest-row__media img { width: 100%; height: 100%; object-fit: cover; }
-.latest-lead__title { margin: 0; font-size: var(--text-heading); line-height: var(--text-heading--line-height); font-weight: var(--font-weight-heading); text-wrap: balance; }
-.latest-lead__title,
-.latest-row__title { color: var(--color-foreground); }
-/* The finding's first lines, then the story continues on its page */
-.latest-lead__text {
-  display: -webkit-box;
-  margin: 0;
-  max-width: var(--measure-text);
-  overflow: hidden;
-  color: var(--color-text-secondary);
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-}
-/* Verdict, then source and date in one muted run */
-.latest-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-inline-tight) var(--gap-inline);
-  margin: 0;
-  font-size: var(--text-body-sm);
-  line-height: var(--text-body-sm--line-height);
-  color: var(--color-muted-foreground);
-  font-variant-numeric: tabular-nums;
-}
 .latest-list { display: flex; flex-direction: column; gap: var(--gap-cards); margin: 0; padding: 0; list-style: none; }
-.latest-row { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: var(--gap-group); align-items: start; } /* ds-allow: row thumbnail width */
-.latest-row__media { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-media); background: var(--color-muted-strong); }
-.latest-row__body { display: flex; flex-direction: column; gap: var(--gap-text); }
-.latest-row__title { margin: 0; font-size: var(--text-body); line-height: var(--text-body--line-height); font-weight: var(--font-weight-heading); text-wrap: pretty; }
-/* Hover: the title underlines and the photo eases in; a press settles the story */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .latest-lead__media img,
-  .latest-row__media img { transition: transform var(--duration-slow) var(--ease-out); }
-  .latest-lead:hover .latest-lead__media img,
-  .latest-row:hover .latest-row__media img { transform: scale(1.03); }
-}
-@media (hover: hover) and (pointer: fine) {
-  .latest-lead:hover .latest-lead__title,
-  .latest-row:hover .latest-row__title { text-decoration: underline; text-decoration-thickness: var(--underline-thickness); text-underline-offset: var(--underline-offset); }
-}
-.latest-lead,
-.latest-row { transition: scale var(--duration-fast) var(--ease-out); }
-.latest-lead:active,
-.latest-row:active { scale: var(--press-scale); }
-@media (prefers-reduced-motion: reduce) { .latest-lead:active, .latest-row:active { scale: none; } }
 @media (max-width: 900px) {
   .latest-grid__news { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 600px) {
-  .latest-row { grid-template-columns: 96px minmax(0, 1fr); } /* ds-allow: row thumbnail width on phones */
-  /* Phones: every story title holds two lines at most, then an ellipsis (the full title is on the
-     article page and in the link's accessible name) */
-  .latest-lead__title,
-  .latest-row__title,
-  .articles-card__title {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    text-wrap: wrap;
-  }
 }
 
 .latest-band {
@@ -601,30 +534,11 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .latest-band__peek:active { scale: var(--press-scale); }
 .latest-band__peek:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
 
-/* Progress: one 4px line glued to the slider's bottom edge, clipped by its corners (like the process
-   figure on Tentang Kami). Each slide owns a segment that is also its button (hit area 24 tall); the
-   segments meet with no gap, so passed slides + the filling one read as one line growing.
-   The active segment fills over --slide-ms while auto-playing (its animationend advances the slide);
-   paused, the fill holds; stopped or reduced motion, the active segment is simply full. */
+/* Progress: the library SlideProgress (edge) glued to the slider's bottom edge, clipped by its corners;
+   the active segment's fill end advances the slide. */
 .latest-band__slider::after { content: ""; position: absolute; inset: auto 0 0; height: var(--spacing-96); background: linear-gradient(to top, color-mix(in srgb, var(--color-primary) 55%, transparent), transparent); pointer-events: none; }
-.latest-band__bars { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; display: flex; gap: 0; margin: 0; padding: 0; list-style: none; }
-.latest-band__bars li { flex: 1; }
-.latest-band__bars button { position: relative; isolation: isolate; display: block; width: 100%; height: var(--size-hit-area); padding: 0; border: 0; background: none; cursor: pointer; }
-.latest-band__bars button::before,
-.latest-band__bars button::after { content: ""; position: absolute; z-index: -1; left: 0; bottom: 0; height: var(--spacing-4); } /* under the focus ring */
-.latest-band__bars button::before { right: 0; background: var(--color-muted-strong); transition: background-color var(--duration-fast) var(--ease-out); }
-.latest-band__bars button::after { right: 0; scale: 0 1; transform-origin: left; background: var(--color-foreground); } /* ink on stone, as the process figure's line */ /* fill grows by scale: compositor only */
-@media (hover: hover) and (pointer: fine) {
-  .latest-band__bars button:hover::before { background: var(--color-border-strong); }
-}
-.latest-band__bars button:is([aria-current], [data-past])::after { scale: 1 1; }
-@media (prefers-reduced-motion: no-preference) {
-  .latest-band__slider:not([data-play='off']) .latest-band__bars button[aria-current]::after { animation: latest-band-fill var(--slide-ms) linear both; }
-  .latest-band__slider[data-play='paused'] .latest-band__bars button[aria-current]::after { animation-play-state: paused; }
-}
-@keyframes latest-band-fill { from { scale: 0 1; } to { scale: 1 1; } }
+.latest-band__bars { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; }
 .latest-band__caption { z-index: 1; }
-.latest-band__bars button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color-inverse); outline-offset: calc(-1 * var(--focus-ring-width)); box-shadow: inset 0 0 0 calc(2 * var(--focus-ring-width)) var(--focus-ring-color); } /* inset (the slider clips its edge), two-tone: white over ink reads on any photo */
 .latest-band__slider .latest-band__pause { position: absolute; z-index: 2; top: var(--spacing-12); right: var(--spacing-12); }
 
 /* Six stages, each a link to that stage on Tentang Kami */
@@ -641,70 +555,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   background: var(--color-card);
 }
 .latest-band__process .latest-band__title { margin-top: var(--spacing-8); }
-.latest-band__steps { align-self: stretch; margin: var(--spacing-8) 0 0; padding: 0; list-style: none; }
-.latest-band__steps li { border-top: var(--border-width) solid var(--color-border); transition: border-top-color var(--duration-fast) var(--ease-out); }
-/* The open stage, and a stage under the pointer, draw the line above it in the primary colour */
-.latest-band__steps li[data-open] { border-top-color: var(--color-primary); }
-@media (hover: hover) and (pointer: fine) {
-  .latest-band__steps li:has(.latest-band__step-head button:hover) { border-top-color: var(--color-primary); }
-}
-.latest-band__steps li:last-child { border-bottom: var(--border-width) solid var(--color-border); }
-.latest-band__step-head { margin: 0; font: inherit; }
-.latest-band__step-head button {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--gap-group);
-  width: 100%;
-  min-height: var(--size-control);
-  padding: var(--spacing-8) 0;
-  border: 0;
-  background: none;
-  color: var(--color-foreground);
-  font: inherit;
-  font-size: var(--text-body);
-  line-height: var(--text-body--line-height);
-  text-align: start;
-  cursor: pointer;
-}
-.latest-band__step-icon { width: var(--spacing-16); height: var(--spacing-16); color: var(--color-foreground); } /* 16, as in the design */
-/* Plus ↔ minus: the upright bar (Lucide's second path) lies down on the cross bar when closed, so the
-   icon reads as minus, and swings up a quarter turn when the stage opens. A transition, so a quick
-   hover across stages retargets mid-way instead of restarting */
-.latest-band__step-icon path:last-child {
-  transform-box: fill-box;
-  transform-origin: center;
-  rotate: 90deg;
-  transition: rotate var(--duration-base) var(--ease-out);
-}
-.latest-band__steps li[data-open] .latest-band__step-icon path:last-child { rotate: none; }
-.latest-band__step-head button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-sm); }
-
-/* Panel: the row grows 0fr → 1fr (height without measuring), then the text fades and settles */
-.latest-band__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--duration-base) var(--ease-out); }
-.latest-band__steps li[data-open] .latest-band__panel { grid-template-rows: 1fr; }
-.latest-band__panel-inner { overflow: hidden; }
-.latest-band__panel p {
-  margin: 0;
-  padding: 0 var(--spacing-32) var(--spacing-12) 0;
-  color: var(--color-muted-foreground);
-  font-size: var(--text-body-sm);
-  line-height: var(--text-body-sm--line-height);
-  font-weight: var(--font-weight-light);
-  text-wrap: pretty;
-  opacity: 0;
-  translate: 0 calc(-1 * var(--spacing-4));
-  transition: opacity var(--duration-fast) var(--ease-out), translate var(--duration-fast) var(--ease-out);
-}
-.latest-band__steps li[data-open] .latest-band__panel p { opacity: 1; translate: none; transition-duration: var(--duration-base); transition-delay: 50ms; } /* ds-allow: text follows the row open by a beat */
-@media (prefers-reduced-motion: reduce) {
-  .latest-band__panel,
-  .latest-band__steps li { transition: none; }
-  /* No turn: the upright bar fades in and out instead */
-  .latest-band__step-icon path:last-child { rotate: none; opacity: 0; transition: opacity var(--duration-fast) var(--ease-out); }
-  .latest-band__steps li[data-open] .latest-band__step-icon path:last-child { opacity: 1; }
-  .latest-band__panel p { translate: none; } /* the fade stays: change without movement */
-}
+.latest-band__process .latest-band__steps { align-self: stretch; margin: var(--spacing-8) 0 0; } /* the library Accordion (layout only) */
 
 /* Tablet: slides take the full row, award and stages share the next; phones stack all three, award text first */
 @media (max-width: 1100px) {
@@ -1015,33 +866,8 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   border-radius: 0 0 var(--radius-card) var(--radius-card);
   translate: -50% 0;
 }
-.hero-carousel .dots button.on.run i { animation: hero-carousel-fill 6s linear forwards; }
-.hero-carousel .paused .dots button.on i { animation: none; transform: scaleX(1); }
-.hero-carousel .hold .dots button.on i { animation-play-state: paused; } /* hover, focus or the pause button: the fill holds with the timer */
 /* Pause / play: top-right corner of the centre slide */
 .hero-carousel .gpause { position: absolute; z-index: 3; top: var(--spacing-16); right: calc(50% - var(--w) / 2 + var(--spacing-16)); }
-
-/* One segment per slide, meeting with no gap: passed slides stay full, the current one fills as it
-   plays, so the line grows across the set. Each segment is its slide's button (the full strip height);
-   the track is ::before, the fill is <i> (scale only: compositor). Same colours as the process figure's
-   line: ink on stone, so it reads against the photo and the page below alike. */
-.hero-carousel .dots { display: flex; gap: 0; width: 100%; height: 100%; margin: 0; padding: 0; }
-.hero-carousel .dots button { position: relative; isolation: isolate; flex: 1; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
-.hero-carousel .dots button::before,
-.hero-carousel .dots button i { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: var(--spacing-4); } /* under the focus ring */
-.hero-carousel .dots button::before { background: var(--color-muted-strong); transition: background-color var(--duration-fast) var(--ease-out); }
-.hero-carousel .dots button i { background: var(--color-foreground); transform-origin: left; transform: scaleX(0); }
-.hero-carousel .dots button[data-past] i { transform: scaleX(1); }
-@media (hover: hover) and (pointer: fine) {
-  .hero-carousel .dots button:hover::before { background: var(--color-border-strong); }
-}
-.hero-carousel .dots button:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color-inverse); outline-offset: calc(-1 * var(--focus-ring-width)); box-shadow: inset 0 0 0 calc(2 * var(--focus-ring-width)) var(--focus-ring-color); } /* inset (the strip clips its edges), two-tone: white over ink reads on any photo */
-@media (forced-colors: active) {
-  .hero-carousel .dots button::before { background: GrayText; }
-  .hero-carousel .dots button i { background: CanvasText; }
-}
-
-@keyframes hero-carousel-fill { to { transform: scaleX(1); } }
 
 @media (max-width: 900px) {
   .hero-carousel { --w: calc(100vw - 2 * var(--spacing-32)); }
@@ -1379,14 +1205,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 
 /* Results ------------------------------------------------------------------ */
 
-/* Whole card is one target: the title link's ::after covers the card */
-.card-link { color: inherit; text-decoration: none; }
-.card-link::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
-.card-link:focus-visible { outline: none; }
-
-/* Ring the card only when its title link has keyboard focus; a click on the share button must not ring the card */
-.articles-card:has(.card-link:focus-visible) { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
-
 /* Agency avatar (logo or monogram) */
 .agency-avatar {
   display: grid;
@@ -1438,62 +1256,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 
 /* Pagination under the grid: centred; the library draws the compact tiles (current page in ink, never red) */
 .articles-pagination { display: flex; justify-content: center; margin-top: var(--gap-block); }
-/* Card: white, a hairline edge, 16px corners; the photo sits inset 8px with its own 8px corners */
-.articles-card {
-  --card-radius: var(--radius-card-lg);
-  position: relative;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--gap-group);
-  min-width: 0;
-  padding: var(--spacing-8) var(--spacing-8) var(--spacing-32);
-  border: var(--border-width) solid var(--color-chart-grid);
-  border-radius: var(--card-radius);
-  background: var(--color-card);
-}
-/* Photo: full card width, a fixed 280 high inside the card's 8px padding; the agency mark stays inside it.
-   12px corners (design) */
-.articles-card__media {
-  position: relative;
-  height: 280px; /* ds-allow: card photo height from the design */
-  overflow: hidden;
-  border-radius: var(--radius-card);
-  background: var(--color-muted-strong);
-}
-.articles-card__media > img { width: 100%; height: 100%; object-fit: cover; }
-.articles-card__media .agency-avatar { position: absolute; left: var(--spacing-16); bottom: var(--spacing-16); }
-.articles-card__body { display: flex; flex-direction: column; gap: var(--gap-group); padding-inline: var(--spacing-8); }
-/* Verdict · date · read time; the date reads at 14 */
-.articles-card__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-inline-tight);
-  margin: 0;
-  font-size: var(--text-body-sm);
-  line-height: var(--text-body-sm--line-height);
-  color: var(--color-muted-foreground);
-  font-variant-numeric: tabular-nums;
-}
-.articles-card__meta .ui-verdict { margin-right: var(--space-inline-tight); }
-.articles-card__when { white-space: nowrap; }
-.articles-card__title {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-weight: var(--font-weight-heading);
-  color: var(--color-foreground);
-  text-wrap: pretty;
-}
-
-/* Card feedback: the edge darkens and the photo eases in on hover; a press settles the whole card */
-.articles-card { transition: border-color var(--duration-fast) var(--ease-out), scale var(--duration-fast) var(--ease-out); }
-.articles-card:active { scale: var(--press-scale); }
-@media (hover: hover) and (pointer: fine) {
-  .articles-card__media > img { transition: transform var(--duration-slow) var(--ease-out); }
-  .articles-card:hover { border-color: var(--color-border); }
-  .articles-card:hover .articles-card__media > img { transform: scale(1.03); }
-}
+.ui-story__media .agency-avatar { position: absolute; left: var(--spacing-16); bottom: var(--spacing-16); }
 
 .articles-empty {
   display: flex;
@@ -1524,10 +1287,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 @media (max-width: 600px) {
   .articles-grid { grid-template-columns: minmax(0, 1fr); } /* one card per row; it never gets narrower than the phone */
   .articles-select { flex: none; } /* natural width; wraps to its own line when two don't fit */
-}
-@media (prefers-reduced-motion: reduce) {
-  .articles-card__media > img { transition: none; }
-  .articles-card:active { scale: none; }
 }
 
 /* ==========================================================================
@@ -3068,7 +2827,6 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   line-height: var(--text-heading-lg--line-height);
   font-weight: var(--text-heading-lg--font-weight); /* same weight as the hero H1 */
 }
-.articles-card__title,
 .claim-heading h2,
 .claim-done h3,
 .about-intro__facts-title,

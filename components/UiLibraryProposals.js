@@ -110,7 +110,7 @@ function FileDropDemo() {
   );
 }
 
-function SlideDemo({ dark }) {
+function SlideDemo({ dark, edge }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [reduce, setReduce] = useState(false);
@@ -120,18 +120,21 @@ function SlideDemo({ dark }) {
   }, []);
   const n = 4;
   return (
-    <Demo code={dark ? '<SlideProgress tone="inverse">  (atas foto)' : '<SlideProgress count index onSelect onTogglePlay>'} dark={dark} block>
+    <Demo code={edge ? '<SlideProgress variant="edge">  (hero, jalur WSIS)' : dark ? '<SlideProgress tone="inverse">  (atas foto)' : '<SlideProgress count index onSelect onTogglePlay>'} dark={dark} block>
       <p className="dsg-slide-demo__now" aria-live="polite">Slaid {index + 1} daripada {n}</p>
-      <SlideProgress
-        count={n}
-        index={index}
-        tone={dark ? 'inverse' : 'default'}
-        duration={4000}
-        playing={playing && !reduce}
-        onEnd={() => setIndex((i) => (i + 1) % n)}
-        onSelect={(i) => { setIndex(i); setPlaying(false); }}
-        onTogglePlay={reduce ? undefined : () => setPlaying((p) => !p)}
-      />
+      <div className={edge ? 'dsg-slide-edge' : undefined}>
+        <SlideProgress
+          count={n}
+          index={index}
+          variant={edge ? 'edge' : 'floating'}
+          tone={dark ? 'inverse' : 'default'}
+          duration={4000}
+          playing={playing && !reduce}
+          onEnd={() => setIndex((i) => (i + 1) % n)}
+          onSelect={(i) => { setIndex(i); setPlaying(false); }}
+          onTogglePlay={reduce || edge ? undefined : () => setPlaying((p) => !p)}
+        />
+      </div>
     </Demo>
   );
 }
@@ -144,8 +147,8 @@ export default function UiLibraryProposals() {
   return (
     <Section
       id="baharu"
-      title="Komponen baharu (untuk semakan)"
-      lead="Pola yang dibina lebih daripada sekali di laman web, kini satu komponen setiap satu. Halaman belum ditukar: semak rupa dan tingkah lakunya di sini dahulu."
+      title="Komponen baharu"
+      lead="Pola yang dibina lebih daripada sekali di laman web, kini satu komponen setiap satu. Halaman sudah ditukar ke komponen ini; rupa halaman tidak berubah."
     >
       <Group
         title="Pagination (ringkas)"
@@ -157,8 +160,8 @@ export default function UiLibraryProposals() {
 
       <Group
         title="Accordion"
-        note="Garis rambut antara item; garis item terbuka (dan di bawah tetikus) menjadi tinta. Tambah = tertutup, tolak = terbuka: bar tegak berpusing suku pusingan. Panel terbuka tanpa mengukur tinggi; panel tertutup inert."
-        replaces="4 salinan: peringkat proses (Tentang Kami), Peranan, proses di jalur WSIS (Utama), kumpulan menu telefon"
+        note="Figma 189-4820. Garis rambut antara item; garis item terbuka (dan di bawah tetikus) menjadi tinta. Tambah = terbuka, tolak = tertutup: bar tegak berpusing suku pusingan. Panel terbuka tanpa mengukur tinggi; panel tertutup inert. Kini dipakai: proses di jalur WSIS (Utama)."
+        replaces="proses di jalur WSIS (Utama). Peringkat proses dan Peranan (Tentang Kami) serta kumpulan menu telefon kekal: corak lain (stepper, baris foto, pautan + togol)"
       >
         <div className="dsg-demos">
           <Demo code='<Accordion items>  (md, satu terbuka)' block>
@@ -173,7 +176,7 @@ export default function UiLibraryProposals() {
       <Group
         title="ActionMenu"
         note="Butang yang membuka senarai aksi (bukan pautan navigasi). Permukaan menu yang sama dengan DropdownMenu; anak panah atas/bawah, Home/End dan Escape. Satu asas buka/tutup: usePopover."
-        replaces="logik buka/tutup yang berulang dalam DropdownMenu dan LanguageMenu. Butang Kongsi kekal ShareButton lama sehingga reka bentuknya siap"
+        replaces="logik buka/tutup yang berulang: DropdownMenu dan LanguageMenu kini memakai usePopover. Butang Kongsi kekal ShareButton lama sehingga reka bentuknya siap"
       >
         <div className="dsg-demos"><ShareDemo /></div>
       </Group>
@@ -181,18 +184,19 @@ export default function UiLibraryProposals() {
       <Group
         title="SlideProgress"
         note="Satu segmen setiap slaid: yang lepas penuh, yang semasa terisi dengan tinta mengikut masa, yang lain kosong. Segmen ialah butang ke slaid itu. Butang jeda wajib bila slaid bergerak sendiri (WCAG 2.2.2). Gerakan dikurangkan: tiada isian bergerak."
-        replaces="2 salinan: titik karusel hero dan bar jalur WSIS"
+        replaces="titik karusel hero dan bar jalur WSIS, kini varian edge (satu garis melekat di tepi foto)"
       >
         <div className="dsg-demos">
           <SlideDemo />
           <SlideDemo dark />
+          <SlideDemo edge />
         </div>
       </Group>
 
       <Group
         title="StoryCard"
         note="Satu cerita semakan fakta dalam tiga bentuk. Seluruh cerita ialah satu sasaran klik; cincin fokus pada cerita. Tajuk maksimum 2 baris di telefon."
-        replaces="ArticleCard, serta cerita utama dan baris ringkas di Utama (meta verdict + tarikh ditulis dua kali)"
+        replaces="kad Artikel dan terkait, cerita utama dan baris ringkas di Utama (kini semua StoryCard)"
       >
         <div className="dsg-demos">
           <Demo code='<StoryCard variant="card">' block>
