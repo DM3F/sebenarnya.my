@@ -495,6 +495,9 @@ export interface SlideProgressProps {
   variant?: 'floating' | 'edge';
   label?: string;
   className?: string;
+  /** The page drives the current fill by writing --slide-p (0–1) on the root; pass `ref`. */
+  manual?: boolean;
+  ref?: Ref<HTMLDivElement>;
 }
 /** The segmented progress line under an auto-advancing slider; each segment jumps to its slide. */
 export declare function SlideProgress(props: SlideProgressProps): ReactElement;

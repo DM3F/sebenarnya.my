@@ -1722,6 +1722,7 @@ a.ui-barlist__label:hover { text-decoration: underline; text-decoration-thicknes
 .ui-slide-progress__segment::before { background: var(--slide-track); transition: background-color var(--duration-fast) var(--ease-out); }
 .ui-slide-progress__segment::after { background: var(--slide-fill); scale: 0 1; transform-origin: left; }
 .ui-slide-progress__segment:is([aria-current], [data-past])::after { scale: 1 1; }
+.ui-slide-progress[data-play='manual'] .ui-slide-progress__segment[aria-current]::after { scale: var(--slide-p, 0) 1; } /* the page writes --slide-p */
 @media (hover: hover) and (pointer: fine) {
   .ui-slide-progress__segment:hover::before { background: var(--color-border-strong); }
 }

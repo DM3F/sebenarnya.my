@@ -446,8 +446,23 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .latest-checks__head { display: flex; flex-direction: column; align-items: center; gap: var(--gap-text); max-width: var(--measure-head); margin-inline: auto; text-align: center; }
 .latest-checks__title { text-wrap: balance; }
 .latest-checks__lead { margin: 0; color: var(--color-text-secondary); text-wrap: pretty; }
-/* Under an article: the same card grid as Artikel, centred under the head */
-.latest-related .articles-grid { width: 100%; margin-inline: auto; }
+/* Under an article: one endless gliding row of StoryMorphCards (components/Latest.js). Cards
+   move by transform on a ring, so the track clips instead of scrolling. Full-bleed like the hero
+   carousel; the first card starts in line with the page edge. The vertical padding leaves room
+   for focus rings. */
+.latest-checks__track {
+  margin: calc(-1 * var(--spacing-8)) calc(-1 * var(--latest-side));
+  padding: var(--spacing-8) var(--latest-side);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.latest-checks__rail { display: flex; gap: var(--gap-cards); margin: 0; padding: 0; list-style: none; }
+.latest-checks__slide { display: flex; flex: none; width: 340px; will-change: transform; } /* card width from the design (Figma StoryMorphCard 360 incl. edge) */
+/* Progress segments + pause, centred under the row */
+.latest-checks__controls { width: 100%; max-width: var(--measure-head); margin-inline: auto; }
+@media (max-width: 600px) {
+  .latest-checks__slide { width: min(300px, calc(100vw - 2 * var(--latest-side) - var(--spacing-32))); } /* the next card peeks in */
+}
 
 /* Utama (components/LatestGrid.js, Figma 113-1180): six checks in the Artikel page's grid, the band,
    six more, straight under the carousel (no visible head). Grids and band share one width

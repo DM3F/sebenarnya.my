@@ -14,17 +14,20 @@ import { PauseFilled, PlayFilled } from './Icon';
  *     start the current fill again on the same slide
  *   tone: default (on the page) · inverse (over a photo: white track)
  *   variant: floating (default, pill segments apart) · edge (glued to a media edge, no gap: one growing line)
+ *   manual: the page drives the current fill itself by writing --slide-p (0–1) on the root (pass
+ *     `ref`), e.g. a gliding row of cards; nothing is timed here
  * The fill is a CSS animation on `scale` (compositor only). With reduced motion pass playing={false}:
  * the current segment shows full and nothing moves.
  */
 export default function SlideProgress({
   count, index, onSelect, labels = [], duration = 6000, playing = true, paused = false, restartKey, onEnd,
-  onTogglePlay, tone = 'default', variant = 'floating', label = 'Pilih slaid', className = '',
+  onTogglePlay, tone = 'default', variant = 'floating', label = 'Pilih slaid', className = '', manual = false, ref,
 }) {
   return (
     <div
       className={`ui-slide-progress ui-slide-progress--${tone}${variant === 'edge' ? ' ui-slide-progress--edge' : ''} ${className}`.trim()}
-      data-play={!playing ? 'off' : paused ? 'paused' : 'on'}
+      ref={ref}
+      data-play={manual ? 'manual' : !playing ? 'off' : paused ? 'paused' : 'on'}
       style={{ '--slide-ms': `${duration}ms` }}
     >
       {onTogglePlay && (

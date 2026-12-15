@@ -14,7 +14,10 @@ except where marked.
   hover or keyboard focus. Every layer glides between the two faces on one critically damped spring;
   each line of text is white over the photo and ink on the card, cut at the photo's edge. Touch keeps
   the dark face; reduced motion swaps faces at once. Used for the related fact-checks under an
-  article (`ArticleCard morph`).
+  article: one endless, slowly gliding row (back from before 11 Dec) that stops under the mouse
+  and while focus is inside, with `SlideProgress` segments and a pause button under it.
+- **`SlideProgress` `manual`**: the page drives the current fill itself (`--slide-p`, 0–1, via
+  `ref`), for a row that glides instead of stepping.
 - **`PlayFilled`** joins `PauseFilled`: the carousel play icon is filled too.
 - **`MasonryGrid`** (portal): photos of mixed heights in balanced columns (4 → 3 → 2 → 1, or
   `--masonry-columns`). Order runs across: each item goes to the shortest column, so adding items
