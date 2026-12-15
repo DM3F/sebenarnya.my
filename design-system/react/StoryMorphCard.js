@@ -6,10 +6,11 @@ import Verdict from './Verdict';
 /**
  * StoryMorphCard — a fact-check card with two faces (portal: "Dakwaan … lain" under an article).
  *
- * At rest it is dark: the photo fills the card, the verdict and the agency mark sit at the top, and
- * the date and title sit at the bottom in white. Hover it with a mouse, or reach it with the keyboard,
+ * At rest it is dark: the photo fills the card, the verdict sits at the top, and the date and title
+ * sit at the bottom in white (no agency mark). Hover it with a mouse, or reach it with the keyboard,
  * and it becomes the default StoryCard (card): the photo insets into its 280-high frame, the agency
- * mark drops to the photo's corner, and the verdict, date and title settle under the photo in ink.
+ * mark fades in at the photo's bottom-left corner, and the verdict, date and title settle under the
+ * photo in ink.
  * On touch there is no hover: the card stays dark and a tap opens the story.
  *
  * How the morph works (after the "reading morph card" pattern): both faces are laid out for real as
@@ -21,7 +22,7 @@ import Verdict from './Verdict';
  * Reduced motion: the card switches faces at once.
  *
  *   href · title · image: <img> props · alt · verdict: { type, label } · date (ISO) · dateLabel
- *   source (shown before the date) · mediaExtra: the agency mark (moves top-right → photo corner)
+ *   source (shown before the date) · mediaExtra: the agency mark (open face only, photo corner)
  *   headingLevel: 3 (default) · linkAs: the link component (e.g. next/link), default <a>
  *   open: force a face (true = card, false = dark); leave it out for hover / focus.
  */
@@ -94,7 +95,11 @@ export default function StoryMorphCard({
       L.frame.style.borderRadius = `${lerp(g.radius[0], g.radius[1], mf)}px`;
     }
     if (L.scrim) L.scrim.style.opacity = String(1 - smooth(m, 0, 0.6));
-    if (L.mark && g.mark) place(L.mark, at(g.mark, mt));
+    if (L.mark && g.mark) {
+      // The mark rides with the photo's corner and fades in once the photo has mostly settled
+      place(L.mark, { x: g.mark.x + (f.x - g.frame[1].x), y: g.mark.y + (f.y + f.h - g.frame[1].y - g.frame[1].h) });
+      L.mark.style.opacity = String(smooth(m, 0.55, 1));
+    }
     if (L.verdict) place(L.verdict, at(g.verdict, mt));
     const d = at(g.meta, mt);
     place(L.meta, d);
@@ -120,13 +125,11 @@ export default function StoryMorphCard({
     const cs = getComputedStyle(card);
     const outer = parseFloat(cs.borderTopLeftRadius) || 0;
     const inner = parseFloat(getComputedStyle(B.querySelector('.ui-story__media')).borderTopLeftRadius) || 0;
-    const markA = box(A.querySelector('.ui-morph__mark'));
-    const markB = box(B.querySelector('.ui-morph__mark'));
     geo.current = {
       // At rest the frame overhangs the card by 1px so no card colour shows at its rounded edge.
       frame: [{ x: -1, y: -1, w: cr.width + 2, h: cr.height + 2 }, box(B.querySelector('.ui-story__media'))],
       radius: [outer + 1, inner],
-      mark: markA && markB ? [markA, markB] : null,
+      mark: box(B.querySelector('.ui-morph__mark')), // open face only
       verdict: pair('.ui-verdict'),
       meta: pair('.ui-morph__meta'),
       title: pair('.ui-story__title'),
@@ -213,7 +216,6 @@ export default function StoryMorphCard({
       <div ref={restRef} className="ui-morph__ghost ui-morph__rest" aria-hidden="true">
         <div className="ui-morph__top">
           {verdict && <Verdict type={verdict.type} variant="tint" label={verdict.label} />}
-          {mediaExtra && <span className="ui-morph__mark">{mediaExtra}</span>}
         </div>
         <div className="ui-morph__bottom">
           <span className="ui-story__meta"><span className="ui-morph__meta">{meta}</span></span>

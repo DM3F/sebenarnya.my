@@ -11,7 +11,8 @@ except where marked.
 
 - **`StoryMorphCard`** (portal): a fact-check card that is dark at rest (photo full-bleed, verdict
   and agency mark on top, date and title in white) and becomes the default `StoryCard` (card) on mouse
-  hover or keyboard focus. Every layer glides between the two faces on one critically damped spring;
+  hover or keyboard focus. The agency mark shows on the open face only, fading in at the
+  photo's bottom-left corner. Every layer glides between the two faces on one critically damped spring;
   each line of text is white over the photo and ink on the card, cut at the photo's edge. Touch keeps
   the dark face; reduced motion swaps faces at once. Used for the related fact-checks under an
   article: one endless, slowly gliding row (back from before 11 Dec) that stops under the mouse
