@@ -2458,7 +2458,8 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 }
 .news-tile:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
 .news-tile img { display: block; width: 100%; height: auto; user-select: none; pointer-events: none; transition: transform var(--duration-slower) var(--ease-out); }
-/* Dark foot so white text stays readable on any photo (≥ 4.5:1) */
+/* Text shows only on hover or keyboard focus (mouse); touch opens the pop-up instead.
+   Dark foot so white text stays readable on any photo (≥ 4.5:1). */
 .news-tile__body {
   position: absolute;
   inset: auto 0 0;
@@ -2469,7 +2470,11 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   padding: var(--pad-card);
   background: var(--gradient-scrim-bottom);
   color: var(--color-foreground-inverse);
+  opacity: 0;
+  translate: 0 var(--spacing-8);
+  transition: opacity var(--duration-base) var(--ease-out), translate var(--duration-base) var(--ease-out);
 }
+.news-tile:focus-visible .news-tile__body { opacity: 1; translate: none; }
 .news-tile__tag { max-width: 100%; background: var(--color-surface-overlay); color: var(--color-foreground); }
 .news-tile__title {
   display: -webkit-box;
@@ -2477,21 +2482,13 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   overflow: hidden;
   font-size: var(--text-label);
   line-height: var(--text-label--line-height);
-  font-weight: var(--font-weight-heading);
+  font-weight: var(--font-weight-medium);
   text-wrap: balance;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
-/* Phones: two narrow columns leave no room over a landscape photo, so the text sits under it */
-@media (max-width: 600px) {
-  .news-tile { overflow: visible; background: none; }
-  .news-tile img { border-radius: var(--radius-card); background: var(--color-muted); }
-  .news-tile__body { position: static; padding: var(--spacing-8) 0 0; background: none; color: var(--color-foreground); }
-  .news-tile__tag { background: var(--color-muted); }
-  .news-tile__title { font-size: var(--text-label-sm); line-height: var(--text-label-sm--line-height); }
-}
 
-/* Photo dialog: image only, no text box */
+/* Photo dialog: the photo, then its tag and title on a card */
 .gallery-dialog {
   max-width: min(960px, calc(100vw - 32px));
   max-height: calc(100dvh - 48px);
@@ -2499,18 +2496,35 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   box-shadow: none;
   overflow: visible;
 }
+.gallery-dialog__figure {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-card-lg);
+  background: var(--color-card);
+}
 .gallery-dialog img {
   display: block;
   max-width: 100%;
-  max-height: calc(100dvh - 48px);
-  border-radius: var(--radius-card-lg);
+  max-height: calc(100dvh - 200px);
   object-fit: contain;
+  background: var(--color-surface-media);
 }
+.gallery-dialog__caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap-text);
+  padding: var(--pad-card);
+}
+.gallery-dialog__title { font-size: var(--text-label); line-height: var(--text-label--line-height); font-weight: var(--font-weight-medium); text-wrap: pretty; }
 .gallery-dialog .gallery-dialog__close { position: absolute; top: var(--spacing-12); right: var(--spacing-12); }
 
 
 @media (hover: hover) and (pointer: fine) {
   .news-tile:hover img { transform: scale(1.05); }
+  .news-tile:hover .news-tile__body { opacity: 1; translate: none; }
 }
 
 @media (max-width: 900px) {
@@ -2525,6 +2539,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 
 @media (prefers-reduced-motion: reduce) {
   .news-tile img,
+  .news-tile__body,
   .about-hero-follow a,
   .aifa-card { transition: none; }
   .aifa-card:hover { transform: none; }

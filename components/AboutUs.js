@@ -428,8 +428,9 @@ function Roles() {
 }
 
 // Berita dan Galeri: news and gallery photos in a masonry grid (MasonryGrid, design-system). Each
-// photo keeps its own shape. Every tile is a button that opens its photo in the shared modal
-// (image only; Esc, the close button or the backdrop closes it, focus returns to the tile).
+// photo keeps its own shape and shows no text at rest: on a mouse the tag and title fade in on hover
+// (and on keyboard focus); on touch a tap opens the pop-up, which shows the photo with its tag and
+// title. Esc, the close button or the backdrop closes it, focus returns to the tile.
 function NewsMasonry({ items }) {
   const dialogRef = useRef(null);
   const [selected, setSelected] = useState(null);
@@ -470,7 +471,15 @@ function NewsMasonry({ items }) {
         onClose={onClose}
         onClick={(e) => e.target === e.currentTarget && dialogRef.current.close()}
       >
-        {selected && <img {...img(selected.image, '100vw')} alt={selected.alt} />}
+        {selected && (
+          <figure className="gallery-dialog__figure">
+            <img {...img(selected.image, '100vw')} alt={selected.alt} />
+            <figcaption className="gallery-dialog__caption">
+              <Badge>{selected.tag}</Badge>
+              <span className="gallery-dialog__title">{selected.title ?? selected.alt}</span>
+            </figcaption>
+          </figure>
+        )}
         <IconButton variant="media" icon={X} label="Tutup foto" className="gallery-dialog__close" onClick={() => dialogRef.current.close()} />
       </dialog>
     </>
