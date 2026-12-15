@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Plus, X } from 'lucide-react';
-import { Badge, Icon, IconButton } from '@sebenarnya/design-system';
+import { Badge, Icon, IconButton, MasonryGrid } from '@sebenarnya/design-system';
 import LogoKit from '@/components/LogoKit';
 import CountUp from '@/components/CountUp';
 import { scrollPage } from '@/components/SmoothScroll';
@@ -427,12 +427,10 @@ function Roles() {
   );
 }
 
-// Berita dan Galeri: two rows of news and gallery photos drifting in opposite directions (top row
-// left, bottom row right). Each row renders its cards twice so the loop is seamless; the copy is
-// hidden from assistive tech and skipped by Tab. Hover pauses it. With reduced motion the rows stop
-// and scroll by hand instead. Every card is a button that opens its photo in the shared modal
-// (image only; Esc, the close button or the backdrop closes it, focus returns to the card).
-function NewsMarquee({ rows }) {
+// Berita dan Galeri: news and gallery photos in a masonry grid (MasonryGrid, design-system). Each
+// photo keeps its own shape. Every tile is a button that opens its photo in the shared modal
+// (image only; Esc, the close button or the backdrop closes it, focus returns to the tile).
+function NewsMasonry({ items }) {
   const dialogRef = useRef(null);
   const [selected, setSelected] = useState(null);
 
@@ -447,36 +445,22 @@ function NewsMarquee({ rows }) {
   };
 
   return (
-    <div className="marquee">
-      <div className="marquee__rows">
-        {rows.map((row, r) => (
-          <div className="marquee__row" data-dir={r % 2 === 0 ? 'left' : 'right'} key={r}>
-            <div className="marquee__track">
-              {[0, 1].map((copy) => (
-                <ul className="marquee__set" key={copy} aria-hidden={copy === 1 ? 'true' : undefined} aria-label={copy === 0 ? `Berita, baris ${r + 1}` : undefined}>
-                  {row.map((n) => (
-                    <li className={`marquee-card marquee-card--${n.title ? 'wide' : 'narrow'}`} key={n.image}>
-                      <button
-                        type="button"
-                        className="marquee-card__button"
-                        aria-haspopup="dialog"
-                        tabIndex={copy === 1 ? -1 : undefined}
-                        onClick={() => open(n)}
-                      >
-                        <img {...img(n.image, '(max-width: 600px) 80vw, 640px')} alt={copy === 0 ? n.alt : ''} loading="lazy" draggable="false" />
-                        <span className="marquee-card__body">
-                          <Badge className="marquee-card__tag" size={n.title ? undefined : 'sm'}>{n.tag}</Badge>
-                          {n.title && <span className="marquee-card__title">{n.title}</span>}
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+    <>
+      <MasonryGrid
+        className="news-grid"
+        label="Berita dan galeri"
+        items={items}
+        getKey={(n) => n.image}
+        renderItem={(n) => (
+          <button type="button" className="news-tile" aria-haspopup="dialog" onClick={() => open(n)}>
+            <img {...img(n.image, '(max-width: 600px) 100vw, (max-width: 900px) 50vw, (max-width: 1280px) 33vw, 25vw')} alt={n.alt} loading="lazy" draggable="false" />
+            <span className="news-tile__body">
+              <Badge className="news-tile__tag" size={n.title ? undefined : 'sm'}>{n.tag}</Badge>
+              {n.title && <span className="news-tile__title">{n.title}</span>}
+            </span>
+          </button>
+        )}
+      />
 
       <dialog
         tabIndex={-1}
@@ -489,14 +473,12 @@ function NewsMarquee({ rows }) {
         {selected && <img {...img(selected.image, '100vw')} alt={selected.alt} />}
         <IconButton variant="media" icon={X} label="Tutup foto" className="gallery-dialog__close" onClick={() => dialogRef.current.close()} />
       </dialog>
-    </div>
+    </>
   );
 }
 
-// Berita dan Galeri: one marquee of news and gallery photos
+// Berita dan Galeri: one masonry grid of news and gallery photos
 function NewsGallery() {
-  const { marquee } = aboutNews;
-
   return (
     <section className="about-news" id="berita-galeri" aria-labelledby="about-news-title">
       <div className="about-news__head">
@@ -506,7 +488,7 @@ function NewsGallery() {
         <p className="about-news-intro">{aboutNews.intro}</p>
       </div>
 
-      <NewsMarquee rows={marquee} />
+      <NewsMasonry items={aboutNews.items} />
     </section>
   );
 }

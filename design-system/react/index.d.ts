@@ -521,6 +521,26 @@ export interface StoryCardProps {
 /** One fact-check story; the title link covers the whole story. */
 export declare function StoryCard(props: StoryCardProps): ReactElement;
 
+export interface MasonryGridProps<T = any> {
+  items: T[];
+  renderItem: (item: T, index: number) => ReactNode;
+  /** Default: item.id ?? item.key ?? index. */
+  getKey?: (item: T, index: number) => string | number;
+  /** Accessible name of the list. */
+  label?: string;
+  /** Lean toward the pointer on hover (fine pointers, no reduced motion). Default true. */
+  tilt?: boolean;
+  /** Largest lean in degrees. Default 4. */
+  tiltMax?: number;
+  /** Fade and rise in once when first seen. Default false (the portal does not reveal on scroll). */
+  reveal?: boolean;
+  /** ms between items in the reveal. Default 50. */
+  stagger?: number;
+  className?: string;
+}
+/** Photos of mixed heights in balanced columns (4 → 3 → 2 → 1). */
+export declare function MasonryGrid<T = any>(props: MasonryGridProps<T>): ReactElement;
+
 /** Open/close behaviour shared by every pop-up list: Escape, outside press, focus leaving. */
 export declare function usePopover(options?: { onClose?: () => void }): {
   open: boolean;

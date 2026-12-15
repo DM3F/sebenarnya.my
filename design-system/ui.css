@@ -1855,3 +1855,40 @@ a.ui-barlist__label:hover { text-decoration: underline; text-decoration-thicknes
 .ui-file__meta { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .ui-file__meta strong { overflow: hidden; font-size: var(--text-label-sm); font-weight: var(--font-weight-medium); white-space: nowrap; text-overflow: ellipsis; }
 .ui-file__meta span { font-size: var(--text-body-sm); color: var(--color-muted-foreground); }
+
+/* --------------------------------------------------------------------------
+   MasonryGrid (portal): photos of mixed heights in balanced CSS columns.
+   Item hover leans toward the pointer (--tilt-x/y from JS, fine pointers only);
+   press scales; no shadow. Optional reveal: data-reveal pending → shown.
+   -------------------------------------------------------------------------- */
+.ui-masonry {
+  --masonry-columns: 4;
+  --masonry-gap: var(--gap-cards);
+  columns: var(--masonry-columns);
+  column-gap: var(--masonry-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ui-masonry__item { break-inside: avoid; margin-block-end: var(--masonry-gap); }
+.ui-masonry__tilt {
+  border-radius: var(--radius-card);
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(var(--press, 1)); /* ds-allow: 3D perspective depth, not a layout length */
+  transition: transform var(--duration-base) var(--ease-out);
+}
+.ui-masonry__tilt:active { --press: var(--press-scale); }
+.ui-masonry[data-reveal] .ui-masonry__item {
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    translate var(--duration-slow) var(--ease-out),
+    scale var(--duration-slow) var(--ease-out);
+  transition-delay: calc(var(--i) * var(--masonry-stagger));
+}
+.ui-masonry[data-reveal='pending'] .ui-masonry__item { opacity: 0; translate: 0 var(--spacing-24); scale: .95; }
+@media (max-width: 1280px) { .ui-masonry { --masonry-columns: 3; } } /* ds-allow: xl breakpoint; media queries cannot read tokens */
+@media (max-width: 900px) { .ui-masonry { --masonry-columns: 2; } } /* ds-allow: md breakpoint; media queries cannot read tokens */
+@media (max-width: 600px) { .ui-masonry { --masonry-columns: 1; } } /* ds-allow: sm breakpoint; media queries cannot read tokens */
+@media (prefers-reduced-motion: reduce) {
+  .ui-masonry__tilt { transform: none; transition: none; }
+  .ui-masonry[data-reveal] .ui-masonry__item { opacity: 1; translate: none; scale: none; transition: none; }
+}
