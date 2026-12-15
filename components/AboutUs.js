@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Plus, X } from 'lucide-react';
-import { Badge, Icon, IconButton, MasonryGrid } from '@sebenarnya/design-system';
+import { Badge, Button, Icon, IconButton, MasonryGrid } from '@sebenarnya/design-system';
 import LogoKit from '@/components/LogoKit';
 import CountUp from '@/components/CountUp';
 import { scrollPage } from '@/components/SmoothScroll';
@@ -431,9 +431,34 @@ function Roles() {
 // photo keeps its own shape and shows no text at rest: on a mouse the tag and title fade in on hover
 // (and on keyboard focus); on touch a tap opens the pop-up, which shows the photo with its tag and
 // title. Esc, the close button or the backdrop closes it, focus returns to the tile.
+// The grid starts at 12 photos (8 on phones, ≤600px); "Tunjuk lagi" adds one more batch and moves
+// focus to the first new photo. The button goes once every photo shows.
+const NEWS_PAGE = 12;
+const NEWS_PAGE_SM = 8;
 function NewsMasonry({ items }) {
   const dialogRef = useRef(null);
+  const gridRef = useRef(null);
   const [selected, setSelected] = useState(null);
+  const [page, setPage] = useState(NEWS_PAGE);
+  const [count, setCount] = useState(NEWS_PAGE);
+  const [focusAt, setFocusAt] = useState(null);
+
+  useEffect(() => {
+    if (window.matchMedia('(max-width: 600px)').matches) {
+      setPage(NEWS_PAGE_SM);
+      setCount(NEWS_PAGE_SM);
+    }
+  }, []);
+  useEffect(() => {
+    if (focusAt === null) return;
+    gridRef.current?.querySelectorAll('.news-tile')[focusAt]?.focus({ preventScroll: true });
+    setFocusAt(null);
+  }, [focusAt]);
+
+  const more = () => {
+    setFocusAt(count);
+    setCount((c) => c + page);
+  };
 
   const open = (item) => {
     setSelected(item);
@@ -447,22 +472,29 @@ function NewsMasonry({ items }) {
 
   return (
     <>
-      <MasonryGrid
-        className="news-grid"
-        label="Berita dan galeri"
-        reveal
-        items={items}
-        getKey={(n) => n.image}
-        renderItem={(n) => (
-          <button type="button" className="news-tile" aria-haspopup="dialog" onClick={() => open(n)}>
-            <img {...img(n.image, '(max-width: 600px) 100vw, (max-width: 900px) 50vw, (max-width: 1280px) 33vw, 25vw')} alt={n.alt} loading="lazy" draggable="false" />
-            <span className="news-tile__body">
-              <Badge className="news-tile__tag" size={n.title ? undefined : 'sm'}>{n.tag}</Badge>
-              {n.title && <span className="news-tile__title">{n.title}</span>}
-            </span>
-          </button>
+      <div className="news-grid-wrap" ref={gridRef}>
+        <MasonryGrid
+          className="news-grid"
+          label="Berita dan galeri"
+          reveal
+          items={items.slice(0, count)}
+          getKey={(n) => n.image}
+          renderItem={(n) => (
+            <button type="button" className="news-tile" aria-haspopup="dialog" onClick={() => open(n)}>
+              <img {...img(n.image, '(max-width: 900px) 50vw, (max-width: 1280px) 33vw, 25vw')} alt={n.alt} loading="lazy" draggable="false" />
+              <span className="news-tile__body">
+                <Badge className="news-tile__tag" size={n.title ? undefined : 'sm'}>{n.tag}</Badge>
+                {n.title && <span className="news-tile__title">{n.title}</span>}
+              </span>
+            </button>
+          )}
+        />
+        {count < items.length && (
+          <Button variant="outline" className="news-more" onClick={more}>
+            Tunjuk lagi
+          </Button>
         )}
-      />
+      </div>
 
       <dialog
         tabIndex={-1}

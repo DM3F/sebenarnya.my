@@ -2439,7 +2439,10 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   color: var(--color-text-secondary);
   text-wrap: balance;
 }
-/* Phones keep two columns: one column of 18 photos is too long a scroll */
+/* The grid and its "Tunjuk lagi" button, centred under it */
+.news-grid-wrap { display: flex; flex-direction: column; align-items: center; gap: var(--gap-group); }
+.news-grid-wrap .news-grid { align-self: stretch; }
+/* Phones keep two columns: one column of photos is too long a scroll */
 @media (max-width: 600px) { .about-news .news-grid { --masonry-columns: 2; --masonry-gap: var(--spacing-12); } }
 
 .news-tile {

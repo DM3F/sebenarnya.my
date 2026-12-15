@@ -9,10 +9,12 @@ How versions are numbered and released: [`docs/contributing.md`](../docs/contrib
 semibold headings, firm corners on the shadcn/ui scale and one maroon accent. No API changes
 except where marked.
 
-- **`MasonryGrid`** (portal): photos of mixed heights in balanced CSS columns (4 → 3 → 2 → 1, or
-  `--masonry-columns`). Items lean up to 4° toward a fine pointer and scale on press; no shadow.
+- **`MasonryGrid`** (portal): photos of mixed heights in balanced columns (4 → 3 → 2 → 1, or
+  `--masonry-columns`). Order runs across: each item goes to the shortest column, so adding items
+  never moves the ones already shown (CSS columns without JS). Items lean up to 4° toward a fine pointer and scale on press; no shadow.
   Optional `reveal`: items fade and rise in once, 50ms apart, when the grid is first seen. Tentang Kami ›
-  Berita dan Galeri uses it, with reveal, in place of the two-row marquee. The "nothing reveals on
+  Berita dan Galeri uses it, with reveal, in place of the two-row marquee, showing 12 photos (8 on
+  phones) and a "Tunjuk lagi" button for the next batch. The "nothing reveals on
   scroll" rule is dropped from `docs/design.md`.
 - **Compact `Pagination`** (Figma 263:1093): muted square tiles, current page filled in ink (never
   red), icon-only prev/next that render only when a page exists that way, and a phone list of first ·

@@ -5,22 +5,27 @@ import { useEffect, useRef } from 'react';
 const TILT_QUERY = '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
 
 /**
- * MasonryGrid — photos of mixed heights in balanced columns (portal: Berita dan Galeri). CSS
- * columns, so each item keeps its own aspect ratio and no layout runs in JS. Columns: 4, then 3
- * (≤1280), 2 (≤900), 1 (≤600); override with --masonry-columns on a parent selector.
- * Reading order runs down each column, then across.
+ * MasonryGrid — photos of mixed heights in balanced columns (portal: Berita dan Galeri). Columns: 4,
+ * then 3 (≤1280), 2 (≤900), 1 (≤600); override with --masonry-columns on a parent selector.
+ * Order runs across: each item goes to the shortest column so far (leftmost on a tie), so the
+ * first row holds the first items, the column ends stay even, and adding items (a "show more"
+ * button) never moves the ones already there. DOM order = reading order. JS places each item on a
+ * 1px row grid by its height; without JS it falls back to CSS columns (order runs down each column).
  *   items · renderItem(item, i) · getKey(item, i) (default: item.id ?? item.key ?? i)
  *   label: accessible name of the list
  *   tilt (default true): the item leans toward the pointer, at most `tiltMax` degrees (default 4).
  *     Fine pointers only; off with reduced motion. Composite-only (transform).
  *   reveal (default false): items fade and rise in once, `stagger` ms apart, when the grid is
- *     first seen (docs/design.md › Motion). Content stays visible without JS and with reduced motion.
+ *     first seen, and items added later do the same (docs/design.md › Motion). Content stays
+ *     visible without JS and with reduced motion.
  * Press scales the item (--press-scale). No shadows: the photo sits flat on the page.
  */
 export default function MasonryGrid({
   items = [], renderItem, getKey, label, tilt = true, tiltMax = 4, reveal = false, stagger = 50, className = '',
 }) {
   const ref = useRef(null);
+  const seen = useRef(items.length);
+  const enterFrom = reveal && items.length > seen.current ? seen.current : null;
 
   useEffect(() => {
     const el = ref.current;
@@ -35,6 +40,48 @@ export default function MasonryGrid({
     io.observe(el);
     return () => io.disconnect();
   }, [reveal]);
+
+  // Items added after the first render enter like the reveal: start hidden, drop the flag a frame later.
+  useEffect(() => {
+    const el = ref.current;
+    if (items.length > seen.current && el) {
+      let f2 = 0;
+      const f1 = requestAnimationFrame(() => {
+        f2 = requestAnimationFrame(() => el.querySelectorAll('[data-enter]').forEach((li) => li.removeAttribute('data-enter')));
+      });
+      seen.current = items.length;
+      return () => { cancelAnimationFrame(f1); cancelAnimationFrame(f2); };
+    }
+    seen.current = items.length;
+  }, [items.length]);
+
+  // Layout: column = the shortest so far, row span = the item's height (+ gap) on a 1px row grid.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !('ResizeObserver' in window)) return;
+    let frame = 0;
+    const layout = () => {
+      frame = 0;
+      el.dataset.layout = 'grid';
+      const cs = getComputedStyle(el);
+      const n = Math.max(1, parseInt(cs.getPropertyValue('--masonry-columns'), 10) || 1);
+      const gap = parseFloat(cs.columnGap) || 0;
+      const heights = new Array(n).fill(0);
+      [...el.children].forEach((li) => {
+        const span = Math.ceil((li.firstElementChild?.offsetHeight ?? 0) + gap);
+        const c = heights.indexOf(Math.min(...heights)); // shortest column, leftmost on a tie
+        li.style.gridColumn = String(c + 1);
+        li.style.gridRowEnd = `span ${span}`;
+        heights[c] += span;
+      });
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(layout); };
+    const ro = new ResizeObserver(schedule);
+    ro.observe(el);
+    [...el.children].forEach((li) => li.firstElementChild && ro.observe(li.firstElementChild));
+    layout();
+    return () => { ro.disconnect(); cancelAnimationFrame(frame); };
+  }, [items.length]);
 
   useEffect(() => {
     const el = ref.current;
@@ -91,7 +138,12 @@ export default function MasonryGrid({
       style={{ '--masonry-stagger': `${stagger}ms` }}
     >
       {items.map((item, i) => (
-        <li className="ui-masonry__item" key={getKey ? getKey(item, i) : item?.id ?? item?.key ?? i} style={{ '--i': i }}>
+        <li
+          className="ui-masonry__item"
+          key={getKey ? getKey(item, i) : item?.id ?? item?.key ?? i}
+          data-enter={enterFrom !== null && i >= enterFrom ? '' : undefined}
+          style={{ '--i': enterFrom !== null && i >= enterFrom ? i - enterFrom : i }}
+        >
           <div className="ui-masonry__tilt">{renderItem(item, i)}</div>
         </li>
       ))}
