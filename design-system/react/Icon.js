@@ -1,3 +1,5 @@
+import { Pause } from 'lucide-react';
+
 /**
  * Icon — the one way to draw an icon in this design system.
  * Every UI icon comes from Lucide (https://lucide.dev, `lucide-react`), passed as `icon`:
@@ -32,4 +34,12 @@ export default function Icon({ icon: Glyph, size = 'md', strokeWidth = 1.75, cla
       {...props}
     />
   );
+}
+
+/**
+ * PauseFilled — the pause mark as two solid bars (no stroke), used on every slide pause / play
+ * button (Figma Icon/pause). Pass it like a Lucide icon: <IconButton icon={PauseFilled} … />.
+ */
+export function PauseFilled(props) {
+  return <Pause fill="currentColor" stroke="none" {...props} />;
 }

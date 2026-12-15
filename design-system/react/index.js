@@ -8,7 +8,7 @@ export { Field, Input, Textarea, Select } from './Field';
 export { default as NavLink } from './NavLink';
 export { default as DropdownMenu } from './DropdownMenu';
 export { default as LanguageMenu } from './LanguageMenu';
-export { default as Icon } from './Icon';
+export { default as Icon, PauseFilled } from './Icon';
 
 // Dashboard components (CMS, extension, tools)
 export { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter } from './Card';

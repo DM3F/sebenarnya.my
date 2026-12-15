@@ -4,8 +4,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { heroSlides } from '@/data/content';
 import { articleHref, getArticle } from '@/lib/articles';
 import { withBase } from '@/lib/basePath';
-import { ArrowRight, Pause, Play } from 'lucide-react';
-import { Button, IconButton, SlideProgress, Verdict } from '@sebenarnya/design-system';
+import { ArrowRight, Play } from 'lucide-react';
+import { Button, IconButton, PauseFilled, SlideProgress, Verdict } from '@sebenarnya/design-system';
 import { img } from '@/lib/img';
 
 // Each slide points at an article; it links to that article and falls back to its image.
@@ -322,7 +322,7 @@ export default function Carousel() {
           variant="media"
           size="icon-sm"
           className="gpause"
-          icon={userPaused ? Play : Pause}
+          icon={userPaused ? Play : PauseFilled}
           label={userPaused ? 'Mainkan slaid' : 'Jeda slaid'}
           onClick={() => setUserPaused((v) => !v)}
         />

@@ -22,6 +22,8 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 /** The only way to draw an icon: Lucide, 1.75px stroke, currentColor, aria-hidden. */
 export declare function Icon(props: IconProps): ReactElement;
+/** Pause as two solid bars (no stroke); pass it as `icon` like a Lucide icon. */
+export declare function PauseFilled(props: Record<string, unknown>): ReactElement;
 
 /* ── Actions ──────────────────────────────────────────────────────────── */
 export type ButtonVariant = 'filled' | 'outline' | 'secondary' | 'ghost' | 'quiet' | 'media' | 'outline-inverse' | 'link';
