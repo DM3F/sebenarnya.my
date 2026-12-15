@@ -29,7 +29,7 @@ export default function Latest({ status, exclude }) {
       <ul className="articles-grid">
         {list.map((a) => (
           <li key={a.slug}>
-            <ArticleCard article={a} />
+            <ArticleCard article={a} morph />
           </li>
         ))}
       </ul>

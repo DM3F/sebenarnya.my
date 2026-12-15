@@ -9,6 +9,13 @@ How versions are numbered and released: [`docs/contributing.md`](../docs/contrib
 semibold headings, firm corners on the shadcn/ui scale and one maroon accent. No API changes
 except where marked.
 
+- **`StoryMorphCard`** (portal): a fact-check card that is dark at rest (photo full-bleed, verdict
+  and agency mark on top, date and title in white) and becomes the default `StoryCard` (card) on mouse
+  hover or keyboard focus. Every layer glides between the two faces on one critically damped spring;
+  each line of text is white over the photo and ink on the card, cut at the photo's edge. Touch keeps
+  the dark face; reduced motion swaps faces at once. Used for the related fact-checks under an
+  article (`ArticleCard morph`).
+- **`PlayFilled`** joins `PauseFilled`: the carousel play icon is filled too.
 - **`MasonryGrid`** (portal): photos of mixed heights in balanced columns (4 → 3 → 2 → 1, or
   `--masonry-columns`). Order runs across: each item goes to the shortest column, so adding items
   never moves the ones already shown (CSS columns without JS). Items lean up to 4° toward a fine pointer and scale on press; no shadow.

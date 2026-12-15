@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Play, Trophy } from 'lucide-react';
-import { Accordion, Icon, IconButton, PauseFilled, SlideProgress } from '@sebenarnya/design-system';
+import { Trophy } from 'lucide-react';
+import { Accordion, Icon, IconButton, PauseFilled, PlayFilled, SlideProgress } from '@sebenarnya/design-system';
 import { usePeek } from '@/components/usePeek';
 import { aboutProcess, award, socialLinks, stories } from '@/data/content';
 import { img, imgUrl } from '@/lib/img';
@@ -144,7 +144,7 @@ export default function LatestBand() {
             variant="media"
             size="icon-sm"
             className="latest-band__pause"
-            icon={userPaused ? Play : PauseFilled}
+            icon={userPaused ? PlayFilled : PauseFilled}
             label={userPaused ? 'Mainkan slaid' : 'Jeda slaid'}
             onClick={() => setUserPaused((v) => !v)}
           />

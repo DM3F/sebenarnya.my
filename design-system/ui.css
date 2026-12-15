@@ -1906,3 +1906,70 @@ a.ui-barlist__label:hover { text-decoration: underline; text-decoration-thicknes
   .ui-masonry__tilt { transform: none; transition: none; }
   .ui-masonry[data-reveal] .ui-masonry__item { opacity: 1; translate: none; scale: none; transition: none; }
 }
+
+/* --------------------------------------------------------------------------
+   StoryMorphCard (portal): dark at rest, the StoryCard (card) on hover / focus.
+   Ghost faces are measured; live layers are moved by StoryMorphCard.js.
+   -------------------------------------------------------------------------- */
+.ui-morph {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-card-lg);
+  background: var(--color-card);
+  color: inherit;
+  text-decoration: none;
+  transition: scale var(--duration-fast) var(--ease-out);
+}
+.ui-morph:active { scale: var(--press-scale); }
+.ui-morph:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+/* The card's edge, under the photo: hidden at rest, the StoryCard edge when open */
+.ui-morph::before { content: ""; position: absolute; inset: 0; z-index: 0; border: var(--border-width) solid var(--color-chart-grid); border-radius: inherit; pointer-events: none; }
+.ui-morph__ghost { visibility: hidden; pointer-events: none; }
+.ui-morph__ghost.ui-story--card { border-color: transparent; background: none; }
+.ui-morph__ghost .ui-story__title { display: block; }
+.ui-morph__rest {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--spacing-16) + var(--border-width)) calc(var(--spacing-16) + var(--border-width)) calc(var(--spacing-24) + var(--border-width));
+}
+.ui-morph__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--gap-inline); }
+.ui-morph__bottom { display: flex; flex-direction: column; gap: var(--gap-group); }
+.ui-morph .ui-story__media .ui-morph__mark { position: absolute; left: var(--spacing-16); bottom: var(--spacing-16); }
+.ui-morph .ui-morph__mark .agency-avatar { position: static; }
+.ui-morph__mark { display: block; line-height: 0; }
+
+/* Live layers */
+.ui-morph__frame,
+.ui-morph__live { position: absolute; left: 0; top: 0; will-change: transform; }
+.ui-morph__frame { z-index: 1; overflow: hidden; background: var(--color-surface-media); }
+.ui-morph__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Dark at the top and bottom so white text stays ≥ 4.5:1 on any photo */
+.ui-morph__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    var(--gradient-scrim-top) top / 100% 40% no-repeat,
+    var(--gradient-scrim-bottom);
+}
+.ui-morph__live { z-index: 2; margin: 0; }
+.ui-morph__live.ui-morph__mark,
+.ui-morph__live:has(> .ui-verdict) { z-index: 3; }
+.ui-morph__ink { display: block; }
+.ui-morph__ink > span { display: block; }
+.ui-morph__ink > .ui-morph__ink-dark { position: absolute; left: 0; top: 0; width: 100%; }
+.ui-morph__ink-light { color: var(--color-foreground-inverse); }
+.ui-morph__ink.ui-story__meta .ui-morph__ink-dark { color: var(--color-muted-foreground); }
+.ui-morph__ink.ui-story__title .ui-morph__ink-dark { color: var(--color-foreground); }
+.ui-morph .ui-story__title { font-size: var(--text-title); line-height: var(--text-title--line-height); font-weight: var(--text-title--font-weight); }
+
+/* Before JS measures (or without JS): show the StoryCard face as it is */
+.ui-morph:not([data-ready]) .ui-morph__ghost.ui-story--card { visibility: visible; }
+.ui-morph:not([data-ready]) .ui-morph__frame,
+.ui-morph:not([data-ready]) .ui-morph__live { display: none; }

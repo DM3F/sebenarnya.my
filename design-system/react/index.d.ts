@@ -24,6 +24,7 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 export declare function Icon(props: IconProps): ReactElement;
 /** Pause as two solid bars (no stroke); pass it as `icon` like a Lucide icon. */
 export declare function PauseFilled(props: Record<string, unknown>): ReactElement;
+export declare function PlayFilled(props: Record<string, unknown>): ReactElement;
 
 /* ── Actions ──────────────────────────────────────────────────────────── */
 export type ButtonVariant = 'filled' | 'outline' | 'secondary' | 'ghost' | 'quiet' | 'media' | 'outline-inverse' | 'link';
@@ -522,6 +523,26 @@ export interface StoryCardProps {
 }
 /** One fact-check story; the title link covers the whole story. */
 export declare function StoryCard(props: StoryCardProps): ReactElement;
+
+/** Dark full-bleed card at rest; morphs into StoryCard (card) on mouse hover or keyboard focus. */
+export interface StoryMorphCardProps {
+  href: string;
+  title: ReactNode;
+  image?: Record<string, unknown>;
+  alt?: string;
+  verdict?: { type: string; label?: ReactNode };
+  date?: string;
+  dateLabel?: ReactNode;
+  source?: ReactNode;
+  /** The agency mark: top-right at rest, bottom-left of the photo when open. */
+  mediaExtra?: ReactNode;
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+  linkAs?: ElementType;
+  /** Force a face: true = card, false = dark. Leave out for hover / focus. */
+  open?: boolean;
+  className?: string;
+}
+export declare function StoryMorphCard(props: StoryMorphCardProps): ReactElement;
 
 export interface MasonryGridProps<T = any> {
   items: T[];

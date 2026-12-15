@@ -1,4 +1,4 @@
-import { Pause } from 'lucide-react';
+import { Pause, Play } from 'lucide-react';
 
 /**
  * Icon — the one way to draw an icon in this design system.
@@ -42,4 +42,9 @@ export default function Icon({ icon: Glyph, size = 'md', strokeWidth = 1.75, cla
  */
 export function PauseFilled(props) {
   return <Pause fill="currentColor" stroke="none" {...props} />;
+}
+
+// Play, filled to match PauseFilled (Figma Icon/play).
+export function PlayFilled(props) {
+  return <Play fill="currentColor" stroke="none" {...props} />;
 }

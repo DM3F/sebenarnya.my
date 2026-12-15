@@ -1,8 +1,7 @@
 'use client';
 
-import { Play } from 'lucide-react';
 import { IconButton } from './Button';
-import { PauseFilled } from './Icon';
+import { PauseFilled, PlayFilled } from './Icon';
 
 /**
  * SlideProgress — the control under an auto-advancing slider (hero carousel, WSIS band): one
@@ -33,7 +32,7 @@ export default function SlideProgress({
           variant={tone === 'inverse' ? 'media' : 'secondary'}
           size="icon-sm"
           className="ui-slide-progress__toggle"
-          icon={playing ? PauseFilled : Play}
+          icon={playing ? PauseFilled : PlayFilled}
           label={playing ? 'Jeda slaid' : 'Mainkan slaid'}
           onClick={onTogglePlay}
         />

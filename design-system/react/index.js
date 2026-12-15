@@ -8,7 +8,7 @@ export { Field, Input, Textarea, Select } from './Field';
 export { default as NavLink } from './NavLink';
 export { default as DropdownMenu } from './DropdownMenu';
 export { default as LanguageMenu } from './LanguageMenu';
-export { default as Icon, PauseFilled } from './Icon';
+export { default as Icon, PauseFilled, PlayFilled } from './Icon';
 
 // Dashboard components (CMS, extension, tools)
 export { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter } from './Card';
@@ -35,6 +35,7 @@ export { default as Accordion } from './Accordion';
 export { default as ActionMenu } from './ActionMenu';
 export { default as SlideProgress } from './SlideProgress';
 export { default as StoryCard } from './StoryCard';
+export { default as StoryMorphCard } from './StoryMorphCard';
 export { default as MasonryGrid } from './MasonryGrid';
 export { default as usePopover } from './usePopover';
 export { default as FileDrop } from './FileDrop';
