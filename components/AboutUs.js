@@ -450,6 +450,7 @@ function NewsMasonry({ items }) {
       <MasonryGrid
         className="news-grid"
         label="Berita dan galeri"
+        reveal
         items={items}
         getKey={(n) => n.image}
         renderItem={(n) => (

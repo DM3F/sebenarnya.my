@@ -222,7 +222,9 @@ A route change is the browser's own crossfade at `base` (navigation is the most 
 Easing `--ease-out` by default. Ambient loops
 (marquees, autoplay timers, 2s+) may use raw seconds; hand-tuned sequences
 (the logo folder) carry `ds-allow`. **One entrance per page, on load only**
-(`components/PageEnter.js`, 100ms between chunks); nothing reveals on scroll.
+(`components/PageEnter.js`, 100ms between chunks). A grid below the first screen may reveal
+once on scroll with `MasonryGrid reveal` (IntersectionObserver, once; visible without JS and with
+reduced motion).
 
 **Story titles on phones:** at ≤600px every story title (Utama lead and rows, article cards)
 holds **two lines at most**, then an ellipsis (`-webkit-line-clamp: 2`). The full title stays in the

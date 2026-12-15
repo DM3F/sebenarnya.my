@@ -532,7 +532,7 @@ export interface MasonryGridProps<T = any> {
   tilt?: boolean;
   /** Largest lean in degrees. Default 4. */
   tiltMax?: number;
-  /** Fade and rise in once when first seen. Default false (the portal does not reveal on scroll). */
+  /** Fade and rise in once when first seen. Default false. */
   reveal?: boolean;
   /** ms between items in the reveal. Default 50. */
   stagger?: number;

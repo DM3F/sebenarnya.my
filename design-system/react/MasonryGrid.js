@@ -14,8 +14,7 @@ const TILT_QUERY = '(hover: hover) and (pointer: fine) and (prefers-reduced-moti
  *   tilt (default true): the item leans toward the pointer, at most `tiltMax` degrees (default 4).
  *     Fine pointers only; off with reduced motion. Composite-only (transform).
  *   reveal (default false): items fade and rise in once, `stagger` ms apart, when the grid is
- *     first seen. Off by default: the portal does not reveal on scroll (docs/design.md › Motion).
- *     Content stays visible without JS and with reduced motion.
+ *     first seen (docs/design.md › Motion). Content stays visible without JS and with reduced motion.
  * Press scales the item (--press-scale). No shadows: the photo sits flat on the page.
  */
 export default function MasonryGrid({

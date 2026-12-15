@@ -3,9 +3,8 @@
 import { useEffect } from 'react';
 
 /**
- * PageEnter: one entrance per page, on load only (docs/design.md › Motion). Nothing reveals on
- * scroll: sections below the first screen are simply there, so content is never left hidden and no
- * scroll listener runs.
+ * PageEnter: one entrance per page, on load only (docs/design.md › Motion). It covers the first
+ * screen; a grid further down may reveal once on its own (MasonryGrid `reveal`).
  *
  * The page head enters as a short sequence, 100ms apart: the hero H1 rises line by line out of a
  * mask (--duration-slower, the 600ms ceiling), then each following chunk fades in with 4px of blur

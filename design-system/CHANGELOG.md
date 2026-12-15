@@ -11,8 +11,9 @@ except where marked.
 
 - **`MasonryGrid`** (portal): photos of mixed heights in balanced CSS columns (4 → 3 → 2 → 1, or
   `--masonry-columns`). Items lean up to 4° toward a fine pointer and scale on press; no shadow.
-  Optional `reveal` (off by default: the portal does not reveal on scroll). Tentang Kami › Berita dan
-  Galeri now uses it in place of the two-row marquee.
+  Optional `reveal`: items fade and rise in once, 50ms apart, when the grid is first seen. Tentang Kami ›
+  Berita dan Galeri uses it, with reveal, in place of the two-row marquee. The "nothing reveals on
+  scroll" rule is dropped from `docs/design.md`.
 - **Compact `Pagination`** (Figma 263:1093): muted square tiles, current page filled in ink (never
   red), icon-only prev/next that render only when a page exists that way, and a phone list of first ·
   current · last. Few pages show in full.
