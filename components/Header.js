@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Logo from './Logo';
-import { ChevronDown } from 'lucide-react';
-import { Button, DropdownMenu, Icon, LanguageMenu, NavLink } from '@sebenarnya/design-system';
+import { ChevronDown, X } from 'lucide-react';
+import { Button, DropdownMenu, Icon, IconButton, LanguageMenu, NavLink } from '@sebenarnya/design-system';
 import { claimLink, menuClaimLead, menuSocialTitle, navLinks, socialLinks } from '@/data/content';
 import { withBase } from '@/lib/basePath';
 
@@ -33,18 +33,23 @@ export default function Header() {
   // Close the compact menu after navigating
   useEffect(() => setOpen(false), [pathname]);
 
-  // The compact menu fills the screen: keep the page behind it from scrolling
+  // The compact menu covers the page: keep the page behind it from scrolling, focus its close
+  // button, close on Escape
+  const closeRef = useRef(null);
+  const toggleRef = useRef(null);
   useEffect(() => {
     if (!open) return;
     const root = document.documentElement;
     root.style.overflow = 'hidden';
     root.dataset.menuOpen = ''; // global.css hides the floating Tanya AIFA button meanwhile
-    // The header scrolls with the page: the panel starts at its bottom edge wherever it is now
-    root.style.setProperty('--menu-top', `${Math.max(0, headerRef.current?.getBoundingClientRect().bottom ?? 0)}px`);
+    closeRef.current?.focus({ preventScroll: true });
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
     return () => {
       root.style.overflow = '';
       delete root.dataset.menuOpen;
-      root.style.removeProperty('--menu-top');
+      window.removeEventListener('keydown', onKey);
+      toggleRef.current?.focus({ preventScroll: true }); // back to the button that opened it
     };
   }, [open]);
 
@@ -115,6 +120,7 @@ export default function Header() {
           </Button>
           <button
             type="button"
+            ref={toggleRef}
             className={open ? 'menu-toggle open' : 'menu-toggle'}
             aria-label="Menu"
             aria-controls="site-menu"
@@ -129,8 +135,10 @@ export default function Header() {
           </button>
         </div>
 
-        {/* Compact menu (<=1100px): fills the screen under the header. A group's label links to its
-            page; the chevron beside it shows or hides its sub-links. */}
+        {/* Compact menu (<=1100px): a panel that grows out of the top-right corner over a scrim, its
+            links rising in one after another. A group's label links to its page; the chevron beside
+            it shows or hides its sub-links. */}
+        <div className="menu-scrim" aria-hidden="true" onClick={() => setOpen(false)} />
         {/* Any link in the compact menu closes it: the claim link opens the form without navigating,
             and same-page links (#logo) don't change the path */}
         <nav
@@ -139,12 +147,15 @@ export default function Header() {
           aria-label="Utama"
           onClick={(e) => e.target.closest('a') && setOpen(false)}
         >
+          <div className="menu-panel__top">
+            <IconButton ref={closeRef} variant="quiet" icon={X} label="Tutup menu" onClick={() => setOpen(false)} />
+          </div>
           <ul className="menu-links">
-            {navLinks.map((link) => {
+            {navLinks.map((link, i) => {
               const here = isCurrent(pathname, link.href);
               if (!link.children) {
                 return (
-                  <li key={link.href}>
+                  <li key={link.href} className="menu-reveal" style={{ '--d': i }}>
                     <NavLink href={withBase(link.href)} current={here}>
                       {link.label}
                     </NavLink>
@@ -154,7 +165,7 @@ export default function Header() {
               const shown = expanded[link.label] ?? here;
               const subId = `menu-sub-${link.label.toLowerCase().replace(/\s+/g, '-')}`;
               return (
-                <li key={link.href} className="menu-group">
+                <li key={link.href} className="menu-group menu-reveal" style={{ '--d': i }}>
                   <div className="menu-group-row">
                     <NavLink href={withBase(link.href)} current={here && trim(pathname) === trim(link.href)}>
                       {link.label}
@@ -182,7 +193,7 @@ export default function Header() {
             })}
           </ul>
 
-          <div className="menu-claim">
+          <div className="menu-claim menu-reveal" style={{ '--d': navLinks.length }}>
             <p>
               {menuClaimLead.map((line) => (
                 <span key={line}>{line}</span>
@@ -193,7 +204,7 @@ export default function Header() {
             </Button>
           </div>
 
-          <div className="menu-social">
+          <div className="menu-social menu-reveal" style={{ '--d': navLinks.length + 1 }}>
             <p className="menu-social__title">{menuSocialTitle}</p>
             <ul>
               {socialLinks.map((s) => (

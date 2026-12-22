@@ -233,26 +233,86 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   .menu-toggle .bar { transition: none; }
 }
 
-/* Compact menu — below 1100px it fills the screen under the header (Figma mobile nav):
-   links, then the claim prompt and button, then the social links, on the muted band */
-.menu-panel { display: none; }
+/* Compact menu — below 1100px: a panel that grows out of the top-right corner over a scrim
+   (clip-path, so only paint changes), then its links rise in one after another.
+   Closing shrinks it back into the corner, a little slower and on a symmetric curve. */
+.menu-panel, .menu-scrim { display: none; }
 
 @media (max-width: 1100px) {
   .nav-desktop { display: none; }
   .menu-toggle { display: inline-block; }
+  :root[data-menu-open] .header { z-index: var(--z-overlay); } /* panel above the sticky pill nav */
+
+  .menu-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: var(--color-scrim);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--duration-slow) var(--ease-out), visibility 0s var(--duration-slow);
+  }
+  :root[data-menu-open] .menu-scrim { opacity: 1; visibility: visible; transition: opacity var(--duration-slow) var(--ease-out); }
 
   .menu-panel {
+    --menu-inset: var(--spacing-8);
+    --menu-grow: var(--duration-slow);
     position: fixed;
-    inset: var(--menu-top, var(--header-height, 0px)) 0 0; /* ds-allow: fallback before Header.js publishes the height · Header.js sets --menu-top to the header's bottom when the menu opens */
+    top: var(--menu-inset);
+    right: var(--menu-inset);
+    display: flex;
     flex-direction: column;
     gap: var(--gap-block);
-    padding: var(--spacing-24) var(--space-page-x) var(--spacing-40);
+    box-sizing: border-box;
+    width: min(calc(100vw - 2 * var(--menu-inset)), 480px); /* ds-allow: panel width on tablets */
+    height: calc(100svh - 2 * var(--menu-inset));
+    padding: var(--spacing-12) var(--spacing-24) var(--spacing-32);
     overflow-y: auto;
     overscroll-behavior: contain;
-    border-top: var(--border-width) solid var(--color-border);
-    background-color: var(--color-muted);
+    border-radius: var(--radius-card-lg);
+    background-color: var(--color-background);
+    box-shadow: var(--shadow-overlay);
+    clip-path: inset(0 0 100% 100% round var(--radius-card-lg)); /* closed: a point at the top-right corner */
+    visibility: hidden;
+    transition: clip-path var(--duration-slower) var(--ease-in-out), visibility 0s var(--duration-slower);
   }
-  .menu-panel.open { display: flex; }
+  .menu-panel.open {
+    clip-path: inset(0 0 0 0 round var(--radius-card-lg));
+    visibility: visible;
+    transition: clip-path var(--menu-grow) var(--ease-out);
+  }
+  .menu-panel__top { display: flex; justify-content: flex-end; margin-right: calc(var(--spacing-12) * -1); margin-bottom: var(--spacing-24); }
+
+  /* Reveal: fade, unblur and rise, staggered once the panel has grown */
+  .menu-reveal {
+    opacity: 0;
+    filter: blur(8px); /* ds-allow: reveal blur from the reference */
+    translate: 0 var(--spacing-12);
+    transition: opacity var(--duration-base) var(--ease-out), filter var(--duration-base) var(--ease-out), translate var(--duration-base) var(--ease-out);
+  }
+  .menu-panel.open .menu-reveal {
+    opacity: 1;
+    filter: none;
+    translate: none;
+    transition-duration: var(--duration-slow);
+    transition-delay: calc(var(--menu-grow) * .6 + var(--d, 0) * 60ms); /* ds-allow: 60ms stagger from the reference */
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu-panel, .menu-panel.open { clip-path: none; transition: visibility 0s; }
+    .menu-panel { opacity: 0; transition: opacity var(--duration-fast) var(--ease-out), visibility 0s var(--duration-fast); }
+    .menu-panel.open { opacity: 1; transition: opacity var(--duration-fast) var(--ease-out); }
+    .menu-reveal, .menu-panel.open .menu-reveal { filter: none; translate: none; opacity: 1; transition: none; }
+  }
+
+  /* Main links: large, like the reference */
+  .menu-links > li > .ui-navlink,
+  .menu-links > .menu-group > .menu-group-row > .ui-navlink {
+    min-height: 0;
+    font-size: var(--text-heading-lg);
+    line-height: var(--text-heading-lg--line-height);
+    font-weight: var(--text-heading-lg--font-weight);
+  }
+  .menu-panel .menu-links { gap: var(--spacing-8); }
 
   .menu-panel ul { flex-direction: column; align-items: stretch; gap: var(--spacing-2); }
   .menu-panel .ui-navlink { width: 100%; padding: 0; justify-content: flex-start; }
