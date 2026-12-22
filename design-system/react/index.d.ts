@@ -161,6 +161,10 @@ export interface SearchFieldProps {
   onSubmit?: (query: string) => void;
   /** lg (default, the primary search) · md · sm (toolbar) */
   size?: 'sm' | 'md' | 'lg';
+  /** Terms listed under the field while it is active; typing filters them, choosing one searches it. */
+  suggestions?: string[];
+  /** Name of the suggestion list. Default "Carian popular". */
+  suggestionsLabel?: string;
   className?: string;
 }
 export declare function SearchField(props: SearchFieldProps): ReactElement;

@@ -9,6 +9,7 @@ How versions are numbered and released: [`docs/contributing.md`](../docs/contrib
 semibold headings, firm corners on the shadcn/ui scale and one maroon accent. No API changes
 except where marked.
 
+- **`SearchField suggestions`**: while the field is active, a list of terms opens under it and the field and list become one card (label "Carian popular" by default, `suggestionsLabel` to rename). Typing filters the list; ↑/↓ move, Enter or a click searches the term, Escape closes. ARIA combobox. Without `suggestions` nothing changes.
 - **Compact `Pagination`** (Figma 263:1093): muted square tiles, current page filled in ink (never
   red), icon-only prev/next that render only when a page exists that way, and a phone list of first ·
   current · last. Few pages show in full.

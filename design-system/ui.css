@@ -621,6 +621,79 @@
 }
 .ui-search__input::placeholder { color: var(--color-muted-foreground); opacity: 1; }
 
+/* Suggestions (SearchField suggestions): while the field is active the field and the list
+   become one card. The panel sits behind the field and grows down from it; the field drops
+   its own edge and lift so only the card shows. */
+.ui-searchbox {
+  --searchbox-field: var(--size-control-xl);
+  --searchbox-inset: var(--spacing-8); /* the card reaches this far past the field on every side */
+  position: relative;
+}
+.ui-searchbox--md { --searchbox-field: var(--size-control-lg); }
+.ui-searchbox--sm { --searchbox-field: var(--size-control); }
+.ui-searchbox[data-open] > .ui-search {
+  --search-border: transparent;
+  --search-ring: transparent;
+  --search-shadow: 0 0 transparent;
+  position: relative;
+  z-index: calc(var(--z-dropdown) + 1);
+  background: transparent;
+}
+.ui-search__panel {
+  position: absolute;
+  top: calc(var(--searchbox-inset) * -1);
+  left: calc(var(--searchbox-inset) * -1);
+  right: calc(var(--searchbox-inset) * -1);
+  z-index: var(--z-dropdown);
+  box-sizing: border-box;
+  padding: calc(var(--searchbox-field) + var(--searchbox-inset) * 2) var(--searchbox-inset) var(--searchbox-inset);
+  background: var(--color-card);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card-lg);
+  box-shadow: var(--shadow-tile);
+  transform-origin: top center;
+  transition: opacity var(--duration-fast) var(--ease-out), scale var(--duration-fast) var(--ease-out);
+}
+.ui-search__panel[hidden] { display: none; }
+@starting-style { .ui-search__panel { opacity: 0; scale: .98; } }
+.ui-search__panel::before { /* hairline between the field and the list */
+  content: '';
+  position: absolute;
+  top: calc(var(--searchbox-field) + var(--searchbox-inset) * 2 - var(--border-width));
+  left: var(--searchbox-inset);
+  right: var(--searchbox-inset);
+  border-top: var(--border-width) solid var(--color-border);
+}
+.ui-search__panel-label {
+  margin: 0;
+  padding: var(--spacing-12) var(--space-control-x) var(--space-inline);
+  font-size: var(--text-body-sm);
+  line-height: var(--text-body-sm--line-height);
+  color: var(--color-muted-foreground);
+}
+.ui-search__list { margin: 0; padding: 0; list-style: none; }
+.ui-search__option {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  min-height: var(--size-control-lg);
+  padding: 0 var(--space-control-x);
+  border-radius: var(--radius-control);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  color: var(--color-foreground);
+  cursor: pointer;
+}
+.ui-search__option[aria-selected='true'] { background: var(--color-accent); }
+.ui-search__option-icon,
+.ui-search__option-go { flex-shrink: 0; color: var(--color-muted-foreground); }
+.ui-search__option-text { flex: 1; min-width: 0; }
+.ui-search__option-go { visibility: hidden; }
+.ui-search__option[aria-selected='true'] .ui-search__option-go { visibility: visible; }
+@media (prefers-reduced-motion: reduce) {
+  @starting-style { .ui-search__panel { scale: 1; } }
+}
+
 /* ── Nav link — borderless control; current page gets the red indicator ── */
 .ui-navlink {
   box-sizing: border-box;

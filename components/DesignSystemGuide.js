@@ -585,6 +585,10 @@ function Components({ vw }) {
           <Measured vw={vw} label='<SearchField size="sm" buttonLabel={null}>'>
             <SearchField hideLabel size="sm" buttonLabel={null} placeholder="Tapis artikel…" onSubmit={() => {}} />
           </Measured>
+          <Measured vw={vw} label='<SearchField suggestions={[…]}> (klik medan)'>
+            <SearchField hideLabel placeholder="Tampal pautan, mesej atau dakwaan untuk disemak"
+              suggestions={['Bantuan tunai', 'RON95', 'Hujan lebat', 'Lesen memandu']} onSubmit={() => {}} />
+          </Measured>
           <Demo code="error" wide>
             <SearchField label="Cari dakwaan" error="Masukkan sekurang-kurangnya 3 aksara." onSubmit={() => {}} />
           </Demo>
