@@ -146,11 +146,11 @@ export const socialLinks = [
 /* Footer (components/Footer.js): statement, then these columns; the Sosial column comes from `socialLinks` */
 // The no-break space keeps "dan" with the last line, as designed
 // Three lines, broken here on purpose; the footer keeps these breaks on every screen
-/* Call to action at the top of the footer (Figma 199-8549): headline, a two-line lead, two buttons */
+/* Campaign banner above the footer (components/CtaBanner.js, Figma CtaBanner 76-3940): photo, title, lead, one button */
 export const footerCta = {
-  title: 'Tidak pasti? Jangan Kongsi',
-  lead: ['Salurkan mesej meragukan kepada kami', 'atau semak artikel terkini.'],
-  secondary: { label: 'Semak Artikel', href: '/article/' },
+  title: ['Tidak pasti?', 'Jangan kongsi.'],
+  lead: 'Ragu dengan sesuatu mesej? Hantar kepada kami dan kami semak dengan agensi berkaitan.',
+  image: withBase('/images/about/cta-tidak-pasti.jpg'),
 };
 
 export const footerStatement = ['Rujukan utama anda', 'untuk semakan fakta', 'dan maklumat yang sahih'];
@@ -168,15 +168,15 @@ export const footerColumns = [
     links: [
       { label: 'Artikel', href: '/article/' },
       { label: 'AIFA', href: '/aifa/' },
-      { label: 'Salur Kepada Kami', href: '/submit-claim/' },
+      { label: 'Salur kepada kami', href: '/submit-claim/' },
     ],
   },
   {
     title: 'Tentang kami',
     links: [
-      { label: 'Tentang Kami', href: '/about-us/' },
-      { label: 'Berita dan Galeri', href: '/about-us/#berita-galeri' },
-      { label: 'Logo', href: '/about-us/#logo' },
+      { label: 'Tentang kami', href: '/about-us/' },
+      { label: 'Berita dan galeri', href: '/about-us/#berita-galeri' },
+      { label: 'Muat turun logo', href: '/about-us/#logo' },
     ],
   },
 ];
@@ -238,13 +238,9 @@ export const heroSlides = [
 // Utama › "Mengapa Sebenarnya.my" (components/Viewership.js, Figma 45-9801). The agency count (20+)
 // lives in the partner logos above, so this section keeps three stats.
 export const viewership = {
-  title: 'Sebenarnya.my ialah Pilihan Rakyat Malaysia',
-  // Copy and figures from the client (29 Nov 2026). Ink first, then the muted half.
-  lead: {
-    strong: 'Menjadi platform semakan fakta yang dipercayai dan menjadi',
-    muted: 'rujukan utama masyarakat Malaysia dalam mendapatkan maklumat yang sahih dan tepat.',
-  },
-  since: ['Pusat semakan fakta', 'MCMC sejak 2017'],
+  title: 'Sebenarnya.my ialah pilihan rakyat Malaysia',
+  // Copy from the Portal Figma (Utama › Tentang, Dec 2026)
+  lead: 'Pusat semakan fakta MCMC sejak 2017. Menjadi platform semakan fakta yang dipercayai dan rujukan utama rakyat Malaysia untuk maklumat yang sahih dan tepat.',
   cta: 'Ketahui tentang kami',
   // The photo (a hand on a phone) sits on the AIFA card, third, as in the design.
   stats: [
@@ -262,14 +258,14 @@ const aboutImg = (name) => withBase(`/images/about/${name}`);
 export const award = {
   image: aboutImg('wsis-stage-2026.jpg'), // the stage photo with the WSIS Action Line 9 slide behind the winners
   alt: 'Wakil MCMC dan penganjur memegang sijil di pentas WSIS Prizes 2026, Geneva, dengan skrin Sebenarnya.my Portal, WSIS Action Line 9 Media di belakang',
-  eyebrow: 'WSIS Prizes 2026 · Geneva',
-  title: 'Sebenarnya.my Diiktiraf di WSIS Prizes 2026',
+  eyebrow: 'WSIS Prizes 2026, Geneva',
+  title: 'Sebenarnya.my diiktiraf di WSIS Prizes 2026',
   text: [
     'Sebenarnya.my, portal semakan fakta rasmi Malaysia yang dibangunkan oleh MCMC, dinamakan',
     'bagi kategori Media (Action Line C9) di Geneva, Switzerland pada Julai 2026.',
   ],
   strong: 'Champion Project di WSIS Prizes 2026',
-  more: 'Pengiktirafan ini mencerminkan komitmen berterusan MCMC dalam memperkukuh kepercayaan digital melalui penyampaian maklumat sahih, semakan fakta yang berwibawa serta kerjasama strategik dengan agensi kerajaan bagi membendung penyebaran maklumat palsu.',
+  more: 'Pengiktirafan ini mencerminkan komitmen berterusan MCMC dalam memperkukuh kepercayaan digital melalui maklumat sahih, semakan fakta yang berwibawa dan kerjasama dengan agensi kerajaan.',
 };
 
 // Hero: photo card with "Ikuti kami" + social icons on top, title and lead at the bottom.
@@ -327,27 +323,27 @@ export const aboutProcess = {
   lead: 'Setiap maklumat yang diterima akan melalui enam (6) peringkat semakan bagi memastikan kesahihannya sebelum hasil semakan diterbitkan kepada umum.',
   steps: [
     {
-      title: 'Penerimaan Laporan',
+      title: 'Penerimaan laporan',
       text: 'Menerima laporan daripada umum yang mengandungi dakwaan, pautan atau tangkap layar maklumat yang diragui kesahihannya.',
     },
     {
-      title: 'Analisis Awal',
+      title: 'Analisis awal',
       text: 'Melaksanakan saringan dan penjelasan maklumat menggunakan teknologi Kecerdasan Buatan (AI) bagi tujuan analisis awal.',
     },
     {
-      title: 'Semakan Agensi',
+      title: 'Semakan agensi',
       text: 'Mengemukakan maklumat kepada agensi berkaitan untuk penelitian dan siasatan lanjut.',
     },
     {
-      title: 'Pengesahan Maklumat',
+      title: 'Pengesahan maklumat',
       text: 'Agensi berkaitan mengesahkan kesahihan maklumat berdasarkan hasil semakan dan siasatan yang dijalankan.',
     },
     {
-      title: 'Penerbitan Hasil Semakan',
+      title: 'Penerbitan hasil semakan',
       text: 'Menerbitkan hasil semakan yang telah disahkan melalui portal Sebenarnya.my.',
     },
     {
-      title: 'Penyebaran Maklumat',
+      title: 'Penyebaran maklumat',
       text: 'Hasil semakan dikongsi melalui platform media sosial untuk membendung berita palsu.',
     },
   ],

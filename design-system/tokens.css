@@ -24,14 +24,18 @@
 
   /* ── Palette (do not use in components) ───────────────────────────────── */
   --color-white: #ffffff;
-  --color-grey-99: #fdfcfc;   /* eggshell */
-  --color-grey-95: #f5f3f1;   /* warm taupe */
-  --color-grey-91: #ebe8e4;   /* stone */
-  --color-grey-82: #d7d2cc;   /* control edge */
-  --color-grey-50: #878179;   /* field edge (3:1) */
-  --color-grey-43: #6f6a63;   /* smoke */
-  --color-grey-25: #44403b;   /* graphite */
-  --color-ink: #1c1917;       /* ink: warm near-black (never pure black) · 17.1:1 on eggshell */
+  /* Neutral greys from the Figma UI Library (Primitives): soft grey to black, no warm cast */
+  --color-grey-98: #fafafa;   /* table head */
+  --color-grey-96: #f4f4f5;   /* muted: bands, chips, stat tiles */
+  --color-grey-94: #f0f0f1;   /* muted-strong: inset, disabled */
+  --color-grey-91: #e7e7e9;   /* border: card and control edges */
+  --color-grey-80: #c9c9ce;
+  --color-grey-69: #aeaeb2;   /* disabled text */
+  --color-grey-55: #8a8a8e;   /* field edge (3:1) */
+  --color-grey-44: #6e6e73;   /* muted text (5:1 on white) */
+  --color-grey-23: #3a3a3c;   /* graphite: strong body text */
+  --color-grey-17: #2c2c2e;   /* primary hover */
+  --color-ink: #1d1d1f;       /* ink: near-black */
   --color-red: #e8302a;       /* Kebenaran red */
   --color-red-dark: #c8211c;
   --color-red-deep: #8a1813;  /* the accent: darker than the Palsu red so the two never compete (9.2:1 on eggshell) */
@@ -43,22 +47,22 @@
   --color-amber-dark: #9a5300; /* Waspada verdict word (≈5.6:1 on white) */
 
   /* ══ 2. SEMANTIC — colour ═══════════════════════════════════════════════ */
-  --color-background: var(--color-grey-99);        /* page canvas, controls */
+  --color-background: var(--color-white);        /* page canvas, controls */
   --color-foreground: var(--color-ink);          /* primary text */
   --color-card: var(--color-white);                /* raised surface */
-  --color-muted: var(--color-grey-95);             /* bands, hover, active nav */
-  --color-muted-strong: var(--color-grey-91);      /* inset, dividers, disabled fill */
-  --color-text-secondary: var(--color-grey-25);    /* strong body text */
-  --color-muted-foreground: var(--color-grey-43);  /* muted text, eyebrows, icons, placeholders */
-  --color-border: var(--color-grey-82);            /* control & card edges */
-  --color-border-strong: var(--color-grey-50);     /* field border, outline button */
+  --color-muted: var(--color-grey-96);             /* bands, hover, active nav */
+  --color-muted-strong: var(--color-grey-94);      /* inset, dividers, disabled fill */
+  --color-text-secondary: var(--color-grey-23);    /* strong body text */
+  --color-muted-foreground: var(--color-grey-44);  /* muted text, eyebrows, icons, placeholders */
+  --color-border: var(--color-grey-91);            /* control & card edges */
+  --color-border-strong: var(--color-grey-55);     /* field border, outline button */
   --color-primary: var(--color-ink);             /* primary action fill */
-  --color-primary-hover: var(--color-grey-25);
+  --color-primary-hover: var(--color-grey-17);
   --color-primary-foreground: var(--color-white);
   --color-foreground-inverse: var(--color-white);  /* text on dark/media */
   --color-text-secondary-inverse: color-mix(in srgb, var(--color-white) 80%, transparent);  /* body text on dark: graphite's twin · ≈7.3:1 on graphite */
   --color-muted-foreground-inverse: color-mix(in srgb, var(--color-white) 60%, transparent); /* dimmed text on dark: smoke's twin · ≈7:1 on black */
-  --color-surface-inverse: var(--color-grey-25);  /* dark card on a light page (graphite) */
+  --color-surface-inverse: var(--color-grey-23);  /* dark card on a light page (graphite) */
   --color-ring: var(--color-foreground);           /* focus: ink ring (on dark/photo surfaces --focus-ring-color-inverse) */
   --color-link: var(--color-foreground);           /* links are ink + underline, like every other text */
   --color-destructive: var(--color-red-dark);      /* error text */
@@ -66,7 +70,7 @@
   /* Charts (design.md §4): monochrome. One series in ink; colour only when it carries meaning */
   --color-chart: var(--color-foreground);          /* the series: bars, lines, meter fill */
   --color-chart-area: color-mix(in srgb, var(--color-chart) 10%, transparent); /* wash under a line */
-  --color-chart-grid: var(--color-muted-strong);   /* hairline gridlines, baseline */
+  --color-chart-grid: var(--color-border);   /* hairline gridlines, baseline */
   --color-chart-track: var(--color-muted-strong);  /* meter track */
   --color-brand: var(--color-red);                 /* logo, sphere — never actions */
   --color-brand-strong: var(--color-red-dark);
@@ -85,7 +89,7 @@
   --color-secondary-foreground: var(--color-foreground);
   --color-accent: var(--color-muted);              /* hover surface for quiet controls */
   --color-disabled: var(--color-muted-strong);
-  --color-disabled-foreground: var(--color-muted-foreground);
+  --color-disabled-foreground: var(--color-grey-69);
   --color-surface-overlay: color-mix(in srgb, var(--color-card) 90%, transparent); /* labels over photos */
   --color-surface-media: var(--color-ink);       /* behind photos and video, dark feature stages */
   --color-scrim: color-mix(in srgb, var(--color-foreground) 60%, transparent); /* backdrop behind every modal */
@@ -172,8 +176,8 @@
   /* ── Format folder (components/FormatFolder.js, Logo section) ───────────
      Colours of the folder card and its file-type tiles (all white). */
   --color-folder-back: var(--color-border);
-  --color-folder-front: color-mix(in srgb, var(--color-grey-25) 95%, transparent);
-  --color-folder-chip: var(--color-grey-95);   /* chip text on the dark pocket */
+  --color-folder-front: color-mix(in srgb, var(--color-grey-23) 95%, transparent);
+  --color-folder-chip: var(--color-grey-96);   /* chip text on the dark pocket */
   --color-folder-edge: color-mix(in srgb, var(--color-foreground-inverse) 15%, transparent);
   --color-folder-glow: color-mix(in srgb, var(--color-foreground-inverse) 10%, transparent);
   --color-folder-label: color-mix(in srgb, var(--color-ink) 55%, transparent);
@@ -223,7 +227,7 @@
 
   --text-title: clamp(var(--text-18), 17.17px + 0.221vw, var(--text-20));     /* card titles · 18→20 */
   --text-title--line-height: var(--leading-heading);
-  --text-title--font-weight: var(--font-weight-heading);
+  --text-title--font-weight: var(--font-weight-semibold); /* Figma: title is Semi Bold */
 
   --text-intro: clamp(var(--text-20), 18.34px + 0.442vw, var(--text-24));     /* one big statement per page (Figma Body/24 Large) · 20→24 */
   --text-intro--line-height: var(--leading-heading);
@@ -258,7 +262,7 @@
 
   --text-verdict: var(--text-13);               /* UPPERCASE verdict word */
   --text-verdict--line-height: var(--leading-body);
-  --text-verdict--font-weight: var(--font-weight-semibold);
+  --text-verdict--font-weight: var(--font-weight-medium); /* Figma: verdict is Medium */
   --text-verdict--letter-spacing: var(--tracking-label);
 
   --text-caption: var(--text-12);               /* dates, credits */
@@ -338,7 +342,7 @@
   --gap-text: var(--spacing-8);     /* inside one text group: eyebrow→title→description→meta */
   --gap-group: var(--spacing-16);   /* between groups inside a card: text↔actions, media↔body */
   --gap-cards: clamp(var(--spacing-16), 12.69px + 0.884vw, var(--spacing-24)); /* between cards in any grid or row · 16 → 24 */
-  --gap-block: clamp(var(--spacing-24), 17.37px + 1.768vw, var(--spacing-40)); /* section heading → its content · 24 → 40 */
+  --gap-block: clamp(var(--spacing-24), 14.06px + 2.652vw, var(--spacing-48)); /* section heading → its content · 24 → 48 (Figma gap/block) */
 
   /* ── Card size: padding and radius always travel together ─────────────
      sm  card narrower than ~280px (flip card, news card)   16 · radius 12

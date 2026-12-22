@@ -16,7 +16,7 @@ import Icon from './Icon';
  *   openOnHover: with a mouse, resting on an item opens it (after a beat, so sweeping past doesn't
  *     flick through every item); it stays open until another opens. Only a real pointer move counts:
  *     when an item opens the rows shift under a still cursor, and that must not open the next one.
- * Plus on the open item, minus on the others: the upright bar turns a quarter as the panel grows
+ * Plus on closed items, minus on the open one (Figma Accordion item): the upright bar turns flat as the panel grows
  * (grid rows 0fr → 1fr, no measuring);
  * closed panels are inert, so Tab skips their links. Reduced motion: no turn, no slide.
  */

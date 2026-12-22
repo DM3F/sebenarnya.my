@@ -110,7 +110,11 @@ export default function Articles() {
     if (q) setQuery(q);
     const n = parseInt(params.get('page'), 10);
     if (n > 1) setPage(n);
-    lastFilters.current = JSON.stringify([q || '', 'all', 'all', '', '', 'newest']); // the ?q= just restored is not a new filter
+    // ?jenis=palsu from Utama's "Lihat lagi": open with that kind of check selected
+    const jenis = params.get('jenis');
+    const kind = jenis && articleStatus[jenis] ? jenis : 'all';
+    if (kind !== 'all') setCategory(kind);
+    lastFilters.current = JSON.stringify([q || '', kind, 'all', '', '', 'newest']); // the ?q= / ?jenis= just restored is not a new filter
     restored.current = true;
     setReady(true);
   }, []);

@@ -11,8 +11,8 @@ const platforms = Object.fromEntries(socialLinks.map((p) => [p.id, p]));
 const INTERVAL = 6000; // ms on a photo slide while auto-playing (the bar's fill time)
 const MEDIA_INTERVAL = 15000; // ms on a slide that plays a video or a post
 
-// Utama › the band between the two article blocks (Figma 113-1180):
-//   ink WSIS award card | slides (award photo, then each platform's latest post, playing) | the six
+// Utama › Pengiktirafan (Figma Portal "Utama", 58-2685):
+//   framed WSIS award card | slides (award photo, then each platform's latest post, playing) | the six
 //   stages as an accordion.
 // Slides are a scroll-snap track, so swipe and trackpad work natively; the bars under them jump
 // to a slide. They advance on their own until someone hovers, focuses or picks a slide, and not
@@ -94,7 +94,8 @@ export default function LatestBand() {
   return (
     <div className="latest-band" ref={rootRef}>
       <article className="latest-band__award">
-        <h3 className="latest-band__title">{award.title}</h3>
+        <p className="latest-band__label">{award.eyebrow}</p>
+        <h2 className="latest-band__title">{award.title}</h2>
         <p className="latest-band__award-text">
           {award.text[0]} <strong>{award.strong}</strong> {award.text[1]}
         </p>
@@ -164,11 +165,11 @@ export default function LatestBand() {
       </section>
 
       <article className="latest-band__process">
-        <h3 className="latest-band__title">{aboutProcess.title}</h3>
+        <h2 className="latest-band__title">{aboutProcess.title}</h2>
         {/* One stage open at a time, the first open by default; with a mouse, resting on a stage opens it */}
         <Accordion
           className="latest-band__steps"
-          headingLevel={4}
+          headingLevel={3}
           openOnHover
           items={aboutProcess.steps.map((s) => ({ title: s.title, content: s.text }))}
         />

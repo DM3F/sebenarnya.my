@@ -220,7 +220,9 @@
 .ui-chip:active { scale: var(--press-scale); }
 .ui-chip--sm { --chip-height: var(--size-control-sm); --chip-px: var(--space-control-x-sm); --chip-text: var(--text-label-sm); }
 .ui-chip--lg { --chip-height: var(--size-control-lg); --chip-px: var(--space-control-x); }
-.ui-chip[aria-pressed='true'] {
+.ui-chip[aria-pressed='true'],
+.ui-chip[aria-current='true'],
+.ui-chip[aria-current='page'] {
   --chip-bg: var(--color-primary);
   --chip-bg-hover: var(--color-primary-hover);
   --chip-fg: var(--color-primary-foreground);
@@ -463,6 +465,8 @@
   --verdict-border: transparent;
   --verdict-halo: 0 * var(--border-width);
 }
+/* Figma (Portal, Dec 2026): on cards the word is sentence case, no tracking */
+.ui-verdict--tint .ui-verdict__word { text-transform: none; letter-spacing: 0; }
 .ui-verdict--plain {
   --verdict-height: 0;
   --verdict-pad: 0;
@@ -1676,8 +1680,8 @@ a.ui-barlist__label:hover { text-decoration: underline; text-decoration-thicknes
 .ui-accordion--lg .ui-accordion__trigger { font-size: var(--text-title); line-height: var(--text-title--line-height); font-weight: var(--text-title--font-weight); padding-block: var(--spacing-16); } /* ds-allow: row rhythm */
 .ui-accordion__trigger:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-sm); }
 .ui-accordion__icon { color: var(--color-foreground); }
-.ui-accordion__icon path:last-child { transform-box: fill-box; transform-origin: center; rotate: 90deg; transition: rotate var(--duration-base) var(--ease-out); }
-.ui-accordion__item[data-open] .ui-accordion__icon path:last-child { rotate: none; }
+.ui-accordion__icon path:last-child { transform-box: fill-box; transform-origin: center; transition: rotate var(--duration-base) var(--ease-out); }
+.ui-accordion__item[data-open] .ui-accordion__icon path:last-child { rotate: 90deg; } /* Figma: closed +, open − (the vertical stroke turns flat) */
 /* Panel: the row grows 0fr → 1fr (height without measuring), then the text fades and settles */
 .ui-accordion__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--duration-base) var(--ease-out); }
 .ui-accordion__item[data-open] .ui-accordion__panel { grid-template-rows: 1fr; }
@@ -1687,7 +1691,7 @@ a.ui-barlist__label:hover { text-decoration: underline; text-decoration-thicknes
   color: var(--color-muted-foreground);
   font-size: var(--text-body-sm);
   line-height: var(--text-body-sm--line-height);
-  font-weight: var(--font-weight-light);
+  font-weight: var(--font-weight-regular);
   text-wrap: pretty;
   opacity: 0;
   translate: 0 calc(-1 * var(--spacing-4));
@@ -1701,8 +1705,8 @@ a.ui-barlist__label:hover { text-decoration: underline; text-decoration-thicknes
   .ui-accordion__item, .ui-accordion__panel { transition: none; }
   .ui-accordion__content { translate: none; } /* the fade stays: change without movement */
   /* No turn: the upright bar fades in and out instead */
-  .ui-accordion__icon path:last-child { rotate: none; opacity: 0; transition: opacity var(--duration-fast) var(--ease-out); }
-  .ui-accordion__item[data-open] .ui-accordion__icon path:last-child { opacity: 1; }
+  .ui-accordion__icon path:last-child { rotate: none; opacity: 1; transition: opacity var(--duration-fast) var(--ease-out); }
+  .ui-accordion__item[data-open] .ui-accordion__icon path:last-child { rotate: none; opacity: 0; }
 }
 
 /* ── Action menu — the menu surface above, with a leading icon per action ── */
@@ -1779,7 +1783,7 @@ a.ui-barlist__label:hover { text-decoration: underline; text-decoration-thicknes
 .ui-story--card {
   flex: 1;
   gap: var(--gap-group);
-  padding: var(--spacing-8) var(--spacing-8) var(--spacing-32);
+  padding: var(--spacing-8) var(--spacing-8) var(--pad-card);
   border: var(--border-width) solid var(--color-chart-grid);
   border-radius: var(--radius-card-lg);
   background: var(--color-card);
@@ -1798,8 +1802,7 @@ a.ui-barlist__label:hover { text-decoration: underline; text-decoration-thicknes
 .ui-story--row { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: var(--gap-group); align-items: start; } /* ds-allow: row thumbnail width */
 .ui-story--row .ui-story__media { aspect-ratio: 4 / 3; border-radius: var(--radius-media); }
 @media (hover: hover) and (pointer: fine) {
-  .ui-story--card:hover { border-color: var(--color-border); }
-  .ui-story:hover .ui-story__title { text-decoration: underline; text-decoration-thickness: var(--underline-thickness); text-underline-offset: var(--underline-offset); }
+  .ui-story--card:hover { border-color: var(--color-border-strong); } /* Figma: the edge darkens; no underline on the title */
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .ui-story__media > img { transition: transform var(--duration-slow) var(--ease-out); }

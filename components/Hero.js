@@ -37,8 +37,8 @@ export default function Hero() {
               <span className="hero-title__line">Hai, Kami Sebenarnya.my</span>
             </h1>
             <p className="hero-subtitle">
-              <span>Semakan Berasaskan Fakta,</span>{' '}
-              <span>Pengesahan Bersumberkan Maklumat Rasmi.</span>
+              <span>Semakan berasaskan fakta, pengesahan</span>{' '}
+              <span>bersumberkan maklumat rasmi.</span>
             </p>
           </div>
 

@@ -10,7 +10,6 @@
 :root {
   --max-width: 1600px;
   /* Website-only colour role (not in the design-system package): hairline on the dark footer, decorative */
-  --color-footer-divider: color-mix(in srgb, var(--color-foreground-inverse) 50%, transparent); /* Figma 199-8549 */
   --side: var(--space-page-x); /* legacy alias: .container and About sections */
 }
 
@@ -388,7 +387,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   font-size: var(--text-lead);
   line-height: var(--text-lead--line-height);
   font-weight: var(--text-lead--font-weight);
-  color: var(--color-text-secondary);
+  color: var(--color-muted-foreground); /* Figma: lead in the muted tier */
   text-wrap: balance;
 }
 /* Each phrase starts its own line at every width; on phones the second one wraps, balanced */
@@ -449,54 +448,93 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 /* Under an article: the same card grid as Artikel, centred under the head */
 .latest-related .articles-grid { width: 100%; margin-inline: auto; }
 
-/* Utama (components/LatestGrid.js, Figma 113-1180): six checks in the Artikel page's grid, the band,
-   six more, straight under the carousel (no visible head). Grids and band share one width
-   so every edge lines up; hairlines set the band off from the cards above and below. */
-.latest-grid__body { display: flex; flex-direction: column; gap: var(--gap-block); max-width: calc(3 * 462px + 2 * var(--gap-cards)); } /* ds-allow: three 462px cards, the Artikel grid's width */
-
-/* Head: the section title on the left, "Semua artikel" on the right, on one baseline */
-.latest-grid__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--gap-group); }
-.latest-grid__all {
-  flex: none;
-  color: var(--color-foreground);
-  text-decoration: underline;
-  text-decoration-thickness: var(--underline-thickness);
-  text-underline-offset: var(--underline-offset);
+/* Utama › news rails (components/HomeSections.js, Figma 58-2517): the pill nav, then one section per
+   kind of check, each with a heading, "Lihat lagi", a row of 400px cards that runs off the right edge,
+   and two arrows. Hairlines between the sections. */
+.main.main--roomy > .home-rails { padding-block: 0; }
+.home-nav { display: flex; justify-content: center; padding: var(--spacing-64) var(--space-page-x) 0; }
+.home-nav__tray {
+  position: relative;
+  max-width: 100%;
+  padding: var(--spacing-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-12);
+  background: var(--color-muted-strong);
 }
-/* One lead story (7 parts) beside a compact list (5 parts); one column from 900 */
-.latest-grid__news { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-block) calc(2 * var(--gap-cards)); align-items: start; }
-.latest-list { display: flex; flex-direction: column; gap: var(--gap-cards); margin: 0; padding: 0; list-style: none; }
-@media (max-width: 900px) {
-  .latest-grid__news { grid-template-columns: minmax(0, 1fr); }
+.home-nav__list { display: flex; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.home-nav__list::-webkit-scrollbar { display: none; }
+.home-nav__list .ui-chip:not([aria-current]) { --chip-bg: transparent; } /* quiet pills in the tray; the current one is ink */
+/* Overflow cue (Google-style): a fade from the tray colour, the arrow on top */
+.home-nav__more {
+  position: absolute;
+  top: var(--spacing-4);
+  right: var(--spacing-4);
+  bottom: var(--spacing-4);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: var(--spacing-72);
+  padding-right: var(--spacing-4);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  background: linear-gradient(90deg, transparent, var(--color-muted-strong) 45%);
 }
 
+.home-rail { display: flex; flex-direction: column; gap: var(--spacing-32); padding-top: var(--space-section-y); scroll-margin-top: var(--spacing-96); } /* ds-allow: heading → rail, from the design */
+.home-rail + .home-rail { border-top: var(--border-width) solid var(--color-hairline); }
+.home-rail:first-of-type { padding-top: calc(var(--space-section-y) + var(--spacing-16)); }
+.home-rail__head { display: flex; justify-content: space-between; align-items: center; gap: var(--gap-group); padding-inline: var(--space-page-x); }
+.home-rail__title { margin: 0; font-size: var(--text-heading-lg); line-height: var(--text-heading-lg--line-height); font-weight: var(--text-heading-lg--font-weight); color: var(--color-foreground); }
+.home-rail__head .ui-btn { flex: none; }
+.home-rail__track {
+  display: flex;
+  gap: var(--gap-cards);
+  margin: 0;
+  padding: 0 var(--space-page-x);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--space-page-x);
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.home-rail__track::-webkit-scrollbar { display: none; }
+.home-rail__item { flex: 0 0 min(400px, 82vw); display: flex; scroll-snap-align: start; } /* ds-allow: card width from the design */
+.home-rail__item .ui-story { flex: 1; }
+.home-rail__controls { display: flex; justify-content: flex-end; gap: var(--gap-inline); padding: 0 var(--space-page-x) var(--space-section-y); }
+@media (max-width: 600px) {
+  .home-nav { padding-top: var(--spacing-40); }
+  .home-nav__tray { width: 100%; }
+}
+
+.home-band { border-top: var(--border-width) solid var(--color-hairline); }
 .latest-band {
   display: grid;
-  grid-template-columns: minmax(0, 260fr) minmax(0, 656fr) minmax(0, 284fr); /* ds-allow: column ratio from the design */
+  grid-template-columns: 300px minmax(0, 1fr) 328px; /* ds-allow: column widths from the design */
   gap: var(--gap-cards);
-  padding-block: var(--gap-block);
-  border-block: var(--border-width) solid var(--color-border);
+  padding-inline: var(--space-page-x);
 }
 .latest-band__title { margin: 0; font-size: var(--text-title); line-height: var(--text-title--line-height); font-weight: var(--text-title--font-weight); text-wrap: balance; }
 
-/* Award: a muted panel with no edge; text in the regular tiers, eyebrow in its default maroon */
+/* Award: a framed card, label, title, two muted paragraphs */
 .latest-band__award {
   display: flex;
   flex-direction: column;
-  justify-content: flex-start; /* top-aligned, level with the slider and the process card */
+  align-self: start;
   align-items: flex-start;
-  gap: var(--gap-text);
+  gap: var(--spacing-12);
   min-width: 0;
-  padding: calc(var(--spacing-20) + var(--border-width)); /* the process card's padding plus its edge, so both eyebrows start on the same line */
-  border-radius: var(--radius-card);
-  background: var(--color-muted);
+  padding: var(--pad-card) var(--spacing-20);
+  border: var(--border-width) solid var(--color-chart-grid);
+  border-radius: var(--radius-card-lg);
+  background: var(--color-card);
   color: var(--color-foreground);
 }
+.latest-band__label { margin: 0; font-size: var(--text-label-sm); line-height: var(--text-label-sm--line-height); font-weight: var(--text-label-sm--font-weight); color: var(--color-muted-foreground); }
 .latest-band__award-text { margin: 0; font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: var(--color-muted-foreground); text-wrap: pretty; }
-.latest-band__award-text strong { font-weight: var(--font-weight-medium); color: var(--color-foreground); }
+.latest-band__award-text strong { font-weight: inherit; color: inherit; }
 
 /* Slides: a scroll-snap track, one slide per view, bars at the foot */
-.latest-band__slider { position: relative; min-width: 0; overflow: hidden; border-radius: var(--radius-card); background: var(--color-muted-strong); } /* desktop: stretches to the band row, which the process accordion sets */
+.latest-band__slider { position: relative; min-width: 0; min-height: 480px; overflow: hidden; border-radius: var(--radius-card-lg); background: var(--color-muted-strong); } /* ds-allow: photo height from the design (513 at 1440) */
 .latest-band__track { position: absolute; inset: 0; display: flex; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
 .latest-band__track::-webkit-scrollbar { display: none; }
 .latest-band__slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
@@ -541,26 +579,15 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .latest-band__caption { z-index: 1; }
 .latest-band__slider .latest-band__pause { position: absolute; z-index: 2; top: var(--spacing-12); right: var(--spacing-12); }
 
-/* Six stages, each a link to that stage on Tentang Kami */
-.latest-band__process {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start; /* top-aligned, like the award card, so both eyebrows sit on one line */
-  align-items: flex-start;
-  gap: var(--gap-text);
-  min-width: 0;
-  padding: var(--spacing-20);
-  border: var(--border-width) solid var(--color-muted-strong);
-  border-radius: var(--radius-card);
-  background: var(--color-card);
-}
-.latest-band__process .latest-band__title { margin-top: var(--spacing-8); }
-.latest-band__process .latest-band__steps { align-self: stretch; margin: var(--spacing-8) 0 0; } /* the library Accordion (layout only) */
+/* How we check: heading, then the six stages as the library Accordion (md) */
+.latest-band__process { display: flex; flex-direction: column; gap: var(--gap-text); min-width: 0; }
+.latest-band__process .latest-band__title { font-size: var(--text-heading); line-height: var(--text-heading--line-height); font-weight: var(--text-heading--font-weight); }
+.latest-band__process .latest-band__steps { align-self: stretch; margin: 0; }
 
 /* Tablet: slides take the full row, award and stages share the next; phones stack all three, award text first */
 @media (max-width: 1100px) {
   .latest-band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .latest-band__slider { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 16 / 9; }
+  .latest-band__slider { grid-column: 1 / -1; grid-row: 1; min-height: 0; aspect-ratio: 16 / 9; }
 }
 @media (max-width: 600px) {
   .latest-band { grid-template-columns: minmax(0, 1fr); }
@@ -570,189 +597,127 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   .latest-band__peek:active { scale: none; }
 }
 
-/* Footer (components/Footer.js, Figma 199-8549): a dark card inset 20px from the page edges, white text in
-   three tiers (paper · 80% · 60% on --color-surface-media). A call to action opens it; the link rows
-   sit under a hairline below. */
-.site-footer {
-  --footer-row-gap: calc(var(--space-section) * .6); /* 38 → 72: the design's row and column spacing */
-  padding: var(--spacing-20);
-  background: var(--color-background);
-}
-.site-footer__card {
-  padding: var(--spacing-56) var(--space-page-x) calc(var(--size-control-xl) + var(--spacing-48)); /* bottom clears the floating Tanya AIFA button */
+/* Campaign banner (components/CtaBanner.js, Figma CtaBanner 76-3940): a dark photo card in the page
+   gutter, left-aligned text over a left-to-right scrim, one light button. */
+.cta-banner { padding: var(--spacing-40) var(--space-page-x) var(--spacing-72); background: var(--color-background); }
+.cta-banner__card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: var(--gap-group);
+  min-height: 480px; /* ds-allow: banner height from the design */
+  padding: var(--spacing-72) var(--spacing-120);
   border-radius: var(--radius-card-lg);
   background: var(--color-surface-media);
   color: var(--color-foreground-inverse);
 }
-.site-footer__inner {
-  display: flex;
-  flex-direction: column;
-  gap: var(--footer-row-gap);
-  max-width: 1248px; /* ds-allow: content width at the 1440 design */
-  margin-inline: auto;
+.cta-banner__photo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.cta-banner__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-surface-media) 70%, transparent), color-mix(in srgb, var(--color-surface-media) 10%, transparent));
+}
+.cta-banner__text,
+.cta-banner__card > .ui-btn { position: relative; z-index: 1; }
+.cta-banner__text { display: flex; flex-direction: column; gap: var(--gap-group); max-width: 480px; } /* ds-allow: text column from the design */
+.cta-banner__title {
+  margin: 0;
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  font-weight: var(--text-display--font-weight);
+  color: var(--color-foreground-inverse);
+}
+.cta-banner__title span { display: block; }
+.cta-banner__lead { margin: 0; color: var(--color-text-secondary-inverse); text-wrap: pretty; }
+@media (max-width: 900px) {
+  .cta-banner__card { min-height: 420px; padding: var(--pad-card-lg); } /* ds-allow: banner height on tablets and phones */
+}
+@media (max-width: 600px) {
+  .cta-banner { padding-top: var(--spacing-24); padding-bottom: var(--spacing-40); }
 }
 
-/* Call to action: centred headline, a two-line lead, two buttons */
-.site-footer__cta {
+/* Footer (components/Footer.js, Figma Footer 76-4173, Light): white, statement | link columns, then the
+   badge and the wordmark, then copyright and legal links on a hairline. */
+.site-footer {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--spacing-32); /* ds-allow: text ↔ buttons, as in the design */
-  padding: var(--spacing-40) 0 calc(var(--spacing-40) * 2); /* 40 above, 80 below */
-  text-align: center;
+  gap: var(--gap-block);
+  padding: var(--space-section-y) var(--space-page-x) calc(var(--size-control-xl) + var(--spacing-32)); /* bottom clears the floating Tanya AIFA button */
+  background: var(--color-background);
+  color: var(--color-foreground);
 }
-.site-footer__cta-text { display: flex; flex-direction: column; gap: var(--gap-text); } /* title + lead: one text group */
-.site-footer__cta-title {
-  margin: 0;
-  font-size: var(--text-heading-lg);
-  line-height: var(--text-heading-lg--line-height);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-foreground-inverse);
-  text-wrap: balance;
-}
-.site-footer__cta-lead {
-  margin: 0;
-  font-size: var(--text-title);
-  line-height: var(--text-body--line-height);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-foreground-inverse);
-}
-.site-footer__cta-lead span { display: block; }
-.site-footer__cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--spacing-10); }
-/* Row 1, under the hairline: statement | link columns */
-.site-footer__top {
-  padding-top: var(--spacing-40);
-  border-top: var(--border-width) solid var(--color-footer-divider);
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: var(--gap-block) var(--footer-row-gap);
-}
-/* Always three lines, broken in the copy: each line is its own block and never wraps.
-   The box is exactly as wide as the longest line, and never wider than its column */
+.site-footer__top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--gap-block); }
 .site-footer__statement {
-  width: max-content;
-  min-width: 0;
-  max-width: 100%;
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: var(--text-heading); /* 20 → 24: one step under the page's section H2 (heading-lg), so the footer never outranks content */
-  line-height: var(--text-body--line-height); /* wraps to three lines: reading line height */
-  font-weight: var(--font-weight-regular); /* a statement, not a heading */
-  color: var(--color-foreground-inverse);
+  font-size: var(--text-heading);
+  line-height: var(--text-heading--line-height);
+  font-weight: var(--text-heading--font-weight);
+  color: var(--color-foreground);
 }
-.site-footer__statement-line { display: block; white-space: nowrap; }
+.site-footer__statement-line { display: block; }
 
-.site-footer__links { display: flex; gap: var(--footer-row-gap); }
-.site-footer__col { display: flex; flex-direction: column; gap: var(--spacing-12); }
-.site-footer__heading {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: var(--text-body-sm);
-  line-height: var(--text-body-sm--line-height);
-  font-weight: var(--font-weight-regular);
-  color: var(--color-muted-foreground-inverse);
-}
-.site-footer__col ul {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-12);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-/* Sosial: two short columns of three, as in the design */
-.site-footer__col--social ul {
-  display: grid;
-  grid-template-rows: repeat(3, auto);
-  grid-auto-flow: column;
-  gap: var(--spacing-12) var(--gap-group);
-}
+.site-footer__links { display: flex; gap: var(--spacing-64); } /* ds-allow: link columns, from the design */
+.site-footer__col { display: flex; flex-direction: column; gap: var(--gap-text); }
+.site-footer__heading,
+.site-footer__col ul,
+.site-footer__copy { margin: 0; }
+.site-footer__heading,
+.site-footer__copy { font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); color: var(--color-muted-foreground); }
+.site-footer__col ul { display: flex; flex-direction: column; gap: var(--gap-text); padding: 0; list-style: none; }
 .site-footer__col a,
-.site-footer__legal a {
+.site-footer__legal a,
+.site-footer__legal-pending {
   display: inline-block;
   min-width: var(--spacing-24); /* short labels such as "X" still give a 24px target (WCAG 2.5.8) */
-  font-family: var(--font-sans);
-  font-size: var(--text-body);
-  line-height: var(--text-body--line-height);
-  color: var(--color-text-secondary-inverse);
+  font-size: var(--text-body-sm);
+  line-height: var(--text-body-sm--line-height);
+  color: var(--color-foreground);
   text-decoration: none;
   text-underline-offset: var(--underline-offset);
   white-space: nowrap;
 }
+.site-footer__legal-pending { color: var(--color-muted-foreground); }
 .site-footer__col a:focus-visible,
-.site-footer__legal a:focus-visible {
-  outline: var(--focus-ring-width) solid var(--focus-ring-color-inverse);
-  outline-offset: var(--focus-ring-offset);
-  border-radius: var(--radius-sm);
-}
+.site-footer__legal a:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); border-radius: var(--radius-sm); }
 @media (hover: hover) and (pointer: fine) {
   .site-footer__col a:hover,
-  .site-footer__legal a:hover {
-    color: var(--color-foreground-inverse);
-    text-decoration: underline;
-    text-decoration-thickness: var(--underline-thickness);
-  }
+  .site-footer__legal a:hover { text-decoration: underline; text-decoration-thickness: var(--underline-thickness); }
 }
 
-/* Row 2: badge + wordmark, the wordmark fills the rest of the row and scales with it */
-/* Touch screens: each link grows to the 44px target; the 12px list gap moves into its padding */
-@media (max-width: 900px) {
-  .site-footer__col ul { gap: 0; }
-  .site-footer__col--social ul { gap: 0 var(--gap-group); }
-  .site-footer__col a,
-  .site-footer__legal a { padding-block: var(--spacing-10); }
-}
-.site-footer__brand { display: flex; align-items: center; gap: var(--gap-cards); }
-.site-footer__badge { flex: none; display: block; width: 124px; height: auto; } /* ds-allow: badge size from the design */
+.site-footer__brand { display: flex; align-items: center; gap: var(--gap-group); }
+.site-footer__badge { flex: none; display: block; width: 140px; height: auto; } /* ds-allow: badge size from the design */
 .site-footer__wordmark { flex: 1 1 0; min-width: 0; display: block; width: 100%; height: auto; }
 
-/* Row 3: copyright on a hairline */
-/* Row 3: copyright | legal links on one line, on a hairline; they stack when the line runs out */
 .site-footer__bottom {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: var(--gap-text) var(--gap-block);
-  margin-top: calc(var(--spacing-40) - var(--footer-row-gap)); /* 40 under the wordmark, not the row gap */
-  padding-top: var(--spacing-24);
-  border-top: var(--border-width) solid var(--color-footer-divider);
+  padding-top: var(--spacing-16);
+  border-top: var(--border-width) solid var(--color-border);
 }
-.site-footer__legal {
-  display: flex;
-  gap: var(--gap-block);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.site-footer__legal a,
-.site-footer__legal-pending { font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); }
-/* Not linked yet: plain text in the muted tier so it does not read as a link */
-.site-footer__legal-pending { font-family: var(--font-sans); color: var(--color-muted-foreground-inverse); }
-.site-footer__copy {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: var(--text-body);
-  line-height: var(--text-body--line-height);
-  color: var(--color-muted-foreground-inverse); /* the design's #707070 is 4.2:1 on black; 60% white is 7.4:1 */
-}
+.site-footer__legal { display: flex; gap: var(--spacing-24); margin: 0; padding: 0; list-style: none; } /* ds-allow: legal links, from the design */
 
-/* Columns move under the statement once both no longer fit side by side */
+/* Touch screens: each link grows to the 44px target; the list gap moves into its padding */
+@media (max-width: 900px) {
+  .site-footer__col ul { gap: 0; }
+  .site-footer__col a,
+  .site-footer__legal a { padding-block: var(--spacing-10); }
+}
 @media (max-width: 1100px) {
   .site-footer__top { flex-direction: column; }
 }
-/* Phones: two link columns, smaller brand row */
 @media (max-width: 600px) {
-  .site-footer { padding: var(--spacing-8); }
-  .site-footer__cta { padding: var(--spacing-16) 0 var(--spacing-56); gap: var(--gap-block); }
-  .site-footer__cta-lead { font-size: var(--text-body); }
   .site-footer__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-block) var(--gap-cards); width: 100%; }
-  .site-footer__col a { white-space: normal; }
   .site-footer__brand { gap: var(--spacing-12); }
   .site-footer__badge { width: 56px; } /* ds-allow: badge size on phones */
-  .site-footer__bottom { margin-top: 0; }
-  .site-footer__copy { font-size: var(--text-body-sm); line-height: var(--text-body-sm--line-height); }
 }
 
 /* ==========================================================================
@@ -892,135 +857,82 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
    Tentang ringkas:
    Viewership.js (statement + stats) and Collaborators.js (agency logos)
    ========================================================================== */
+/* Utama › Tentang ringkas (Figma 58-2671): one section with the agency logos under the stats */
+.home-about { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-64); border-top: var(--border-width) solid var(--color-hairline); } /* ds-allow: stats → logo strip, from the design */
 .viewership,
-.partners { --brief-side: var(--space-page-x); padding-inline: var(--brief-side); max-width: none; }
+.partners { padding-inline: var(--space-page-x); }
 
-.viewership { display: flex; flex-direction: column; gap: var(--gap-block); }
+.viewership { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-40); } /* ds-allow: intro → button → tiles, from the design */
 .viewership p,
 .viewership dl,
 .viewership dd { margin: 0; }
 
-/* Row 1: question | statement, two equal columns */
-.viewership-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); gap: var(--gap-group) var(--gap-block); align-items: start; } /* ds-allow: statement column wide enough for its ink half on one line */
+/* Row 1: title | statement */
+.viewership-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--gap-block) var(--spacing-120); width: 100%; } /* ds-allow: title ↔ statement, from the design */
 .viewership-title {
-  max-width: 14em; /* the question breaks into two lines */
+  max-width: 14em; /* the title breaks into two lines */
   margin: 0;
-  font-size: var(--text-heading-lg); /* section title role (36), like every other section */
+  font-size: var(--text-heading-lg);
   line-height: var(--text-heading-lg--line-height);
   font-weight: var(--text-heading-lg--font-weight);
   color: var(--color-foreground);
   text-wrap: balance;
 }
-/* The statement opens with an indent; ink first, then the muted half */
 .viewership-lead {
-  font-size: var(--text-title);
-  line-height: var(--text-body--line-height);
-  font-weight: var(--font-weight-regular);
-  color: var(--color-foreground);
-  text-indent: var(--spacing-32);
+  flex: 0 1 620px; /* ds-allow: statement column from the design */
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  font-weight: var(--text-lead--font-weight);
+  color: var(--color-muted-foreground);
   text-wrap: pretty;
 }
-.viewership-lead span { color: var(--color-muted-foreground); }
-/* The ink half ends its own line; the muted half starts the next one flush left (Figma).
-   Phones let the two halves run on, so no short line is left behind. */
-.viewership-lead .viewership-lead__ink { display: block; color: var(--color-foreground); }
-@media (max-width: 900px) {
-  .viewership-lead .viewership-lead__ink { display: inline; }
-}
 
-/* Row 2: About link | hairline | since line. It belongs with the cards below, so the drop above it
-   (96 on desktop) is more than twice the gap below it (40): two clear groups, statement and facts. */
-.viewership-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--gap-cards);
-  margin-block-start: calc(var(--spacing-96) - var(--gap-block));
-}
-.viewership-since {
-  padding-inline-start: var(--gap-cards);
-  border-inline-start: var(--border-width) solid var(--color-border);
-  font-size: var(--text-title);
-  line-height: var(--text-heading--line-height);
-  color: var(--color-foreground);
-}
-
-/* Row 3: three numbered cards, index on top, number + caption at the foot */
+/* Row 3: three tiles, number + caption at the foot */
 .viewership-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap-cards);
+  width: 100%;
   min-width: 0;
 }
 .viewership-stat {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end; /* the number and its caption sit at the foot of the card */
-  gap: var(--gap-block);
-  min-height: 240px; /* ds-allow: card height from the design */
   position: relative;
   isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--gap-text);
+  min-height: 306px; /* ds-allow: tile height from the design */
   padding: var(--pad-card-lg);
-  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-card-lg);
-  background: var(--color-card) center / cover no-repeat;
-  transition: translate var(--duration-base) var(--ease-out);
+  background: var(--color-muted) center / cover no-repeat;
 }
-/* Hover: the card rises 4px and a soft layered shadow fades in under it (Figma 73-1809).
-   Only translate and the shadow layer's opacity move, so it stays on the compositor. */
-.viewership-stat::after {
-  content: '';
-  position: absolute;
-  inset: calc(-1 * var(--border-width));
-  z-index: -1; /* outer shadow only: never paints over the photo layer */
-  border-radius: inherit;
-  box-shadow: var(--shadow-lift);
-  opacity: 0;
-  transition: opacity var(--duration-slow) var(--ease-out); /* the shadow settles a beat after the rise */
-  pointer-events: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  .viewership-stat:hover { translate: 0 var(--lift-distance); }
-  .viewership-stat:hover::after { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .viewership-stat { transition: none; }
-  .viewership-stat:hover { translate: none; } /* the shadow still fades in: depth without movement */
-}
-.viewership-stat__body { display: flex; flex-direction: column; gap: var(--spacing-8); }
-/* Photo card: white text over an even 40% ink layer (as in the design), plus a soft halo on the glyphs */
-.viewership-stat--image { border-color: transparent; color: var(--color-primary-foreground); }
+/* Photo tile: white text over an even 40% ink layer */
+.viewership-stat--image { color: var(--color-foreground-inverse); }
 .viewership-stat--image::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-radius: inherit;
-  background: color-mix(in srgb, var(--color-foreground) 40%, transparent);
+  background: color-mix(in srgb, var(--color-surface-media) 40%, transparent);
 }
 .viewership-stats .viewership-stat--image dt,
-.viewership-stats .viewership-stat--image dd { color: inherit; } /* must outrank .viewership-stats dt / dd below */
-.viewership-stat--image dt,
-.viewership-stat--image dd { text-shadow: 0 0 var(--spacing-16) color-mix(in srgb, var(--color-foreground) 60%, transparent), 0 0 var(--spacing-2) color-mix(in srgb, var(--color-foreground) 40%, transparent); }
+.viewership-stats .viewership-stat--image dd { color: inherit; }
 
-/* 72px display number (no token at that size) */
-.viewership-stats dt {
-  font-family: var(--font-sans);
-  font-weight: var(--font-weight-display);
-  color: var(--color-foreground);
-}
-
+.viewership-stats dt { color: var(--color-foreground); }
 .viewership-stats dt small {
-  font-size: .42em;
-  font-weight: var(--font-weight-display);
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0;
 }
-
 .viewership-stats dd {
-  margin-top: var(--spacing-4);
-  font-family: var(--font-sans);
+  max-width: 250px; /* ds-allow: caption measure from the design */
   font-size: var(--text-body);
   line-height: var(--text-body--line-height);
-  color: var(--color-muted-foreground); /* caption under a number: smoke, as on Tentang Kami */
-  text-wrap: balance; /* two even lines; dates are held together with no-break spaces in the data */
+  color: var(--color-muted-foreground);
+  text-wrap: pretty;
 }
 
 /* CountUp: width locked by JS (--count-w) and tabular figures only while counting, so nothing
@@ -1062,19 +974,19 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 /* Left to right: the doubled list starts shifted by one set and slides back to 0 */
 @keyframes partners-scroll { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 
-/* Logo card: white, 229 × 82, logo centred at 40 high. The right margin (not gap) keeps both halves equal */
+/* Logo card (Figma LogoStrip): white, 196 × 82, a hairline edge, logo centred at 40 high.
+   The right margin (not gap) keeps both halves of the loop equal */
 .partners-logo {
   display: grid;
   place-items: center;
   box-sizing: border-box;
-  width: 229px;  /* ds-allow: logo card size from the design */
+  width: 196px;  /* ds-allow: logo card size from the design */
   height: 82px;  /* ds-allow: logo card size from the design */
   margin-right: var(--spacing-12);
   padding: var(--spacing-20) var(--spacing-12);
-  border-radius: var(--radius-field);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-8);
   background: var(--color-card);
-  /* Barely-there lift: only enough to separate the white card from the page background */
-  box-shadow: 0 1px 4px color-mix(in srgb, var(--color-foreground) 4%, transparent);
 }
 
 .partners-logo img {
@@ -1086,20 +998,13 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 }
 
 @media (max-width: 900px) {
-  .viewership-head,
+  .viewership-head { flex-direction: column; }
+  .viewership-lead { flex-basis: auto; }
   .viewership-stats { grid-template-columns: minmax(0, 1fr); }
-  .viewership-title { max-width: none; }
-  .viewership-actions { margin-block-start: var(--gap-block); } /* 48 above vs 24 below: still two groups */
-  .viewership-stat { min-height: 180px; } /* ds-allow: shorter stat card when stacked */
+  .viewership-stat { min-height: 200px; } /* ds-allow: shorter tile when stacked */
 }
 @media (max-width: 600px) {
-  /* Button | hairline | since line stay on one row: the since line drops to the small body size */
-  .viewership-actions { flex-wrap: wrap; gap: var(--spacing-12) var(--spacing-8); } /* fits from 360; the narrowest phones (≈320) drop it under the button */
-  .viewership-actions .ui-btn { flex: none; }
-  .viewership-since { padding-inline-start: var(--spacing-12); font-size: var(--text-caption); line-height: var(--text-caption--line-height); white-space: nowrap; }
-}
-@media (max-width: 600px) {
-  .partners-logo { width: 180px; height: 72px; } /* ds-allow: smaller logo card on phones */
+  .partners-logo { width: 160px; height: 72px; } /* ds-allow: smaller logo card on phones */
 }
 @media (prefers-reduced-motion: reduce) {
   .partners-track { animation: none; }

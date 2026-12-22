@@ -5,7 +5,7 @@ import { partners } from '@/data/content';
 // and loops seamlessly. It pauses on hover and while it has keyboard focus.
 export default function Collaborators() {
   return (
-    <section className="partners container" aria-label="Sumber kenyataan rasmi">
+    <section className="partners" aria-label="Sumber kenyataan rasmi">
       <div className="partners-inner">
         {/* Focusable so a keyboard user can stop the motion: Tab in pauses it, Tab out resumes */}
         <div className="partners-ticker" tabIndex={0} role="region" aria-label="Logo agensi rakan, bergerak; fokus untuk jeda">
