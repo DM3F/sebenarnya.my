@@ -519,7 +519,8 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .latest-band__award {
   display: flex;
   flex-direction: column;
-  align-self: start;
+  align-self: stretch; /* Figma: as tall as the photo, text centred in it */
+  justify-content: center;
   align-items: flex-start;
   gap: var(--spacing-12);
   min-width: 0;
@@ -534,7 +535,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .latest-band__award-text strong { font-weight: inherit; color: inherit; }
 
 /* Slides: a scroll-snap track, one slide per view, bars at the foot */
-.latest-band__slider { position: relative; min-width: 0; min-height: 480px; overflow: hidden; border-radius: var(--radius-card-lg); background: var(--color-muted-strong); } /* ds-allow: photo height from the design (513 at 1440) */
+.latest-band__slider { position: relative; min-width: 0; min-height: 513px; overflow: hidden; border-radius: var(--radius-card-lg); background: var(--color-muted-strong); } /* ds-allow: photo height from the design */
 .latest-band__track { position: absolute; inset: 0; display: flex; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
 .latest-band__track::-webkit-scrollbar { display: none; }
 .latest-band__slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
@@ -582,7 +583,8 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 /* How we check: heading, then the six stages as the library Accordion (md) */
 .latest-band__process { display: flex; flex-direction: column; gap: var(--gap-text); min-width: 0; }
 .latest-band__process .latest-band__title { font-size: var(--text-heading); line-height: var(--text-heading--line-height); font-weight: var(--text-heading--font-weight); }
-.latest-band__process .latest-band__steps { align-self: stretch; margin: 0; }
+.latest-band__process .latest-band__steps { display: flex; flex-direction: column; gap: var(--gap-text); align-self: stretch; margin: 0; } /* Figma: 8 between the stages */
+.latest-band__process .latest-band__steps > :last-child { border-bottom: 0; }
 
 /* Tablet: slides take the full row, award and stages share the next; phones stack all three, award text first */
 @media (max-width: 1100px) {
@@ -601,12 +603,13 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
    gutter, left-aligned text over a left-to-right scrim, one light button. */
 .cta-banner { padding: var(--spacing-40) var(--space-page-x) var(--spacing-72); background: var(--color-background); }
 .cta-banner__card {
+  box-sizing: border-box; /* 480 includes the padding, as in the design */
   position: relative;
   isolation: isolate;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center; /* Figma: text and button centred on the height */
   align-items: flex-start;
   gap: var(--gap-group);
   min-height: 480px; /* ds-allow: banner height from the design */
@@ -629,7 +632,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .cta-banner__title {
   margin: 0;
   font-size: var(--text-display);
-  line-height: var(--text-display--line-height);
+  line-height: calc(var(--text-heading-lg) * var(--text-heading-lg--line-height)); /* Figma: 48 on a 43 line, the two lines sit tight */
   font-weight: var(--text-display--font-weight);
   color: var(--color-foreground-inverse);
 }
