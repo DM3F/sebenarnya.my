@@ -26,12 +26,12 @@ export default function HomeSections() {
   const [active, setActive] = useState(SECTIONS[0].id);
 
   // The pill of the section in view is the selected one: the last section whose top has passed
-  // the middle of the screen, or the first one while the rails are still below
+  // 35% of the screen, or the first one while the rails are still below
   useEffect(() => {
     let frame = 0;
     const update = () => {
       frame = 0;
-      const mid = window.innerHeight / 2;
+      const mid = window.innerHeight * 0.35; // a little above the middle: on phones the rails are shorter than the screen
       let current = SECTIONS[0].id;
       SECTIONS.forEach((s) => { const el = document.getElementById(s.id); if (el && el.getBoundingClientRect().top <= mid) current = s.id; });
       setActive(current);
@@ -62,6 +62,34 @@ function SectionNav({ active }) {
   const listRef = useRef(null);
   const [more, setMore] = useState(false);
 
+  const navRef = useRef(null);
+  const [stuck, setStuck] = useState(false);
+
+  // Floating once its top meets the header (sticky has no CSS hook for that)
+  useEffect(() => {
+    const nav = navRef.current;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const top = parseFloat(getComputedStyle(nav).top) || 0;
+      const r = nav.getBoundingClientRect();
+      setStuck(r.top <= top + 1 && r.bottom > top + 1 && window.scrollY > 0);
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', onScroll); };
+  }, []);
+
+  // Keep the current pill in view inside the tray (phones), without moving the page
+  useEffect(() => {
+    const list = listRef.current;
+    const pill = list?.querySelector('[aria-current]');
+    if (!pill || list.scrollWidth <= list.clientWidth) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    list.scrollTo({ left: pill.offsetLeft - (list.clientWidth - pill.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+  }, [active]);
+
   useEffect(() => {
     const list = listRef.current;
     const check = () => setMore(list.scrollLeft + list.clientWidth < list.scrollWidth - 1);
@@ -72,7 +100,7 @@ function SectionNav({ active }) {
   }, []);
 
   return (
-    <nav className="home-nav" aria-label="Kategori berita">
+    <nav className="home-nav" ref={navRef} data-stuck={stuck || undefined} aria-label="Kategori berita">
       <div className="home-nav__tray">
         <ul className="home-nav__list" ref={listRef}>
           {SECTIONS.map((s) => (

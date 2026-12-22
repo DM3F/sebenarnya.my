@@ -452,7 +452,21 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
    kind of check, each with a heading, "Lihat lagi", a row of 400px cards that runs off the right edge,
    and two arrows. Hairlines between the sections. */
 .main.main--roomy > .home-rails { padding-block: 0; }
-.home-nav { display: flex; justify-content: center; padding: var(--spacing-64) var(--space-page-x) 0; }
+/* Sticky like ai.google/products: the tray rides under the header while the rails pass and leaves
+   with the last one (the sticky box is .home-rails, so it stops at the end of Berita makluman) */
+.home-nav {
+  --home-nav-top: var(--header-height, calc(var(--size-control) + 2 * var(--spacing-16)));
+  position: sticky;
+  top: var(--home-nav-top);
+  z-index: calc(var(--z-sticky) - 1); /* under the header, so it slides away behind it */
+  display: flex;
+  justify-content: center;
+  margin-top: calc(var(--spacing-64) - var(--spacing-12)); /* 64 to the tray, as before */
+  padding: var(--spacing-12) var(--space-page-x);
+  pointer-events: none; /* only the tray takes clicks; the cards beside it stay usable */
+}
+.home-nav__tray { pointer-events: auto; transition: box-shadow var(--duration-base) var(--ease-out); }
+.home-nav[data-stuck] .home-nav__tray { box-shadow: var(--shadow-float); } /* lifts off the cards once it floats */
 .home-nav__tray {
   position: relative;
   max-width: 100%;
@@ -479,7 +493,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   background: linear-gradient(90deg, transparent, var(--color-muted-strong) 45%);
 }
 
-.home-rail { display: flex; flex-direction: column; gap: var(--spacing-32); padding-top: var(--space-section-y); scroll-margin-top: var(--spacing-96); } /* ds-allow: heading → rail, from the design */
+.home-rail { display: flex; flex-direction: column; gap: var(--spacing-32); padding-top: var(--space-section-y); scroll-margin-top: calc(var(--header-height, var(--spacing-72)) + var(--size-control) + var(--spacing-32)); } /* ds-allow: heading → rail, from the design · lands under the header and the sticky pills */
 .home-rail + .home-rail { border-top: var(--border-width) solid var(--color-hairline); }
 .home-rail:first-of-type { padding-top: calc(var(--space-section-y) + var(--spacing-16)); }
 .home-rail__head { display: flex; justify-content: space-between; align-items: center; gap: var(--gap-group); padding-inline: var(--space-page-x); }
@@ -502,7 +516,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 .home-rail__item .ui-story { flex: 1; }
 .home-rail__controls { display: flex; justify-content: flex-end; gap: var(--gap-inline); padding: 0 var(--space-page-x) var(--space-section-y); }
 @media (max-width: 600px) {
-  .home-nav { padding-top: var(--spacing-40); }
+  .home-nav { margin-top: var(--spacing-28); }
   .home-nav__tray { width: 100%; }
 }
 
