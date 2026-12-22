@@ -134,7 +134,7 @@ function useHandoff() {
       frame = requestAnimationFrame(paint);
       const vw = layer.clientWidth;
       const vh = layer.clientHeight;
-      const head = parseFloat(getComputedStyle(root).getPropertyValue('--header-height')) || 0;
+      const head = parseFloat(getComputedStyle(root).getPropertyValue('--sticky-top')) || 0;
       const s = spacer.getBoundingClientRect();
       const c = card.getBoundingClientRect();
       const t = slot.getBoundingClientRect();

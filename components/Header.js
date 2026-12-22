@@ -39,16 +39,19 @@ export default function Header() {
     const root = document.documentElement;
     root.style.overflow = 'hidden';
     root.dataset.menuOpen = ''; // global.css hides the floating Tanya AIFA button meanwhile
+    // The header scrolls with the page: the panel starts at its bottom edge wherever it is now
+    root.style.setProperty('--menu-top', `${Math.max(0, headerRef.current?.getBoundingClientRect().bottom ?? 0)}px`);
     return () => {
       root.style.overflow = '';
       delete root.dataset.menuOpen;
+      root.style.removeProperty('--menu-top');
     };
   }, [open]);
 
   // Sub-links of a group in the compact menu (e.g. Tentang Kami): shown while its section is current
   const [expanded, setExpanded] = useState({});
 
-  // Publish the sticky header's height so anchor jumps (scroll-padding-top in global.css) clear it
+  // Publish the header's height (the compact menu panel starts under it)
   const headerRef = useRef(null);
   useEffect(() => {
     const el = headerRef.current;

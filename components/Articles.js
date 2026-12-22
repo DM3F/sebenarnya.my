@@ -155,7 +155,7 @@ export default function Articles() {
     setPage(n);
     const grid = gridRef.current;
     if (!grid) return;
-    const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 0;
+    const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sticky-top')) || 0;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     scrollPage(grid.getBoundingClientRect().top + window.scrollY - head - 24, { immediate: reduce });
   };

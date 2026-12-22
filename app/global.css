@@ -22,9 +22,9 @@
    Only what is specific to this website stays here. */
 html {
   font-size: 62.5%; /* website only: third-party rem; the design system itself is px */
-  /* Anchor jumps (#logo, #main) land below the sticky header; Header.js keeps --header-height current */
-  /* Fallback ≈ header row (control + 16 above/below) for the browser's own jump before hydration */
-  scroll-padding-top: var(--header-height, calc(var(--size-control) + 2 * var(--spacing-16)));
+  /* The header scrolls with the page (Dec 2026), so nothing is pinned above sticky parts:
+     --sticky-top is where sticky boxes stop (the top of the screen) */
+  --sticky-top: 0px; /* ds-allow: nothing pinned above sticky parts */
 }
 /* Smooth anchor jumps only when motion is welcome; reduced motion jumps straight there.
    Once Lenis runs (html.lenis, components/SmoothScroll.js) it does the easing itself. */
@@ -86,11 +86,9 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 }
 
 /* Header — layout only; controls come from design-system/react (design-system/ui.css) */
-/* Sticky: stays at the top while the page scrolls. Its parent (.site) spans the whole page,
-   so it sticks all the way to the footer. */
+/* Not sticky: it scrolls away with the page (decision Dec 2026). Stays above the page for its menus. */
 .header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: var(--z-sticky);
   color: var(--color-foreground);
   background-color: var(--color-background);
@@ -245,7 +243,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
 
   .menu-panel {
     position: fixed;
-    inset: var(--header-height, 0px) 0 0; /* ds-allow: fallback before Header.js publishes the height */
+    inset: var(--menu-top, var(--header-height, 0px)) 0 0; /* ds-allow: fallback before Header.js publishes the height · Header.js sets --menu-top to the header's bottom when the menu opens */
     flex-direction: column;
     gap: var(--gap-block);
     padding: var(--spacing-24) var(--space-page-x) var(--spacing-40);
@@ -452,13 +450,12 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
    kind of check, each with a heading, "Lihat lagi", a row of 400px cards that runs off the right edge,
    and two arrows. Hairlines between the sections. */
 .main.main--roomy > .home-rails { padding-block: 0; }
-/* Sticky like ai.google/products: the tray rides under the header while the rails pass and leaves
+/* Sticky like ai.google/products: the tray rides at the top of the screen while the rails pass and leaves
    with the last one (the sticky box is .home-rails, so it stops at the end of Berita makluman) */
 .home-nav {
-  --home-nav-top: var(--header-height, calc(var(--size-control) + 2 * var(--spacing-16)));
   position: sticky;
-  top: var(--home-nav-top);
-  z-index: calc(var(--z-sticky) - 1); /* under the header, so it slides away behind it */
+  top: var(--sticky-top);
+  z-index: var(--z-sticky);
   display: flex;
   justify-content: center;
   margin-top: calc(var(--spacing-64) - var(--spacing-12)); /* 64 to the tray, as before */
@@ -493,7 +490,7 @@ h1, h2, h3, h4, h5, h6 { width: 100%; }
   background: linear-gradient(90deg, transparent, var(--color-muted-strong) 45%);
 }
 
-.home-rail { display: flex; flex-direction: column; gap: var(--spacing-32); padding-top: var(--space-section-y); scroll-margin-top: calc(var(--header-height, var(--spacing-72)) + var(--size-control) + var(--spacing-32)); } /* ds-allow: heading → rail, from the design · lands under the header and the sticky pills */
+.home-rail { display: flex; flex-direction: column; gap: var(--spacing-32); padding-top: var(--space-section-y); scroll-margin-top: calc(var(--size-control) + var(--spacing-32)); } /* ds-allow: heading → rail, from the design · lands under the sticky pills */
 .home-rail + .home-rail { border-top: var(--border-width) solid var(--color-hairline); }
 .home-rail:first-of-type { padding-top: calc(var(--space-section-y) + var(--spacing-16)); }
 .home-rail__head { display: flex; justify-content: space-between; align-items: center; gap: var(--gap-group); padding-inline: var(--space-page-x); }
@@ -1778,13 +1775,13 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
    under reduced motion (the photo just sits in its card). */
 .about-handoff {
   display: none;
-  height: calc(100svh - var(--header-height, var(--spacing-72)));
+  height: calc(100svh - var(--sticky-top));
   padding: 0 var(--spacing-20) var(--spacing-12); /* same gutters as the hero card above it */
 }
 /* Hold the spacer's place from the first paint (not after hydration), so the page below doesn't jump (CLS) */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) { .about-handoff { display: block; } }
 /* The hero stays under the header while the photo card scrolls up over it (the stage ends with the card) */
-.about-stage:has(.about-handoff[data-on]) .about-hero { position: sticky; top: var(--header-height, var(--spacing-72)); }
+.about-stage:has(.about-handoff[data-on]) .about-hero { position: sticky; top: var(--sticky-top); }
 .about-stage:has(.about-handoff[data-on]) .about-hero-text { will-change: transform; }
 .about-handoff[data-on] { display: block; }
 .about-handoff__card { height: 100%; border-radius: var(--radius-card-lg); }
@@ -1907,11 +1904,11 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
 .process-scroll { --steps: 6; position: relative; height: calc(100svh + var(--steps) * 20svh); } /* ~one scroll flick per stage: 6 stages ≈ 2.2 screens */
 .process-pin {
   position: sticky;
-  top: var(--header-height, var(--spacing-72));
+  top: var(--sticky-top);
   display: flex;
   flex-direction: column;
   gap: var(--gap-block);
-  height: calc(100svh - var(--header-height, var(--spacing-72)));
+  height: calc(100svh - var(--sticky-top));
   padding-top: var(--gap-block);
 }
 .process-panel {
@@ -1934,7 +1931,7 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   background: radial-gradient(ellipse at 50% 45%, var(--color-card) 0%, color-mix(in oklab, var(--color-muted) 70%, var(--color-card)) 100%);
 }
 .process-figure { max-height: 100%; }
-.process-figure__art { aspect-ratio: 640 / 420; max-height: calc(100svh - var(--header-height, var(--spacing-72)) - 2 * var(--spacing-120) - 3 * var(--gap-block)); margin-inline: auto; } /* leaves room for the pinned head */
+.process-figure__art { aspect-ratio: 640 / 420; max-height: calc(100svh - var(--sticky-top) - 2 * var(--spacing-120) - 3 * var(--gap-block)); margin-inline: auto; } /* leaves room for the pinned head */
 .process-figure__art .iso-svg { display: block; width: 100%; height: 100%; overflow: visible; }
 
 .pf {
@@ -2166,11 +2163,11 @@ p.latest-band__caption { border-radius: var(--radius-badge); } /* the award capt
   .about-process__head { margin-bottom: var(--gap-block); }
   .process-panel {
     position: sticky;
-    top: var(--header-height, var(--spacing-72));
+    top: var(--sticky-top);
     grid-template-columns: minmax(0, 1fr);
     align-content: center; /* figure + text sit in the middle of the pinned screen, no empty band below */
     gap: var(--gap-group);
-    height: calc(100svh - var(--header-height, var(--spacing-72)));
+    height: calc(100svh - var(--sticky-top));
     padding-block: var(--gap-group);
   }
   .process-figure__art { aspect-ratio: 1; max-height: 46svh; } /* square stage: the zoomed camera fills it, the viewBox is centred in it */
