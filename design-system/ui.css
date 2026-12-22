@@ -622,11 +622,11 @@
 .ui-search__input::placeholder { color: var(--color-muted-foreground); opacity: 1; }
 
 /* Suggestions (SearchField suggestions): while the field is active the field and the list
-   become one card. The panel sits behind the field and grows down from it; the field drops
-   its own edge and lift so only the card shows. */
+   become one card. The panel's top edge is the field's own edge (same inset around the submit
+   button as at rest) and it grows down from it; the field drops its own edge and lift. */
 .ui-searchbox {
   --searchbox-field: var(--size-control-xl);
-  --searchbox-inset: var(--spacing-8); /* the card reaches this far past the field on every side */
+  --searchbox-inset: var(--spacing-8); /* the list's inset inside the card */
   position: relative;
 }
 .ui-searchbox--md { --searchbox-field: var(--size-control-lg); }
@@ -641,12 +641,12 @@
 }
 .ui-search__panel {
   position: absolute;
-  top: calc(var(--searchbox-inset) * -1);
-  left: calc(var(--searchbox-inset) * -1);
-  right: calc(var(--searchbox-inset) * -1);
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: var(--z-dropdown);
   box-sizing: border-box;
-  padding: calc(var(--searchbox-field) + var(--searchbox-inset) * 2) var(--searchbox-inset) var(--searchbox-inset);
+  padding: calc(var(--searchbox-field) - var(--border-width)) var(--searchbox-inset) var(--searchbox-inset);
   background: var(--color-card);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-card-lg);
@@ -659,9 +659,9 @@
 .ui-search__panel::before { /* hairline between the field and the list */
   content: '';
   position: absolute;
-  top: calc(var(--searchbox-field) + var(--searchbox-inset) * 2 - var(--border-width));
-  left: var(--searchbox-inset);
-  right: var(--searchbox-inset);
+  top: calc(var(--searchbox-field) - var(--border-width) * 2);
+  left: 0;
+  right: 0;
   border-top: var(--border-width) solid var(--color-border);
 }
 .ui-search__panel-label {
